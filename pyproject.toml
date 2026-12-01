@@ -402,7 +402,7 @@ truthound = "truthound.cli:app"
 [project.urls]
 Documentation = "https://www.truthound-docs.tech/"
 "Local MCP" = "https://www.truthound-docs.tech/guides/mcp/"
-"Claude marketplace" = "https://github.com/seadonggyun4/styxis-plugin"
+"Claude marketplace" = "https://github.com/seadonggyun4/vero-mcp"
 Homepage = "https://github.com/seadonggyun4/Truthound"
 Repository = "https://github.com/seadonggyun4/Truthound"
 Issues = "https://github.com/seadonggyun4/Truthound/issues"

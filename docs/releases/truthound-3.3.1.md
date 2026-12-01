@@ -16,7 +16,7 @@ python -m pip install "truthound[mcp]==3.3.1"
 
 Local plugin 0.1.7 pins published Core 3.3.1 with a frozen lock. The existing
 separate Core plugin is 0.2.1. Core artifact and later plugin-repin source commits
-are recorded separately. The Styxis public catalog still contains only the Local
+are recorded separately. The Vero MCP public catalog still contains only the Local
 `truthound` plugin; no product or vendor directory listing is added.
 
 ## Verification and limits
@@ -34,4 +34,4 @@ organization policy disabled subscription access. Observed decisions are zero
 and accuracy/false-selection rates remain unmeasured. These availability failures
 are not tool-choice errors. No new key/account or policy bypass was attempted.
 
-The initial macOS/Python 3.13 CI attempt reported a native AI proposal validation failure. It did not reproduce locally; its root cause remains unconfirmed. A bounded same-source retry passed the existing complete gate before publication. The [distribution verification record](https://github.com/seadonggyun4/styxis-plugin/blob/main/evaluation/results/release-3.3.1/ci-retry.json) retains the first failure ZIP and retry evidence. No tests, deadlines or permission checks were relaxed.
+The initial macOS/Python 3.13 CI attempt reported a native AI proposal validation failure. It did not reproduce locally; its root cause remains unconfirmed. A bounded same-source retry passed the existing complete gate before publication. The [distribution verification record](https://github.com/seadonggyun4/vero-mcp/blob/main/evaluation/results/release-3.3.1/ci-retry.json) retains the first failure ZIP and retry evidence. No tests, deadlines or permission checks were relaxed.

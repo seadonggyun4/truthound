@@ -15,7 +15,7 @@ python -m pip install "truthound[mcp]==3.3.1"
 
 Local plugin 0.1.7은 게시된 Core 3.3.1을 frozen lock으로 고정합니다.
 별도 기존 Core plugin은 0.2.1입니다. Core 산출물의 소스 커밋과 plugin 의존성
-갱신 커밋을 구분해 기록합니다. Styxis 공개 catalog는 Local `truthound` 하나이며
+갱신 커밋을 구분해 기록합니다. Vero MCP 공개 catalog는 Local `truthound` 하나이며
 새 제품이나 공급자 directory listing을 추가하지 않습니다.
 
 ## 검증과 한계
@@ -31,4 +31,4 @@ Codex 모델 요청은 `model_not_found`, Claude는 조직의 subscription 접�
 거절됐습니다. 선택 관측은 0건이고 정확도·오선택률은 미측정입니다.
 이는 도구 선택 오류가 아닌 접근 제한이며 키·계정 추가나 정책 우회는 하지 않았습니다.
 
-최초 macOS/Python 3.13 CI 시도의 native AI 제안 검증 오류는 로컬에서 재현되지 않았으며 원인은 미확정입니다. 같은 소스의 제한된 재실행이 기존 전체 게이트를 통과한 뒤 게시했습니다. 최초 실패 ZIP과 재실행 기록은 [배포 검증 기록](https://github.com/seadonggyun4/styxis-plugin/blob/main/evaluation/results/release-3.3.1/ci-retry.json)에 보존합니다. 테스트·시간 제한·권한 검사를 완화하지 않았습니다.
+최초 macOS/Python 3.13 CI 시도의 native AI 제안 검증 오류는 로컬에서 재현되지 않았으며 원인은 미확정입니다. 같은 소스의 제한된 재실행이 기존 전체 게이트를 통과한 뒤 게시했습니다. 최초 실패 ZIP과 재실행 기록은 [배포 검증 기록](https://github.com/seadonggyun4/vero-mcp/blob/main/evaluation/results/release-3.3.1/ci-retry.json)에 보존합니다. 테스트·시간 제한·권한 검사를 완화하지 않았습니다.

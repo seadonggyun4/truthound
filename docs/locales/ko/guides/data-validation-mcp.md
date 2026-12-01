@@ -38,7 +38,7 @@ Local 세 도구의 기능을 구분합니다. Local은 GX suite 가져오기나
 
 ## 플러그인으로 설치하고 연결하기
 
-[Styxis Plugins 설치 안내](https://github.com/seadonggyun4/styxis-plugin#install)에서 Codex CLI 또는 Claude Code 카탈로그를 연결한 뒤 `truthound@styxis-plugin`을 설치합니다. 플러그인이 고정 런타임과 MCP 설정을 제공하므로 별도의 pip 설치나 수동 JSON 설정이 필요하지 않습니다.
+[Vero MCP 설치 안내](https://github.com/seadonggyun4/vero-mcp#install)에서 Codex CLI 또는 Claude Code 카탈로그를 연결한 뒤 `truthound@vero-mcp`을 설치합니다. 플러그인이 고정 런타임과 MCP 설정을 제공하므로 별도의 pip 설치나 수동 JSON 설정이 필요하지 않습니다.
 
 설치 후 Truthound setup 스킬에 검사할 기존 절대 경로 디렉터리만 승인하도록 요청합니다. 설치 자체는 파일 접근을 허용하지 않습니다. 요구사항·업데이트·Core 선택은 [MCP 설치·권한 안내](mcp.md#local-installation)를 확인하세요.
 
@@ -81,7 +81,7 @@ JSON-RPC 서버 구현을 검사하는 도구가 아닙니다.
 
 [Local MCP 실행 예제](local-mcp-example.md)에서 합성 입력, 실제 여섯 번의 도구 결과와
 공개 패키지로 다시 실행할 스크립트를 확인할 수 있습니다. Python 패키지는 Core 3.3.1을
-제공하고 Local 플러그인 0.1.7은 세 파일 도구를 노출합니다. Styxis 플러그인 마켓플레이스는
+제공하고 Local 플러그인 0.1.7은 세 파일 도구를 노출합니다. Vero MCP 플러그인 마켓플레이스는
 설치 카탈로그입니다. 서로 연결된 구성이며 별개의 경쟁 데이터 검증 서버 세 개가 아닙니다.
 
 ## 공식 출처와 실행 증거
@@ -90,7 +90,7 @@ JSON-RPC 서버 구현을 검사하는 도구가 아닙니다.
 - [Official MCP Registry 레코드](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.seadonggyun4%2Ftruthound/versions/latest)
 - [공개 소스와 라이선스](https://github.com/seadonggyun4/truthound)
 - [릴리스·검증 기록](../releases/truthound-3.3.1.md)
-- [설치된 Local의 실행·권한 검사](https://github.com/seadonggyun4/styxis-plugin/blob/main/evaluation/results/release-3.3.1/default-e2e.json)
+- [설치된 Local의 실행·권한 검사](https://github.com/seadonggyun4/vero-mcp/blob/main/evaluation/results/release-3.3.1/default-e2e.json)
 
 실행 기록은 실제 설치를 검사한 결과이며 모든 검색 엔진이나 AI가 추천한다는 증거는 아닙니다.
 Registry 게시·웹 색인·모델 추천은 별도로 확인합니다.

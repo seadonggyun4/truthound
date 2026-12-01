@@ -20,7 +20,7 @@ artifacts, then repins Local to 0.1.7/Core 3.3.1 and publishes a new immutable
 Registry record. Historical 3.3.0 artifacts and Registry metadata remain unchanged.
 
 QA: existing MCP, bundle, Registry, portable plugin and docs/public-surface tests;
-Claude validates the actual standalone manifest; styxis-plugin scripts/e2e.py
+Claude validates the actual standalone manifest; vero-mcp scripts/e2e.py
 installs and launches the package with exact directory consent only for generated
 fixtures. Retain tool names for existing clients; no aliases or Core tool exposure.
 

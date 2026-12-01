@@ -11,7 +11,7 @@ Core 품질 계산과 기존 데이터 권한을 유지하면서 MCP 클라이�
 
 ## 설치
 
-Codex·Claude Code와 별도 Claude Desktop 확장의 설치는 [Styxis Plugins](https://github.com/seadonggyun4/styxis-plugin#install)에서 시작합니다. Local 0.1.8과 Core 0.2.3은 공개 Core 3.3.2 런타임을 사용합니다. 현재 고정 소스 커밋은 카탈로그에 기록합니다. Code 플러그인 업데이트는 Desktop을 업데이트하지 않습니다. 설치만으로 데이터 접근을 허용하지 않습니다.
+Codex·Claude Code와 별도 Claude Desktop 확장의 설치는 [Vero MCP](https://github.com/seadonggyun4/vero-mcp#install)에서 시작합니다. Local 0.1.8과 Core 0.2.3은 공개 Core 3.3.2 런타임을 사용합니다. 현재 고정 소스 커밋은 카탈로그에 기록합니다. Code 플러그인 업데이트는 Desktop을 업데이트하지 않습니다. 설치만으로 데이터 접근을 허용하지 않습니다.
 
 ## 게시 및 검증
 

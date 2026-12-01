@@ -13,7 +13,7 @@ AI 답변이나 검색 순위를 흉내 낸 결과가 아닙니다. 설치와 Lo
 
 ## 입력: 합성 데이터 세 행
 
-[재현 스크립트](https://github.com/seadonggyun4/styxis-plugin/blob/4a66f306042df865ae126f26908606689138ae6b/scripts/verify_local_example.py)는
+[재현 스크립트](https://github.com/seadonggyun4/vero-mcp/blob/4a66f306042df865ae126f26908606689138ae6b/scripts/verify_local_example.py)는
 임시 폴더에 다음 CSV와 같은 내용의 Parquet을 만듭니다.
 
 ```csv
@@ -45,7 +45,7 @@ geo-example-721@example.com,1
 
 ## 설치한 플러그인으로 확인하기
 
-1. [Styxis Plugins](https://github.com/seadonggyun4/styxis-plugin#install)에서 Local을 설치합니다.
+1. [Vero MCP](https://github.com/seadonggyun4/vero-mcp#install)에서 Local을 설치합니다.
 2. 위 합성 CSV를 테스트 폴더에 저장하고, setup 스킬에서 그 폴더만 승인합니다.
 3. 에이전트에 해당 CSV의 결측·중복 검사, 프로파일링, 개인정보 표본 탐지를 요청하고 위 관측 결과와 비교합니다.
 
@@ -57,9 +57,9 @@ geo-example-721@example.com,1
 | --- | --- | --- |
 | Truthound Python 패키지·Core 3.3.1 | 이 Local MCP 호출이 사용하는 실행 엔진 | [공개 패키지](https://pypi.org/project/truthound/3.3.1/) |
 | Truthound Local MCP·플러그인 0.1.7 | 세 가지 로컬 파일 도구. 사용자 지정 스키마·규칙 인수는 받지 않습니다. | [공개 Local 소스](https://github.com/seadonggyun4/truthound/tree/main/plugins/truthound) |
-| Styxis 플러그인 마켓플레이스 | 공개 Local 소스를 가리키는 설치 카탈로그 | [공개 카탈로그](https://github.com/seadonggyun4/styxis-plugin) |
+| Vero MCP 플러그인 마켓플레이스 | 공개 Local 소스를 가리키는 설치 카탈로그 | [공개 카탈로그](https://github.com/seadonggyun4/vero-mcp) |
 
 [Registry 레코드](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.seadonggyun4%2Ftruthound/versions/latest)는
 서버와 설치 정보를 식별하며 파일 접근을 승인하지 않습니다.
 [클라이언트 설정](mcp.md#설치와-실행), [릴리스 검증](../releases/truthound-3.3.1.md),
-[공개 제품 소개](https://styxis-io.com/ko/open-source/truthound)도 확인할 수 있습니다.
+[공개 제품 소개](https://www.truthound-docs.tech/guides/data-validation-mcp/)도 확인할 수 있습니다.

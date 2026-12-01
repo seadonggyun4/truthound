@@ -1,27 +1,27 @@
-<!-- MCP 배포 유지보수: MCP 변경 후에는 반드시 Styxis의 Truthound Local·Core 플러그인에 반영하고, 한·영 설치 문서를 동기화한 뒤 필요한 CI·공개 배포·실제 업데이트 설치를 검증한다. 사용자 설치 진입점은 항상 https://github.com/seadonggyun4/styxis-plugin#install 이며 Claude Desktop 별도 확장 안내도 여기서 연결한다. -->
+<!-- MCP 배포 유지보수: MCP 변경 후에는 반드시 Vero MCP의 Truthound Local·Core 플러그인에 반영하고, 한·영 설치 문서를 동기화한 뒤 필요한 CI·공개 배포·실제 업데이트 설치를 검증한다. 사용자 설치 진입점은 항상 https://github.com/seadonggyun4/vero-mcp#install 이며 Claude Desktop 별도 확장 안내도 여기서 연결한다. -->
 
 # 로컬 MCP 연동
 
-## Styxis 플러그인으로 설치
+## Vero MCP 플러그인으로 설치
 
-일반 사용자 설치 창구는 [Styxis Plugins](https://github.com/seadonggyun4/styxis-plugin#install)입니다. Codex CLI와 Claude Code에서 플러그인을 설치하면 MCP 등록·실행 명령과 고정 런타임을 함께 제공합니다. Git·`uv`·Python 3.11–3.13이 필요하며 최초 실행에는 패키지 다운로드가 필요할 수 있습니다.
+일반 사용자 설치 창구는 [Vero MCP](https://github.com/seadonggyun4/vero-mcp#install)입니다. Codex CLI와 Claude Code에서 플러그인을 설치하면 MCP 등록·실행 명령과 고정 런타임을 함께 제공합니다. Git·`uv`·Python 3.11–3.13이 필요하며 최초 실행에는 패키지 다운로드가 필요할 수 있습니다.
 
 ### Codex CLI
 
 ```bash
-codex plugin marketplace add seadonggyun4/styxis-plugin
+codex plugin marketplace add seadonggyun4/vero-mcp
 # Local 또는 Core를 선택합니다.
-codex plugin add truthound@styxis-plugin
-codex plugin add truthound-core@styxis-plugin
+codex plugin add truthound@vero-mcp
+codex plugin add truthound-core@vero-mcp
 ```
 
 ### Claude Code
 
 ```bash
-claude plugin marketplace add seadonggyun4/styxis-plugin
+claude plugin marketplace add seadonggyun4/vero-mcp
 # Local 또는 Core를 선택합니다.
-claude plugin install truthound@styxis-plugin
-claude plugin install truthound-core@styxis-plugin
+claude plugin install truthound@vero-mcp
+claude plugin install truthound-core@vero-mcp
 ```
 
 <a id="local-installation"></a>
@@ -34,19 +34,19 @@ claude plugin install truthound-core@styxis-plugin
 | Local | 결측·중복 검사, 프로파일링, PII 표본 탐지 | Truthound setup 스킬에서 읽을 폴더 승인 |
 | Core | 스키마·드리프트·마스킹 등 추가 작업 | Core setup 스킬에서 읽기·작업공간·제어·민감 결과 권한을 각각 승인하고 재연결 |
 
-설치만으로 데이터 접근을 허용하지 않습니다. 기존 권한은 업데이트해도 유지됩니다. 두 프로파일은 Styxis를 통해 PyPI의 `truthound[mcp]==3.3.4` 런타임을 고정 설치하며 MCP를 통한 전체 Core 동등성은 검증되지 않았습니다.
+설치만으로 데이터 접근을 허용하지 않습니다. 기존 권한은 업데이트해도 유지됩니다. 두 프로파일은 Vero MCP를 통해 PyPI의 `truthound[mcp]==3.3.4` 런타임을 고정 설치하며 MCP를 통한 전체 Core 동등성은 검증되지 않았습니다.
 업데이트할 때는 카탈로그를 갱신한 다음, 이미 사용하는 프로파일만 업데이트합니다.
 
 ```bash
 # Codex
-codex plugin marketplace upgrade styxis-plugin
-codex plugin add truthound@styxis-plugin
-codex plugin add truthound-core@styxis-plugin
+codex plugin marketplace upgrade vero-mcp
+codex plugin add truthound@vero-mcp
+codex plugin add truthound-core@vero-mcp
 
 # Claude Code
-claude plugin marketplace update styxis-plugin
-claude plugin update truthound@styxis-plugin
-claude plugin update truthound-core@styxis-plugin
+claude plugin marketplace update vero-mcp
+claude plugin update truthound@vero-mcp
+claude plugin update truthound-core@vero-mcp
 ```
 
 업데이트 후 클라이언트를 재시작하거나 다시 연결합니다. 설치 버전과 도구 목록, 승인된 합성 파일 호출을 확인하고 기존 디렉터리 권한은 유지합니다.
@@ -2410,7 +2410,7 @@ truthound-mcp plugin-fingerprint --distribution your-reviewed-distribution
 
 Desktop 일반 채팅과 Claude Code는 별도로 설치합니다. 검증된 Local 또는 Core `.mcpb` 번들을 설치하고, 설정에서 계속 유지할 실제 데이터 폴더를 선택하세요. 재시작 후 사라질 수 있는 임시 폴더는 피합니다. Core의 작업공간·운영자 제어·민감 결과 권한은 별도 승인 전까지 부여하지 않습니다.
 
-3.3.2 번들 생성기는 Local과 Core가 공존하도록 확장 ID를 `truthound`와 `truthound-core`로 구분하고 작은 PNG 아이콘을 포함합니다. 이전 번들은 ID가 같을 수 있습니다. 이미 게시된 3.3.1 파일은 변경하지 않습니다. 최신 Desktop 번들은 Styxis Plugins의 설치 안내에서 확인합니다.
+3.3.2 번들 생성기는 Local과 Core가 공존하도록 확장 ID를 `truthound`와 `truthound-core`로 구분하고 작은 PNG 아이콘을 포함합니다. 이전 번들은 ID가 같을 수 있습니다. 이미 게시된 3.3.1 파일은 변경하지 않습니다. 최신 Desktop 번들은 Vero MCP의 설치 안내에서 확인합니다.
 
 설치 후 Desktop을 재시작하고 커넥터의 도구 목록과 승인한 합성 데이터에 대한 실제 호출을 모두 확인하세요. MCP 초기화 성공만으로 Desktop의 스키마 수락을 확인할 수 없습니다. Core 도구를 불러오지 못하면 재귀 모델을 포함한 모든 입력 스키마의 최상위 객체 타입을 확인하되, 중첩 검증 조건은 유지해야 합니다.
 
@@ -2422,13 +2422,13 @@ Desktop 일반 채팅과 Claude Code는 별도로 설치합니다. 검증된 Loc
 
 ## 플러그인 소유권과 권한
 
-Truthound 저장소는 Local·Core 패키지와 런타임·권한·제품 테스트를 관리합니다. 일반 사용자 카탈로그는 Styxis Plugins에서만 제공합니다. 제품 저장소의 이전 카탈로그는 배포 항목이 없는 호환 표식이며, 개발·CI는 검증기가 생성하는 임시 카탈로그로 실제 설치를 검사합니다.
+Truthound 저장소는 Local·Core 패키지와 런타임·권한·제품 테스트를 관리합니다. 일반 사용자 카탈로그는 Vero MCP에서만 제공합니다. 제품 저장소의 이전 카탈로그는 배포 항목이 없는 호환 표식이며, 개발·CI는 검증기가 생성하는 임시 카탈로그로 실제 설치를 검사합니다.
 
 Local 권한은 `~/.truthound-openai/permissions.json`, Core 권한은 `~/.truthound-core/permissions.json`에 보관합니다. 업데이트는 권한을 새로 부여하지 않습니다. setup 스킬로 허용 범위를 변경하고 Core는 변경 뒤 재연결합니다. 경로·열 이름·집계는 호스트 모델에 전달될 수 있으며 전체 Core 동등성이나 공식 디렉터리 승인을 주장하지 않습니다.
 
 ## Registry 메타데이터
 
-[공식 MCP Registry](https://registry.modelcontextprotocol.io/)의 `io.github.seadonggyun4/truthound`는 검색용 서버 메타데이터입니다. 카탈로그 등록만으로 폴더 접근이나 클라이언트 지원을 보장하지 않습니다. Codex CLI·Claude Code 설치는 Styxis Plugins를 사용합니다. Registry 게시와 Python 패키지 릴리스는 제품 유지관리 절차입니다.
+[공식 MCP Registry](https://registry.modelcontextprotocol.io/)의 `io.github.seadonggyun4/truthound`는 검색용 서버 메타데이터입니다. 카탈로그 등록만으로 폴더 접근이나 클라이언트 지원을 보장하지 않습니다. Codex CLI·Claude Code 설치는 Vero MCP를 사용합니다. Registry 게시와 Python 패키지 릴리스는 제품 유지관리 절차입니다.
 
 ### 승인된 네이티브 스트리밍 저장소
 
@@ -3034,7 +3034,7 @@ files={별칭: 운영자_절대경로})`를 반환합니다. 팩터리는 네이
 
 ### Core 플러그인
 
-Core 0.2.6은 공개 Core 3.3.4과 고정 의존성 lock을 사용합니다. 위 Styxis 설치와 Core setup 스킬로 권한을 관리합니다. 기존 권한을 유지하며 개별 실행 계획은 별도의 신뢰된 운영자 승인이 필요합니다.
+Core 0.2.6은 공개 Core 3.3.4과 고정 의존성 lock을 사용합니다. 위 Vero MCP 설치와 Core setup 스킬로 권한을 관리합니다. 기존 권한을 유지하며 개별 실행 계획은 별도의 신뢰된 운영자 승인이 필요합니다.
 
 Windows Ray 2.58의 소유한 로컬 시작은 기존 SDK 노드 클라이언트로 정확한 ALIVE 노드와 유효한 관리 포트를 조회하여 네이티브 접근 위반이 발생한 임시 `GlobalStateAccessor.GetNode` 경로를 우회합니다. 범위를 제한한 훅은 성공·실패 모두 복원하며, 다른 스레드·외부 클러스터는 SDK 동작을 유지하고 시작 제한 시간을 늘리지 않습니다.
 
@@ -3048,13 +3048,13 @@ Windows 표준 스트림을 복제한 경우를 포함해 프로토콜 디스크
 
 Windows 바이트 모드 파이프에서는 writer가 열린 상태에서도 크기 0 가용성 조회의 바이트 수를 사용합니다.
 
-<a id="claude-code-styxis-marketplace"></a>
+<a id="claude-code-vero-mcp-marketplace"></a>
 
 ## 배포 카탈로그
 
-Local·Core 설치는 [Styxis Plugins](https://github.com/seadonggyun4/styxis-plugin#install)에서 시작합니다. 최신 클라이언트 명령, 플러그인 버전과 고정 소스 커밋은 이 카탈로그에서 관리합니다. Claude Desktop 확장은 Codex·Claude Code 플러그인과 별도이며 같은 설치 화면에서 안내합니다.
+Local·Core 설치는 [Vero MCP](https://github.com/seadonggyun4/vero-mcp#install)에서 시작합니다. 최신 클라이언트 명령, 플러그인 버전과 고정 소스 커밋은 이 카탈로그에서 관리합니다. Claude Desktop 확장은 Codex·Claude Code 플러그인과 별도이며 같은 설치 화면에서 안내합니다.
 
-Styxis 카탈로그를 갱신하고 선택한 플러그인을 업데이트한 뒤 다시 연결합니다. 기존 권한은 유지됩니다. 데이터 폴더는 setup 스킬에서 승인하며, 설치만으로 접근을 허용하지 않습니다. Local 도구 이름은 `check_file`, `profile_file`, `scan_pii`로 유지됩니다.
+Vero MCP 카탈로그를 갱신하고 선택한 플러그인을 업데이트한 뒤 다시 연결합니다. 기존 권한은 유지됩니다. 데이터 폴더는 setup 스킬에서 승인하며, 설치만으로 접근을 허용하지 않습니다. Local 도구 이름은 `check_file`, `profile_file`, `scan_pii`로 유지됩니다.
 
 실행은 로컬 stdio를 사용합니다. 최초 설치에는 고정 런타임 다운로드가 필요할 수 있으며, 오프라인 사용에는 의존성이 미리 준비돼 있어야 합니다. 도구 발견·호출 검증이 Agent 선택 정확성이나 전체 Core 동등성을 뜻하지는 않습니다.
 

@@ -1,27 +1,27 @@
-<!-- MCP release maintenance: Every MCP update must reach the Styxis Truthound Local/Core plugins, synchronize English/Korean installation docs, and complete required CI, public release and actual update-install verification. Always use https://github.com/seadonggyun4/styxis-plugin#install as the user installation entry point, including links to separate Claude Desktop extensions. -->
+<!-- MCP release maintenance: Every MCP update must reach the Vero MCP Truthound Local/Core plugins, synchronize English/Korean installation docs, and complete required CI, public release and actual update-install verification. Always use https://github.com/seadonggyun4/vero-mcp#install as the user installation entry point, including links to separate Claude Desktop extensions. -->
 
 # Local MCP integration
 
-## Install through Styxis plugins
+## Install through Vero MCP
 
-[Styxis Plugins](https://github.com/seadonggyun4/styxis-plugin#install) is the user installation catalog. Installing a plugin in Codex CLI or Claude Code registers its MCP configuration and supplies the pinned runtime command. Requires Git, `uv` and Python 3.11–3.13; first launch may download dependencies.
+[Vero MCP](https://github.com/seadonggyun4/vero-mcp#install) is the user installation catalog. Installing a plugin in Codex CLI or Claude Code registers its MCP configuration and supplies the pinned runtime command. Requires Git, `uv` and Python 3.11–3.13; first launch may download dependencies.
 
 ### Codex CLI
 
 ```bash
-codex plugin marketplace add seadonggyun4/styxis-plugin
+codex plugin marketplace add seadonggyun4/vero-mcp
 # Choose Local or Core.
-codex plugin add truthound@styxis-plugin
-codex plugin add truthound-core@styxis-plugin
+codex plugin add truthound@vero-mcp
+codex plugin add truthound-core@vero-mcp
 ```
 
 ### Claude Code
 
 ```bash
-claude plugin marketplace add seadonggyun4/styxis-plugin
+claude plugin marketplace add seadonggyun4/vero-mcp
 # Choose Local or Core.
-claude plugin install truthound@styxis-plugin
-claude plugin install truthound-core@styxis-plugin
+claude plugin install truthound@vero-mcp
+claude plugin install truthound-core@vero-mcp
 ```
 
 <a id="local-installation"></a>
@@ -34,19 +34,19 @@ claude plugin install truthound-core@styxis-plugin
 | Local | Null/duplicate checks, profiling and sampled PII | Approve read directories with the Truthound setup skill |
 | Core | Additional schema, drift and masking workflows | Approve read, workspace, control and sensitive-result grants separately with Core setup, then reconnect |
 
-Installation grants no data access. Updates retain existing permissions. Both profiles install the pinned `truthound[mcp]==3.3.4` runtime from PyPI through Styxis; full Core parity through MCP is not verified.
+Installation grants no data access. Updates retain existing permissions. Both profiles install the pinned `truthound[mcp]==3.3.4` runtime from PyPI through Vero MCP; full Core parity through MCP is not verified.
 For updates, refresh the catalog, then update only the profiles you already use:
 
 ```bash
 # Codex
-codex plugin marketplace upgrade styxis-plugin
-codex plugin add truthound@styxis-plugin
-codex plugin add truthound-core@styxis-plugin
+codex plugin marketplace upgrade vero-mcp
+codex plugin add truthound@vero-mcp
+codex plugin add truthound-core@vero-mcp
 
 # Claude Code
-claude plugin marketplace update styxis-plugin
-claude plugin update truthound@styxis-plugin
-claude plugin update truthound-core@styxis-plugin
+claude plugin marketplace update vero-mcp
+claude plugin update truthound@vero-mcp
+claude plugin update truthound-core@vero-mcp
 ```
 
 Restart or reconnect the client after updating. Check the installed versions, tool list and a call using an approved synthetic file; keep existing directory permissions unchanged.
@@ -2684,7 +2684,7 @@ exceptions returned as critical quality issues.
 
 Desktop ordinary chat and Claude Code have separate installations. Install a verified Local or Core `.mcpb` bundle, then select an existing, persistent data directory in its configuration. Avoid temporary directories that may disappear after a restart. Core workspace, operator control and sensitive-result grants are optional and remain off unless explicitly approved.
 
-The 3.3.2 bundle builder uses distinct extension IDs (`truthound` and `truthound-core`) so Local and Core can coexist, and includes a compact PNG icon. Older bundles may share the same ID. Previously published 3.3.1 files remain unchanged. Start at Styxis Plugins for the current Desktop bundle links.
+The 3.3.2 bundle builder uses distinct extension IDs (`truthound` and `truthound-core`) so Local and Core can coexist, and includes a compact PNG icon. Older bundles may share the same ID. Previously published 3.3.1 files remain unchanged. Start at Vero MCP for the current Desktop bundle links.
 
 After installation, restart Desktop and check both the connector's tool list and an actual call against approved synthetic data. A successful MCP handshake alone does not prove that Desktop accepted the tool schemas. If Core tools fail to load, check that every advertised input schema has an object root, including recursive model definitions. Keep their nested validation constraints intact.
 
@@ -2696,13 +2696,13 @@ Blank optional workspace/control settings may arrive as literal Desktop placehol
 
 ## Plugin ownership and permission storage
 
-The Truthound repository owns Local/Core packages, runtime, permissions and product tests. Styxis Plugins is the user catalog. The former product catalog is an empty compatibility marker; development/CI installs from an ephemeral catalog generated by the verifier.
+The Truthound repository owns Local/Core packages, runtime, permissions and product tests. Vero MCP is the user catalog. The former product catalog is an empty compatibility marker; development/CI installs from an ephemeral catalog generated by the verifier.
 
 Local permissions live at `~/.truthound-openai/permissions.json`, Core permissions at `~/.truthound-core/permissions.json`. Updating does not grant new access. Change grants through the packaged setup skill and reconnect Core after changes. Paths, column names and aggregates may reach the host model provider. Neither full Core parity nor official directory approval is claimed.
 
 ## Registry metadata
 
-The [official MCP Registry](https://registry.modelcontextprotocol.io/) entry `io.github.seadonggyun4/truthound` provides server discovery metadata. A listing does not grant directory access or guarantee client support. Install in Codex CLI and Claude Code through Styxis Plugins. Registry publication and Python package release are product-maintainer operations.
+The [official MCP Registry](https://registry.modelcontextprotocol.io/) entry `io.github.seadonggyun4/truthound` provides server discovery metadata. A listing does not grant directory access or guarantee client support. Install in Codex CLI and Claude Code through Vero MCP. Registry publication and Python package release are product-maintainer operations.
 
 ## Extending the adapter
 
@@ -3356,7 +3356,7 @@ execution use the same association.
 
 ### Core plugin
 
-Core 0.2.6 pins published Core 3.3.4 with a frozen dependency lock. Use the Styxis installation and Core setup skill above. Existing grants are retained; individual execution plans still require separate trusted operator approval.
+Core 0.2.6 pins published Core 3.3.4 with a frozen dependency lock. Use the Vero MCP installation and Core setup skill above. Existing grants are retained; individual execution plans still require separate trusted operator approval.
 
 Windows Ray 2.58 owned local startup queries its existing SDK node client for the exact ALIVE node and valid manager port, avoiding the temporary `GlobalStateAccessor.GetNode` path that produced a native access violation. The scoped hooks are restored on success or failure; other threads and external clusters retain SDK behavior, and the startup deadline is not extended.
 
@@ -3370,13 +3370,13 @@ Owned resident reply readers poll pipe availability and stop on cancellation wit
 
 On Windows byte-mode pipes the zero-size availability check uses the byte count, including when the writer stays open.
 
-<a id="claude-code-styxis-marketplace"></a>
+<a id="claude-code-vero-mcp-marketplace"></a>
 
 ## Distribution catalog
 
-[Styxis Plugins](https://github.com/seadonggyun4/styxis-plugin#install) is the installation entry for Local and Core. It maintains the current client commands, plugin versions and fixed source commits. Claude Desktop extensions are separate from Codex and Claude Code plugins and are linked from the same entry.
+[Vero MCP](https://github.com/seadonggyun4/vero-mcp#install) is the installation entry for Local and Core. It maintains the current client commands, plugin versions and fixed source commits. Claude Desktop extensions are separate from Codex and Claude Code plugins and are linked from the same entry.
 
-Refresh the Styxis catalog, update the selected plugin and reconnect. Updates preserve existing grants. Approve data directories through the setup skill; installation alone grants no access. The Local tool names remain `check_file`, `profile_file` and `scan_pii`.
+Refresh the Vero MCP catalog, update the selected plugin and reconnect. Updates preserve existing grants. Approve data directories through the setup skill; installation alone grants no access. The Local tool names remain `check_file`, `profile_file` and `scan_pii`.
 
 Execution uses local stdio. First installation may download the pinned runtime; offline use requires those dependencies to be available already. Verification of tool discovery and calls does not establish Agent selection accuracy or full Core parity.
 

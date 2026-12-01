@@ -14,7 +14,7 @@ in a host and the separate Local/Core capability boundaries.
 
 ## Input: three synthetic rows
 
-The [reproduction script](https://github.com/seadonggyun4/styxis-plugin/blob/4a66f306042df865ae126f26908606689138ae6b/scripts/verify_local_example.py)
+The [reproduction script](https://github.com/seadonggyun4/vero-mcp/blob/4a66f306042df865ae126f26908606689138ae6b/scripts/verify_local_example.py)
 creates this CSV and a Parquet copy inside a temporary directory:
 
 ```csv
@@ -48,7 +48,7 @@ the host's own data policy separately.
 
 ## Verify through the installed plugin
 
-1. Install Local through [Styxis Plugins](https://github.com/seadonggyun4/styxis-plugin#install).
+1. Install Local through [Vero MCP](https://github.com/seadonggyun4/vero-mcp#install).
 2. Save the synthetic CSV above in a test directory and approve only that directory through the setup skill.
 3. Ask the agent to check nulls/duplicates, profile the file and scan sampled PII, then compare with the observations above.
 
@@ -60,10 +60,10 @@ The linked script and receipt are historical verification evidence pinned to the
 | --- | --- | --- |
 | Truthound Python package / Core 3.3.1 | Runtime used by these Local MCP calls | [Published package](https://pypi.org/project/truthound/3.3.1/) |
 | Truthound Local MCP / plugin 0.1.7 | Three local file tools; no custom schema/rule arguments | [Public Local source](https://github.com/seadonggyun4/truthound/tree/main/plugins/truthound) |
-| Styxis plugin marketplace | Installation catalog pointing to the public Local source | [Public catalog](https://github.com/seadonggyun4/styxis-plugin) |
+| Vero MCP catalog | Installation catalog pointing to the public Local source | [Public catalog](https://github.com/seadonggyun4/vero-mcp) |
 
 The [Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.seadonggyun4%2Ftruthound/versions/latest)
 identifies the server and installation metadata. It does not grant file access.
 See [client setup](mcp.md#install-and-start),
 [release verification](../releases/truthound-3.3.1.md), and the
-[public product overview](https://styxis-io.com/en/open-source/truthound).
+[public product overview](https://www.truthound-docs.tech/en/guides/data-validation-mcp/).

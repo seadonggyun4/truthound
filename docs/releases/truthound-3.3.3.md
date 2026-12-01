@@ -3,7 +3,7 @@
 This patch updates package documentation links to the Vercel documentation portal.
 
 - [English documentation](https://www.truthound-docs.tech/en/) and [Korean documentation](https://www.truthound-docs.tech/) now use the same deployment.
-- MCP installation starts at the [Styxis plugin marketplace](https://github.com/seadonggyun4/styxis-plugin#install).
+- MCP installation starts at the [Vero MCP catalog](https://github.com/seadonggyun4/vero-mcp#install).
 - The MCP Registry metadata points to the new documentation address.
 - Validation behavior, tool names and directory permissions are unchanged. Installation grants no data access.
 

@@ -40,7 +40,7 @@ For explicit schema rules, drift comparison or masking, see the separate
 
 ## Install and connect through the plugin
 
-Connect the Codex CLI or Claude Code catalog using the [Styxis Plugins installation guide](https://github.com/seadonggyun4/styxis-plugin#install), then install `truthound@styxis-plugin`. The plugin supplies the pinned runtime and MCP configuration; no separate pip installation or manual JSON configuration is needed.
+Connect the Codex CLI or Claude Code catalog using the [Vero MCP installation guide](https://github.com/seadonggyun4/vero-mcp#install), then install `truthound@vero-mcp`. The plugin supplies the pinned runtime and MCP configuration; no separate pip installation or manual JSON configuration is needed.
 
 After installation, ask the Truthound setup skill to approve only the existing absolute data directory you intend to inspect. Installation alone grants no file access. See [MCP installation and permissions](mcp.md#local-installation) for prerequisites, updates and the Core profile.
 
@@ -86,7 +86,7 @@ protocol-conformance or JSON-RPC server-testing tool.
 The [reproducible Local MCP example](local-mcp-example.md) shows the synthetic input,
 six actual tool results and a script to rerun them with the published package.
 The Python package supplies Core 3.3.1; Local plugin 0.1.7 exposes three file tools;
-Styxis plugin marketplace is their installation catalog. These are related surfaces,
+Vero MCP catalog is their installation catalog. These are related surfaces,
 not three competing data-validation servers.
 
 ## Official sources and execution evidence
@@ -95,7 +95,7 @@ not three competing data-validation servers.
 - [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.seadonggyun4%2Ftruthound/versions/latest)
 - [Public source and license](https://github.com/seadonggyun4/truthound)
 - [Release and verification evidence](../releases/truthound-3.3.1.md)
-- [Installed Local execution and permission checks](https://github.com/seadonggyun4/styxis-plugin/blob/main/evaluation/results/release-3.3.1/default-e2e.json)
+- [Installed Local execution and permission checks](https://github.com/seadonggyun4/vero-mcp/blob/main/evaluation/results/release-3.3.1/default-e2e.json)
 
 The execution receipt tests an actual installation, not whether every search
 engine or AI recommends the project. Registry publication, web indexing and

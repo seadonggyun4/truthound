@@ -41,11 +41,11 @@ and ends at the closing </p> of the badge block above.
 
 ## 플러그인 플랫폼 (Plugin Platform)
 
-<!-- MCP 배포 유지보수: MCP 변경 후에는 반드시 Styxis의 Truthound Local·Core 플러그인에 반영하고, 한·영 설치 문서를 동기화한 뒤 필요한 CI·공개 배포·실제 업데이트 설치를 검증한다. 사용자 설치 진입점은 항상 https://github.com/seadonggyun4/styxis-plugin#install 이며 Claude Desktop 별도 확장 안내도 여기서 연결한다. -->
+<!-- MCP 배포 유지보수: MCP 변경 후에는 반드시 Vero MCP의 Truthound Local·Core 플러그인에 반영하고, 한·영 설치 문서를 동기화한 뒤 필요한 CI·공개 배포·실제 업데이트 설치를 검증한다. 사용자 설치 진입점은 항상 https://github.com/seadonggyun4/vero-mcp#install 이며 Claude Desktop 별도 확장 안내도 여기서 연결한다. -->
 
 ### MCP로 사용하기
 
-Codex CLI·Claude Code 플러그인과 별도 Claude Desktop 확장 모두 Styxis Plugins에서 설치를 시작합니다. 런타임과 MCP 설정은 플러그인이 관리하며, 설치 후 사용할 데이터 폴더를 별도로 승인합니다.
+Codex CLI·Claude Code 플러그인과 별도 Claude Desktop 확장 모두 Vero MCP에서 설치를 시작합니다. 런타임과 MCP 설정은 플러그인이 관리하며, 설치 후 사용할 데이터 폴더를 별도로 승인합니다.
 
 | Truthound Local | Truthound Core |
 | --- | --- |
@@ -53,10 +53,10 @@ Codex CLI·Claude Code 플러그인과 별도 Claude Desktop 확장 모두 Styxi
 
 | 플러그인 | Codex CLI | Claude Code |
 | --- | --- | --- |
-| **Truthound Local** — 결측·중복·프로파일링·PII 표본 검사 | `codex plugin add truthound@styxis-plugin` | `claude plugin install truthound@styxis-plugin` |
-| **Truthound Core** — 스키마·드리프트·마스킹 등 추가 작업 | `codex plugin add truthound-core@styxis-plugin` | `claude plugin install truthound-core@styxis-plugin` |
+| **Truthound Local** — 결측·중복·프로파일링·PII 표본 검사 | `codex plugin add truthound@vero-mcp` | `claude plugin install truthound@vero-mcp` |
+| **Truthound Core** — 스키마·드리프트·마스킹 등 추가 작업 | `codex plugin add truthound-core@vero-mcp` | `claude plugin install truthound-core@vero-mcp` |
 
-[Styxis Plugins에서 카탈로그 연결·설치 안내 보기 →](https://github.com/seadonggyun4/styxis-plugin#install)
+[Vero MCP에서 카탈로그 연결·설치 안내 보기 →](https://github.com/seadonggyun4/vero-mcp#install)
 
 Git·`uv`·Python 3.11–3.13과 플러그인 지원 클라이언트가 필요합니다. Core의 작업공간·운영자 제어·민감 결과 권한은 별도 승인 항목이며 전체 Core 기능의 MCP 동등성은 아직 검증되지 않았습니다.
 

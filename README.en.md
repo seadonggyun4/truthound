@@ -41,11 +41,11 @@ and ends at the closing </p> of the badge block above.
 
 ## Plugin Platform
 
-<!-- MCP release maintenance: Every MCP update must reach the Styxis Truthound Local/Core plugins, synchronize English/Korean installation docs, and complete required CI, public release and actual update-install verification. Always use https://github.com/seadonggyun4/styxis-plugin#install as the user installation entry point, including links to separate Claude Desktop extensions. -->
+<!-- MCP release maintenance: Every MCP update must reach the Vero MCP Truthound Local/Core plugins, synchronize English/Korean installation docs, and complete required CI, public release and actual update-install verification. Always use https://github.com/seadonggyun4/vero-mcp#install as the user installation entry point, including links to separate Claude Desktop extensions. -->
 
 ### Use through MCP
 
-Start at Styxis Plugins for Codex CLI, Claude Code, or the separate Claude Desktop extensions. The plugin manages the runtime and MCP configuration; approve the data directories separately after installation.
+Start at Vero MCP for Codex CLI, Claude Code, or the separate Claude Desktop extensions. The plugin manages the runtime and MCP configuration; approve the data directories separately after installation.
 
 | Truthound Local | Truthound Core |
 | --- | --- |
@@ -53,10 +53,10 @@ Start at Styxis Plugins for Codex CLI, Claude Code, or the separate Claude Deskt
 
 | Plugin | Codex CLI | Claude Code |
 | --- | --- | --- |
-| **Truthound Local** — nulls, duplicates, profiling and sampled PII | `codex plugin add truthound@styxis-plugin` | `claude plugin install truthound@styxis-plugin` |
-| **Truthound Core** — additional schema, drift and masking workflows | `codex plugin add truthound-core@styxis-plugin` | `claude plugin install truthound-core@styxis-plugin` |
+| **Truthound Local** — nulls, duplicates, profiling and sampled PII | `codex plugin add truthound@vero-mcp` | `claude plugin install truthound@vero-mcp` |
+| **Truthound Core** — additional schema, drift and masking workflows | `codex plugin add truthound-core@vero-mcp` | `claude plugin install truthound-core@vero-mcp` |
 
-[Connect the catalog and install through Styxis Plugins →](https://github.com/seadonggyun4/styxis-plugin#install)
+[Connect the catalog and install through Vero MCP →](https://github.com/seadonggyun4/vero-mcp#install)
 
 Requires Git, `uv`, Python 3.11–3.13 and a plugin-capable client. Core workspace, operator-control and sensitive-result permissions require separate approval. Full Core parity through MCP has not been verified.
 

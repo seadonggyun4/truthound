@@ -11,7 +11,7 @@ This patch repairs MCP client discovery and Claude Desktop packaging while prese
 
 ## Installation
 
-Start at [Styxis Plugins](https://github.com/seadonggyun4/styxis-plugin#install) for Codex, Claude Code and separate Claude Desktop extensions. Local 0.1.8 and Core 0.2.3 pin the published Core 3.3.2 runtime. The catalog records the current fixed source commits. A Code plugin update does not update Desktop. Installation grants no data access.
+Start at [Vero MCP](https://github.com/seadonggyun4/vero-mcp#install) for Codex, Claude Code and separate Claude Desktop extensions. Local 0.1.8 and Core 0.2.3 pin the published Core 3.3.2 runtime. The catalog records the current fixed source commits. A Code plugin update does not update Desktop. Installation grants no data access.
 
 ## Publication and verification
 
