@@ -506,3 +506,28 @@ def test_rendered_fragment_check_follows_translated_links(tmp_path, monkeypatch)
         '<a href="guides/#missing">권한</a></article>', encoding="utf-8"
     )
     assert broken_fragments(tmp_path, "https://docs.example/") == ["/ links to missing section guides/#missing"]
+
+
+def test_versioned_document_resolves_relative_links_after_host_redirect(monkeypatch):
+    from html.parser import HTMLParser
+    from types import SimpleNamespace
+    from urllib.parse import urljoin
+
+    monkeypatch.syspath_prepend(str(REPO_ROOT / "docs/scripts"))
+    from docs_locale import on_post_page
+
+    class Links(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag == "base":
+                self.base = urljoin(self.base, dict(attrs)["href"])
+            if tag == "a":
+                self.target = urljoin(self.base, dict(attrs)["href"])
+
+    canonical = "https://docs.example/en/guides/migration-2.0/"
+    parser = Links()
+    parser.base = canonical.rstrip("/")
+    parser.feed(on_post_page(
+        '<head></head><body><a href="../../concepts/architecture/">Architecture</a></body>',
+        page=SimpleNamespace(canonical_url=canonical), config={},
+    ))
+    assert parser.target == "https://docs.example/en/concepts/architecture/"

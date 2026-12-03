@@ -3,6 +3,7 @@
 import re
 from html import escape, unescape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from markdown.extensions.toc import slugify_unicode, strip_tags
 
@@ -40,3 +41,12 @@ def on_page_content(html, *, page, config, files):
         return f'{match[1]}<span id="{escape(slug, quote=True)}"></span>{match[2]}{match[3]}'
 
     return _HEADING.sub(with_localized_anchor, html)
+
+
+def on_post_page(output, *, page, config):
+    # Vercel serves dotted directory names without their trailing slash.
+    # Keep relative links and assets anchored to the MkDocs page directory.
+    path = urlsplit(page.canonical_url or "").path
+    if path.endswith("/") and "." in path.rstrip("/").rsplit("/", 1)[-1]:
+        return output.replace("<head>", f'<head><base href="{escape(path, quote=True)}">', 1)
+    return output
