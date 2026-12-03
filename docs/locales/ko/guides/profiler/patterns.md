@@ -1,14 +1,14 @@
-# Pattern Matching
+# 패턴 매칭
 
-실무 운영 가이드에서 Polars을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서는 Polars 기본 패턴 매칭 시스템을 설명합니다.
 
 ## 개요
 
-실무 운영 가이드에서 Polars, `src/truthound/profiler/native_patterns.py`, `str.contains()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`src/truthound/profiler/native_patterns.py`에서 구현된 패턴 매칭 시스템은 고성능 패턴 검출을 위해 Polars' 벡터화된 `str.contains()` 연산들을 사용한다.
 
 ## PatternSpec
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+패턴 사양을 정의하기 위한 데이터 클래스입니다.
 
 ```python
 @dataclass
@@ -26,7 +26,7 @@ class PatternSpec:
 
 ## PatternBuilder
 
-실무 운영 가이드에서 API, Pattern을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+유창한 API를 사용한 패턴 정의.
 
 ```python
 from truthound.profiler.native_patterns import PatternBuilder
@@ -46,7 +46,7 @@ pattern = (
 
 ## NativePatternMatcher
 
-실무 운영 가이드에서 Polars을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+네이티브 Polars 작업을 사용하는 패턴 매칭기.
 
 ```python
 from truthound.profiler.native_patterns import NativePatternMatcher
@@ -63,7 +63,7 @@ for result in results:
     print(f"Data type: {result.data_type}")
 ```
 
-### Internal Implementation
+### 내부 구현
 
 ```python
 class NativePatternMatcher:
@@ -83,33 +83,33 @@ class NativePatternMatcher:
             # ...
 ```
 
-## Built-in Patterns
+## 내장 패턴
 
-### General Patterns
+### 일반 패턴
 
-| 실무 운영 가이드에서 Pattern, Name을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data, Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 패턴 이름 | 데이터 형식 | 설명 |
 |--------------|-----------|-------------|
-| 실무 운영 가이드에서 `email`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `EMAIL`, EMAIL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Email을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `URL`, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 URL/URI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `uuid`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `UUID`, UUID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 UUID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ip_address`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `IP_ADDRESS`, IP_ADDRESS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 IPv4/IPv6을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `phone`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `PHONE`, PHONE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 International을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `date_iso`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `DATE`, DATE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ISO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `datetime_iso`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `DATETIME`, DATETIME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ISO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `currency`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CURRENCY`, CURRENCY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Currency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `percentage`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `PERCENTAGE`, PERCENTAGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Percentages을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `email` | `EMAIL` | 이메일 주소 |
+| `url` | `URL` | URL/URI를 확인하십시오 |
+| `uuid` | `UUID` | UUID (v1-v5)에서 |
+| `ip_address` | `IP_ADDRESS` | IPv4/IPv6를 지원합니다 |
+| `phone` | `PHONE` | 국제 전화 번호 |
+| `date_iso` | `DATE` | ISO 8601 날짜 |
+| `datetime_iso` | `DATETIME` | ISO 8601 날짜 |
+| `json` | `JSON` | JSON 객체/배열 |
+| `currency` | `CURRENCY` | 지금 예약 |
+| `percentage` | `PERCENTAGE` | 백분율 |
 
-### Korean-Specific Patterns
+### 한국어-특정 패턴
 
-| 실무 운영 가이드에서 Pattern, Name을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data, Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 패턴 이름 | 데이터 형식 | 설명 |
 |--------------|-----------|-------------|
-| 실무 운영 가이드에서 `korean_rrn`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `KOREAN_RRN`, KOREAN_RRN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Resident을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `korean_phone`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `KOREAN_PHONE`, KOREAN_PHONE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Korean을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `korean_mobile`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `KOREAN_PHONE`, KOREAN_PHONE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Korean을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `korean_business_number`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `KOREAN_BUSINESS_NUMBER`, KOREAN_BUSINESS_NUMBER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Business을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `korean_rrn` | `KOREAN_RRN` | 주민등록번호 |
+| `korean_phone` | `KOREAN_PHONE` | 한국 전화번호 |
+| `korean_mobile` | `KOREAN_PHONE` | 한국 휴대폰 번호 |
+| `korean_business_number` | `KOREAN_BUSINESS_NUMBER` | 사업자 등록번호 |
 
-## Pattern Registry
+## 패턴 레지스트리
 
 ```python
 from truthound.profiler.native_patterns import PatternRegistry
@@ -136,7 +136,7 @@ PatternRegistry.register(
 PatternRegistry.unregister("custom_id")
 ```
 
-## PatternMatch 결과
+## PatternMatch 검색 결과
 
 ```python
 @dataclass
@@ -153,9 +153,9 @@ class PatternMatch:
     sample_matches: list[str]  # Sample matched values
 ```
 
-## Priority-Based Matching
+## 우선순위 기반 매칭
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+여러 패턴이 일치하면 우선순위에 따라 결과가 반환됩니다.
 
 ```python
 # Priority example
@@ -168,9 +168,9 @@ patterns = [
 # Korean mobile numbers match before general phone numbers
 ```
 
-## 성능 Optimization
+## 성능 최적화
 
-### Vectorized Operations
+### 벡터화된 작업
 
 ```python
 # Internal implementation - no Python callbacks
@@ -186,7 +186,7 @@ def _count_matches(self, lf: pl.LazyFrame, column: str, pattern: str) -> int:
     )
 ```
 
-### Combining with Sampling
+### 샘플링과 결합
 
 ```python
 from truthound.profiler.native_patterns import NativePatternMatcher
@@ -200,7 +200,7 @@ matcher = NativePatternMatcher()
 patterns = matcher.match(sampled_result.data.lazy(), "email")
 ```
 
-## CLI Usage
+## CLI 사용법
 
 ```bash
 # Profile with pattern detection
@@ -213,9 +213,9 @@ th profile data.csv --no-patterns
 th profile data.csv --pattern-columns email,phone
 ```
 
-## Custom Pattern 파일
+## 사용자 정의 패턴 파일
 
-실무 운영 가이드에서 YAML, Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+사용자 지정 패턴은 YAML 형식으로 정의할 수 있습니다.
 
 ```yaml
 # custom_patterns.yaml
@@ -248,5 +248,5 @@ PatternRegistry.register_all(patterns)
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 Rule, Generation, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Inference, ML-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [규칙 생성](rule-generation.md) - 감지된 패턴으로부터 유효성 검사 규칙 생성
+- [ML 추론](ml-inference.md) - ML 기반 타입 추론

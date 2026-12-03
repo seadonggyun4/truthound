@@ -1,47 +1,47 @@
 # truthound lineage show
 
-CLI 명령 실행에서 Display을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 계보 정보를 표시합니다. 이 명령은 업스트림 소스와 다운스트림 소비자를 포함한 데이터 자산 간의 관계를 보여줍니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound lineage show <lineage_file> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `lineage_file`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, Path을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `lineage_file` | 예 | 계보 파일 경로 (JSON) |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--node`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-n`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Focus을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--direction`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-d`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `both`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Traversal을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-f`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `console`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `console`, Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--node` | `-n` | None | 특정 노드에 집중 |
+| `--direction` | `-d` | `both` | 횡단 방향 (상류, 하류, 모두) |
+| `--format` | `-f` | `console` | 출력 형식 (현재 `console` 만 구현됨) |
 
-!!! warning "참고"
-CLI 명령 실행에서 `--format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-CLI 명령 실행에서 JSON, `lineage visualize`, DOT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! warning "포맷 옵션 제한"
+    `--format` 옵션은 **현재 콘솔 출력만 구현되어 있습니다.**이지만 정의되어 있습니다.
+    JSON 또는 DOT 내보내기의 경우 대신 `lineage visualize` 명령을 사용하십시오.
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `lineage show`을(를) 다루는 항목입니다:
+`lineage show` 명령은 계보 정보를 표시합니다.
 
-1. CLI 명령 실행에서 Shows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Filters을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **표시 내용** 노드 관계 및 의존성
+2. **필터** 특정 노드 및 방향
 
-## 예시
+## 예제
 
-### Basic Usage
+### 기본 사용법
 
 ```bash
 truthound lineage show lineage.json
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Lineage Graph Summary
 ========================================
@@ -57,13 +57,13 @@ Leaf nodes (2):
   data_warehouse (table)
 ```
 
-### Focus on Specific Node
+### 특정 노드에 집중
 
 ```bash
 truthound lineage show lineage.json --node analytics_table
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Lineage for: analytics_table
 Type: table
@@ -75,15 +75,15 @@ Upstream (2 nodes):
 Downstream (0 nodes):
 ```
 
-### Upstream Only
+### 업스트림만
 
-CLI 명령 실행에서 Show을(를) 다루는 항목입니다:
+데이터가 어디에서 오는지만 보이기:
 
 ```bash
 truthound lineage show lineage.json --node analytics_table --direction upstream
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Lineage for: analytics_table
 Type: table
@@ -93,15 +93,15 @@ Upstream (2 nodes):
   <- api_processed (transformation)
 ```
 
-### Downstream Only
+### 다운스트림 전용
 
-CLI 명령 실행에서 Show을(를) 다루는 항목입니다:
+데이터가 어디로 가는지 보기:
 
 ```bash
 truthound lineage show lineage.json --node raw_data --direction downstream
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Lineage for: raw_data
 Type: source
@@ -110,9 +110,9 @@ Downstream (1 nodes):
   -> cleaned_data (transformation)
 ```
 
-### Visual Export (Alternative)
+### 시각적 내보내기 (대안)
 
-CLI 명령 실행에서 JSON, `lineage visualize`, DOT, Graphviz을(를) 다루는 항목입니다:
+JSON, DOT(Graphviz) 또는 기타 내보내기 형식의 경우 `lineage visualize` 명령을 사용합니다.
 
 ```bash
 # Generate interactive HTML visualization
@@ -125,54 +125,54 @@ truthound lineage visualize lineage.json -o graph.dot --renderer graphviz
 truthound lineage visualize lineage.json -o graph.md --renderer mermaid
 ```
 
-CLI 명령 실행에서 `lineage visualize`, See을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+[`lineage visualize`](visualize.md) 더 자세한 내용 보기
 
-## Direction Options
+## 방향 설정
 
-| CLI 명령 실행에서 Direction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 오시는길 | 설명 |
 |-----------|-------------|
-| CLI 명령 실행에서 `upstream`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Show을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `downstream`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Show을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `both`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Show을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `upstream` | 데이터 원본만 표시(데이터가 나오는 위치) |
+| `downstream` | 데이터 소비자만 표시(데이터가 이동하는 곳) |
+| `both` | 업스트림과 다운스트림 모두 보기 (기본값) |
 
-## Use Cases
+## 사용 사례
 
-### 1. Data Discovery
+### 1. 데이터 검색
 
 ```bash
 # What feeds into my table?
 truthound lineage show lineage.json --node my_table --direction upstream
 ```
 
-### 2. Debugging Data Issues
+### 2. 데이터 디버깅 문제
 
 ```bash
 # Trace data flow both ways
 truthound lineage show lineage.json --node problematic_table --direction both
 ```
 
-### 3. Dependency Documentation
+### 3. 의존성 문서
 
-CLI 명령 실행에서 `lineage visualize`을(를) 다루는 항목입니다:
+문서 내보내기는 `lineage visualize`을 사용하십시오.
 
 ```bash
 # Generate DOT file for documentation
 truthound lineage visualize lineage.json -o docs/lineage.dot --renderer graphviz
 ```
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 오류 (노드를 찾을 수 없습니다, 잘못된 파일, 또는 다른 오류) |
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `lineage impact`, Analyze을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `lineage visualize`, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`lineage impact`](impact.md) - 변경 영향 분석
+- [`lineage visualize`](visualize.md) - 시각화 생성
 
-## 함께 보기
+## 관련 문서
 
-- [Lineage 개요](index.md)
-- CLI 명령 실행에서 Advanced, Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [데이터 계보 개요](index.md)
+- [고급 기능](../../concepts/advanced.md)

@@ -40,7 +40,7 @@ stylesheet를 제공합니다.
 Validation runtime, `th.check()` 결과 모델, profiler, drift, anomaly, 데이터 품질
 계산 의미는 변경하지 않았습니다.
 
-## Visual/PDF Smoke Coverage
+## 화면 및 PDF 스모크 테스트 범위 { #visualpdf-smoke-coverage }
 
 Data Docs는 모든 공개 theme에 대해 deterministic visual smoke fixture를 갖습니다.
 테스트는 깨지기 쉬운 binary golden image 대신 안정적인 structural marker를

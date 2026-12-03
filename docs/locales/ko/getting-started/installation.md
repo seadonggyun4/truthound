@@ -1,38 +1,38 @@
 # 설치
 
-초기 설정과 첫 실행에서 Truthound, CLI, Install, Add을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기본 패키지만 설치해도 명령줄과 Python에서 별도 설정 없이 데이터를 검증할 수 있습니다. 보고서 생성, 통계 분석, 스트리밍, 개발 도구가 필요할 때 해당 선택 패키지를 추가하세요.
 
-## Prerequisites
+## 준비 사항
 
-- 초기 설정과 첫 실행에서 `3.11`, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 초기 설정과 첫 실행에서 `pip`, `uv`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 초기 설정과 첫 실행에서 Polars, Polars-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- Python 3.11 이상
+- 패키지 관리자 `pip` 또는 `uv`
+- Polars로 데이터를 처리할 수 있는 로컬 실행 환경
 
-## Recommended Install Matrix
+## 기본 패키지와 용도별 설치
 
 ```bash
 pip install truthound
 ```
 
-초기 설정과 첫 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+기본 패키지에 포함된 기능은 다음과 같습니다.
 
-- 초기 설정과 첫 실행에서 CLI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- `th.check()`, `th.profile()`, `th.mask()`, `th.scan()`, and core 결과 types
-- zero-설정 local 검증 with `.truthound/`
+- 기본 CLI
+- `th.check()`, `th.profile()`, `th.mask()`, `th.scan()`과 Core 결과 자료형
+- 로컬 작업 공간 `.truthound/`를 사용하는 기본 검증
 
-초기 설정과 첫 실행에서 Common을(를) 다루는 항목입니다:
+필요한 기능에 따라 선택 패키지를 설치합니다.
 
-| 초기 설정과 첫 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 초기 설정과 첫 실행에서 Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 용도 | 설치 명령 |
 |----------|---------|
-| HTML 리포트 generation | 초기 설정과 첫 실행에서 `pip install truthound[reports]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 드리프트 detection | 초기 설정과 첫 실행에서 `pip install truthound[drift]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| ML 이상치 detection | 초기 설정과 첫 실행에서 `pip install truthound[anomaly]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 초기 설정과 첫 실행에서 Storage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 초기 설정과 첫 실행에서 `pip install truthound[stores]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Streaming 검증 | 초기 설정과 첫 실행에서 `pip install truthound[streaming]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 초기 설정과 첫 실행에서 Contributor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 초기 설정과 첫 실행에서 `pip install truthound[dev,docs]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 초기 설정과 첫 실행에서 Broad을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 초기 설정과 첫 실행에서 `pip install truthound[all]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| HTML 보고서 생성 | `pip install "truthound[reports]"` |
+| 드리프트 탐지 | `pip install "truthound[drift]"` |
+| 머신러닝 기반 이상치 탐지 | `pip install "truthound[anomaly]"` |
+| 저장소 백엔드 | `pip install "truthound[stores]"` |
+| 스트리밍 검증 | `pip install "truthound[streaming]"` |
+| 기여자를 위한 문서 빌드와 검사 | `pip install "truthound[dev,docs]"` |
+| 다양한 기능을 함께 사용하는 로컬 환경 | `pip install "truthound[all]"` |
 
-## Optional Extras
+## 선택 패키지 설치 예시
 
 ```bash
 pip install truthound[reports]
@@ -44,16 +44,16 @@ pip install truthound[docs]
 pip install truthound[dev]
 ```
 
-## Verify The 설치
+## 설치 확인
 
 ```bash
 truthound --version
 python -c "import truthound as th; print(th.__version__)"
 ```
 
-초기 설정과 첫 실행에서 Quick을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+두 명령 모두 버전을 출력하면 [빠른 시작](quickstart.md)으로 넘어가세요.
 
-## Development Setup
+## 개발 환경 설정
 
 ```bash
 uv sync --extra dev --extra docs
@@ -64,22 +64,22 @@ uv run mkdocs build --strict
 
 ## 문제 해결
 
-### Import or optional dependency errors
+### 모듈을 불러올 수 없거나 선택 의존성 오류가 발생할 때
 
-초기 설정과 첫 실행에서 `jinja2`, `scipy`, `pyarrow`, `all`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`jinja2`, `scipy`, `pyarrow` 등의 패키지가 없다는 오류가 표시되면 해당 기능에 필요한 선택 패키지를 설치하세요.
 
-### 초기 설정과 첫 실행 개요
+### CLI는 실행되지만 특정 기능이 없을 때
 
-초기 설정과 첫 실행에서 CLI을(를) 다루는 항목입니다:
+CLI는 기본 패키지에 포함되지만 다음 기능은 추가 의존성을 사용합니다.
 
-- 리포트 generation needs `truthound[reports]`
-- 초기 설정과 첫 실행에서 `truthound[streaming]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 초기 설정과 첫 실행에서 `truthound[drift]`, `truthound[anomaly]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 보고서 생성에는 `truthound[reports]`가 필요합니다.
+- 스트리밍 검증에는 `truthound[streaming]`이 필요합니다.
+- 일부 통계·머신러닝 작업에는 `truthound[drift]` 또는 `truthound[anomaly]`가 필요합니다.
 
-### 초기 설정과 첫 실행 개요
+### 어떤 패키지를 설치할지 모를 때
 
-초기 설정과 첫 실행에서 `truthound`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+먼저 `truthound`를 설치하고 필요한 검사를 실행하세요. 오류 메시지나 가이드에서 요구하는 기능만 추가하면 됩니다.
 
-## Next Step
+## 다음 단계
 
-초기 설정과 첫 실행에서 Continue, Quick, First, Validation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+[빠른 시작](quickstart.md)을 따라 해 본 뒤 [첫 데이터 검증](first-validation.md)을 실행하세요.

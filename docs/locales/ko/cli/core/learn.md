@@ -1,86 +1,86 @@
 # truthound learn
 
-CLI 명령 실행에서 YAML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 파일에서 스키마를 배웁니다. 이 명령은 데이터를 분석하고 유추된 유형과 제약 조건을 가진 YAML 스키마 파일을 생성합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound learn [FILE] [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `file`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, Path, CSV, Parquet, NDJSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `file` | 아니요 | 데이터 파일 경로(CSV, JSON, Parquet, NDJSON, JSONL) |
 
-## Data 소스 Options
+## 데이터 소스 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--connection`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--conn`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 connection string |
-| CLI 명령 실행에서 `--table`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 테이블 name |
-| CLI 명령 실행에서 `--query`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 SQL, `--table`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--source-config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--sc`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, YAML, Path, JSON/YAML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--source-name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--connection` | `--conn` | None | 데이터베이스 연결 문자열 |
+| `--table` | | None | 데이터베이스 테이블 이름 |
+| `--query` | | None | SQL 쿼리(`--table` 대신 사용) |
+| `--source-config` | `--sc` | None | 데이터 소스 설정 파일 경로 (JSON/YAML) |
+| `--source-name` | | None | 데이터 소스에 사용할 레이블 |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `schema.yaml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 스키마 파일 path |
-| CLI 명령 실행에서 `--no-constraints`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `false`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Don을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--categorical-threshold`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `20`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--output` | `-o` | `schema.yaml` | 출력 스키마 파일 경로 |
+| `--no-constraints` | | `false` | 데이터로부터 제약 조건을 추론하지 마십시오. |
+| `--categorical-threshold` | | `20` | 열을 범주로 취급하는 최대 고유 값 |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `learn`을(를) 다루는 항목입니다:
+`learn` 명령은 데이터를 분석하여 자동 스키마 추론을 수행합니다.
 
-1. CLI 명령 실행에서 Data, Type, Detection, Identifies, Int64, Float64, String, Date을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Constraint, Inference, Detects을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. CLI 명령 실행에서 Nullability, Detection, Determines을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. CLI 명령 실행에서 Uniqueness, Detection, Identifies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **데이터 형식 감지**: 열 유형 식별 (Int64, Float64, String, Date 등)
+2. **제약적 추론**: 값 범위, 허용된 값 및 패턴을 감지합니다.
+3. **Nullability 탐지 기능**: null 값을 허용하는 열을 결정
+4. **유일성 탐지**: 잠재적 기본 키 열 식별
 
-CLI 명령 실행에서 `truthound check`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+생성된 스키마는 [`truthound check`](check.md)과 함께 사용하여 새 데이터를 검증할 수 있습니다.
 
-## 예시
+## 예제
 
-### Basic Usage
+### 기본 사용법
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+기본 출력으로 스키마 배우기:
 
 ```bash
 truthound learn data.csv
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Schema saved to schema.yaml
   Columns: 5
   Rows: 1,000
 ```
 
-### Custom Output Path
+### 사용자 지정 출력 경로
 
-Specify a custom output 파일:
+사용자 정의 출력 파일 지정:
 
 ```bash
 truthound learn data.parquet -o my_schema.yaml
 ```
 
-### Without Constraint Inference
+### 제약 없는 추론
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+최소/최대 추론, 허용 값 등 없이 데이터 형식만 학습합니다.
 
 ```bash
 truthound learn data.csv --no-constraints
 ```
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 기능은 제약 조건을 수동으로 정의하려는 경우에 유용합니다.
 
-### Categorical Threshold
+### 범주형 임계값
 
-CLI 명령 실행에서 Control을(를) 다루는 항목입니다:
+컬럼을 categorical로 취급할 때 제어:
 
 ```bash
 # Default: columns with <= 20 unique values are categorical
@@ -93,9 +93,9 @@ truthound learn data.csv --categorical-threshold 50
 truthound learn data.csv --categorical-threshold 5
 ```
 
-CLI 명령 실행에서 `allowed_values`, Columns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+categorical로 분류된 열은 생성된 스키마에 `allowed_values`을 가지고 있어 엄격한 열거형 유효성 검사를 가능하게 합니다.
 
-### From Different 파일 Formats
+### 다른 파일 형식에서
 
 ```bash
 # From CSV
@@ -111,9 +111,9 @@ truthound learn events.json
 truthound learn logs.ndjson
 ```
 
-## Output Format
+## 출력 형식
 
-The generated 스키마 is a YAML 파일:
+생성된 스키마는 YAML 파일입니다.
 
 ```yaml
 name: data
@@ -149,22 +149,22 @@ columns:
     nullable: false
 ```
 
-## 스키마 Fields
+## 스키마 필드
 
-| CLI 명령 실행에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 설명 |
 |-------|-------------|
-| CLI 명령 실행에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 name |
-| CLI 명령 실행에서 `dtype`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Data, Int64, Float64, String, Date, Datetime, Boolean을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `nullable`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Whether을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `unique`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Whether을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `min_value`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Minimum value (numeric 컬럼) |
-| CLI 명령 실행에서 `max_value`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Maximum value (numeric 컬럼) |
-| CLI 명령 실행에서 `allowed_values`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `patterns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `name` | 열 이름 |
+| `dtype` | 데이터 유형 (Int64, Float64, 문자열, 날짜, 날짜 시간, 부울) |
+| `nullable` | null 값을 사용할 지 여부 |
+| `unique` | 값이 고유할 지 여부 |
+| `min_value` | 최소값 (숫자 열) |
+| `max_value` | 최대값 (숫자 열) |
+| `allowed_values` | 유효한 값 목록 (카테고리 열) |
+| `patterns` | 데이터 패턴(이메일, 전화, URL 등) |
 
-## Use Cases
+## 사용 사례
 
-### 1. 스키마-Based 검증 파이프라인
+### 1. 스키마 기반 검증 파이프라인
 
 ```bash
 # Step 1: Learn schema from reference data
@@ -188,7 +188,7 @@ jobs:
         run: truthound check production/data.csv --schema schema.yaml --strict
 ```
 
-### 3. Manual 스키마 Refinement
+### 3. 수동 스키마 정제
 
 ```bash
 # Generate base schema without constraints
@@ -199,12 +199,12 @@ truthound learn data.csv --no-constraints -o base_schema.yaml
 truthound check new_data.csv --schema base_schema.yaml
 ```
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `check`, Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `profile`, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`check`](check.md) - 스키마에 대한 데이터 검증
+- [`profile`](profile.md) - 자세한 데이터 프로필 생성
 
-## 함께 보기
+## 관련 문서
 
-- CLI 명령 실행에서 API, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [스키마 설정 Guide](../../guides/configuration.md)
+- [파이썬 API: th.learn()](../../python-api/core-functions.md#thlearn)
+- [스키마 구성 가이드](../../guides/configuration.md)

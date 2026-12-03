@@ -1,16 +1,16 @@
-# Custom Data 소스 Development
+# 사용자 지정 데이터 소스 개발
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서에서는 Truthound에서 사용자 지정 데이터 원본을 만드는 방법을 다룹니다.
 
 ## 개요
 
-실무 운영 가이드에서 Truthound, `DataSourceProtocol`, `BaseDataSource`, `AsyncBaseDataSource`, Custom, DataSourceProtocol, BaseDataSource, AsyncBaseDataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+사용자 지정 데이터 소스를 사용하면 Truthound을 모든 데이터 백엔드와 통합할 수 있습니다. 모든 데이터 소스는 `DataSourceProtocol`을 구현하고 일반적으로 `BaseDataSource` 또는 `AsyncBaseDataSource`을 확장합니다.
 
-## Core 개념
+## 핵심 개념
 
 ### DataSourceProtocol
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+모든 데이터 원본이 구현해야 하는 프로토콜:
 
 ```python
 from truthound.datasources import DataSourceProtocol
@@ -30,7 +30,7 @@ class DataSourceProtocol(Protocol):
 
 ### ColumnType
 
-실무 운영 가이드에서 Unified을(를) 다루는 항목입니다:
+모든 백엔드에서 통합형 표현:
 
 ```python
 from truthound.datasources import ColumnType
@@ -63,7 +63,7 @@ class ColumnType(Enum):
 
 ### DataSourceCapability
 
-실무 운영 가이드에서 Capabilities을(를) 다루는 항목입니다:
+데이터 원본이 선언할 수 있는 기능:
 
 ```python
 from truthound.datasources import DataSourceCapability
@@ -77,9 +77,9 @@ class DataSourceCapability(Enum):
     ROW_COUNT = "row_count"                # Efficient row count
 ```
 
-## Creating a Sync Data 소스
+## 동기화 데이터 원본 만들기Create a Sync data source
 
-### Step 1: Define 설정
+### 1단계: 구성 정의
 
 ```python
 from dataclasses import dataclass
@@ -105,7 +105,7 @@ class MyDataSourceConfig(DataSourceConfig):
     # metadata: dict[str, Any] = field(default_factory=dict)
 ```
 
-### Step 2: Implement the Data 소스
+### 2단계: 데이터 원본 구현
 
 ```python
 from typing import Any
@@ -233,7 +233,7 @@ class MyDataSource(BaseDataSource[MyDataSourceConfig]):
             return False
 ```
 
-### Step 3: Use the Data 소스
+### 3단계: 데이터 원본 사용
 
 ```python
 import truthound as th
@@ -257,11 +257,11 @@ print(f"Rows: {source.row_count}")
 lf = source.to_polars_lazyframe()
 ```
 
-## Creating an Async Data 소스
+## 비동기 데이터 원본 만들기Create an Async Data Source
 
-실무 운영 가이드에서 I/O-bound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+I/O 바인딩 작업의 경우 비동기 데이터 원본을 사용합니다.
 
-### Step 1: Define 설정
+### 1단계: 구성 정의
 
 ```python
 from dataclasses import dataclass
@@ -284,7 +284,7 @@ class MyAsyncDataSourceConfig(AsyncDataSourceConfig):
     # retry_backoff: float = 2.0
 ```
 
-### Step 2: Implement the Async Data 소스
+### 2단계: Async 데이터 소스 구현
 
 ```python
 from typing import Any
@@ -441,7 +441,7 @@ class MyAsyncDataSource(AsyncBaseDataSource[MyAsyncDataSourceConfig]):
         await self.disconnect_async()
 ```
 
-### Step 3: Use the Async Data 소스
+### 3단계: Async 데이터 소스 사용
 
 ```python
 import asyncio
@@ -473,9 +473,9 @@ async def main():
 asyncio.run(main())
 ```
 
-## Extending SQL Data Sources
+## SQL 데이터 소스 확장
 
-실무 운영 가이드에서 SQL, `BaseSQLDataSource`, BaseSQLDataSource을(를) 다루는 항목입니다:
+SQL 데이터베이스의 경우 `BaseSQLDataSource`을 확장하십시오.
 
 ```python
 from dataclasses import dataclass
@@ -564,9 +564,9 @@ class MyDBDataSource(BaseSQLDataSource):
         return f'"{self._config.database}"."{self._table}"'
 ```
 
-## Type Conversion Utilities
+## 유형 변환 유틸리티
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+형식 변환을 위해 내장 유틸리티 사용:
 
 ```python
 from truthound.datasources.base import (
@@ -588,9 +588,9 @@ col_type = sql_type_to_column_type("VARCHAR(255)")  # ColumnType.STRING
 col_type = sql_type_to_column_type("TIMESTAMP")     # ColumnType.DATETIME
 ```
 
-## Adapters
+## 어댑터
 
-실무 운영 가이드에서 Convert을(를) 다루는 항목입니다:
+동기화와 비동기 소스 간 변환:
 
 ```python
 from truthound.datasources import (
@@ -628,9 +628,9 @@ print(is_sync_source(sync_source))    # True
 루프에서 동기 어댑터를 호출하면 `RuntimeError`가 발생하므로 그 문맥에서는
 비동기 소스를 직접 사용합니다.
 
-## Error Handling
+## 오류 처리
 
-실무 운영 가이드에서 Define을(를) 다루는 항목입니다:
+사용자 정의 예외 정의:
 
 ```python
 from truthound.datasources.base import (
@@ -652,9 +652,9 @@ class MyConnectionError(DataSourceConnectionError):
         super().__init__(source_type="my_source", message=message)
 ```
 
-## Registration with Factory
+## 팩토리에 등록
 
-실무 운영 가이드에서 Register을(를) 다루는 항목입니다:
+데이터 원본을 팩토리 시스템에 등록하십시오.
 
 ```python
 from truthound.datasources import get_datasource
@@ -669,16 +669,16 @@ def get_my_datasource(data: Any, **kwargs):
     return get_datasource(data, **kwargs)
 ```
 
-## 권장 방식
+## 권장 사항
 
-1. 실무 운영 가이드에서 `schema`, `get_execution_engine`, `sample`, `to_polars_lazyframe`, Implement을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 `_cached_schema`, Cache을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 `max_rows`, `max_memory_mb`, Respect, Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 `capabilities`, Declare, Override을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 `__enter__`, `__exit__`, Support, Implement을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-6. 실무 운영 가이드에서 Leverage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-7. 실무 운영 가이드에서 Handle을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-8. 실무 운영 가이드에서 Document, Add을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **모든 추상 메서드 구현** - `schema`, `get_execution_engine`, `sample`, `to_polars_lazyframe`
+2. **캐시 스키마** - 반복된 가져오기를 피하기 위해 `_cached_schema` 사용
+3. **크기 제한을 존중** - `max_rows` 및 `max_memory_mb`를 확인
+4. **기능 선언** - 정확하게 재정의 `capabilities` 속성
+5. **컨텍스트 관리자 지원** - 자원 정리를 위해 `__enter__`/`__exit__` 구현
+6. **형식 변환 유틸리티 사용** - 일관된 타입의 내장 컨버터 활용
+7. **오류를 우아하게 처리** - 적절한 예외 유형 사용
+8. **문서 설정** - 설정 클래스에 docstrings 추가
 
 
 Core MCP의 `sources_sample_source`는 승인된 소유자 안에 실제 표본 datasource를 유지합니다. 빌린 provider·event loop를 종료하기 전에 자식을 해제해야 하며 MCP는 후손부터 정리합니다. 기존 `sources_sample`은 Arrow 스냅샷 동작을 유지합니다. [네이티브 소스 수명주기](../mcp.md)를 참고하세요.

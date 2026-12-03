@@ -1,6 +1,6 @@
-# DataSource 설정
+# DataSource 구성
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 통합 구성 패턴으로 여러 데이터 원본 백엔드를 지원합니다.
 
 ## 빠른 시작
 
@@ -15,7 +15,7 @@ ds = get_datasource("postgresql://user:pass@localhost/db", table="users")
 
 ## DataSourceConfig
 
-실무 운영 가이드에서 Base을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 데이터 원본에 대한 기본 구성입니다.
 
 ```python
 from truthound.datasources.base import DataSourceConfig
@@ -32,22 +32,22 @@ config = DataSourceConfig(
 )
 ```
 
-### Default Values
+### 기본값
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 기본값 | 설명 |
 |-----------|---------|-------------|
-| 실무 운영 가이드에서 `max_rows`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Max을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `max_memory_mb`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `sample_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `sample_seed`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Seed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `cache_schema`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 캐시 스키마 information |
-| 실무 운영 가이드에서 `strict_types`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `max_rows` | 10,000,000 | 샘플링을 요구하기 전에 최대 행 |
+| `max_memory_mb` | 4,096 | 메모리 제한(MB) |
+| `sample_size` | 100,000 | 기본 샘플 크기 |
+| `sample_seed` | 42 | 재현 가능한 샘플링을 위한 시드 |
+| `cache_schema` | True | 캐시 스키마 정보 |
+| `strict_types` | False | 엄격한 형식 검사 사용 |
 
-## SQL DataSource 설정
+## SQL DataSource 구성
 
 ### SQLDataSourceConfig
 
-실무 운영 가이드에서 SQL, Extended을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+SQL 데이터 원본에 대한 확장된 구성.
 
 ```python
 from truthound.datasources.sql.base import SQLDataSourceConfig
@@ -61,7 +61,7 @@ config = SQLDataSourceConfig(
     pool_timeout=30.0,              # Pool acquire timeout
     query_timeout=300.0,            # Query timeout (5 min)
     fetch_size=10000,               # Rows per fetch batch
-    materialization_row_limit=100_000,  # Polars fallback 최대 행 수
+    materialization_row_limit=100_000,  # Max rows for a Polars fallback
     use_server_side_cursor=False,   # Server-side cursors
     schema_name=None,               # Database schema
 )
@@ -78,7 +78,7 @@ Python 메모리에서 Polars fallback을 수행할 때의 더 엄격한 한도�
 | `materialization_row_limit` | 100,000 | 완전한 Polars fallback으로 허용할 최대 행 수 |
 | `use_server_side_cursor` | False | provider별 server cursor 선호 설정 |
 
-### Connection Pooling
+### 연결 풀링
 
 ```python
 from truthound.datasources.sql.base import SQLConnectionPool
@@ -95,7 +95,7 @@ with pool.acquire() as conn:
     cursor.execute("SELECT * FROM users")
 ```
 
-## 데이터베이스-Specific 설정
+## 데이터베이스별 구성
 
 ### PostgreSQL
 
@@ -138,15 +138,15 @@ config = PostgreSQLDataSourceConfig(
 )
 ```
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 기본값 | 설명 |
 |-----------|---------|-------------|
-| 실무 운영 가이드에서 `host`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 host |
-| 실무 운영 가이드에서 `port`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 PostgreSQL, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `database`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 name |
-| 실무 운영 가이드에서 `user`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Username을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `sslmode`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SSL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `application_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Application을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `schema_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Default 스키마 |
+| `host` | localhost | 데이터베이스 호스트 |
+| `port` | 5432 | PostgreSQL 포트 |
+| `database` | postgres | 데이터베이스 이름 |
+| `user` | postgres | 사용자 이름 |
+| `sslmode` | prefer | SSL 모드(사용 안 함, 필요, verify-ca, verify-full) |
+| `application_name` | truthound | 프로그램 식별자 |
+| `schema_name` | public | 기본 스키마 |
 
 ### MySQL
 
@@ -178,14 +178,14 @@ config = MySQLDataSourceConfig(
 )
 ```
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 기본값 | 설명 |
 |-----------|---------|-------------|
-| 실무 운영 가이드에서 `host`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 host |
-| 실무 운영 가이드에서 `port`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 MySQL, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `database`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 name |
-| 실무 운영 가이드에서 `user`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Username을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `charset`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Character을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `autocommit`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Auto-commit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `host` | localhost | 데이터베이스 호스트 |
+| `port` | 3306 | MySQL 포트 |
+| `database` | mysql | 데이터베이스 이름 |
+| `user` | root | 사용자 이름 |
+| `charset` | utf8mb4 다운로드 | 캐릭터 세트 |
+| `autocommit` | True | 자동 커밋 모드 |
 
 ### SQLite
 
@@ -222,9 +222,9 @@ config = SQLiteDataSourceConfig(
 )
 ```
 
-## Cloud Data 웨어하우스 설정
+## 클라우드 데이터 웨어하우스 구성
 
-### Base Cloud 설정
+### 기본 클라우드 구성
 
 ```python
 from truthound.datasources.sql.cloud_base import CloudDWConfig
@@ -241,7 +241,7 @@ config = CloudDWConfig(
 )
 ```
 
-### Google BigQuery
+### 구글 BigQuery
 
 ```python
 from truthound.datasources.sql.bigquery import (
@@ -267,13 +267,13 @@ config = BigQueryConfig(
 )
 ```
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 기본값 | 설명 |
 |-----------|---------|-------------|
-| 실무 운영 가이드에서 `dataset`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 BigQuery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `location`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `use_legacy_sql`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `maximum_bytes_billed`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Cost을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `job_timeout`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 작업 timeout in seconds |
+| `dataset` | None | BigQuery 데이터 세트 |
+| `location` | None | 데이터 위치 |
+| `use_legacy_sql` | False | 기존 SQL 구문 사용 |
+| `maximum_bytes_billed` | None | 비용 제어 제한 |
+| `job_timeout` | 300 | 작업 시간 초과( 초) |
 
 ### Snowflake
 
@@ -311,7 +311,7 @@ config = SnowflakeConfig(
 )
 ```
 
-### Amazon Redshift
+### 아마존 레드시프트
 
 ```python
 from truthound.datasources.sql.redshift import (
@@ -346,7 +346,7 @@ config = RedshiftConfig(
 )
 ```
 
-### Databricks
+### 데이터브릭스
 
 ```python
 from truthound.datasources.sql.databricks import (
@@ -376,7 +376,7 @@ config = DatabricksConfig(
 )
 ```
 
-## In-Memory & 파일 DataSources
+## 인 메모리 & 파일 DataSources
 
 ### Polars
 
@@ -396,7 +396,7 @@ config = PolarsDataSourceConfig(
 )
 ```
 
-### 파일-Based Sources
+### 파일 기반 소스
 
 ```python
 from truthound.datasources.polars_source import (
@@ -417,7 +417,7 @@ config = FileDataSourceConfig(
 )
 ```
 
-### Dictionary 소스
+### 사전 소스
 
 ```python
 from truthound.datasources.polars_source import DictDataSource
@@ -428,7 +428,7 @@ ds = DictDataSource({
 })
 ```
 
-### Pandas 소스
+### 팬더 소스
 
 ```python
 from truthound.datasources.pandas_source import PandasDataSource
@@ -455,9 +455,9 @@ config = SparkDataSourceConfig(
 )
 ```
 
-## Factory Functions
+## 팩토리 함수
 
-### Auto-Detection
+### 자동 감지
 
 ```python
 from truthound.datasources import get_datasource
@@ -484,7 +484,7 @@ ds = get_datasource(
 )
 ```
 
-### Convenience Functions
+### 편의 함수
 
 ```python
 from truthound.datasources import (
@@ -502,9 +502,9 @@ ds = from_file("data.csv")
 ds = from_dict({"col": [1, 2, 3]})
 ```
 
-## DataSource Capabilities
+## DataSource의 기능
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+각 데이터 원본은 다음 기능을 선언합니다.
 
 ```python
 from truthound.datasources._protocols import DataSourceCapability
@@ -519,18 +519,18 @@ if DataSourceCapability.LAZY_EVALUATION in ds.capabilities:
     pass
 ```
 
-| 실무 운영 가이드에서 Capability을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 기능 | 설명 |
 |------------|-------------|
-| 실무 운영 가이드에서 `LAZY_EVALUATION`, LAZY_EVALUATION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Supports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 SQL, `SQL_PUSHDOWN`, SQL_PUSHDOWN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Can push operations to 데이터베이스 |
-| 실무 운영 가이드에서 `SAMPLING`, SAMPLING을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Supports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `STREAMING`, STREAMING을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Supports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SCHEMA_INFERENCE`, SCHEMA_INFERENCE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Can infer 스키마 automatically |
-| 실무 운영 가이드에서 `ROW_COUNT`, ROW_COUNT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Can을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `LAZY_EVALUATION` | Lazy/Deferred 실행 지원 |
+| `SQL_PUSHDOWN` | 작업을 데이터베이스에 푸시할 수 있음 |
+| `SAMPLING` | 데이터 샘플링 지원 |
+| `STREAMING` | 스트리밍 처리 지원 |
+| `SCHEMA_INFERENCE` | 스키마를 자동으로 추론할 수 있음 |
+| `ROW_COUNT` | 효율적으로 행을 계산할 수 있습니다. |
 
-## 테이블 vs Query Mode
+## 테이블 대 쿼리 모드
 
-실무 운영 가이드에서 SQL을(를) 다루는 항목입니다:
+SQL 데이터 원본은 테이블과 쿼리 모드를 모두 지원합니다.
 
 ```python
 # Table mode (default)
@@ -554,9 +554,9 @@ else:
     print(f"Table: {ds.full_table_name}")
 ```
 
-## Cost-Aware Execution
+## 비용 인식 실행
 
-실무 운영 가이드에서 Cloud을(를) 다루는 항목입니다:
+클라우드 데이터 웨어하우스는 비용 인식 실행을 지원합니다.
 
 ```python
 # Check cost before execution
@@ -567,21 +567,21 @@ result = ds.execute_with_cost_check(
 )
 ```
 
-## Type Mapping
+## 유형 매핑
 
-실무 운영 가이드에서 Unified을(를) 다루는 항목입니다:
+백엔드에 걸쳐 통합형 매핑:
 
-| 소스 Type | 실무 운영 가이드에서 ColumnType을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 소스 형식 | ColumnType |
 |------------|------------|
-| 실무 운영 가이드에서 INT, INTEGER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 INTEGER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 FLOAT, DOUBLE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 FLOAT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 VARCHAR, TEXT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 STRING을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 DATE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 DATE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 TIMESTAMP, DATETIME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 DATETIME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 BOOLEAN, BOOL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 BOOLEAN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 JSON, JSONB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 ARRAY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 LIST을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 STRUCT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 STRUCT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| INT, 정수 | INTEGER |
+| 플로트, 더블 | FLOAT |
+| VARCHAR, 텍스트 | STRING |
+| DATE | DATE |
+| 타임 스탬프, 날짜 | DATETIME |
+| 볼린, 볼린 | BOOLEAN |
+| JSONB - 프로젝트 | JSON |
+| ARRAY | LIST |
+| STRUCT | STRUCT |
 
 ## 환경 변수
 

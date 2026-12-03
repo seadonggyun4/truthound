@@ -1525,7 +1525,7 @@ Reflex의 표시·내보내기 플래그는 UI 제어이며 비공개 빌드 프
 제거하거나 접근 권한을 강제하지 않습니다. 준비한 설정이 바뀌면 시작을 거부하며
 새 빌드가 필요합니다. 원격 배포는 미검증입니다.
 
-### 네이티브 브로커와 처리 수명주기
+### 네이티브 브로커와 처리 수명주기 <span id="native-broker-adapters-and-processing"></span>
 
 `brokers_open`은 비공개 `brokers` binding의 `binding_id`와 `idempotency_key`를
 받습니다. 고정된 설치 capability의 비동기 소유자가
@@ -1572,7 +1572,7 @@ Kafka·Kinesis·클라우드 실서비스는 미검증입니다.
 실패로 보존하며 효과 시작 뒤 불확실한 요청을 자동 재실행하지 않습니다.
 반복 검증 세션은 다음 절의 별도 stream 명령으로 제공합니다.
 
-#### 네이티브 stream·async-stream 검증 세션
+#### 네이티브 stream·async-stream 검증 세션 <span id="native-stream-and-async-stream-validation-sessions"></span>
 
 승인된 `brokers` 팩토리는 브로커 adapter 없이도 `BrokerRuntime`을 반환할 수 있습니다.
 `stream_source`는 네이티브 `truthound.realtime.StreamingSource`, `file_source`는
@@ -1611,6 +1611,8 @@ Arrow slice offset을 정규화한 뒤 지원 Polars로 변환합니다. 설정�
 인증 헤더를 적용하고 reader 취소 후 client를 닫습니다. 미확정 행 수는 소진 전까지
 `TypeError`이며 음수 Python 길이를 반환하지 않습니다. 실제 클라우드 Flight나
 운영 자격증명의 검증을 의미하지 않습니다.
+
+<a id="native-ai-proposal-review-and-application"></a>
 
 ### 네이티브 AI 제안 검토와 적용
 
@@ -1709,7 +1711,7 @@ exporter endpoint·필터·provider 설정은 팩토리 소유입니다. 해당 
 외부 감사 저장소·exporter는 미검증이며 테스트는 임시 SQLite, 네이티브 메모리 exporter와
 의도적으로 실패하는 flush processor를 사용합니다.
 
-### binding 기반 Core 보안·plugin 관리
+### binding 기반 Core 보안·plugin 관리 <span id="bound-core-security-and-plugin-administration"></span>
 
 `security_services_open`의 비공개 `security_services` binding은 고정된 비동기
 팩토리에서 `truthound.mcp.platform_services.RBACRuntime`을 제공합니다. 네이티브
@@ -1854,7 +1856,7 @@ plugin 콜백이 unregister·teardown을 소유하고 해제 시 worker를 정�
 정상 정리는 보장하지 않습니다. 임의 discovery·hot reload·자격증명 조회·원격 보안
 제어는 이 계약에 포함되지 않으며 해당 네이티브 확장·관리 기능은 별도 작업이 남습니다.
 
-### 네이티브 실행 엔진과 일반 저장소
+### 네이티브 실행 엔진과 일반 저장소 <span id="native-execution-engines-and-general-stores"></span>
 
 직접 Python 실행 엔진은 설정과 캐시 결과를 복사합니다. 행 제한·offset은 음수·bool·
 정수가 아닌 값을 거부합니다. 네이티브 limit=0은 빈 값/빈도 결과를 반환하고 offset과
@@ -2430,9 +2432,15 @@ Local 권한은 `~/.truthound-openai/permissions.json`, Core 권한은 `~/.truth
 
 [공식 MCP Registry](https://registry.modelcontextprotocol.io/)의 `io.github.seadonggyun4/truthound`는 검색용 서버 메타데이터입니다. 카탈로그 등록만으로 폴더 접근이나 클라이언트 지원을 보장하지 않습니다. Codex CLI·Claude Code 설치는 Vero MCP를 사용합니다. Registry 게시와 Python 패키지 릴리스는 제품 유지관리 절차입니다.
 
+## 어댑터 확장
+
+MCP CI는 작업당 15분 제한을 두고 필수 테스트 전체를 Linux와 Python 3.11에서 서로 겹치지 않는 네 그룹으로 나누어 실행합니다. 다른 지원 운영체제·Python 조합에서는 플랫폼별 경계 테스트를 실행합니다. Windows에서는 이를 두 그룹으로 나눕니다. 패키징 전에는 수집한 테스트 목록과 소스 해시, JUnit 결과, 각 테스트의 준비·실행·정리 결과를 대조합니다. 누락·중복·건너뜀·실패가 있으면 패키징을 중단합니다.
+
+도구를 추가할 때 접근 정책은 `truthound.mcp.policy`, 결과 요약은 `projection`, Core 호출은 `worker`, 요청 제한은 `service`, SDK 등록은 `server`에서 관리합니다. 새 도구의 입력·출력 형식을 정의하고 실패 상황도 테스트하세요. 파일 도구에 임의 URL이나 Python·SQL을 전달하는 대신 데이터 공급자를 별도로 추가합니다. [설계 근거](../adr/005-local-mcp.md)에서 이 경계를 정한 이유를 확인할 수 있습니다.
+
 ### 승인된 네이티브 스트리밍 저장소
 
-아직 배포하지 않은 Core 프로필의 `streaming_store_services_open`은 승인된 설치 capability가 반환하는 `StreamingStoreRuntime(store, runs={alias: StreamingRun(run_id, data_asset, metadata)})`을 사용합니다. store는 네이티브 `StreamingValidationStore`여야 하며 일반 `BaseStore` 바인딩과 별개입니다. 운영자 bindings의 `streaming_store_services`에 별칭→capability를 등록합니다. backend URL·자격증명·코덱·실제 run 식별자는 factory에서만 공급합니다.
+Core 프로필의 `streaming_store_services_open`은 승인된 설치 capability가 반환하는 `StreamingStoreRuntime(store, runs={alias: StreamingRun(run_id, data_asset, metadata)})`을 사용합니다. store는 네이티브 `StreamingValidationStore`여야 하며 일반 `BaseStore` 바인딩과 별개입니다. 운영자 bindings의 `streaming_store_services`에 별칭→capability를 등록합니다. backend URL·자격증명·코덱·실제 run 식별자는 factory에서만 공급합니다.
 
 `streaming_store_services_execute`는 `inspect`, `session_create/open/resume/status`, `writer_open/write/write_run/flush/close/abort/status`, `reader_open/read/reset/close/status`, `chunks_list`, `chunk_get`, `chunks_delete`, `finalize`, `stats`, 파일 저장소 전용 `storage_size` 명령을 명시적으로 제공합니다. 실제 명령은 `session_create`, `writer_write_run`처럼 밑줄로 연결합니다. 모든 동작은 승인이 필요하며 용량 제한된 비공개 artifact를 반환합니다. `run_id`는 고정 run 별칭이고 session·writer·reader·chunk ID는 해당 소유자 내부 참조입니다. `writer_write`는 타입이 지정된 영속화용 validator record를 최대 1,000개 받습니다. `writer_write_run`은 고정된 canonical 검증 artifact를 소비하며 verdict 스트림이 보존할 수 없는 실행 issue가 있는 run은 거부합니다. writer·reader 생성 시 `asynchronous=true`로 네이티브 async wrapper를 선택합니다. 읽기·청크 조회는 제한된 `limit`을 사용하며 목록에는 `offset`도 지원합니다.
 

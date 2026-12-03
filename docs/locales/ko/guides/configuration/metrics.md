@@ -1,6 +1,6 @@
-# 메트릭 설정
+# 지표 설정
 
-실무 운영 가이드에서 Truthound, Prometheus-compatible을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 검증자, 체크포인트 및 데이터 원본을 모니터링하기 위한 Prometheus 호환 메트릭을 제공합니다.
 
 ## 빠른 시작
 
@@ -19,7 +19,7 @@ configure_metrics(
 # Access metrics at http://localhost:9090/metrics
 ```
 
-## 메트릭Config
+## MetricsConfig
 
 ```python
 from truthound.infrastructure.metrics import MetricsConfig
@@ -58,18 +58,18 @@ config = MetricsConfig(
 
 ## 환경 변수
 
-| 실무 운영 가이드에서 Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 설정 Field | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 변수 | 필드 설정 | 기본값 |
 |----------|--------------|---------|
-| 실무 운영 가이드에서 `METRICS_ENABLED`, METRICS_ENABLED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `enabled`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `true`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SERVICE_NAME`, SERVICE_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `service`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `""`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ENVIRONMENT`, ENVIRONMENT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `environment`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `""`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `METRICS_HTTP_ENABLED`, METRICS_HTTP_ENABLED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `enable_http`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `false`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `METRICS_PORT`, METRICS_PORT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `port`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `9090`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `METRICS_PUSH_GATEWAY_URL`, METRICS_PUSH_GATEWAY_URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `push_gateway_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `""`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `METRICS_ENABLED` | `enabled` | `true` |
+| `SERVICE_NAME` | `service` | `""` |
+| `ENVIRONMENT` | `environment` | `""` |
+| `METRICS_HTTP_ENABLED` | `enable_http` | `false` |
+| `METRICS_PORT` | `port` | `9090` |
+| `METRICS_PUSH_GATEWAY_URL` | `push_gateway_url` | `""` |
 
-## 검증기 메트릭
+## 검증자 메트릭
 
-메트릭 for 검증 operations:
+검증 작업을 위한 메트릭:
 
 ```
 truthound_validator_executions_total
@@ -88,7 +88,7 @@ truthound_validators_active
   {dataset}
 ```
 
-### Usage
+### 사용법
 
 ```python
 from truthound.infrastructure.metrics import ValidatorMetrics
@@ -115,9 +115,9 @@ metrics.validations_total.inc(validator="null", status="success")
 metrics.issues_found.inc(severity="high", count=15)
 ```
 
-## 체크포인트 메트릭
+## 체크포인트 지표
 
-메트릭 for 체크포인트 operations:
+체크포인트 운영에 대한 지표:
 
 ```
 truthound_checkpoint_executions_total
@@ -138,7 +138,7 @@ truthound_checkpoint_last_execution_timestamp
 truthound_checkpoints_running
 ```
 
-### Usage
+### 사용법
 
 ```python
 from truthound.infrastructure.metrics import CheckpointMetrics
@@ -151,9 +151,9 @@ metrics.checkpoint_duration.observe(duration_seconds)
 metrics.actions_total.inc(action_type="slack", status="success")
 ```
 
-## DataSource 메트릭
+## DataSource 미터
 
-메트릭 for data 소스 operations:
+데이터 원본 작업용 메트릭:
 
 ```
 truthound_datasource_connections_total
@@ -166,7 +166,7 @@ truthound_datasource_rows_processed_total
   {backend}
 ```
 
-### Usage
+### 사용법
 
 ```python
 from truthound.infrastructure.metrics import DataSourceMetrics
@@ -178,9 +178,9 @@ metrics.query_duration.observe(duration_seconds, backend="postgresql")
 metrics.rows_processed.inc(count=100000)
 ```
 
-## HTTP 메트릭 Server
+## HTTP 메트릭 서버
 
-실무 운영 가이드에서 HTTP을(를) 다루는 항목입니다:
+HTTP 서버를 시작하여 메트릭을 노출합니다.
 
 ```python
 from truthound.infrastructure.metrics import MetricsServer
@@ -192,9 +192,9 @@ server.start()
 # Server runs in background thread
 ```
 
-## Push Gateway
+## 푸시 게이트웨이
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+풀 기반 스크래핑이 불가능한 환경에서는:
 
 ```python
 configure_metrics(
@@ -205,9 +205,9 @@ configure_metrics(
 )
 ```
 
-## Store 관측성 메트릭
+## 관찰 가능성 지표
 
-실무 운영 가이드에서 Additional을(를) 다루는 항목입니다:
+스토리지 운영을 위한 추가 메트릭:
 
 ```python
 from truthound.stores.observability import MetricsConfig, MetricsExportFormat
@@ -226,9 +226,9 @@ config = MetricsConfig(
 )
 ```
 
-## Prometheus Scrape 설정
+## Prometheus 스크랩 구성
 
-Example Prometheus 설정:
+예제 Prometheus 구성:
 
 ```yaml
 scrape_configs:
@@ -239,9 +239,9 @@ scrape_configs:
     metrics_path: /metrics
 ```
 
-## Grafana Dashboard Example
+## Grafana 대시보드 예제
 
-실무 운영 가이드에서 Key을(를) 다루는 항목입니다:
+표시할 주요 지표:
 
 ```
 # Validation success rate

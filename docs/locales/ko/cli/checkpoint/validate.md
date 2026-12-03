@@ -1,43 +1,43 @@
-# truthound 체크포인트 validate
+# truthound checkpoint validate
 
-CLI 명령 실행에서 Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+체크포인트 설정 파일을 검사합니다. 이 명령은 실행하기 전에 설정을 확인합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound checkpoint validate <config_file> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `config_file`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, YAML, Path, YAML/JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `config_file` | 예 | 설정 파일 경로 (YAML/JSON) |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-s`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `false`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Strict 검증 (verify 파일 existence) |
+| `--strict` | `-s` | `false` | 엄격한 검증 (파일 존재 확인) |
 
-## Description
+## 설명
 
-The `checkpoint validate` command verifies 설정 파일:
+`checkpoint validate` 명령은 구성 파일을 확인합니다.
 
-1. CLI 명령 실행에서 JSON, YAML, Syntax, Check, Validates, YAML/JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Schema, Validation, Checks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. CLI 명령 실행에서 `--strict`, Reference, Check, Validates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. CLI 명령 실행에서 `--strict`, File, Existence, Verifies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **문법 검사**: YAML/JSON 문법 검증
+2. **스키마 검사**: 필수 필드 및 유형 확인
+3. **참조 검사**: 상호 참조 검증 (with `--strict`)
+4. **파일 존재**: 데이터 파일이 존재하는지 확인 (with `--strict`)
 
-## 예시
+## 예제
 
-### Basic 검증
+### 기본 검증
 
 ```bash
 truthound checkpoint validate truthound.yaml
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+산출 (유효한):
 ```
 Validating truthound.yaml...
 
@@ -48,7 +48,7 @@ Validation passed: 2 checkpoint(s) are valid.
 (Use --strict to also validate file existence)
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력(잘못됨):
 ```
 Validating truthound.yaml...
 
@@ -58,15 +58,15 @@ Validating truthound.yaml...
 Validation failed: 1 error(s) found in 1 checkpoint(s).
 ```
 
-### Strict 검증
+### 엄격한 검증
 
-CLI 명령 실행에서 Check을(를) 다루는 항목입니다:
+참조된 모든 파일이 존재하는지 확인:
 
 ```bash
 truthound checkpoint validate truthound.yaml --strict
 ```
 
-Output (with missing 파일):
+출력 (파일 없음):
 ```
 Validating truthound.yaml...
 
@@ -80,22 +80,22 @@ Validation failed: 2 error(s) found in 2 checkpoint(s).
 
 ### JSON 설정
 
-Validate JSON 설정:
+JSON 설정 검증:
 
 ```bash
 truthound checkpoint validate truthound.json
 ```
 
-## 검증 Rules
+## 검증 규칙
 
-### Required Fields
+### 필수 필드
 
-| CLI 명령 실행에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 필수 | 설명 |
 |-------|----------|-------------|
-| CLI 명령 실행에서 `checkpoints`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | At least one 체크포인트 (list) |
-| CLI 명령 실행에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Unique 체크포인트 identifier |
-| CLI 명령 실행에서 `data_source`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Path to data 파일 |
-| CLI 명령 실행에서 `validators`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | List of 검증기 (optional) |
+| `checkpoints` | 예 | 적어도 하나의 체크포인트 (list) |
+| `name` | 예 | 고유 체크포인트 식별자 |
+| `data_source` | 예 | 데이터 파일의 경로 |
+| `validators` | 아니요 | 검증기 목록 (선택 사항) |
 
 ### 체크포인트 스키마
 
@@ -115,51 +115,51 @@ checkpoints:
   min_severity: medium      # Optional: minimum severity level
 ```
 
-### Valid 검증기 Types
+### 유효한 검증기 유형
 
-| CLI 명령 실행에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Types을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 종류 |
 |----------|-------|
-| CLI 명령 실행에서 Completeness을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `null`, `not_null`, `completeness_ratio`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Uniqueness을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `duplicate`, `unique`, `no_duplicates`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Range을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `range`, `min`, `max`, `between`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `regex`, `pattern`, `email`, `phone`, `url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Consistency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `allowed_values`, `foreign_key`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 스키마 | CLI 명령 실행에서 `dtype`, `schema`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 완전성 | `null`, `not_null`, `completeness_ratio` |
+| 고유성 | `duplicate`, `unique`, `no_duplicates` |
+| 범위 | `range`, `min`, `max`, `between` |
+| 형식 | `regex`, `pattern`, `email`, `phone`, `url` |
+| 일관성 | `allowed_values`, `foreign_key` |
+| 스키마 | `dtype`, `schema` |
 
-### Severity Levels
+### 심각도
 
-| CLI 명령 실행에서 Level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수준 | 설명 |
 |-------|-------------|
-| CLI 명령 실행에서 `low`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Informational을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `medium`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Warning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `high`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `critical`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Critical 실패 |
+| `low` | 정보 제공 |
+| `medium` | 경고 |
+| `high` | 오류 |
+| `critical` | 심각한 실패 |
 
-## Error Messages
+## 오류 메시지
 
-### Common Errors
+### 일반적인 오류
 
-| CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Cause을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Solution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 오류 | 원인 | 해결책 |
 |-------|-------|----------|
-| CLI 명령 실행에서 `Unknown validator type`, Unknown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Typo in 검증기 name | CLI 명령 실행에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `Missing required field`, Missing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Add을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `Invalid severity`, Invalid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Unrecognized을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `File not found`, File을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Data 파일 doesn't exist | CLI 명령 실행에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 YAML, `Invalid YAML syntax`, Invalid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 YAML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Fix을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `Unknown validator type` | 검증기 이름에 오타가 있음 | 맞춤법 검사 |
+| `Missing required field` | 필수 입력란이 제공되지 않음 | 필드 추가 |
+| `Invalid severity` | 알 수 없는 심각도 수준 | 낮은/중간/높은/임계 사용 |
+| `File not found` | 데이터 파일이 없습니다 | 검사 경로 (와 --strict) |
+| `Invalid YAML syntax` | YAML 구문 분석 오류 | 들여쓰기/구문 수정 |
 
-### Warnings
+### 경고
 
-| CLI 명령 실행에서 Warning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 경고 | 설명 |
 |---------|-------------|
-| CLI 명령 실행에서 `Environment variable`, Environment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Variable will be resolved at 런타임 |
-| CLI 명령 실행에서 `Deprecated field`, Deprecated을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `Empty validators`, Empty을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트 has no 검증기 |
+| `Environment variable` | 변수는 런타임에 해결됩니다. |
+| `Deprecated field` | 필드는 더 이상 사용되지 않습니다. |
+| `Empty validators` | 검사점에 검증기가 없음 |
 
-## Use Cases
+## 사용 사례
 
-### 1. Pre-Commit Hook
+### 1. 미리 커밋 후크
 
-Validate 설정 before committing:
+커밋하기 전에 설정 확인:
 
 ```bash
 # .pre-commit-config.yaml
@@ -184,7 +184,7 @@ repos:
   run: truthound checkpoint run daily_data_validation --strict
 ```
 
-### 3. Development 워크플로우
+### 3. 개발 작업 흐름
 
 ```bash
 # Edit configuration
@@ -195,20 +195,20 @@ truthound checkpoint validate truthound.yaml --strict && \
   truthound checkpoint run daily_data_validation
 ```
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 설정 is valid |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 설정이 올바르다 |
+| 1 | 오류 (검증 오류를 발견, 파일을 찾을 수 없습니다, 읽을 수 없거나, 다른 오류) |
 
-## Related Commands
+## 관련 명령
 
-- [`checkpoint run`](run.md) - Run a 체크포인트
-- [`checkpoint list`](list.md) - List 체크포인트
-- [`checkpoint init`](init.md) - Initialize 설정
+- [`checkpoint run`](run.md) - 체크포인트 실행
+- [`checkpoint list`](list.md) - 목록 체크포인트
+- [`checkpoint init`](init.md) - 구성 초기화
 
-## 함께 보기
+## 관련 문서
 
 - [설정 레퍼런스](../../guides/configuration.md)
-- [CI/CD 통합 Guide](../../guides/ci-cd.md)
+- [CI/CD 통합 가이드](../../guides/ci-cd.md)

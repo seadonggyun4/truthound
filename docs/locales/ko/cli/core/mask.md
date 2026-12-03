@@ -1,115 +1,115 @@
 # truthound mask
 
-CLI 명령 실행에서 Mask, PII을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+파일에 민감한 데이터를 마스크합니다. 이 명령은 다양한 마스킹 전략을 사용하여 PII 및 민감한 열을 익명화합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound mask [FILE] -o <output> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `file`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, Path, CSV, Parquet, NDJSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `file` | 아니요 | 데이터 파일 경로(CSV, JSON, Parquet, NDJSON, JSONL) |
 
-## Data 소스 Options
+## 데이터 소스 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--connection`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--conn`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 connection string |
-| CLI 명령 실행에서 `--table`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 테이블 name |
-| CLI 명령 실행에서 `--query`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 SQL, `--table`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--source-config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--sc`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, YAML, Path, JSON/YAML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--source-name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--connection` | `--conn` | None | 데이터베이스 연결 문자열 |
+| `--table` | | None | 데이터베이스 테이블 이름 |
+| `--query` | | None | SQL 쿼리(`--table` 대신 사용) |
+| `--source-config` | `--sc` | None | 데이터 소스 설정 파일 경로 (JSON/YAML) |
+| `--source-name` | | None | 데이터 소스에 사용할 레이블 |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 파일 path |
-| CLI 명령 실행에서 `--columns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-c`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Auto-detect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Comma-separated 컬럼 to mask |
-| CLI 명령 실행에서 `--strategy`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-s`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `redact`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Masking을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `false`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Fail을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--output` | `-o` | **필수** | 출력 파일 경로 |
+| `--columns` | `-c` | 자동 감지 | 콤마로 구분된 열은 마스크로 |
+| `--strategy` | `-s` | `redact` | 마스킹 전략 (편집, 해시, 가짜) |
+| `--strict` | | `false` | 지정된 열이 존재하지 않으면 실패 |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `mask`을(를) 다루는 항목입니다:
+`mask` 명령은 데이터 익명화 기능을 제공합니다.
 
-1. CLI 명령 실행에서 Auto-Detection, Mode, Automatically, PII을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Explicit, Mode, Mask을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. CLI 명령 실행에서 Multiple, Strategies, Choose을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **자동 감지 모드**: PII 열을 자동으로 감지하고 마스크합니다.
+2. **명시적 모드**: 지정한 마스크 특정 열
+3. **여러 전략**: 데이터 변환 방법 선택
 
-### Masking Strategies
+### 마스킹 전략
 
-| CLI 명령 실행에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Reversible을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 설명 | 가역 | 예제 |
 |----------|-------------|------------|---------|
-| CLI 명령 실행에서 `redact`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Replace을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `john@example.com`, `****`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `hash`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 SHA-256을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `john@example.com`, `a8b9c0d1e2f3...`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `fake`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Realistic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `john@example.com`, `alice@fake.net`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `redact` | 별표로 바꾸기 | 아니요 | `john@example.com` → `****` |
+| `hash` | SHA-256 해시 (절단) | 아니요 | `john@example.com` → `a8b9c0d1e2f3...` |
+| `fake` | 현실적인 가짜 데이터 | 아니요 | `john@example.com` → `alice@fake.net` |
 
-## 예시
+## 예제
 
-### Basic Masking (Auto-Detection)
+### 기본 마스킹(자동 감지)
 
-CLI 명령 실행에서 Automatically, PII을(를) 다루는 항목입니다:
+PII 열을 자동으로 감지하고 마스크합니다.
 
 ```bash
 truthound mask data.csv -o masked.csv
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Masked data written to masked.csv
 ```
 
-CLI 명령 실행에서 `--strict`, Note, PII, Warnings을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+참고: 열을 지정하지 않으면 명령에서 PII 열을 자동으로 감지합니다. 지정된 열이 없는 경우 경고가 표시됩니다(`--strict`이 사용되지 않는 경우).
 
-### Mask Specific 컬럼
+### 마스크 특정 열
 
-Explicitly specify 컬럼 to mask:
+마스크할 열을 명시적으로 지정합니다:
 
 ```bash
 truthound mask data.csv -o masked.csv -c email,phone,ssn
 ```
 
-### Hash Strategy
+### 해시 전략
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+일관된 익명화를 위해 해싱을 사용:
 
 ```bash
 truthound mask data.csv -o masked.csv --strategy hash
 ```
 
-CLI 명령 실행에서 Benefits을(를) 다루는 항목입니다:
-- CLI 명령 실행에서 Same을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Can을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Cannot을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+해시의 장점:
+- 동일한 입력 → 동일한 출력 (결정적)
+- 해시 값에 테이블 결합 가능
+- 원래 값으로 되돌릴 수 없음
 
-### Fake Data Strategy
+### 가짜 데이터 전략
 
-CLI 명령 실행에서 Replace을(를) 다루는 항목입니다:
+가짜 데이터로 대체하십시오 :
 
 ```bash
 truthound mask data.csv -o masked.csv --strategy fake
 ```
 
-CLI 명령 실행에서 Benefits을(를) 다루는 항목입니다:
-- CLI 명령 실행에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Maintains을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Useful을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+장점 :
+- 데이터는 테스트를 위해 현실적입니다.
+- 데이터 유형 및 형식 유지
+- 데모 환경에 유용
 
-### Strict Mode
+### 엄격한 모드
 
-CLI 명령 실행에서 Fail을(를) 다루는 항목입니다:
+지정된 열이 존재하지 않는 경우 실패:
 
 ```bash
 # This will fail if 'nonexistent' column doesn't exist
 truthound mask data.csv -o masked.csv -c email,nonexistent --strict
 ```
 
-CLI 명령 실행에서 `--strict`을(를) 다루는 항목입니다:
+`--strict`이 없으면 누락된 열은 경고를 생성하지만 계속됩니다.
 
 ```bash
 # This will warn but continue with existing columns
@@ -117,9 +117,9 @@ truthound mask data.csv -o masked.csv -c email,nonexistent
 # Warning: Column 'nonexistent' not found. Skipping.
 ```
 
-## Strategy Comparison
+## 전략 비교
 
-### Redact
+### 편집
 
 ```
 Original:     john.doe@example.com
@@ -132,9 +132,9 @@ Original:     123-45-6789
 Redacted:     ****
 ```
 
-CLI 명령 실행에서 Best, Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+최상의 대상: 최대 개인 정보 보호, 규정 준수 보고서
 
-### Hash
+### 해시
 
 ```
 Original:     john.doe@example.com
@@ -147,9 +147,9 @@ Original:     123-45-6789
 Hashed:       c3d4e5f6a7890123
 ```
 
-CLI 명령 실행에서 Best, Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+가장 적합한 용도: 데이터 분석, 데이터 집합 연결, 참조 무결성
 
-### Fake
+### 가짜
 
 ```
 Original:     john.doe@example.com
@@ -162,11 +162,11 @@ Original:     123-45-6789
 Fake:         987-65-4321
 ```
 
-CLI 명령 실행에서 Best, Testing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+용도: 테스트, 데모, 개발 환경
 
-## Output Formats
+## 출력 형식
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+출력 형식은 파일 확장자에 의해 결정됩니다.
 
 ```bash
 # CSV output
@@ -179,11 +179,11 @@ truthound mask data.csv -o masked.parquet
 truthound mask data.csv -o masked.json
 ```
 
-## Use Cases
+## 사용 사례
 
-### 1. Data Sharing
+### 1. 데이터 공유
 
-CLI 명령 실행에서 Prepare을(를) 다루는 항목입니다:
+외부 공유를 위한 데이터 준비:
 
 ```bash
 # Scan to identify PII
@@ -193,17 +193,17 @@ truthound scan production.csv
 truthound mask production.csv -o shareable.csv --strategy hash
 ```
 
-### 2. Test Data Generation
+### 2. 테스트 데이터 생성
 
-CLI 명령 실행에서 Create을(를) 다루는 항목입니다:
+운영에서 테스트 데이터 생성:
 
 ```bash
 truthound mask production.parquet -o test_data.parquet --strategy fake
 ```
 
-### 3. Compliance 파이프라인
+### 3. 준법관
 
-GDPR/CCPA compliance 워크플로우:
+GDPR/CCPA 준수 워크플로우:
 
 ```bash
 # Export data with PII masked
@@ -212,7 +212,7 @@ truthound mask customer_export.csv -o compliant_export.csv -c email,phone,addres
 
 ### 4. CI/CD 통합
 
-CLI 명령 실행에서 Mask을(를) 다루는 항목입니다:
+배포 전 마스크 데이터:
 
 ```yaml
 - name: Anonymize Test Data
@@ -221,7 +221,7 @@ CLI 명령 실행에서 Mask을(를) 다루는 항목입니다:
     truthound mask fixtures/orders.csv -o fixtures/orders_safe.csv --strategy hash
 ```
 
-## 워크플로우 Example
+## 워크플로 예제
 
 ```mermaid
 graph TD
@@ -239,24 +239,24 @@ graph TD
 
 ## 성능
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+대규모 데이터 집합의 경우 마스킹 용도:
 
-- CLI 명령 실행에서 Polars, Streaming, Mode, Files을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Polars, Native, Expressions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Memory, Efficient, Processes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **스트리밍 모드**: 파일 >1M 행에 Polars 스트리밍 엔진 사용
+- **네이티브 표현식**: 모든 연산은 벡터화된 Polars 표현식을 사용
+- **메모리 효율**: 청크로 데이터 처리
 
 ```bash
 # Large file masking (handled efficiently)
 truthound mask large_file.parquet -o masked_large.parquet --strategy hash
 ```
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `scan`, Scan, PII을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [`check`](check.md) - Validate 데이터 품질
+- [`scan`](scan.md) - PII 스캔(마스크하기 전에 권장)
+- [`check`](check.md) - 데이터 품질 검증
 
-## 함께 보기
+## 관련 문서
 
-- CLI 명령 실행에서 API, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Data, Privacy, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Masking, Strategies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [파이썬 API: th.mask()](../../python-api/core-functions.md#thmask)
+- [데이터 개인 정보 보호 가이드](../../guides/privacy.md)
+- [마스킹 전략](../../concepts/masking.md)

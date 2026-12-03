@@ -1,6 +1,6 @@
-# Rule-based Routing
+# 룰 기반 라우팅
 
-실무 운영 가이드에서 Rule-based, Routing, Python, Jinja2을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Rule-based Routing은 검증결과의 조건에 따라 다양한 동작을 실행하는 시스템이며, Python 표현식과 Jinja2 템플릿 엔진을 모두 지원합니다.
 
 ## 개요
 
@@ -24,11 +24,11 @@ CheckpointResult
 [Actions]  [Actions]
 ```
 
-## Core Classes
+## 핵심 수업
 
 ### RouteContext
 
-실무 운영 가이드에서 Context을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+라우팅 규칙을 평가하는 데 사용되는 컨텍스트 데이터입니다.
 
 ```python
 @dataclass(frozen=True)
@@ -54,7 +54,7 @@ class RouteContext:
 
 ### ActionRouter
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+라우팅을 관리하는 주요 클래스입니다.
 
 ```python
 from truthound.checkpoint.routing import ActionRouter, Route
@@ -73,9 +73,9 @@ router = ActionRouter(mode=RouteMode.ALL_MATCHES)
 router.add_route(route)
 ```
 
-### Route
+### 오시는 길
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+규칙과 행동 사이의 매핑.
 
 ```python
 from truthound.checkpoint.routing import Route
@@ -97,13 +97,13 @@ route = Route(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Built-in Rules (11 Types)
+## 내장 규칙 (11 종류)
 
 ### AlwaysRule / NeverRule
 
-실무 운영 가이드에서 Rules을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+항상 일치하거나 결코 일치하지 않는 규칙.
 
 ```python
 from truthound.checkpoint.routing.rules import AlwaysRule, NeverRule
@@ -117,7 +117,7 @@ never = NeverRule()  # Always False
 
 ### SeverityRule
 
-실무 운영 가이드에서 Matches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+문제는 심각도에 따라 결정됩니다.
 
 ```python
 from truthound.checkpoint.routing.rules import SeverityRule
@@ -135,11 +135,11 @@ rule = SeverityRule(min_severity="medium", max_severity="medium")
 rule = SeverityRule(min_severity="critical", exact_count=3)
 ```
 
-실무 운영 가이드에서 `critical`, `high`, `medium`, `low`, `info`, Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**Severity 명령어**: `critical` > `high` > `medium` > `low` > `info`
 
 ### IssueCountRule
 
-실무 운영 가이드에서 Matches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+경기는 카운트를 바탕으로 한다.
 
 ```python
 from truthound.checkpoint.routing.rules import IssueCountRule
@@ -154,11 +154,11 @@ rule = IssueCountRule(min_issues=5, max_issues=20)
 rule = IssueCountRule(min_issues=3, count_type="critical")
 ```
 
-실무 운영 가이드에서 `total`, `critical`, `high`, `medium`, `low`, `info`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**count_type**: `total`, `critical`, `high`, `medium`, `low`, `info`
 
 ### StatusRule
 
-Matches based on 체크포인트 status.
+체크포인트 상태를 기준으로 일치합니다.
 
 ```python
 from truthound.checkpoint.routing.rules import StatusRule
@@ -172,7 +172,7 @@ rule = StatusRule(statuses=["success"], negate=True)
 
 ### TagRule
 
-실무 운영 가이드에서 Matches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+태그의 존재 또는 값에 따라 일치합니다.
 
 ```python
 from truthound.checkpoint.routing.rules import TagRule
@@ -195,7 +195,7 @@ rule = TagRule(tags={"env": "prod"}, negate=True)
 
 ### DataAssetRule
 
-실무 운영 가이드에서 Matches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 자산 이름 패턴에 따라 일치합니다.
 
 ```python
 from truthound.checkpoint.routing.rules import DataAssetRule
@@ -212,7 +212,7 @@ rule = DataAssetRule(pattern="USERS*", case_sensitive=False)
 
 ### MetadataRule
 
-실무 운영 가이드에서 Matches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+메타데이터 값을 기반으로 일치합니다.
 
 ```python
 from truthound.checkpoint.routing.rules import MetadataRule
@@ -238,11 +238,11 @@ rule = MetadataRule(key_path="name", expected_value=r"v\d+", comparator="regex")
 rule = MetadataRule(key_path="special_flag", comparator="exists")
 ```
 
-실무 운영 가이드에서 `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `contains`, `regex`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**comparator**: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `contains`, `regex`, `exists`
 
 ### TimeWindowRule
 
-실무 운영 가이드에서 Matches, Useful을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+시간별로 일치합니다. 영업 시간과 비 영업 시간을 구별하는 데 유용합니다.
 
 ```python
 from truthound.checkpoint.routing.rules import TimeWindowRule
@@ -275,7 +275,7 @@ rule = TimeWindowRule(
 
 ### PassRateRule
 
-실무 운영 가이드에서 Matches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+패스 비율에 따라 일치합니다.
 
 ```python
 from truthound.checkpoint.routing.rules import PassRateRule
@@ -292,7 +292,7 @@ rule = PassRateRule(min_rate=95.0)
 
 ### ErrorRule
 
-실무 운영 가이드에서 Matches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+오류 발생 또는 패턴에 따라 일치합니다.
 
 ```python
 from truthound.checkpoint.routing.rules import ErrorRule
@@ -307,13 +307,13 @@ rule = ErrorRule(pattern=r"timeout|timed out")
 rule = ErrorRule(negate=True)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Combinators
+## 결합자
 
-### AllOf (AND)
+### AllOf (와)
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 규칙이 일치해야 합니다.
 
 ```python
 from truthound.checkpoint.routing import AllOf
@@ -326,9 +326,9 @@ rule = AllOf([
 ])
 ```
 
-### AnyOf (OR)
+### AnyOf (또는)
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+적어도 하나의 규칙이 일치해야 합니다.
 
 ```python
 from truthound.checkpoint.routing import AnyOf
@@ -340,9 +340,9 @@ rule = AnyOf([
 ])
 ```
 
-### NotRule (NOT)
+### NotRule (하지)
 
-Inverts the rule 결과.
+규칙 결과를 반전시킵니다.
 
 ```python
 from truthound.checkpoint.routing import NotRule
@@ -351,7 +351,7 @@ from truthound.checkpoint.routing import NotRule
 rule = NotRule(TagRule(tags={"env": "prod"}))
 ```
 
-### Complex Combinations
+### 복잡 한 조합
 
 ```python
 # (Critical OR Error) AND Production AND Business hours
@@ -365,13 +365,13 @@ complex_rule = AllOf([
 ])
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Routing Modes
+## 라우팅 모드
 
 ### FIRST_MATCH
 
-실무 운영 가이드에서 Executes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+첫 번째 일치하는 경로만 실행합니다.
 
 ```python
 router = ActionRouter(mode=RouteMode.FIRST_MATCH)
@@ -396,7 +396,7 @@ router.add_route(Route(
 
 ### ALL_MATCHES
 
-실무 운영 가이드에서 Executes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+일치하는 모든 경로를 실행합니다.
 
 ```python
 router = ActionRouter(mode=RouteMode.ALL_MATCHES)
@@ -419,7 +419,7 @@ router.add_route(Route(
 
 ### PRIORITY_GROUP
 
-실무 운영 가이드에서 Executes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+가장 높은 우선순위 그룹의 모든 경로를 실행합니다.
 
 ```python
 router = ActionRouter(mode=RouteMode.PRIORITY_GROUP)
@@ -449,9 +449,9 @@ router.add_route(Route(
 # High issues only: Only the route with priority=80 is executed
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Complete Example
+## 전체 예제
 
 ```python
 from truthound.checkpoint import Checkpoint
@@ -530,9 +530,9 @@ checkpoint = Checkpoint(
 result = checkpoint.run()
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## YAML 설정 (RouteConfigParser)
+## YAML 구성 (RouteConfigParser)
 
 ```yaml
 routes:

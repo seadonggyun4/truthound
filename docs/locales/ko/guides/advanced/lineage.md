@@ -1,8 +1,8 @@
-# Data Lineage
+# 데이터 계보
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 포괄적인 데이터 계보 추적, 영향 분석 및 시각화 기능을 제공합니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 그래프 탐색과 저장
 
@@ -18,29 +18,29 @@
 자동 수집을 추가하는 것은 아닙니다.
 
 
-## 테이블 of Contents
+## 목차
 
 1. [개요](#overview)
-2. [Core 개념](#core-concepts)
-3. 실무 운영 가이드에서 Lineage, Tracking을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 Impact, Analysis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 Visualization을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-6. [OpenLineage 통합](#openlineage-integration)
+2. [핵심 개념](#core-concepts)
+3. [데이터 계보 추적](#lineage-tracking)
+4. [영향 분석](#impact-analysis)
+5. [시각화](#visualization)
+6. [OpenLineage 연동](#openlineage-integration)
 7. [설정 레퍼런스](#configuration-reference)
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 개요
+## 개요 <span id="overview"></span>
 
-실무 운영 가이드에서 `truthound.lineage`을(를) 다루는 항목입니다:
+계보 단위 (`truthound.lineage`)는 제공합니다:
 
-- 실무 운영 가이드에서 Node, Types, Source, Table, File, Stream, Transformation, Validation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Edge, Types, Derived, Validated, Used, Transformed, Joined, Aggregated을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Visualization, Renderers, Cytoscape, Graphviz, Mermaid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Impact, Analysis, Downstream을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 OpenLineage, Integration, Industry-standard을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **10 노드 유형**: 소스, 테이블, 파일, 스트림, 변환, 유효성 검사, 모델, 보고서, 외부, 가상
+- **8개의 가장자리 유형**: 파생, 검증, 사용, 변환, 결합, 집계, 필터링, 의존
+- **4 시각화 렌더러**: D3, Cytoscape, 그라비즈, 인어
+- **영향 분석**: 심각도 점수가 있는 다운스트림 영향 평가
+- **OpenLineage 연동**: 업계 표준 계보 이벤트
 
-실무 운영 가이드에서 `src/truthound/lineage/`, Location을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**위치**: `src/truthound/lineage/`
 
 ```
 lineage/
@@ -58,58 +58,58 @@ lineage/
     └── openlineage.py       # OpenLineage integration (549 lines)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Core 개념
+## 핵심 개념 <span id="core-concepts"></span>
 
-### Node Types
+### 노드 종류
 
-| 실무 운영 가이드에서 NodeType을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| NodeType | 설명 |
 |----------|-------------|
-| 실무 운영 가이드에서 `SOURCE`, SOURCE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Raw data 소스 (파일, APIs) |
-| 실무 운영 가이드에서 `TABLE`, TABLE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 테이블 |
-| 실무 운영 가이드에서 `FILE`, FILE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 파일-based data |
-| 실무 운영 가이드에서 `STREAM`, STREAM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Streaming 소스 |
-| 실무 운영 가이드에서 `TRANSFORMATION`, TRANSFORMATION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `VALIDATION`, VALIDATION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증 체크포인트 |
-| 실무 운영 가이드에서 `MODEL`, MODEL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `REPORT`, REPORT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 리포트 |
-| 실무 운영 가이드에서 `EXTERNAL`, EXTERNAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 External을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `VIRTUAL`, VIRTUAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Virtual/computed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `SOURCE` | 원시 데이터 소스(파일, API) |
+| `TABLE` | 데이터베이스 테이블 |
+| `FILE` | 파일 기반 데이터 |
+| `STREAM` | 스트리밍 소스 |
+| `TRANSFORMATION` | 데이터 변환 |
+| `VALIDATION` | 검증 체크포인트 |
+| `MODEL` | ML 모델 |
+| `REPORT` | 출력 보고서 |
+| `EXTERNAL` | 외부 시스템 |
+| `VIRTUAL` | 가상/계산된 데이터 집합 |
 
-### Edge Types
+### 에지 종류
 
-| 실무 운영 가이드에서 EdgeType을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| EdgeType | 설명 |
 |----------|-------------|
-| 실무 운영 가이드에서 `DERIVED_FROM`, DERIVED_FROM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `VALIDATED_BY`, VALIDATED_BY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증 relationship |
-| 실무 운영 가이드에서 `USED_BY`, USED_BY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Usage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TRANSFORMED_TO`, TRANSFORMED_TO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Transformation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `JOINED_WITH`, JOINED_WITH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Join을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `AGGREGATED_TO`, AGGREGATED_TO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Aggregation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `FILTERED_TO`, FILTERED_TO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `DEPENDS_ON`, DEPENDS_ON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Generic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `DERIVED_FROM` | 데이터 파생 |
+| `VALIDATED_BY` | 검증 관계 |
+| `USED_BY` | 사용 관계 |
+| `TRANSFORMED_TO` | 변환 |
+| `JOINED_WITH` | 작업 참여 |
+| `AGGREGATED_TO` | 집합 |
+| `FILTERED_TO` | 필터 작동 |
+| `DEPENDS_ON` | 일반적인 의존성 |
 
-### Operation Types
+### 작업 유형
 
-| 실무 운영 가이드에서 OperationType을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| OperationType | 설명 |
 |---------------|-------------|
-| 실무 운영 가이드에서 `READ`, READ을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `WRITE`, WRITE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TRANSFORM`, TRANSFORM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `FILTER`, FILTER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `JOIN`, JOIN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Join을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `AGGREGATE`, AGGREGATE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Aggregation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `VALIDATE`, VALIDATE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증 operation |
-| 실무 운영 가이드에서 `PROFILE`, PROFILE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 프로파일링 operation |
-| 실무 운영 가이드에서 `MASK`, MASK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `EXPORT`, EXPORT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `READ` | 데이터 읽기 작업 |
+| `WRITE` | 데이터 쓰기 작업 |
+| `TRANSFORM` | 데이터 변환 |
+| `FILTER` | 데이터 필터링 |
+| `JOIN` | 작업 참여 |
+| `AGGREGATE` | 집합 작업 |
+| `VALIDATE` | 검사 작업 |
+| `PROFILE` | 프로파일 작업 |
+| `MASK` | 데이터 마스킹 |
+| `EXPORT` | 데이터 내보내기 |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Lineage Tracking
+## 데이터 계보 추적 <span id="lineage-tracking"></span>
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.lineage import LineageTracker, LineageConfig
@@ -176,7 +176,7 @@ output_id = tracker.track_output(
 )
 ```
 
-### Context Manager
+### 컨텍스트 관리자
 
 ```python
 from truthound.lineage import LineageTracker, OperationType
@@ -195,7 +195,7 @@ with tracker.track("data_pipeline", OperationType.TRANSFORM) as ctx:
 # Context automatically recorded with timing
 ```
 
-### Query Lineage
+### Query 계보
 
 ```python
 # Get upstream lineage
@@ -221,7 +221,7 @@ leaves = tracker.graph.get_leaves()
 ordered = tracker.graph.topological_sort()
 ```
 
-### Persistence
+### 지속성
 
 ```python
 # Save lineage graph
@@ -237,7 +237,7 @@ json_str = tracker.export_to_json()
 tracker.clear()
 ```
 
-### Global Tracker
+### 글로벌 트래커
 
 ```python
 from truthound.lineage import LineageTracker
@@ -250,13 +250,13 @@ LineageTracker.set_current(tracker)
 current = LineageTracker.get_current()
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Impact Analysis
+## 영향 분석 <span id="impact-analysis"></span>
 
 ### ImpactAnalyzer
 
-실무 운영 가이드에서 Analyze을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+변화의 영향을 분석합니다.
 
 ```python
 from truthound.lineage import ImpactAnalyzer, ImpactLevel
@@ -294,7 +294,7 @@ for node in result.get_critical_nodes():
 reports = result.get_by_type(NodeType.REPORT)
 ```
 
-### What-If Analysis
+### What-if 분석
 
 ```python
 # Simulate deletion
@@ -307,7 +307,7 @@ print(f"Critical impacts: {deletion_impact['critical_impacts']}")
 print(f"Recommendation: {deletion_impact['recommendation']}")
 ```
 
-### 스키마 Change Analysis
+### 스키마 변경 분석
 
 ```python
 # Analyze schema change impact
@@ -328,7 +328,7 @@ print(f"Affected by removal: {schema_impact['affected_by_removal']}")
 print(f"Safe to apply: {schema_impact['safe']}")
 ```
 
-### Dependency Chain
+### 의존성 체인
 
 ```python
 # Find dependency chain between nodes
@@ -340,7 +340,7 @@ if chain:
         print(f"  -> {node.name} ({node.node_type})")
 ```
 
-### Find Critical Paths
+### 중요한 경로 찾기
 
 ```python
 # Find all paths to critical nodes
@@ -351,20 +351,20 @@ for path in critical_paths:
     print(" -> ".join(node.name for node in path))
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Visualization
+## 시각화 <span id="visualization"></span>
 
-### Render Formats
+### 형식 렌더링
 
-| 실무 운영 가이드에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Interactive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 형식 | 설명 | 대화식 |
 |--------|-------------|-------------|
-| 실무 운영 가이드에서 JSON, `D3_JSON`, D3_JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 D3.js을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 JSON, `CYTOSCAPE_JSON`, CYTOSCAPE_JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Cytoscape.js을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `DOT`, DOT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Graphviz, DOT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `MERMAID`, MERMAID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Mermaid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SVG`, SVG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SVG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `PNG`, PNG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 PNG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `D3_JSON` | D3.js 강제 지시 | 예 |
+| `CYTOSCAPE_JSON` | 팟캐스트 | 예 |
+| `DOT` | Graphviz DOT 형식입니다 | 아니요 |
+| `MERMAID` | 인어 도표 | 아니요 |
+| `SVG` | SVG 이미지 | 아니요 |
+| `PNG` | PNG 이미지 | 아니요 |
 
 ### RenderConfig
 
@@ -407,9 +407,9 @@ config = RenderConfig(
 )
 ```
 
-### Theme Support
+### 테마 지원
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+모든 렌더러는 빛과 어두운 테마를 지원합니다.
 
 ```python
 from truthound.lineage.visualization import get_renderer
@@ -424,19 +424,19 @@ renderer = D3Renderer(theme="dark")
 html = renderer.render_html(graph)
 ```
 
-| 실무 운영 가이드에서 Theme을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Background을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Text을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 테마 | 배경 | 텍스트 | 사용 사례 |
 |-------|------------|------|----------|
-| 실무 운영 가이드에서 `light`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 White을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Dark을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Documents을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `dark`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `#1a1a2e`, Navy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Light을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Dark, UIs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `light` | 흰색 | 어둡게 | 문서, 프레젠테이션 |
+| `dark` | 해군 (`#1a1a2e`) | 밝은 | 다크 모드 UI, 대시보드 |
 
-!!! note "참고"
-실무 운영 가이드에서 `render_html()`, MermaidRenderer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 `render()`, `render_markdown()`, Mermaid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 GitHub, GitLab을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! note "인어 테마 제한"
+    MermaidRenderer의 경우 테마는 `render_html()` 출력에만 적용됩니다.
+    `render()`과 `render_markdown()` 메소드는 인어 구문을 출력하고,
+    자체 테마로보기 플랫폼 (GitHub, GitLab 등)에 의해 렌더링됩니다.
 
-### D3 Renderer
+### D3 렌더러
 
-실무 운영 가이드에서 Interactive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+상호작용적 힘 지향적 시각화.
 
 ```python
 from truthound.lineage.visualization.renderers import D3Renderer
@@ -467,7 +467,7 @@ subgraph_json = renderer.render_subgraph(
 )
 ```
 
-실무 운영 가이드에서 JSON, Structure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**D3 JSON 구조:**
 ```json
 {
   "nodes": [
@@ -498,9 +498,9 @@ subgraph_json = renderer.render_subgraph(
 }
 ```
 
-### Cytoscape Renderer
+### Cytoscape 렌더러는
 
-실무 운영 가이드에서 Multi-layout을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+멀티레이아웃 그래프 시각화.
 
 ```python
 from truthound.lineage.visualization.renderers import CytoscapeRenderer
@@ -518,15 +518,15 @@ json_data = renderer.render(tracker.graph, config)
 html = renderer.render_html(tracker.graph, config)
 ```
 
-실무 운영 가이드에서 Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Layout을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Node을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Multiple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Dagre을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**주요 기능:**
+- 레이아웃 선택기 드롭다운
+- 노드 정보 패널 클릭
+- 다중 레이아웃 알고리즘
+- 계층적 레이아웃을 위한 Dagre
 
-### Graphviz Renderer
+### Graphviz 렌더러는
 
-실무 운영 가이드에서 DOT, Graphviz을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Graphviz에 대한 DOT 형식.
 
 ```python
 from truthound.lineage.visualization.renderers import GraphvizRenderer
@@ -547,9 +547,9 @@ svg = renderer.render_svg(tracker.graph, config)
 png_bytes = renderer.render_png(tracker.graph, config)
 ```
 
-### Mermaid Renderer
+### 인어 렌더러
 
-실무 운영 가이드에서 Mermaid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+인어 다이어그램 구문입니다.
 
 ```python
 from truthound.lineage.visualization.renderers import MermaidRenderer
@@ -570,7 +570,7 @@ markdown = renderer.render_markdown(
 html = renderer.render_html(tracker.graph, config)
 ```
 
-실무 운영 가이드에서 Mermaid, Node, Shapes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**인어 마디 모양:**
 ```
 SOURCE: [(name)]      # Cylinder
 TABLE: [name]         # Rectangle
@@ -579,7 +579,7 @@ VALIDATION: {name}    # Diamond
 REPORT: [name]        # Rectangle
 ```
 
-실무 운영 가이드에서 Mermaid, Edge, Arrows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**인어 가장자리 화살:**
 ```
 DERIVED_FROM: -->
 VALIDATED_BY: -.->
@@ -587,13 +587,13 @@ TRANSFORMED_TO: ==>
 JOINED_WITH: <-->
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## OpenLineage 통합
+## OpenLineage 연동 <span id="openlineage-integration"></span>
 
 ### OpenLineageEmitter
 
-실무 운영 가이드에서 OpenLineage, Emit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+OpenLineage 형식으로 계보 이벤트를 내 보냅니다.
 
 ```python
 from truthound.lineage.integrations.openlineage import (
@@ -644,7 +644,7 @@ await한 뒤 조회하세요.
 없는 producer에는 Truthound URI를 부여합니다. 품질 지표는 `inputFacets`,
 0을 포함한 출력 행 수는 `outputFacets`에 기록합니다.
 
-### Manual Event Emission
+### 수동 이벤트 방출
 
 ```python
 # Start a run
@@ -688,7 +688,7 @@ emitter.emit_complete(
 # emitter.emit_abort(run, reason="User cancelled")
 ```
 
-### Convert Graph to OpenLineage
+### OpenLineage 그래프로 변환
 
 ```python
 # Emit entire lineage graph as OpenLineage events
@@ -725,20 +725,20 @@ facets = DatasetFacets(
 )
 ```
 
-### Event Types
+### 이벤트 종류
 
-| 실무 운영 가이드에서 EventType을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| EventType | 설명 |
 |-----------|-------------|
-| 실무 운영 가이드에서 `START`, START을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `RUNNING`, RUNNING을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `COMPLETE`, COMPLETE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ABORT`, ABORT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `FAIL`, FAIL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `OTHER`, OTHER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Other을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `START` | 실행 시작 |
+| `RUNNING` | 실행 중 |
+| `COMPLETE` | 실행이 성공적으로 완료되었습니다. |
+| `ABORT` | 실행 중단됨 |
+| `FAIL` | 실행 실패 |
+| `OTHER` | 다른 이벤트 형식 |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 설정 레퍼런스
+## 설정 레퍼런스 <span id="configuration-reference"></span>
 
 ### LineageConfig
 
@@ -802,17 +802,17 @@ edge = LineageEdge(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Thread Safety
+## 스레드 안전
 
-- 실무 운영 가이드에서 `LineageGraph`, `threading.RLock()`, LineageGraph, RLock을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `LineageGraph`은 모든 작업에 `threading.RLock()`을 사용합니다.
 - `LineageTracker`는 `ContextVar`로 스레드·비동기 작업의 중첩 컨텍스트를 격리하고 복원합니다.
-- 실무 운영 가이드에서 Global을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 스레드로부터 안전한 글로벌 추적기 액세스
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Error Handling
+## 오류 처리
 
 ```python
 from truthound.lineage.base import (
@@ -832,13 +832,13 @@ except NodeNotFoundError as e:
     print(f"Node not found: {e}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 Impact, Analysis, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 OpenLineage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Visualization, Report을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [영향 분석](../ci-cd/index.md) - CI/CD 통합
+- [OpenLineage](https://openlineage.io/) - OpenLineage 명세
+- [시각화](../datadocs/index.md) - 보고서 시각화
 
 ### 추적기 설정과 지속성 변경
 
@@ -850,7 +850,7 @@ except NodeNotFoundError as e:
 
 
 
-`store_samples`는 source·transformation·validation·output 추적에 명시적으로 전달한 `samples=[{열: 값, ...}]` 메타데이터를 제어합니다. 기본값은 비활성이며 새 추적 호출에서 해당 예약 필드를 제외합니다. 활성화하면 노드당 100행·64 KiB 이내의 유한한 JSON 행을 독립적으로 복사합니다. 잘못되거나 너무 큰 sample은 그래프 변경을 게시하지 않습니다. 원본 데이터를 자동으로 읽지 않으며, 설정 변경이 기존·가져온 그래프 메타데이터를 소급 삭제하지도 않습니다. MCP 추적 이벤트에서는 `properties.samples`로 명시적 입력을 전달하며 자산을 읽거나 공개 정책을 우회하지 않습니다. 민감한 데이터는 공유 그래프 내보내기에 포함하지 마세요.
+`store_samples`은 소스·변환·검증·출력 추적 시 명시적으로 전달한 `samples=[{column: value, ...}]` 메타데이터의 보관 여부를 제어합니다. 기본값은 꺼짐이며 새 추적 호출에서는 이 예약 필드를 제외합니다. 활성화하면 추적기가 유한한 JSON 행의 독립 복사본을 생성합니다. 노드당 최대 100행, KiB 64개로 제한합니다. 표본이 유효하지 않거나 한도를 초과하면 그래프를 변경하지 않습니다. 소스를 자동으로 읽지 않으며 설정 변경으로 기존 그래프나 가져온 그래프의 메타데이터가 소급 삭제되지 않습니다. MCP 추적 이벤트의 명시적 입력은 `properties.samples`입니다. 이 기능을 켜도 자산을 읽거나 공개 정책을 우회하지 않습니다. 공유할 그래프에는 민감한 데이터를 포함하지 마세요.
 
 네이티브 HTML은 그래프 이름을 데이터로 인코딩하고, DOT·Mermaid는 문장부호가 다른 노드 ID도 구분합니다. 렌더러는 호출자의 설정을 변경하지 않고 복사합니다. 부분 그래프의 깊이 인자를 생략하면 `RenderConfig.max_depth`를 따르며 명시적 `-1`은 이를 재정의합니다. D3 격자·원형·계층 레이아웃은 고정 좌표를 제공하고 순환 때문에 순위를 정하지 못한 노드는 마지막 계층에 배치합니다. Cytoscape는 선택한 노드 크기를 적용합니다. Graphviz SVG·PNG는 종횡비를 유지하며 설정한 너비·높이 경계 안에 맞춥니다. `lineage-visualization` extra와 시스템 `dot`이 필요합니다. Mermaid HTML은 Mermaid 12.2.0을 고정합니다. 전체 그래프 HTML·Markdown·SVG·PNG도 [MCP](../mcp.md)에서 제공합니다.
 

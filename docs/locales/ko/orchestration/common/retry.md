@@ -1,12 +1,12 @@
 ---
-title: 재시도
+title: "재시도"
 ---
 
 # 재시도
 
-오케스트레이션 실행에서 Provides을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+재시도 데코레이터와 다양한 백오프 전략을 제공하여 일시적인 고장을 처리합니다.
 
-## Basic Usage
+## 기본 사용법
 
 ```python
 from common.retry import retry, RetryConfig, RetryStrategy
@@ -30,7 +30,7 @@ async def async_fetch():
     return await api.async_get("/data")
 ```
 
-## Preset 설정s
+## 프리셋 설정
 
 ```python
 from common.retry import (
@@ -45,18 +45,18 @@ def unreliable_operation():
     return external_service.call()
 ```
 
-## 재시도 Strategies
+## 재시도 전략
 
-| 오케스트레이션 실행에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 설명 | 예제 (base=1s) |
 |----------|-------------|-------------------|
-| 오케스트레이션 실행에서 `FIXED`, FIXED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Fixed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `EXPONENTIAL`, EXPONENTIAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Exponential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `LINEAR`, LINEAR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Linear을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `FIBONACCI`, FIBONACCI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Fibonacci을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `FIXED` | 고정 지연 | 1s, 1s, 1s |
+| `EXPONENTIAL` | 지수 역회전 | 1s, 2s, 4s, 8s |
+| `LINEAR` | 선형 증가 | 1s, 2s, 3s, 4s |
+| `FIBONACCI` | 피보나치 수열 | 1s, 1s, 2s, 3s, 5s |
 
-## Builder Pattern
+## 빌더 패턴
 
-오케스트레이션 실행에서 Fluently을(를) 다루는 항목입니다:
+변경 불가능한 설정 객체를 유창하게 수정합니다:
 
 ```python
 from common.retry import RetryConfig, RetryStrategy
@@ -71,9 +71,9 @@ config = config.with_exceptions(
 )
 ```
 
-## Hooks
+## 훅
 
-Monitor 재시도 events:
+재시도 이벤트 모니터링:
 
 ```python
 from common.retry import retry, LoggingRetryHook, MetricsRetryHook
@@ -94,7 +94,7 @@ print(metrics_hook.successful_retries)
 print(metrics_hook.failed_operations)
 ```
 
-## Usage Without Decorator
+## 데코레이터 없이 사용
 
 ```python
 from common.retry import retry_call, retry_call_async, RetryExecutor
@@ -118,19 +118,19 @@ executor = RetryExecutor(config)
 result = executor.execute(function, *args, **kwargs)
 ```
 
-## Delay Calculators
+## 지연 계산기
 
-| 오케스트레이션 실행에서 Calculator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 계산기 | 설명 |
 |------------|-------------|
-| 오케스트레이션 실행에서 `FixedDelayCalculator`, FixedDelayCalculator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Fixed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `ExponentialDelayCalculator`, ExponentialDelayCalculator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Exponential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `LinearDelayCalculator`, LinearDelayCalculator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Linear을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `FibonacciDelayCalculator`, FibonacciDelayCalculator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Fibonacci을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `FixedDelayCalculator` | 고정 지연 |
+| `ExponentialDelayCalculator` | 지수 역회전 |
+| `LinearDelayCalculator` | 선형 증가 |
+| `FibonacciDelayCalculator` | 피보나치 수열 |
 
-## Exception Filters
+## 예외 필터
 
-| 오케스트레이션 실행에서 Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필터 | 설명 |
 |--------|-------------|
-| 오케스트레이션 실행에서 `TypeBasedExceptionFilter`, TypeBasedExceptionFilter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Exception을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `CallableExceptionFilter`, CallableExceptionFilter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Function-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `CompositeExceptionFilter`, CompositeExceptionFilter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Composite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `TypeBasedExceptionFilter` | 예외 유형 기반 필터링 |
+| `CallableExceptionFilter` | 기능 기반 필터링 |
+| `CompositeExceptionFilter` | 복합 필터 |

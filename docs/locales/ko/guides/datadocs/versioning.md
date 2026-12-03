@@ -1,19 +1,19 @@
-# 리포트 버전 관리
+# 버전 보고
 
-실무 운영 가이드에서 Data Docs, Truthound, Data, Docs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound Data Docs은 보고서 버전 관리를 위한 4가지 전략을 제공합니다.
 
-## 버전 관리 Strategies
+## 버전 전략
 
-| 실무 운영 가이드에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 형식 | 설명 |
 |----------|--------|-------------|
-| 실무 운영 가이드에서 `Incremental`, Incremental을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `1, 2, 3, ...`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `Semantic`, Semantic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `1.0.0, 1.1.0, 2.0.0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Semantic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `Timestamp`, Timestamp을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `20250115_103045`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Timestamp-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `GitLike`, GitLike을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `abc123de`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Content을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `Incremental` | `1, 2, 3, ...` | 간단한 증가 번호 |
+| `Semantic` | `1.0.0, 1.1.0, 2.0.0` | 시맨틱 버전 관리 (major.minor.patch) |
+| `Timestamp` | `20250115_103045` | 타임스탬프 기반 |
+| `GitLike` | `abc123de` | 콘텐츠 해시 기반(16진수 8자리) |
 
-## Basic Usage
+## 기본 사용법
 
-### Creating Version Storage
+### 버전 저장소 생성
 
 ```python
 from truthound.datadocs.versioning import (
@@ -28,7 +28,7 @@ storage = FileVersionStorage(base_dir="./report_versions")
 storage = InMemoryVersionStorage()
 ```
 
-### Saving 리포트 Versions
+### 보고서 버전 저장 중
 
 ```python
 from truthound.datadocs.versioning import FileVersionStorage
@@ -49,7 +49,7 @@ print(f"Saved version: {version.info.version}")
 # Saved version: 1
 ```
 
-### Retrieving Versions
+### 버전 가져오는 중
 
 ```python
 # Retrieve specific version
@@ -64,7 +64,7 @@ latest_version = storage.get_latest_version("customer_report")
 # 3
 ```
 
-### Listing Versions
+### 목록 버전
 
 ```python
 # List all versions
@@ -79,7 +79,7 @@ versions = storage.list_versions("customer_report", limit=10, offset=0)
 count = storage.count_versions("customer_report")
 ```
 
-### Deleting Versions
+### 버전 삭제 중
 
 ```python
 # Delete specific version
@@ -88,7 +88,7 @@ success = storage.delete_version("customer_report", version=1)
 
 ## VersionInfo
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+버전 메타데이터를 포함하는 데이터 클래스입니다.
 
 ```python
 from truthound.datadocs.versioning import VersionInfo
@@ -115,7 +115,7 @@ info = VersionInfo.from_dict(data)
 
 ## ReportVersion
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+버전 정보와 콘텐츠를 함께 포함하는 클래스입니다.
 
 ```python
 from truthound.datadocs.versioning import ReportVersion
@@ -131,7 +131,7 @@ print(report.version)   # info.version
 print(report.checksum)  # SHA256 hash
 ```
 
-## 버전 관리 Strategies
+## 버전 전략
 
 ### IncrementalStrategy
 
@@ -197,7 +197,7 @@ next_ver = strategy.next_version(
 # Content hash-based 8-character hex (e.g., "abc123de")
 ```
 
-## Version Comparison (Diff)
+## 버전 비교 (Diff)
 
 ### DiffResult
 
@@ -220,7 +220,7 @@ if result.has_changes():
     print(f"Modified: {result.modified_count}")
 ```
 
-### Change
+### 변경
 
 ```python
 from truthound.datadocs.versioning.diff import Change, ChangeType
@@ -234,11 +234,11 @@ change = Change(
 )
 ```
 
-### Diff Strategies
+### Diff 전략
 
 #### TextDiffStrategy
 
-실무 운영 가이드에서 Generates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+텍스트 기반 통합 diff를 생성합니다.
 
 ```python
 from truthound.datadocs.versioning.diff import TextDiffStrategy
@@ -252,7 +252,7 @@ result = strategy.diff(old_content, new_content)
 
 #### StructuralDiffStrategy
 
-실무 운영 가이드에서 JSON, Performs, JSON/structured을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+JSON/구조화된 데이터 비교를 수행합니다.
 
 ```python
 from truthound.datadocs.versioning.diff import StructuralDiffStrategy
@@ -266,7 +266,7 @@ result = strategy.diff(old_content, new_content)
 
 #### SemanticDiffStrategy
 
-실무 운영 가이드에서 Extracts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+의미있는 변화를 이끌어냅니다.
 
 ```python
 from truthound.datadocs.versioning.diff import SemanticDiffStrategy
@@ -277,7 +277,7 @@ result = strategy.diff(old_content, new_content)
 
 ### ReportDiffer
 
-실무 운영 가이드에서 API, Provides을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+높은 수준의 diff API를 제공합니다.
 
 ```python
 from truthound.datadocs.versioning.diff import ReportDiffer, diff_versions
@@ -302,11 +302,11 @@ formatted = differ.format_diff(result, format="unified")
 result = diff_versions(old_version, new_version, strategy="text")
 ```
 
-## Storage Backends
+## 저장소 백엔드
 
 ### FileVersionStorage
 
-파일 system-based storage.
+파일 시스템 기반 스토리지.
 
 ```
 base_dir/
@@ -335,7 +335,7 @@ storage.list_versions(...)
 
 ### InMemoryVersionStorage
 
-실무 운영 가이드에서 Memory-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+테스트 및 개발을 위한 메모리 기반 스토리지.
 
 ```python
 from truthound.datadocs.versioning import InMemoryVersionStorage
@@ -347,7 +347,7 @@ storage = InMemoryVersionStorage()
 
 ## API 레퍼런스
 
-### VersionStorage (Abstract Base)
+### VersionStorage (추상 자료)
 
 ```python
 class VersionStorage(ABC):
@@ -444,7 +444,7 @@ class ChangeType(Enum):
     UNCHANGED = "unchanged"
 ```
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 HTML, Reports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 PDF, Export을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [HTML 리포트](html-reports.md) - HTML 보고서 생성
+- [PDF 내보내기](pdf-export.md) - PDF 내보내기

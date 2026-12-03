@@ -1,34 +1,34 @@
-# 사용 예시
+# 활용 예제
 
-튜토리얼에서 Truthound, Comprehensive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+검사할 대상과 데이터 유형에 맞춰 Python과 명령줄 사용 예제를 선택하세요.
 
-!!! tip "참고"
-튜토리얼에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+!!! tip "관련 튜토리얼"
+    단계별 실습이 필요하면 다음 문서를 참고하세요.
 
-    - 튜토리얼에서 Data, Profiling, Tutorial, Profile을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-    - 튜토리얼에서 Custom, Validator, Tutorial, Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-    - 튜토리얼에서 Enterprise, Setup, Tutorial, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+    - [데이터 프로파일링](data-profiling.md)에서 데이터를 요약하고 규칙을 생성합니다.
+    - [사용자 정의 검증기](custom-validator.md)에서 업무 규칙을 구현합니다.
+    - [운영 환경 설정](enterprise-setup.md)에서 CI/CD와 운영 환경을 구성합니다.
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 테이블 of Contents
+## 목차
 
-1. [Basic 검증](#1-basic-validation)
-2. [스키마-Based 검증](#2-schema-based-validation)
-3. [드리프트 Detection](#3-drift-detection)
-4. [이상치 Detection](#4-anomaly-detection)
-5. 튜토리얼에서 PII, Detection, Masking을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-6. [Cross-테이블 검증](#6-cross-table-validation)
-7. [Time Series 검증](#7-time-series-validation)
-8. [개인정보 Compliance](#8-privacy-compliance)
-9. 튜토리얼에서 Advanced, Patterns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-10. [CLI Quick 레퍼런스](#10-cli-quick-reference)
+1. [기본 검증](#1-basic-validation)
+2. [스키마 기반 검증](#2-schema-based-validation)
+3. [드리프트 탐지](#3-drift-detection)
+4. [이상치 탐지](#4-anomaly-detection)
+5. [개인정보 탐지와 마스킹](#5-pii-detection-and-masking)
+6. [테이블 간 검증](#6-cross-table-validation)
+7. [시계열 검증](#7-time-series-validation)
+8. [개인정보 보호 규칙 검사](#8-privacy-compliance)
+9. [고급 활용](#9-advanced-patterns)
+10. [CLI 명령 요약](#10-cli-quick-reference)
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 1. Basic 검증
+## 1. 기본 검증 { #1-basic-validation }
 
-### Simple Data Check
+### 간단한 데이터 검사
 
 ```python
 import truthound as th
@@ -52,7 +52,7 @@ else:
         print(f"  [{issue.severity.value}] {issue.column}: {issue.issue_type}")
 ```
 
-### Filtering by Severity
+### 심각도별 필터링
 
 ```python
 # Only show medium severity and above
@@ -62,7 +62,7 @@ report = th.check(df, min_severity="medium")
 report = th.check(df, min_severity="critical")
 ```
 
-### Selecting Specific 검증기
+### 특정 검증기 선택
 
 ```python
 # Run only specific validators
@@ -72,7 +72,7 @@ report = th.check(df, validators=["null", "duplicate", "outlier"])
 report = th.check(df, columns=["email", "phone", "ssn"])
 ```
 
-### Strict Mode (CI/CD)
+### CI/CD에서 엄격 모드 사용
 
 ```python
 import sys
@@ -89,11 +89,11 @@ if report.has_critical:
     sys.exit(1)
 ```
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 2. 스키마-Based 검증
+## 2. 스키마 기반 검증 { #2-schema-based-validation }
 
-### Learning 스키마 from Data
+### 데이터에서 스키마 학습
 
 ```python
 import truthound as th
@@ -109,7 +109,7 @@ schema = th.learn(
 schema.save("schema.yaml")
 ```
 
-### Validating Against 스키마
+### 스키마와 비교해 검증
 
 ```python
 # Load schema and validate
@@ -120,7 +120,7 @@ schema = th.learn("baseline.csv")
 report = th.check("new_data.csv", schema=schema)
 ```
 
-### Manual 스키마 Definition
+### 스키마 직접 정의
 
 ```python
 from truthound.schema import Schema, ColumnSchema
@@ -155,11 +155,11 @@ schema = Schema(columns={
 report = th.check(df, schema=schema)
 ```
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 3. 드리프트 Detection
+## 3. 드리프트 탐지 { #3-drift-detection }
 
-### Basic Comparison
+### 기준 데이터와 비교
 
 ```python
 from truthound.drift import compare
@@ -183,7 +183,7 @@ drifted_cols = drift.get_drifted_columns()
 print(f"Drifted columns: {drifted_cols}")
 ```
 
-### Specifying Detection Method
+### 탐지 방법 지정
 
 ```python
 from truthound.drift import compare
@@ -207,15 +207,15 @@ drift = compare(baseline, current, method="js")
 drift = compare(baseline, current, threshold=0.2)
 ```
 
-> 튜토리얼에서 `ks`, `psi`, `columns`, Note을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-> 튜토리얼에서 `method="auto"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-> 
-> 튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-> 튜토리얼에서 Compare, PSI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-> 튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-> 튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고**. `ks`와 `psi`는 수치형 열에서만 동작합니다. `columns`로 수치형 열을 지정하거나
+> `method="auto"`로 탐지 방법을 자동 선택하세요.
+>
+> ```python
+> # Compare only numeric columns with PSI
+> drift = compare(baseline, current, method="psi", columns=["age", "salary"])
+> ```
 
-### Large Dataset Optimization
+### 대용량 데이터 최적화
 
 ```python
 from truthound.drift import compare
@@ -228,11 +228,11 @@ drift = compare(
 )
 ```
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 4. 이상치 Detection
+## 4. 이상치 탐지 { #4-anomaly-detection }
 
-### Isolation Forest (Multi-dimensional)
+### 다차원 데이터의 Isolation Forest
 
 ```python
 from truthound.validators.anomaly import IsolationForestValidator
@@ -246,7 +246,7 @@ validator = IsolationForestValidator(
 issues = validator.validate(df.lazy())
 ```
 
-### IQR-Based Detection (Univariate)
+### 단일 변수의 사분위 범위(IQR) 이용
 
 ```python
 from truthound.validators.anomaly import IQRAnomalyValidator
@@ -258,7 +258,7 @@ validator = IQRAnomalyValidator(column="value", iqr_multiplier=1.5)
 validator = IQRAnomalyValidator(column="value", iqr_multiplier=3.0)
 ```
 
-### Mahalanobis Distance (Correlated Features)
+### 상관관계가 있는 변수의 마할라노비스 거리
 
 ```python
 from truthound.validators.anomaly import MahalanobisValidator
@@ -270,7 +270,7 @@ validator = MahalanobisValidator(
 issues = validator.validate(df.lazy())
 ```
 
-### 튜토리얼 개요
+### 군집 데이터의 국소 이상치 요인(LOF)
 
 ```python
 from truthound.validators.anomaly import LOFValidator
@@ -282,7 +282,7 @@ validator = LOFValidator(
 )
 ```
 
-### DBSCAN 이상치 Detection
+### DBSCAN으로 이상치 탐지
 
 ```python
 from truthound.validators.anomaly import DBSCANAnomalyValidator
@@ -295,11 +295,11 @@ validator = DBSCANAnomalyValidator(
 )
 ```
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 5. PII Detection and Masking
+## 5. 개인정보 탐지와 마스킹 { #5-pii-detection-and-masking }
 
-### Scanning for PII
+### 개인정보 탐지
 
 ```python
 import truthound as th
@@ -315,7 +315,7 @@ for finding in pii_report.findings:
     print(f"  Confidence: {finding['confidence']}%")
 ```
 
-### Masking Sensitive Data
+### 민감한 값 마스킹
 
 ```python
 import polars as pl
@@ -344,11 +344,11 @@ masked_df = th.mask(df, columns=["email", "phone"], strategy="redact")
 masked_df = th.mask(df, columns=["email"], strict=True)
 ```
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 6. Cross-테이블 검증
+## 6. 테이블 간 검증 { #6-cross-table-validation }
 
-### Foreign Key 검증
+### 외래 키 검증
 
 ```python
 from truthound.validators.referential import ForeignKeyValidator
@@ -375,7 +375,7 @@ validator = ForeignKeyValidator(
 issues = validator.validate(orders.lazy())
 ```
 
-### Composite Foreign Key
+### 복합 외래 키
 
 ```python
 from truthound.validators.referential import CompositeForeignKeyValidator
@@ -387,7 +387,7 @@ validator = CompositeForeignKeyValidator(
 )
 ```
 
-### Row Count Comparison
+### 행 수 비교
 
 ```python
 from truthound.validators.cross_table import CrossTableRowCountValidator
@@ -400,11 +400,11 @@ validator = CrossTableRowCountValidator(
 issues = validator.validate(order_items_df.lazy())
 ```
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 7. Time Series 검증
+## 7. 시계열 검증 { #7-time-series-validation }
 
-### Gap Detection
+### 누락 구간 탐지
 
 ```python
 from truthound.validators.timeseries import TimeSeriesGapValidator, TimeFrequency
@@ -417,7 +417,7 @@ validator = TimeSeriesGapValidator(
 issues = validator.validate(df.lazy())
 ```
 
-### Monotonicity Check
+### 단조 증가·감소 검사
 
 ```python
 from truthound.validators.timeseries import TimeSeriesMonotonicValidator, MonotonicityType
@@ -429,7 +429,7 @@ validator = TimeSeriesMonotonicValidator(
 )
 ```
 
-### Seasonality Detection
+### 계절성 탐지
 
 ```python
 from truthound.validators.timeseries import SeasonalityValidator
@@ -442,7 +442,7 @@ validator = SeasonalityValidator(
 )
 ```
 
-### Trend 검증
+### 추세 검증
 
 ```python
 from truthound.validators.timeseries import TrendValidator, TrendDirection
@@ -455,11 +455,11 @@ validator = TrendValidator(
 )
 ```
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 8. 개인정보 Compliance
+## 8. 개인정보 보호 규칙 검사 { #8-privacy-compliance }
 
-### GDPR Compliance Check
+### GDPR 관련 규칙 검사
 
 ```python
 from truthound.validators.privacy import GDPRComplianceValidator
@@ -474,7 +474,7 @@ validator = GDPRComplianceValidator(
 issues = validator.validate(df.lazy())
 ```
 
-### CCPA Compliance Check
+### CCPA 관련 규칙 검사
 
 ```python
 from truthound.validators.privacy import CCPAComplianceValidator
@@ -486,7 +486,7 @@ validator = CCPAComplianceValidator(
 )
 ```
 
-### Data 보존 검증
+### 데이터 보존 기간 검증
 
 ```python
 from truthound.validators.privacy import DataRetentionValidator
@@ -498,9 +498,9 @@ validator = DataRetentionValidator(
 )
 ```
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 9. Advanced Patterns
+## 9. 고급 활용 { #9-advanced-patterns }
 
 ### 검증 파이프라인
 
@@ -549,7 +549,7 @@ pipeline = ValidationPipeline(
 results = pipeline.run("new_data.csv")
 ```
 
-### Batch 검증
+### 일괄 검증
 
 ```python
 import truthound as th
@@ -582,7 +582,7 @@ for path, result in results.items():
     print(f"{status}: {path} ({len(result['issues'])} issues)")
 ```
 
-### Multi-Environment 검증
+### 환경별 검증
 
 ```python
 import truthound as th
@@ -630,11 +630,11 @@ results = validator.validate_all("schema.yaml")
 drift = validator.compare_environments("staging", "prod")
 ```
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 10. CLI Quick 레퍼런스
+## 10. CLI 명령 요약 { #10-cli-quick-reference }
 
-### Basic Commands
+### 기본 명령
 
 ```bash
 # Validate a file
@@ -653,7 +653,7 @@ truthound check data.csv --strict
 truthound check data.csv --format json > report.json
 ```
 
-### PII Scanning
+### 개인정보 탐지
 
 ```bash
 # Scan for PII
@@ -663,7 +663,7 @@ truthound scan data.csv
 truthound scan data.csv --format json
 ```
 
-### 드리프트 Detection
+### 드리프트 탐지
 
 ```bash
 # Basic comparison
@@ -695,7 +695,7 @@ truthound generate-suite profile.json -o rules.yaml
 truthound quick-suite data.csv -o rules.yaml
 ```
 
-### 스키마 Management
+### 스키마 관리
 
 ```bash
 # Learn schema from data
@@ -705,11 +705,11 @@ truthound learn data.csv -o schema.yaml
 truthound check data.csv --schema schema.yaml
 ```
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 함께 보기
 
-- 튜토리얼에서 Getting, Started, Installation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 Validators, Guide, Complete을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 Statistical, Methods, Drift을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 API, Python, Reference, Complete을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [시작하기](../getting-started/index.md)에서 설치와 첫 실행을 확인하세요.
+- [검증기 가이드](../guides/validators.md)에서 내장 검증기를 확인하세요.
+- [통계적 방법](../concepts/statistical-methods.md)에서 드리프트와 이상치 탐지 방법을 살펴보세요.
+- [Python API 레퍼런스](../python-api/index.md)에서 API를 조회하세요.

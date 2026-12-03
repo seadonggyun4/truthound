@@ -1,31 +1,30 @@
 # 리포터
 
-Python API 사용에서 ValidationRunResult, Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`ValidationRunResult`를 위한 산출 표면.
 
-## Canonical Contract
+## 캐논 계약
 
-Python API 사용에서 ValidationRunResult, Truthound, API, APIs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound 3.0 리포터 API는 `ValidationRunResult` 주위에 구축됩니다.
 
-- Python API 사용에서 ValidationRunResult, `th.check()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 `truthound.reporters`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 `RunPresentation`, RunPresentation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 `truthound.stores.results.ValidationResult`, ValidationResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `th.check()` 반환 `ValidationRunResult`
+- `truthound.reporters` 지원되는 입력을 해당 모델에 정식화합니다.
+- 내장된 검증 리포터가 `RunPresentation` 공유로 렌더링
+- consistent `truthound.stores.results.ValidationResult` 객체는 여전히 어댑터 경계를 통해 수락되지만, 선호되는 런타임 계약은 아닙니다.
 
-Python API 사용에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+새 코드를 시작하는 경우 `ValidationRunResult`을 직접 전달하십시오.
 
-## Python API 사용 개요
+## 용도에 맞는 리포터 유형 선택
 
-Python API 사용에서 Truthound, Reporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound의 리포터 서페이스는 서로 관련이 있지만 모두 동일한 레지스트리나 서브시스템은 아닙니다.
 
-| Python API 사용에서 Family을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Entry을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Primary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 유형 | 진입점 | 기본 입력 | 무엇을 위한 것인가 |
 |--------|-------------|---------------|----------------|
-| Built-in 검증 reporters | Python API 사용에서 `truthound.reporters.get_reporter(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 HTML, JSON, Markdown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 CI-native을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `truthound.reporters.ci`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Platform-specific을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 SDK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `truthound.reporters.sdk.templates`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 JSON, YAML, CSV, NDJSON, JUnit, XML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Quality을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `truthound.reporters.quality`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Rule을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 내장된 검증 리포터 | `truthound.reporters.get_reporter(...)` | `ValidationRunResult` | JSON, Markdown, HTML, 콘솔 및 CI 별칭 |
+| CI 플랫폼 전용 리포터 | `truthound.reporters.ci` | `ValidationRunResult` | 플랫폼별 주석, 요약 및 아티팩트 |
+| SDK 템플릿 | `truthound.reporters.sdk.templates` | `ValidationRunResult` | YAML, CSV, NDJSON, JUnit XML, 테이블 출력 |
+| 품질 보고 하위 시스템 | `truthound.reporters.quality` | 품질 점수/보고 가능한 객체 | 규칙 품질 점수 보고서, 필터 및 파이프라인 |
 
-Python API 사용에서 `truthound.reporters.quality`, `get_reporter(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`truthound.reporters.quality`은 내장된 `get_reporter(...)` 레지스트리의 일부가 아닙니다.
 
 ## 빠른 시작
 
@@ -43,34 +42,33 @@ yaml_output = YAMLReporter().render(run_result)
 get_reporter("html").write(run_result, "report.html")
 ```
 
-## Built-in `get_reporter(...)` Registry
+## 붙박이 `get_reporter(...)` 기입
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+내장 레지스트리는 의도적으로 얇습니다. 리포지터의 모든 하위 시스템이 아닌 표준 유효성 검사 실행 형식과 CI 별칭을 다룹니다.
 
-| Python API 사용에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Reporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Notes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 형식 | 리포터 | 참고 |
 |--------|----------|-------|
-| Python API 사용에서 `console`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `ConsoleReporter`, ConsoleReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Rich을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 JSON, `JSONReporter`, JSONReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Machine-readable 검증 payload |
-| Python API 사용에서 `markdown`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `MarkdownReporter`, MarkdownReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Docs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 HTML, `HTMLReporter`, HTMLReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Browser-friendly 검증 리포트 pages |
-| Python API 사용에서 `ci`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Selects을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `github`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `GitHubActionsReporter`, GitHubActionsReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 GitHub을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `gitlab`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `GitLabCIReporter`, GitLabCIReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 GitLab, CI/code-quality을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `jenkins`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `JenkinsReporter`, JenkinsReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Jenkins-oriented을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `azure`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `AzureDevOpsReporter`, AzureDevOpsReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Azure, DevOps을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `circleci`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `CircleCIReporter`, CircleCIReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 CircleCI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `bitbucket`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `BitbucketPipelinesReporter`, BitbucketPipelinesReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Bitbucket 파이프라인 summaries |
+| `console` | `ConsoleReporter` | 부유한 끝 산출 |
+| `json` | `JSONReporter` | 기계 판독 가능한 검증 페이로드 |
+| `markdown` | `MarkdownReporter` | 문서, PR 코멘트, 위키 출력 |
+| `html` | `HTMLReporter` | 브라우저 친화적 검증 보고서 페이지 |
+| `ci` | 플랫폼 자동 검출 | 활성 CI 리포터를 선택합니다 |
+| `github` | `GitHubActionsReporter` | GitHub 주석 및 요약 |
+| `gitlab` | `GitLabCIReporter` | GitLab CI/코드 품질 출력 |
+| `jenkins` | `JenkinsReporter` | 젠킨스 지향적 CI 출력 |
+| `azure` | `AzureDevOpsReporter` | Azure DevOps 로깅 명령 |
+| `circleci` | `CircleCIReporter` | CircleCI 메타 데이터 출력 |
+| `bitbucket` | `BitbucketPipelinesReporter` | Bitbucket 파이프라인 요약 |
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+이 레지스트리 외부에 있는 가족에 대 한 직접 가져오기를 사용 하 여:
 
-- Python API 사용에서 `truthound.reporters.sdk.templates`, SDK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 `truthound.reporters.sdk`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 `truthound.reporters.quality`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- SDK 템플릿: `truthound.reporters.sdk.templates`
+- 사용자 정의 리포터 작성: `truthound.reporters.sdk`
+- 품질 서브 시스템: `truthound.reporters.quality`
 
-## Shared Input Model
+## 공유 입력 모델
 
-Python API 사용에서 ValidationRunResult을(를) 다루는 항목입니다:
+코드와 문서 전체에 `ValidationRunResult` 용어를 사용하십시오.
 
 ```python
 import truthound as th
@@ -86,10 +84,9 @@ reporter = get_reporter("json")
 print(reporter.render(run_result))
 ```
 
-Python API 사용에서 `RunPresentation`, Under, RunPresentation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 HTML, JSON, Markdown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+검증 리포터는 실행 결과에서 `RunPresentation` 공유 모델을 구축합니다. 이것이 JSON, HTML, Markdown 및 CI 출력을 정렬 상태로 유지합니다.
 
-## Built-in 검증 리포터
+## 검증 결과용 내장 리포터
 
 ### `ConsoleReporter`
 
@@ -109,7 +106,7 @@ reporter = JSONReporter(indent=2, include_null_values=True)
 print(reporter.render(run_result))
 ```
 
-Python API 사용에서 Representative을(를) 다루는 항목입니다:
+대표 출력 형태:
 
 ```json
 {
@@ -157,12 +154,11 @@ reporter = HTMLReporter(title="Customer Data Quality")
 reporter.write(run_result, "report.html")
 ```
 
-Python API 사용에서 HTML, `HTMLReporter`, `jinja2`, HTMLReporter, Install을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`HTMLReporter`은 `jinja2`이 필요합니다. 프로덕션 문서나 CI에서 HTML 출력을 원한다면 보고 엑스트라를 설치하세요.
 
-## CI-native 리포터
+## CI 플랫폼 전용 리포터
 
-Python API 사용에서 `truthound.reporters.ci`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+CI 가족은 `truthound.reporters.ci` 미만에 살고 있습니다.
 
 ```python
 from truthound.reporters.ci import GitHubActionsReporter
@@ -171,25 +167,19 @@ reporter = GitHubActionsReporter()
 exit_code = reporter.report_to_ci(run_result)
 ```
 
-Python API 사용에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 `LegacyValidationResultView`, LegacyValidationResultView을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+공개 입력은 `ValidationRunResult`이지만 CI 리포터는 공유 프레젠테이션 모델을 구축 한 후 `LegacyValidationResultView` 호환성 프로젝션에 대해 내부적으로 포맷합니다. 이 분할은 의도적입니다. 외부 코드는 표준 실행 결과를 전달하고 CI 방출기는 제공자 별 주석 및 요약에 필요한 평평한 모양을 얻습니다.
 
-## SDK Templates And Custom 리포터
+## SDK 템플릿 및 사용자 지정 리포터
 
-Python API 사용에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 `truthound.reporters.sdk.templates`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 `get_reporter(...)`을(를) 다루는 항목입니다:
+Truthound은 또한 `truthound.reporters.sdk.templates`에 따라 선택적 템플릿 리포터를 배송합니다. 이들은 내장 된 `get_reporter(...)` 레지스트리의 일부가 아니지만 직접 가져올 수 있습니다.
 
-| Python API 사용에서 Class을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Import을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Typical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 클래스 | 경로 가져오기 | 일반적인 사용 |
 |------|-------------|-------------|
-| Python API 사용에서 YAML, `YAMLReporter`, YAMLReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `truthound.reporters.sdk.templates`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Human-readable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `CSVReporter`, CSVReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `truthound.reporters.sdk.templates`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Spreadsheet을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 JSON, `NDJSONReporter`, NDJSONReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `truthound.reporters.sdk.templates`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Log/event 파이프라인 |
-| Python API 사용에서 `JUnitXMLReporter`, JUnitXMLReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `truthound.reporters.sdk.templates`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Test-리포트 통합 |
-| Python API 사용에서 `TableReporter`, TableReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `truthound.reporters.sdk.templates`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Plain text or compact 테이블 |
+| `YAMLReporter` | `truthound.reporters.sdk.templates` | 인간 읽기 쉬운 구조화 수출 |
+| `CSVReporter` | `truthound.reporters.sdk.templates` | 스프레드시트 워크플로우 |
+| `NDJSONReporter` | `truthound.reporters.sdk.templates` | 로그/이벤트 파이프라인 |
+| `JUnitXMLReporter` | `truthound.reporters.sdk.templates` | 테스트 보고서 통합 |
+| `TableReporter` | `truthound.reporters.sdk.templates` | 일반 텍스트 또는 컴팩트 테이블 |
 
 ```python
 from truthound.reporters.sdk.templates import JUnitXMLReporter, YAMLReporter
@@ -198,8 +188,7 @@ yaml_output = YAMLReporter().render(run_result)
 xml_output = JUnitXMLReporter().render(run_result)
 ```
 
-Python API 사용에서 `ValidationReporter`, ValidationReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-canonicalization and presentation 플로우.
+새로운 사용자 지정 리포터의 경우 하위 클래스 `ValidationReporter` 그래서 당신은 3.0 표준화 및 프리젠 테이션 흐름을 상속합니다.
 
 ```python
 from truthound.core.results import ValidationRunResult
@@ -225,7 +214,7 @@ class CSVReporter(ValidationReporter[ReporterConfig]):
         return "\n".join(lines)
 ```
 
-Python API 사용에서 Register을(를) 다루는 항목입니다:
+내장 레지스트리를 통해 사용 가능하게 하려면 런타임에 등록하십시오.
 
 ```python
 from truthound.reporters import register_reporter
@@ -233,11 +222,9 @@ from truthound.reporters import register_reporter
 register_reporter("csv", CSVReporter)
 ```
 
-## Python API 사용 개요
+## 관련 그러나 분리: 품질보고
 
-Python API 사용에서 `truthound.reporters.quality`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 `get_quality_reporter(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`truthound.reporters.quality`는 별도의 품질 점수 보고 시스템입니다. 주요 입력은 `get_quality_reporter(...)` 및 보고 가능한 품질 점수 객체이며, `ValidationRunResult`는 사용하지 않습니다.
 
 ```python
 from truthound.reporters.quality import get_quality_reporter
@@ -245,21 +232,20 @@ from truthound.reporters.quality import get_quality_reporter
 reporter = get_quality_reporter("console")
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 `th.check()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`th.check()`으로 반환된 유효성 검사 실행을 렌더링할 때가 아니라 프로파일러의 규칙 품질 점수를 보고할 때 사용합니다.
 
-## 호환성 Notes
+## 호환성 노트
 
-- Python API 사용에서 `truthound.stores.results.ValidationResult`, Passing, ValidationResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 ValidationRunResult, DTOs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 `Report`, Legacy, Report을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 `Report`, Report, Migration을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `truthound.stores.results.ValidationResult`을 리포터에 직접 전달하는 것은 호환 경로이지 기본 3.0 계약이 아닙니다.
+- 이전 문서나 플러그인을 마이그레이션하는 경우 `ValidationRunResult`을 진리의 원천으로 간주하고 경계에서 오래된 DTO를 조정하십시오.
+- 레거시 `Report` 개체는 3.0에서 정식 리포터 입력이 아닙니다.
+- 제거된 런타임 `Report` 가정에 대한 업그레이드 지침은 [3.0 마이그레이션](../guides/migration-3.0.md)을 참조하십시오.
 
-## Related Reading
+## 함께 읽을 문서
 
-- Python API 사용에서 Core, Functions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [Core 함수](core-functions.md)
 - [가이드: 리포터](../guides/reporters/index.md)
-- Python API 사용에서 Guides, Reporter, SDK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 Guides, Quality, Reporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 Guides, DataDocs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [마이그레이션 to 3.0](../guides/migration-3.0.md)
+- [가이드: 리포터 SDK](../guides/reporter-sdk.md)
+- [품질 보고서: Quality Reporter](../guides/quality-reporter.md)
+- [가이드: DataDocs](../guides/datadocs/index.md)
+- [3.0 마이그레이션](../guides/migration-3.0.md)

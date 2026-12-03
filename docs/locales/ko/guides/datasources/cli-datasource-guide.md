@@ -1,30 +1,30 @@
-# CLI Data 소스 Guide
+# CLI 데이터 원본 가이드
 
-실무 운영 가이드에서 Truthound, CLI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 Truthound CLI 명령은 로컬 파일 외에 데이터베이스 및 외부 소스의 데이터 읽기를 지원합니다. 이 가이드는 모든 핵심 명령에서 사용할 수 있는 공유 데이터 원본 옵션을 다룹니다.
 
 ## 개요
 
-실무 운영 가이드에서 Truthound, CLI을(를) 다루는 항목입니다:
+Truthound CLI 명령은 세 가지 입력 모드의 데이터를 허용합니다.
 
-1. 실무 운영 가이드에서 File, Pass을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 `--connection`, `--table`, `--query`, Connection을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 JSON, YAML, `--source-config`, Source을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **파일 모드** (기본값): 파일 경로를 위치 인자로 전달
+2. **연결 문자열 모드**: 데이터베이스에 연결하려면 `--connection` 및 `--table`(또는 `--query`) 사용
+3. **소스 설정 모드**: JSON 또는 YAML 파일에서 연결 세부 정보를 로드하려면 `--source-config`을 사용합니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이러한 모드는 상호 배타적입니다. 파일 인자가 연결 옵션과 함께 제공되는 경우, 파일이 우선합니다.
 
-## Data 소스 Options
+## 데이터 소스 옵션
 
-실무 운영 가이드에서 `check`, `scan`, `mask`, `profile`, `learn`, `compare`, `read`을(를) 다루는 항목입니다:
+다음 옵션은 모든 핵심 명령(`check`, `scan`, `mask`, `profile`, `learn`, `compare`, `read`)에서 사용할 수 있습니다.
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 설명 |
 |--------|-------|-------------|
-| 실무 운영 가이드에서 `--connection`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `--conn`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Database을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `--table`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | 데이터베이스 테이블 name to read |
-| 실무 운영 가이드에서 `--query`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | 실무 운영 가이드에서 SQL, `--table`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `--source-config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `--sc`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON, YAML, Path을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `--source-name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | 실무 운영 가이드에서 Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--connection` | `--conn` | 데이터베이스 연결 문자열 (아래 형식 참조) |
+| `--table` | | 읽을 데이터베이스 테이블 이름 |
+| `--query` | | 실행할 SQL 쿼리(`--table`과 다른) |
+| `--source-config` | `--sc` | 데이터 원본 설정 파일의 경로(JSON 또는 YAML) |
+| `--source-name` | | 데이터 원본에 대한 사용자 지정 레이블(보고서에서 사용) |
 
-## Connection String Formats
+## 연결 문자열 형식
 
 ### PostgreSQL
 
@@ -32,7 +32,7 @@
 postgresql://user:password@host:5432/dbname
 ```
 
-실무 운영 가이드에서 PostgreSQL, SQL, Install을(를) 다루는 항목입니다:
+PostgreSQL 백엔드 설치:
 
 ```bash
 pip install truthound[postgresql]
@@ -44,7 +44,7 @@ pip install truthound[postgresql]
 mysql://user:password@host:3306/dbname
 ```
 
-실무 운영 가이드에서 MySQL, SQL, Install을(를) 다루는 항목입니다:
+MySQL 백엔드 설치:
 
 ```bash
 pip install truthound[mysql]
@@ -57,7 +57,7 @@ sqlite:///path/to/database.db
 sqlite:///./relative/path.db
 ```
 
-실무 운영 가이드에서 SQLite, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+SQLite는 기본적으로 포함되어 있습니다; 추가 설치가 필요하지 않습니다.
 
 ### DuckDB
 
@@ -66,29 +66,29 @@ duckdb:///path/to/database.duckdb
 duckdb:///:memory:
 ```
 
-실무 운영 가이드에서 Install, DuckDB을(를) 다루는 항목입니다:
+DuckDB 백엔드 설치:
 
 ```bash
 pip install truthound[duckdb]
 ```
 
-### Microsoft SQL Server
+### 마이크로소프트 SQL 서버
 
 ```
 mssql://user:password@host:1433/dbname
 ```
 
-실무 운영 가이드에서 SQL, Install, Server을(를) 다루는 항목입니다:
+SQL Server 백엔드 설치:
 
 ```bash
 pip install truthound[mssql]
 ```
 
-## 소스 설정 파일 Format
+## 원본 설정 파일 형식
 
-실무 운영 가이드에서 `--source-config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+반복 가능하거나 복잡한 연결 설정의 경우 `--source-config`이 포함된 원본 구성 파일을 사용하십시오.
 
-### JSON Example
+### JSON 예제
 
 ```json
 {
@@ -99,7 +99,7 @@ pip install truthound[mssql]
 }
 ```
 
-### YAML Example
+### YAML 예제
 
 ```yaml
 type: postgresql
@@ -108,7 +108,7 @@ table: users
 source_name: production-users
 ```
 
-### Using a SQL Query
+### SQL 쿼리 사용
 
 ```yaml
 type: postgresql
@@ -117,9 +117,9 @@ query: "SELECT id, name, email FROM users WHERE active = true"
 source_name: active-users
 ```
 
-## Dual-소스 설정 (for `compare`)
+## 듀얼 소스 구성 (`compare`용)
 
-실무 운영 가이드에서 `compare`, `baseline`, `current`, You을(를) 다루는 항목입니다:
+`compare` 명령은 두 개의 데이터 소스를 허용합니다. `baseline`과 `current`를 모두 정의하는 소스 구성 파일을 제공할 수 있습니다.
 
 ```yaml
 baseline:
@@ -133,55 +133,55 @@ current:
   table: users_current
 ```
 
-실무 운영 가이드에서 Usage을(를) 다루는 항목입니다:
+사용법:
 
 ```bash
 truthound compare --source-config compare_sources.yaml --method psi
 ```
 
-실무 운영 가이드에서 Alternatively을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+또는 명령줄에서 각 소스에 대한 개별 파일이나 연결을 지정할 수 있습니다.
 
-## Per-Backend Install Hints
+## 백엔드별 설치 힌트
 
-실무 운영 가이드에서 Truthound, Install을(를) 다루는 항목입니다:
+Truthound은 데이터베이스 백엔드에 선택적 종속성 그룹을 사용합니다. 필요한 것만 설치합니다.
 
-| 실무 운영 가이드에서 Backend을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Install, Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 백엔드 | 설치 명령 |
 |---------|----------------|
-| 실무 운영 가이드에서 PostgreSQL, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install truthound[postgresql]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 MySQL, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install truthound[mysql]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 DuckDB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install truthound[duckdb]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 SQL, Server을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install truthound[mssql]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 BigQuery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install truthound[bigquery]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Snowflake을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install truthound[snowflake]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install truthound[databases]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| PostgreSQL | `pip install truthound[postgresql]` |
+| MySQL | `pip install truthound[mysql]` |
+| DuckDB | `pip install truthound[duckdb]` |
+| SQL 서버 | `pip install truthound[mssql]` |
+| BigQuery | `pip install truthound[bigquery]` |
+| Snowflake | `pip install truthound[snowflake]` |
+| 모든 데이터베이스 | `pip install truthound[databases]` |
 
-실무 운영 가이드에서 SQLite, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+SQLite 지원은 기본 설치에 포함되어 있습니다.
 
-## 보안 Considerations
+## 보안 고려 사항
 
-실무 운영 가이드에서 CLI, Connection을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**CLI 기록에 직접 암호를 넣지 마십시오.** 셸 기록 및 프로세스 목록에 포함된 연결 문자열이 표시됩니다.
 
-실무 운영 가이드에서 Recommended을(를) 다루는 항목입니다:
+권장된 관행:
 
-1. 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **환경 변수 사용:**
 
     ```bash
     export DB_CONN="postgresql://user:password@host/db"
     truthound check --connection "$DB_CONN" --table users
     ```
 
-2. 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+2. **소스 설정 파일 사용** 파일 권한이 제한된 경우:
 
     ```bash
     chmod 600 db_config.yaml
     truthound check --source-config db_config.yaml
     ```
 
-3. 실무 운영 가이드에서 `.pgpass`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+3. 데이터베이스 클라이언트에서 지원하는 **`.pgpass` 또는 동급 사용**개의 자격 증명 파일.
 
-4. 실무 운영 가이드에서 Avoid, CI/CD, GitHub, Secrets, Vault을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+4. CI/CD 파이프라인에서 **인라인 암호 방지**. 비밀 관리(GitHub Secrets, Vault 등)를 사용하고 환경 변수를 통해 주입합니다.
 
-## 예시 for Each Command
+## 각 명령의 예
 
 ### check
 
@@ -207,7 +207,7 @@ truthound scan --connection "postgresql://user:pass@host/db" --table customers
 truthound mask --connection "sqlite:///data.db" --table users -o masked_users.csv
 ```
 
-### 프로파일
+### profile
 
 ```bash
 # Profile a database table
@@ -238,8 +238,8 @@ truthound read --connection "postgresql://user:pass@host/db" --table users --hea
 truthound read --connection "sqlite:///data.db" --query "SELECT * FROM orders WHERE total > 100" --format csv -o high_orders.csv
 ```
 
-## 함께 보기
+## 관련 문서
 
-- [Data Sources 개요](index.md)
-- [데이터베이스 Connections](databases.md)
-- 실무 운영 가이드에서 CLI, Core, Commands을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [데이터 소스 개요](index.md)
+- [데이터베이스 연결](databases.md)
+- [CLI 핵심 명령](../../cli/core/index.md)

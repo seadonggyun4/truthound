@@ -1,15 +1,15 @@
-# Charts
+# 차트
 
-실무 운영 가이드에서 Data Docs, Truthound, Data, Docs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound Data Docs은 출력 형식을 기준으로 최적의 차트 렌더러를 자동으로 선택합니다.
 
-## Chart Libraries
+## 차트 라이브러리
 
-| 실무 운영 가이드에서 Output, Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Chart, Renderer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Characteristics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 출력 형식 | 차트 렌더러 | 특성 |
 |---------------|----------------|-----------------|
-| 실무 운영 가이드에서 HTML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ApexCharts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Interactive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 PDF을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SVG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JavaScript을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **HTML** | ApexCharts | 대화식, 툴팁, 애니메이션, 줌 |
+| **PDF** | SVG | 요구되는 JavaScript, 정체되는 연출 없음 |
 
-## Supported Chart Types
+## 지원되는 차트 유형
 
 ```python
 from truthound.datadocs import ChartType
@@ -30,27 +30,27 @@ class ChartType(str, Enum):
     TABLE = "table"
 ```
 
-### Support Status by Renderer
+### Renderer의 지원 상태
 
-| 실무 운영 가이드에서 Chart, Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 HTML, ApexCharts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 PDF, SVG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 차트 종류 | ApexCharts (HTML) | SVG (PDF) 다운로드 |
 |------------|-------------------|-----------|
-| 실무 운영 가이드에서 Bar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Horizontal, Bar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Line을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Pie을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Donut을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Histogram을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Heatmap을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Scatter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Box, Plot을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Gauge을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Radar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 바 | ✅ | ✅ |
+| 수평 바 | ✅ | ✅ |
+| 줄 | ✅ | ✅ |
+| 파이 | ✅ | ✅ |
+| 도넛 | ✅ | ✅ |
+| 히스토그램 | ✅ | ✅ (막대그래프로 대체) |
+| 히트맵 | ✅ | ❌ |
+| 분산 | ✅ | ❌ |
+| 박스 플롯 | ✅ | ❌ |
+| 계기 | ✅ | ❌ |
+| 레이더 | ✅ | ❌ |
 
-> 실무 운영 가이드에서 PDF, Chart, Bar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> PDF 출력에서 지원되지 않는 차트 유형은 막대 차트로 대체됩니다.
 
 ## ChartSpec
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+차트 구성을 위한 데이터 클래스입니다.
 
 ```python
 from truthound.datadocs import ChartSpec, ChartType
@@ -73,9 +73,9 @@ chart = ChartSpec(
 )
 ```
 
-## Using Chart Renderers
+## 차트 렌더러 사용
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.datadocs import (
@@ -102,7 +102,7 @@ chart_spec = ChartSpec(
 html = renderer.render(chart_spec)
 ```
 
-### CDN Dependency Verification
+### CDN 의존성 검증
 
 ```python
 from truthound.datadocs import CDN_URLS, ChartLibrary
@@ -116,9 +116,9 @@ print(CDN_URLS[ChartLibrary.SVG])
 # []
 ```
 
-## ApexCharts Renderer
+## ApexCharts 렌더러
 
-실무 운영 가이드에서 HTML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+HTML 보고서의 기본 차트 렌더러입니다.
 
 ```python
 from truthound.datadocs.charts import ApexChartsRenderer
@@ -139,7 +139,7 @@ chart_spec = ChartSpec(
 html = renderer.render(chart_spec)
 ```
 
-### Customizing ApexCharts Options
+### ApexCharts 옵션 사용자 지정
 
 ```python
 chart_spec = ChartSpec(
@@ -155,9 +155,9 @@ chart_spec = ChartSpec(
 )
 ```
 
-## SVG Renderer
+## SVG 렌더러
 
-실무 운영 가이드에서 PDF, JavaScript-free을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+PDF 출력을 위한 JavaScript-free 렌더러.
 
 ```python
 from truthound.datadocs.charts import SVGChartRenderer
@@ -171,21 +171,21 @@ deps = renderer.get_dependencies()  # []
 html = renderer.render(chart_spec)  # Returns pure SVG HTML
 ```
 
-### SVG Supported Charts
+### SVG 지원 차트
 
-실무 운영 가이드에서 SVG을(를) 다루는 항목입니다:
+SVG 렌더러는 기본적으로 다음 차트 유형을 지원합니다.
 
-- 실무 운영 가이드에서 Bar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Horizontal, Bar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Line을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Pie을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Donut을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 바
+- 수평 바
+- 줄
+- 파이
+- 도넛
 
-실무 운영 가이드에서 Other, Bar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+다른 차트 유형은 막대 차트로 대체됩니다.
 
-## Custom Chart Renderers
+## 사용자 정의 차트 렌더러
 
-### Registering a Renderer
+### Renderer 등록하기
 
 ```python
 from truthound.datadocs import (
@@ -221,7 +221,7 @@ class PlotlyChartRenderer(BaseChartRenderer):
         return ["https://cdn.plot.ly/plotly-latest.min.js"]
 ```
 
-### Using Custom Renderers
+### 사용자 정의 렌더러 사용
 
 ```python
 from truthound.datadocs import get_chart_renderer
@@ -231,9 +231,9 @@ renderer = get_chart_renderer("plotly")
 html = renderer.render(chart_spec)
 ```
 
-## Specifying Chart Library in HTMLReportBuilder
+## HTMLReportBuilder에서 차트 라이브러리 지정하기
 
-실무 운영 가이드에서 HTML, PDF, ApexCharts, PDFs, SVG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기본적으로 HTML 보고서는 ApexCharts을 사용하고 PDF는 SVG를 사용합니다.
 
 ```python
 from truthound.datadocs import HTMLReportBuilder
@@ -249,7 +249,7 @@ export_to_pdf(profile, "report.pdf")  # Internally uses _use_svg=True
 
 ## API 레퍼런스
 
-### ChartLibrary Enum
+### ChartLibrary의 에눔
 
 ```python
 from truthound.datadocs import ChartLibrary
@@ -259,7 +259,7 @@ class ChartLibrary(str, Enum):
     SVG = "svg"                # For PDF export
 ```
 
-### ChartSpec Complete Fields
+### ChartSpec의 완전한 분야
 
 ```python
 @dataclass
@@ -280,7 +280,7 @@ class ChartSpec:
     options: dict[str, Any]      # Additional options
 ```
 
-### BaseChartRenderer Protocol
+### BaseChartRenderer 프로토콜
 
 ```python
 class BaseChartRenderer(ABC):
@@ -297,8 +297,8 @@ class BaseChartRenderer(ABC):
         ...
 ```
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 HTML, Reports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Sections, Section을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 PDF, Export을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [HTML 리포트](html-reports.md) - HTML 보고서 생성
+- [섹션](sections.md) - 섹션 렌더러
+- [PDF 내보내기](pdf-export.md) - PDF 내보내기

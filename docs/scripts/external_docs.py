@@ -155,24 +155,27 @@ def upstream_edit_url(relative_path: Path, source: ExternalSource) -> str:
     return f"{source.repo_url}/edit/{source.branch}/{upstream_doc_path(relative_path, source)}"
 
 
-def build_source_banner(relative_path: Path, source: ExternalSource) -> str:
+def build_source_banner(relative_path: Path, source: ExternalSource, *, locale: str = "en") -> str:
     upstream_path = upstream_doc_path(relative_path, source)
     source_url = upstream_source_url(relative_path, source)
     edit_url = upstream_edit_url(relative_path, source)
-    parts: list[str] = []
-    parts.append(
-        "\n".join(
-        [
-            '!!! note "Upstream Source"',
-            f"    This page is part of {source.label}.",
+    if locale == "ko":
+        return "\n".join([
+            '!!! note "원문 출처"',
+            f"    이 문서는 {source.label} 문서의 한국어판입니다.",
             "",
-            f"    Source repository: [{source.repo_name}]({source.repo_url})",
-            f"    Upstream docs path: [`{upstream_path}`]({source_url})",
-            f"    Edit upstream page: [Edit in {source.name}]({edit_url})",
-        ]
-        )
-    )
-    return "\n".join(parts)
+            f"    원본 저장소: [{source.repo_name}]({source.repo_url})",
+            f"    원문 경로: [`{upstream_path}`]({source_url})",
+            f"    [원문 편집]({edit_url})",
+        ])
+    return "\n".join([
+        '!!! note "Upstream Source"',
+        f"    This page is part of {source.label}.",
+        "",
+        f"    Source repository: [{source.repo_name}]({source.repo_url})",
+        f"    Upstream docs path: [`{upstream_path}`]({source_url})",
+        f"    Edit upstream page: [Edit in {source.name}]({edit_url})",
+    ])
 
 
 def inject_source_banner(markdown: str, banner: str) -> str:

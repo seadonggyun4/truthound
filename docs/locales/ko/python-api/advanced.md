@@ -1,14 +1,14 @@
-# Advanced Features
+# 고급 기능
 
-Python API 사용에서 API, Advanced, Python, Lineage, Real-time, Profiling, Validation, Engine을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+ML, Lineage, 실시간 스트리밍, 프로파일링 및 VE(Validation Engine Enhancement) 시스템을 위한 고급 Python API.
 
-## 검증 엔진 Enhancement (VE)
+## 검증 엔진 향상(VE)
 
-Python API 사용에서 Great Expectations, Polars, Great, Expectations, LazyFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+VE 시스템은 Great Expectations(GX)의 패턴을 Polars LazyFrame 아키텍처에 맞게 적용해 검증 파이프라인 전반에 다섯 가지 기능을 추가합니다.
 
-### 결과 Format Control (VE-1)
+### 결과 형식 제어(VE-1)
 
-Python API 사용에서 Control을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+4단계 계층 구조로 검증 결과의 세부 수준을 제어합니다.
 
 ```python
 import truthound as th
@@ -47,9 +47,9 @@ for issue in run.issues:
             print(f"Query: {issue.result.debug_query}")
 ```
 
-### Shared Metric Store (VE-3)
+### 공유 지표 저장소(VE-3)
 
-Python API 사용에서 Deduplicate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+세션에서 검증자 간에 메트릭 계산을 중복 제거합니다.
 
 ```python
 from truthound.validators.metrics import MetricKey, SharedMetricStore, CommonMetrics
@@ -74,11 +74,11 @@ value = store.get_or_compute(key, lambda: lf.select(expr).collect().item())
 print(store.stats)  # hits, misses, evictions
 ```
 
-Python API 사용에서 `NullValidator`, `NotNullValidator`, `CompletenessRatioValidator`, `UniqueValidator`, `UniqueRatioValidator`, `DistinctCountValidator`, `BetweenValidator`, Validators을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**내장된 메트릭 선언을 가진 검증자:** `NullValidator`, `NotNullValidator`, `CompletenessRatioValidator`, `UniqueValidator`, `UniqueRatioValidator`, `DistinctCountValidator`, `BetweenValidator`.
 
-### Exception Isolation & Auto 재시도 (VE-5)
+### 예외 격리 및 자동 재시도(VE-5)
 
-Python API 사용에서 Gracefully을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+전체 파이프라인을 중단하지 않고 검증 실패를 훌륭하게 처리합니다.
 
 ```python
 import truthound as th
@@ -112,9 +112,9 @@ for issue in run.issues:
         print(f"Retryable: {info.is_retryable}")
 ```
 
-### 복원력 Bridge (VE-5)
+### 탄력성 교량 (VE-5)
 
-Python API 사용에서 Combine을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+회로 차단기와 재시도 패턴을 결합하여 검증자를 실행합니다.
 
 ```python
 from truthound.validators.resilience_bridge import (
@@ -144,13 +144,13 @@ result = policy.execute(validator, lf)
 state = policy.get_circuit_state("my_validator")  # CLOSED | OPEN | HALF_OPEN
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Parallel Execution
+## 병렬 실행
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+많은 검증자가 있는 대규모 데이터 세트의 경우 더 나은 성능을 위해 병렬 실행을 사용합니다.
 
-### Basic Parallel Execution
+### 기본 병렬 실행
 
 ```python
 import truthound as th
@@ -162,9 +162,9 @@ run = th.check("large_data.csv", parallel=True)
 run = th.check("large_data.csv", parallel=True, max_workers=4)
 ```
 
-### DAG-Based Execution
+### DAG 기반 실행
 
-Python API 사용에서 Validators, Directed, Acyclic, Graph, DAG을(를) 다루는 항목입니다:
+검증자는 종속성을 기반으로 직접 비순환 그래프(DAG)로 구성됩니다.
 
 ```python
 from truthound.validators.optimization.orchestrator import (
@@ -183,11 +183,11 @@ strategy = AdaptiveExecutionStrategy()
 result = plan.execute(lf, strategy)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Query Pushdown
+## 쿼리 푸시다운
 
-Python API 사용에서 SQL을(를) 다루는 항목입니다:
+SQL 데이터 원본의 경우 데이터베이스 서버에 유효성 검사 로직을 푸시합니다.
 
 ```python
 import truthound as th
@@ -207,21 +207,21 @@ run = th.check(source=source, pushdown=True)
 # SELECT COUNT(*) FROM table WHERE column IS NULL
 ```
 
-### Pushdown Benefits
+### Pushdown 혜택
 
-| Python API 사용에서 Benefit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 혜택 | 설명 |
 |---------|-------------|
-| Python API 사용에서 Reduced을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Only을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 데이터베이스 optimization | Leverages 데이터베이스 query optimizer |
-| Python API 사용에서 Scalability을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Handles을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 데이터 전송 감소 | 집계된 결과만 반환됩니다. |
+| 데이터베이스 최적화 | 데이터베이스 쿼리 최적화 도구 활용 |
+| 확장 가능성 | 수십억 개의 행을 효율적으로 처리 |
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## ML Module
+## ML 단위
 
-Python API 사용에서 Machine을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+머신 러닝 기반 검증 및 변칙 탐지
 
-### 이상치 Detection
+### 이상 탐지
 
 ```python
 from truthound import ml
@@ -278,7 +278,7 @@ for score in result.get_anomalies():  # use get_anomalies() method
     print(f"  Row {score.index}: {score.anomaly_type.value}")
 ```
 
-### ML 드리프트 Detection
+### ML 드리프트 감지
 
 ```python
 from truthound import ml
@@ -313,7 +313,7 @@ if result.is_drifted:
     print(f"Drift detected: {drifted_cols}")
 ```
 
-### Rule Learning
+### 규칙 학습
 
 ```python
 from truthound import ml
@@ -358,7 +358,7 @@ miner.fit(df.lazy())
 result = miner.predict(df.lazy())
 ```
 
-### Model Registry
+### 모델 레지스트리
 
 ```python
 from truthound import ml
@@ -378,27 +378,27 @@ class MyDetector(ml.AnomalyDetector):
 detector = registry.create("my_detector")
 ```
 
-### ML Module Classes
+### ML 모듈 클래스
 
-| Python API 사용에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Classes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 수업 |
 |----------|---------|
-| **이상치 Detectors** | Python API 사용에서 `IsolationForestDetector`, `StatisticalAnomalyDetector`, `ZScoreAnomalyDetector`, `IQRAnomalyDetector`, `MADAnomalyDetector`, `EnsembleAnomalyDetector`, IsolationForestDetector, StatisticalAnomalyDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **드리프트 Detectors** | Python API 사용에서 `DistributionDriftDetector`, `FeatureDriftDetector`, `ConceptDriftDetector`, `MultivariateDriftDetector`, DistributionDriftDetector, FeatureDriftDetector, ConceptDriftDetector, MultivariateDriftDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Rule, Learners을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `DataProfileRuleLearner`, `ConstraintMiner`, `PatternRuleLearner`, DataProfileRuleLearner, ConstraintMiner, PatternRuleLearner을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Base, Classes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `MLModel`, `AnomalyDetector`, `MLDriftDetector`, `RuleLearner`, MLModel, AnomalyDetector, MLDriftDetector, RuleLearner을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **결과** | Python API 사용에서 `AnomalyScore`, `AnomalyResult`, `DriftResult`, `LearnedRule`, `RuleLearningResult`, `ModelInfo`, AnomalyScore, AnomalyResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **설정s** | Python API 사용에서 `AnomalyConfig`, `StatisticalConfig`, `IsolationForestConfig`, `EnsembleConfig`, `DriftConfig`, `DistributionDriftConfig`, `FeatureDriftConfig`, `ConceptDriftConfig`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Enums을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `ModelType`, `ModelState`, `AnomalyType`, `SeverityLevel`, ModelType, ModelState, AnomalyType, SeverityLevel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Registry을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `ModelRegistry`, `model_registry`, `register_model`, ModelRegistry을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Exceptions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `MLError`, `ModelNotTrainedError`, `ModelTrainingError`, `ModelLoadError`, `InsufficientDataError`, MLError, ModelNotTrainedError, ModelTrainingError을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **변칙 발견자** | `IsolationForestDetector`, `StatisticalAnomalyDetector`, `ZScoreAnomalyDetector`, `IQRAnomalyDetector`, `MADAnomalyDetector`, `EnsembleAnomalyDetector` |
+| **드리프트 감지기** | `DistributionDriftDetector`, `FeatureDriftDetector`, `ConceptDriftDetector`, `MultivariateDriftDetector` |
+| **규칙 학습자** | `DataProfileRuleLearner`, `ConstraintMiner`, `PatternRuleLearner` |
+| **기본 클래스** | `MLModel`, `AnomalyDetector`, `MLDriftDetector`, `RuleLearner` |
+| **결과** | `AnomalyScore`, `AnomalyResult`, `DriftResult`, `LearnedRule`, `RuleLearningResult`, `ModelInfo` |
+| **설정** | `AnomalyConfig`, `StatisticalConfig`, `IsolationForestConfig`, `EnsembleConfig`, `DriftConfig`, `DistributionDriftConfig`, `FeatureDriftConfig`, `ConceptDriftConfig`, `MultivariateDriftConfig`, `RuleLearningConfig`, `ProfileLearnerConfig`, `PatternLearnerConfig`, `ConstraintMinerConfig` |
+| **이넘스는** | `ModelType`, `ModelState`, `AnomalyType`, `SeverityLevel` |
+| **레지스트리** | `ModelRegistry`, `model_registry`, `register_model` |
+| **예외** | `MLError`, `ModelNotTrainedError`, `ModelTrainingError`, `ModelLoadError`, `InsufficientDataError` |
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Lineage Module
+## 데이터 계보 모듈
 
-Python API 사용에서 Track을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 흐름을 추적하고 변경의 영향을 분석합니다.
 
-### Basic Lineage Tracking
+### 기본 계보 트래킹
 
 ```python
 from truthound import lineage
@@ -446,7 +446,7 @@ tracker.track_validation(
 )
 ```
 
-### Impact Analysis
+### 영향 분석
 
 ```python
 from truthound import lineage
@@ -477,7 +477,7 @@ if path:
     print(f"Path: {[n.id for n in path]}")
 ```
 
-### Visualization
+### 시각화
 
 ```python
 from truthound.lineage.visualization import (
@@ -522,7 +522,7 @@ renderer = get_renderer("d3", theme="light")
 renderer = get_renderer("mermaid")
 ```
 
-### OpenLineage 통합
+### OpenLineage 연동
 
 ```python
 from truthound.lineage.integrations.openlineage import (
@@ -570,25 +570,25 @@ emitter.emit_complete(
 events = emitter.emit_from_graph(tracker.graph, job_name="etl-pipeline")
 ```
 
-### Lineage Module Classes
+### 계보 모듈 클래스
 
-| Python API 사용에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Classes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 수업 |
 |----------|---------|
-| Python API 사용에서 Core을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `LineageTracker`, `TrackingContext`, `LineageGraph`, `LineageNode`, `LineageEdge`, LineageTracker, TrackingContext, LineageGraph을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Analysis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `ImpactAnalyzer`, `ImpactResult`, `AffectedNode`, `ImpactLevel`, ImpactAnalyzer, ImpactResult, AffectedNode, ImpactLevel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Visualization을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `D3Renderer`, `CytoscapeRenderer`, `GraphvizRenderer`, `MermaidRenderer`, `RenderConfig`, D3Renderer, CytoscapeRenderer, GraphvizRenderer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Enums을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `NodeType`, `EdgeType`, `OperationType`, NodeType, EdgeType, OperationType을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Data, Classes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `LineageMetadata`, `LineageConfig`, LineageMetadata, LineageConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Exceptions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `LineageError`, `NodeNotFoundError`, `CyclicDependencyError`, LineageError, NodeNotFoundError, CyclicDependencyError을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **통합** | Python API 사용에서 OpenLineage, `OpenLineageEmitter`, `OpenLineageConfig`, `RunEvent`, `EventType`, `DatasetFacets`, OpenLineageEmitter, OpenLineageConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **Core** | `LineageTracker`, `TrackingContext`, `LineageGraph`, `LineageNode`, `LineageEdge` |
+| **분석** | `ImpactAnalyzer`, `ImpactResult`, `AffectedNode`, `ImpactLevel` |
+| **시각화** | `D3Renderer`, `CytoscapeRenderer`, `GraphvizRenderer`, `MermaidRenderer`, `RenderConfig` |
+| **이넘스는** | `NodeType`, `EdgeType`, `OperationType` |
+| **데이터 클래스** | `LineageMetadata`, `LineageConfig` |
+| **예외** | `LineageError`, `NodeNotFoundError`, `CyclicDependencyError` |
+| **통합** | `OpenLineageEmitter`, `OpenLineageConfig`, `RunEvent`, `EventType`, `DatasetFacets` |
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Real-time Module
+## 실시간 모듈
 
-Streaming and incremental 검증.
+스트리밍 및 증분 검증.
 
-### Streaming 검증기
+### 스트리밍 검증기
 
 ```python
 from truthound import realtime
@@ -614,7 +614,7 @@ for batch in data_batches:
     print(f"Processed: {result.record_count}, Issues: {result.issue_count}")
 ```
 
-### Incremental 검증기
+### 증분 검증기
 
 ```python
 from truthound import realtime
@@ -678,7 +678,7 @@ async with adapter:
             await adapter.commit(message)
 ```
 
-### Kinesis 통합
+### 운동성 통합
 
 ```python
 from truthound.realtime.adapters.kinesis import KinesisAdapter, KinesisAdapterConfig
@@ -701,7 +701,7 @@ async with adapter:
         process_message(message)
 ```
 
-### Window-Based 검증
+### 창 기반 검사
 
 ```python
 from truthound import realtime
@@ -738,28 +738,28 @@ if window_result:
     print(f"  Batch count: {window_result.batch_count}")
 ```
 
-### Realtime Module Classes
+### 실시간 모듈 클래스
 
-| Python API 사용에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Classes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 수업 |
 |----------|---------|
-| **검증기** | Python API 사용에서 `StreamingValidator`, `IncrementalValidator`, StreamingValidator, IncrementalValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **Sources (레거시)** | Python API 사용에서 `StreamingSource`, `KafkaSource`, `KinesisSource`, `PubSubSource`, `MockStreamingSource`, StreamingSource, KafkaSource, KinesisSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 State을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `StateStore`, `MemoryStateStore`, `CheckpointManager`, StateStore, MemoryStateStore, CheckpointManager을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Protocols을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `IStreamSource`, `IStreamSink`, `IStreamProcessor`, `IStateStoreProtocol`, `IMetricsCollector`, IStreamSource, IStreamSink, IStreamProcessor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Data, Classes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `StreamMessage`, `MessageBatch`, `MessageHeader`, `StreamMetrics`, StreamMessage, MessageBatch, MessageHeader, StreamMetrics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **결과** | Python API 사용에서 `BatchResult`, `WindowResult`, BatchResult, WindowResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Configs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `StreamingConfig`, `WindowConfig`, `KafkaAdapterConfig`, `KinesisAdapterConfig`, StreamingConfig, WindowConfig, KafkaAdapterConfig, KinesisAdapterConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Enums을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `StreamingMode`, `WindowType`, `TriggerType`, `DeserializationFormat`, `OffsetReset`, `AckMode`, StreamingMode, WindowType을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Factory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `StreamAdapterFactory`, StreamAdapterFactory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Exceptions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `StreamingError`, `ConnectionError`, `TimeoutError`, StreamingError, ConnectionError, TimeoutError을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **검증기** | `StreamingValidator`, `IncrementalValidator` |
+| **Legacy (레거시)** | `StreamingSource`, `KafkaSource`, `KinesisSource`, `PubSubSource`, `MockStreamingSource` |
+| **상태** | `StateStore`, `MemoryStateStore`, `CheckpointManager` |
+| **프로토콜** | `IStreamSource`, `IStreamSink`, `IStreamProcessor`, `IStateStoreProtocol`, `IMetricsCollector` |
+| **데이터 클래스** | `StreamMessage`, `MessageBatch`, `MessageHeader`, `StreamMetrics` |
+| **결과** | `BatchResult`, `WindowResult` |
+| **설정** | `StreamingConfig`, `WindowConfig`, `KafkaAdapterConfig`, `KinesisAdapterConfig` |
+| **이넘스는** | `StreamingMode`, `WindowType`, `TriggerType`, `DeserializationFormat`, `OffsetReset`, `AckMode` |
+| **팩토리** | `StreamAdapterFactory` |
+| **예외** | `StreamingError`, `ConnectionError`, `TimeoutError` |
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 프로파일러 Module
+## 프로파일러 모듈
 
-Python API 사용에서 Advanced을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+고급 데이터 프로파일링 및 규칙 생성.
 
-### Data 프로파일러
+### 데이터 프로파일러
 
 ```python
 from truthound import profiler
@@ -781,7 +781,7 @@ for col in profile:
         print(f"  Std: {col.numeric_stats.std:.2f}")
 ```
 
-### 프로파일 DataFrame
+### 사용자 DataFrame
 
 ```python
 from truthound import profiler
@@ -797,7 +797,7 @@ profiler.save_profile(profile, "profile.json")
 loaded = profiler.load_profile("profile.json")
 ```
 
-### 검증 Suite Generation
+### 검증 스위트 생성
 
 ```python
 from truthound import profiler
@@ -822,7 +822,7 @@ print(python_code)
 json_rules = suite.to_json()
 ```
 
-### Custom 프로파일러
+### 사용자 지정 프로파일러
 
 ```python
 from truthound import profiler
@@ -848,13 +848,13 @@ profile = prof.profile(
 )
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Data Docs Module
+## Data Docs 단위
 
-Python API 사용에서 HTML, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+HTML 보고서 및 문서를 생성합니다.
 
-### Basic HTML 리포트
+### 기본 HTML 보고서
 
 검증 Data Docs의 `generate_validation_report`와 `ValidationDocsBuilder`는
 `locale="en"`(기본값) 또는 `locale="ko"`로 라벨·알림을 번역합니다.
@@ -867,7 +867,7 @@ from truthound import datadocs
 
 # Validation docs from ValidationRunResult
 run = th.check("data.csv")
-validation_html = datadocs.generate_validation_report(run, locale="ko")
+validation_html = datadocs.generate_validation_report(run, locale="en")
 with open("validation-report.html", "w") as f:
     f.write(validation_html)
 
@@ -878,7 +878,7 @@ datadocs.generate_report_from_file(
 )
 ```
 
-### 리포트 Builder
+### 보고서 작성기
 
 ```python
 from truthound import datadocs
@@ -896,7 +896,7 @@ builder = datadocs.HTMLReportBuilder(
 html = builder.build(report)
 ```
 
-### Custom Themes
+### 사용자 정의 테마
 
 ```python
 from truthound import datadocs
@@ -918,13 +918,13 @@ custom_theme = ThemeConfig(
 builder = datadocs.HTMLReportBuilder(theme=custom_theme)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 체크포인트 Module
+## 체크포인트 모듈
 
-CI/CD 통합 and 검증 파이프라인.
+CI/CD 통합 및 검증 파이프라인.
 
-### Basic 체크포인트
+### 기본 체크포인트
 
 ```python
 from truthound import checkpoint
@@ -952,7 +952,7 @@ else:
     runner.notify(result)  # Send notifications
 ```
 
-### Notification Providers
+### 알림 제공자
 
 ```python
 from truthound.checkpoint.actions import (
@@ -983,11 +983,11 @@ notifier = PagerDutyNotifier(
 )
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Type Definitions
+## 형식 정의
 
-### Import 메트릭
+### 가져오기 통계
 
 ```python
 from truthound import get_truthound_import_metrics
@@ -999,24 +999,24 @@ print(f"Total load time: {metrics['total_load_time_ms']:.2f}ms")
 print(f"Slowest loads: {metrics['slowest_loads'][:5]}")
 ```
 
-### Module Structure
+### 모듈 구조
 
-| Python API 사용에서 Module을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 모듈 | 설명 |
 |--------|-------------|
-| Python API 사용에서 `truthound.types`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | ResultFormat, ResultFormatConfig, 검증Detail (VE-1/2) |
-| Python API 사용에서 `truthound.validators.metrics`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | MetricKey, SharedMetricStore, Common메트릭 (VE-3) |
-| Python API 사용에서 `truthound.validators.base`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 SkipCondition, ExceptionInfo, VE-4/5을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `truthound.validators.resilience_bridge`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증복원력Policy (VE-5) |
-| Python API 사용에서 `truthound.ml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | ML 이상치/드리프트 detection, rule learning |
-| Python API 사용에서 `truthound.lineage`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `truthound.realtime`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Streaming and incremental 검증 |
-| Python API 사용에서 `truthound.profiler`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `truthound.datadocs`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | HTML 리포트 generation |
-| Python API 사용에서 `truthound.checkpoint`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CI/CD 통합 |
+| `truthound.types` | ResultFormat, ResultFormatConfig, ValidationDetail (VE-1/2) |
+| `truthound.validators.metrics` | MetricKey, SharedMetricStore, CommonMetrics (VE-3) |
+| `truthound.validators.base` | SkipCondition, ExceptionInfo, _유효한 (VE-4/5) |
+| `truthound.validators.resilience_bridge` | ValidationResiliencePolicy (VE-5)에 대하여 |
+| `truthound.ml` | ML 이상/drift 감지, 규칙 학습 |
+| `truthound.lineage` | 데이터 계보 추적 및 시각화 |
+| `truthound.realtime` | 스트리밍 및 증분 검증 |
+| `truthound.profiler` | 데이터 프로파일링 및 규칙 생성 |
+| `truthound.datadocs` | HTML 보고서 생성 |
+| `truthound.checkpoint` | CI/CD 통합 |
 
-## 함께 보기
+## 관련 문서
 
-- Python API 사용에서 API, Core, Functions, Basic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [검증기](validators.md) - 검증기 interface
-- Python API 사용에서 Data, Sources, Database을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [리포터](reporters.md) - Output formatters
+- [Core 함수](core-functions.md) - 기본 API 기능
+- [검증기](validators.md) - 검증기 인터페이스
+- [데이터 소스](datasources.md) - 데이터베이스 연결
+- [리포터](reporters.md) - 출력 포맷터

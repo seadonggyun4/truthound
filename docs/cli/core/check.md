@@ -32,7 +32,7 @@ truthound check [FILE] [OPTIONS]
 
 | Option | Short | Default | Description |
 |--------|-------|---------|-------------|
-| `--validators` | `-v` | None | Comma-separated list of validators to run (runs all validators when not specified) |
+| `--validators` | `-v` | None | Comma-separated validators. Omit this option to use the automatic suite. |
 | `--exclude-columns` | `-e` | None | Columns to exclude from all validators (comma-separated) |
 | `--validator-config` | `-vc` | None | Validator configuration as JSON string or path to JSON/YAML file |
 | `--min-severity` | `-s` | None | Minimum severity level to report (low, medium, high, critical) |
@@ -68,7 +68,6 @@ truthound check [FILE] [OPTIONS]
 | `--parallel` / `--no-parallel` | | `false` | Enable DAG-based parallel execution with dependency-aware scheduling |
 | `--max-workers` | | Auto | Maximum worker threads (only with `--parallel`). Defaults to `min(32, cpu_count + 4)` |
 | `--pushdown` / `--no-pushdown` | | Auto | Enable query pushdown for SQL data sources. Auto-detects by default |
-| `--use-engine` / `--no-use-engine` | | `false` | Use execution engine for validation (experimental) |
 
 ## Description
 
@@ -84,7 +83,7 @@ The `check` command validates data quality by running a suite of validators:
 
 ### Basic Validation
 
-Run all validators with default settings:
+Run the automatic validation suite with default settings:
 
 ```bash
 truthound check data.csv

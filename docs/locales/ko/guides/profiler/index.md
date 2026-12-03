@@ -1,10 +1,10 @@
-# 데이터 프로파일링 Guide
+# 데이터 프로파일링 가이드
 
-실무 운영 가이드에서 Truthound, API, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 가이드는 Truthound의 Python API를 사용한 자동 데이터 프로파일링을 다룹니다. 스키마 학습, 규칙 생성 및 검증 파이프라인과의 통합을 위한 실용적인 워크플로우가 포함됩니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 빠른 시작
+## 빠른 시작 <span id="quick-start"></span>
 
 ```python
 import truthound as th
@@ -21,7 +21,7 @@ suite = generate_suite(profile)
 save_suite(suite, "rules.yaml", format="yaml")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 네이티브 완료 상태와 설정
 
@@ -49,9 +49,9 @@ suite로 만들지 않고 거부합니다. 복원 실패 시 원래 파일을 �
 현재 실행의 컬럼 실패를 예외 본문 로그 없이 `execution_issues`에 보관합니다.
 이전 collector 오류가 새 실행을 불완전하게 만들지는 않습니다.
 
-## Common 워크플로우s
+## 주요 워크플로우
 
-### 워크플로우 1: 프로파일 and Validate 파이프라인
+### 워크플로 1: 파이프라인 프로파일링 및 검증
 
 ```python
 import truthound as th
@@ -73,7 +73,7 @@ if not execution.success:
     print([type(error).__name__ for error in execution.errors])
 ```
 
-### 워크플로우 2: 스키마 Evolution Detection
+### 작업 흐름 2: 스키마 진화 감지
 
 ```python
 from truthound.profiler import DataProfiler, ProfilerConfig, profile_file
@@ -123,48 +123,48 @@ for column in profile.columns:
 
 ---
 
-## Full Documentation
+## 전체 문서
 
-실무 운영 가이드에서 Truthound, Auto-Profiling을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서는 스키마 버전 관리 및 분산 처리 기능을 갖춘 스트리밍 프로파일러인 Truthound의 자동 프로파일링 시스템에 대해 설명합니다. 이 시스템은 수동 구성 없이 자동으로 데이터 세트를 분석하고 유효성 검사 규칙을 생성합니다.
 
-## 테이블 of Contents
+## 목차
 
 1. [개요](#overview)
 2. [빠른 시작](#quick-start)
-3. 실무 운영 가이드에서 Core, Components을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 CLI, Commands을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 Sampling, Strategies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-6. 실무 운영 가이드에서 Streaming, Pattern, Matching을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-7. 실무 운영 가이드에서 Rule, Generation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-8. [캐싱과 증분 프로파일링](#캐싱과-증분-프로파일링)
-9. [복원력 & Timeout](#resilience--timeout)
+3. [핵심 구성 요소](#core-components)
+4. [CLI 명령](#cli-commands)
+5. [샘플링 전략](#sampling-strategies)
+6. [스트리밍 패턴 매칭](#streaming-pattern-matching)
+7. [규칙 생성](#rule-generation)
+8. [캐싱 & 증분 프로파일링](#caching-incremental-profiling)
+9. [복원력 & 타임아웃](#resilience-timeout)
 10. [관측성](#observability)
-11. 실무 운영 가이드에서 Distributed, Processing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-12. [프로파일 Comparison & 드리프트 Detection](#profile-comparison--drift-detection)
-13. 실무 운영 가이드에서 Quality, Scoring을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-14. 실무 운영 가이드에서 ML-based, Type, Inference을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-15. 실무 운영 가이드에서 Automatic, Threshold, Tuning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-16. [프로파일 Visualization](#profile-visualization)
-17. 실무 운영 가이드에서 Internationalization을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-18. [Incremental 검증](#incremental-validation)
+11. [분산 처리](#distributed-processing)
+12. [프로필 비교 및 드리프트 감지](#profile-comparison-drift-detection)
+13. [품질 점수](#quality-scoring)
+14. [ML 기반 타입 추론](#ml-based-type-inference)
+15. [자동 임계값 조정](#automatic-threshold-tuning)
+16. [프로필 시각화](#profile-visualization)
+17. [국제화 (i18n)](#internationalization-i18n)
+18. [증분 검증](#incremental-validation)
 19. [설정 레퍼런스](#configuration-reference)
 20. [API 레퍼런스](#api-reference)
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 개요
+## 개요 <span id="overview"></span>
 
-실무 운영 가이드에서 Auto-Profiling을(를) 다루는 항목입니다:
+자동 프로파일링 시스템은 데이터 품질 분석을 위한 엔터프라이즈급 기능을 제공합니다.
 
-- 실무 운영 가이드에서 Automatic, Data, Profiling, Column을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Rule, Generation, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 JSON, YAML, Validation, Suite, Export, Python, TOML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Streaming, Support, Process을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Memory, Safety, Sampling, OOM, LazyFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Process, Isolation, Timeout을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Schema, Versioning, Forward/backward을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Caching, Incremental을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Distributed, Processing, Multi-threaded, Spark, Dask, Ray을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **자동 데이터 프로파일링**: 100M+ 행/초 처리량을 가진 열 통계, 패턴 및 데이터 유형
+- **규칙 생성**: 프로파일 결과에서 구성 가능한 엄격도를 통해 유효성 검사 규칙 생성
+- **검증 스위트 내보내기**: 규칙을 YAML, JSON, Python 또는 TOML 형식으로 내보내기
+- **스트리밍 지원**: 패턴 집계 전략으로 대량의 파일 처리
+- **메모리 안전**: LazyFrame 아키텍처를 통한 샘플링 전략 및 OOM 방지
+- **프로세스 격리**: 멀티프로세싱 및 회로 차단기 패턴으로 타임아웃 처리
+- **스키마 버전 관리**: 자동 마이그레이션을 통한 전방/후방 호환 프로필 직렬화
+- **캐싱**: 지문 기반 캐시 무효화로 증분 프로파일링
+- **분산 처리**: Spark, Dask 및 Ray에 대한 프레임워크 지원을 통해 다중 스레드 로컬 처리
 
 ### 아키텍처
 
@@ -208,7 +208,7 @@ for column in profile.columns:
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 빠른 시작
 
@@ -263,13 +263,13 @@ truthound list-presets      # default, strict, loose, minimal, comprehensive
 truthound list-categories   # schema, stats, pattern, completeness, etc.
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Core Components
+## 핵심 구성 요소 <span id="core-components"></span>
 
-### Data프로파일러
+### DataProfiler
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+컬럼과 테이블 분석을 오케스트레이션하는 주 프로파일링 클래스.
 
 ```python
 from truthound.profiler import DataProfiler, ProfilerConfig, profile_file
@@ -290,9 +290,9 @@ profile = profile_file("data.csv")     # File path
 profile = profiler.profile(df.lazy())        # DataFrame
 ```
 
-### Column프로파일러
+### ColumnProfiler
 
-실무 운영 가이드에서 Analyzes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+통계 및 패턴에 대한 개별 열을 분석합니다.
 
 ```python
 from truthound.profiler import ColumnProfiler
@@ -308,7 +308,7 @@ print(f"Patterns: {col_profile.patterns}")        # [PatternMatch(...)]
 
 ### TableProfile
 
-실무 운영 가이드에서 Contains을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 세트에 대한 전체 분석 결과를 포함합니다.
 
 ```python
 @dataclass(frozen=True)
@@ -343,15 +343,15 @@ class TableProfile:
     def column_names(self) -> list[str]
 ```
 
-실무 운영 가이드에서 `TableProfile`, `frozen=True`, `to_dict()`, `json.dumps()`, Note, TableProfile, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**참고**: `TableProfile`은 불변입니다(`frozen=True`). 직렬화에는 `to_dict()`과 `json.dumps()`를 사용하십시오.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## CLI Commands
+## CLI 명령 <span id="cli-commands"></span>
 
-### auto-프로파일
+### 자동 프로필
 
-실무 운영 가이드에서 Profile을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 파일 및 출력 분석 결과를 프로파일링합니다.
 
 ```bash
 truthound auto-profile <file> [OPTIONS]
@@ -368,7 +368,7 @@ Options:
 
 ### generate-suite
 
-Generate 검증 rules from a 프로파일.
+프로필에서 유효성 검사 규칙을 생성합니다.
 
 ```bash
 truthound generate-suite <profile> [OPTIONS]
@@ -385,7 +385,7 @@ Options:
 
 ### quick-suite
 
-실무 운영 가이드에서 One-step을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+프로파일과 규칙을 한 번에 생성합니다.
 
 ```bash
 truthound quick-suite <file> [OPTIONS]
@@ -398,7 +398,7 @@ Options:
   --sample-size INTEGER      Maximum rows to sample
 ```
 
-### list-* Commands
+### 목록-* 명령
 
 ```bash
 # List available export formats
@@ -414,26 +414,26 @@ truthound list-categories
 # Output: schema, stats, pattern, completeness, uniqueness, ...
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Sampling Strategies
+## 샘플링 전략 <span id="sampling-strategies"></span>
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+프로파일러는 대규모 데이터 세트를 효율적으로 처리하기 위한 여러 샘플링 전략을 지원합니다.
 
-### Available Strategies
+### 사용 가능한 전략
 
-| 실무 운영 가이드에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 설명 | 권장 용도 |
 |----------|-------------|----------|
-| 실무 운영 가이드에서 `NONE`, NONE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Small을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `HEAD`, HEAD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Take을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Quick을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `RANDOM`, RANDOM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Random을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 General을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SYSTEMATIC`, SYSTEMATIC을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Nth을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Ordered을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `STRATIFIED`, STRATIFIED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Maintain을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Categorical 컬럼 |
-| 실무 운영 가이드에서 `RESERVOIR`, RESERVOIR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Reservoir을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Streaming을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ADAPTIVE`, ADAPTIVE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Auto-select을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `HASH`, HASH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Hash-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Reproducibility을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `NONE` | 샘플링 없음, 모든 데이터 사용 | 작은 데이터 세트 (<100K 행) |
+| `HEAD` | 처음 N개 행 추출 | 빠른 미리보기 |
+| `RANDOM` | 무작위 행 선택 | 일반 용도 |
+| `SYSTEMATIC` | 모든 N번째 행 | 주문된 데이터 |
+| `STRATIFIED` | 분포 유지 | 범주형 열 |
+| `RESERVOIR` | 공기통 표본 추출 | 스트리밍 데이터 |
+| `ADAPTIVE` | 크기에 따라 선택 자동 실행 | 기본 선택 |
+| `HASH` | 해시 기반 결정론 | 재현성 |
 
-### Usage
+### 사용법
 
 ```python
 from truthound.profiler.sampling import Sampler, SamplingConfig, SamplingMethod
@@ -452,9 +452,9 @@ sampled_lf = result.data
 print(f"Sampled {result.metrics.sample_size} rows")
 ```
 
-### Memory-Safe Sampling
+### 메모리 안전 샘플링
 
-실무 운영 가이드에서 `.head(limit).collect()`, OOM을(를) 다루는 항목입니다:
+샘플러는 `.head(limit).collect()`을 사용하여 OOM을 자동으로 방지합니다.
 
 ```python
 # Internal implementation ensures memory safety
@@ -464,13 +464,13 @@ def sample(self, lf: pl.LazyFrame) -> pl.LazyFrame:
     return lf.head(self.config.max_rows)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Enterprise-Scale Sampling (100M+ rows)
+## 대규모 샘플링(1억 행 이상)
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1억 행을 초과하는 데이터셋에는 Truthound의 전용 표본 추출 전략을 사용할 수 있습니다. 메모리 사용량은 O(1)입니다.
 
-> 실무 운영 가이드에서 Full, Documentation, See, Enterprise, Sampling, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **전체 문서**: 병렬 처리, 확률적 데이터 구조 및 고급 구성에 대한 자세한 내용은 [엔터프라이즈 샘플링 가이드](enterprise-sampling.md)을 참조하십시오.
 
 ### 빠른 시작
 
@@ -489,19 +489,19 @@ sampler = EnterpriseScaleSampler()
 result = sampler.sample(lf)
 ```
 
-### Scale Categories
+### 크기 분류
 
-| 실무 운영 가이드에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Row, Count을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 행 수 | 전략 | 메모리 |
 |----------|-----------|----------|--------|
-| 실무 운영 가이드에서 SMALL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Full을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 MEDIUM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼-aware | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 LARGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Block을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 XLARGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Multi-stage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 XXLARGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Sketches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| SMALL | < 1M | 샘플링 없음 | 가득 찬 |
+| MEDIUM | 1M - 10M | 열 인식 | ~500MB까지 |
+| LARGE | 10M - 100M | 블록 (평행) | 용량: 1GB |
+| XLARGE | 100M - 1B | 다단계 | ~2GB 용량 |
+| XXLARGE | > 1B | 스케치 | O(1) |
 
-### Parallel Block Processing
+### 병렬 블록 처리
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+멀티 코어 병렬 처리로 최대 처리량:
 
 ```python
 from truthound.profiler.parallel_sampling import (
@@ -528,9 +528,9 @@ print(f"Workers: {result.metrics.workers_used}")
 print(f"Speedup: {result.metrics.parallel_speedup:.2f}x")
 ```
 
-### Probabilistic Data Structures
+### 확률적 데이터 구조
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+10B+ 행 데이터 세트의 경우 O(1) 메모리 스케치를 사용합니다.
 
 ```python
 from truthound.profiler.sketches import (
@@ -559,15 +559,15 @@ if bf.contains(query_item):
     print("Possibly in set")
 ```
 
-### Enterprise Sampler Strategies
+### 기업 샘플러 전략
 
-| 실무 운영 가이드에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 권장 용도 | 주요 기능 |
 |----------|----------|----------|
-| 실무 운영 가이드에서 `block`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Parallel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `multi_stage`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Hierarchical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `column_aware`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Mixed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type-weighted을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `progressive`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Exploratory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Early을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `parallel_block`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Work을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `block` | 1,000만~1억 행 | 병렬, 심지어 커버리지 |
+| `multi_stage` | 1억~10억 행 | 계층적 감소 |
+| `column_aware` | 혼합 유형 | 유형 가중 샘플링 |
+| `progressive` | 탐험 | 일찍 멈추기 |
+| `parallel_block` | 높은 처리량 | 일 도둑 |
 
 ```python
 from truthound.profiler.enterprise_sampling import EnterpriseScaleSampler
@@ -582,7 +582,7 @@ result = sampler.sample(lf, strategy="block")
 result = sampler.sample(lf, strategy="multi_stage")
 ```
 
-### 검증기 with Large Data Support
+### 대용량 데이터 지원 검증자
 
 ```python
 from truthound.validators.base import Validator, EnterpriseScaleSamplingMixin
@@ -599,24 +599,24 @@ class MyLargeDataValidator(Validator, EnterpriseScaleSamplingMixin):
         return issues
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Streaming Pattern Matching
+## 스트리밍 패턴 매칭 <span id="streaming-pattern-matching"></span>
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+메모리에 맞지 않는 대용량 파일의 경우 청크 인식 패턴 집계와 함께 스트리밍 모드를 사용하십시오.
 
-### Aggregation Strategies
+### 집계 전략
 
-| 실무 운영 가이드에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 설명 |
 |----------|-------------|
-| 실무 운영 가이드에서 `INCREMENTAL`, INCREMENTAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Running을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `WEIGHTED`, WEIGHTED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Size-weighted을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SLIDING_WINDOW`, SLIDING_WINDOW을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Recent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `EXPONENTIAL`, EXPONENTIAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Exponential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CONSENSUS`, CONSENSUS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Agreement을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ADAPTIVE`, ADAPTIVE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Auto-select을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `INCREMENTAL` | 청크에 총 실행 |
+| `WEIGHTED` | 평균 체중 감량 |
+| `SLIDING_WINDOW` | 최근 청크만 |
+| `EXPONENTIAL` | 지수 이동 평균 |
+| `CONSENSUS` | 청크에 대한 합의 |
+| `ADAPTIVE` | 분산에 따라 자동 선택 |
 
-### Usage
+### 사용법
 
 ```python
 from truthound.profiler import StreamingPatternMatcher, IncrementalAggregation
@@ -635,49 +635,49 @@ results = matcher.finalize()
 print(f"Email pattern match: {results['email'].match_ratio:.2%}")
 ```
 
-### CLI Streaming Mode
+### CLI 스트리밍 모드
 
 ```bash
 truthound auto-profile large_file.csv --streaming --chunk-size 100000
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Rule Generation
+## 규칙 생성 <span id="rule-generation"></span>
 
-### Rule Categories
+### 규칙 카테고리
 
-| 실무 운영 가이드에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Example, Rules을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 설명 | 규칙 예제 |
 |----------|-------------|---------------|
-| 실무 운영 가이드에서 `schema`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 structure | 컬럼 exists, type check |
-| 실무 운영 가이드에서 `stats`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Range을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pattern`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Format 검증 | 실무 운영 가이드에서 Email, UUID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `completeness`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Null을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Max을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `uniqueness`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Duplicate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Primary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `distribution`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Value을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Allowed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `schema` | 열 구조 | 열이 존재합니다. type check |
+| `stats` | 통계적 제약 | 범위, 평균 범위 |
+| `pattern` | 형식 유효성 검사 | 이메일, 전화, UUID |
+| `completeness` | 결측값 처리 | 최대 결측값 비율 |
+| `uniqueness` | 중복 감지 | 키, 고유 |
+| `distribution` | 값의 분포 | 허용된 값, 카디널리티 |
 
-### Strictness Levels
+### 엄격함 수준
 
-| 실무 운영 가이드에서 Level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수준 | 설명 |
 |-------|-------------|
-| 실무 운영 가이드에서 `loose`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Permissive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `medium`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Balanced을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Tight을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `loose` | 허용 임계값, 규칙 줄이기 |
+| `medium` | 균형 잡힌 기본값 |
+| `strict` | 엄격한 임계값, 포괄적인 규칙 |
 
-### Presets
+### 미리 설정
 
-| 실무 운영 가이드에서 Preset을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 프리셋 | 사용 사례 |
 |--------|----------|
-| 실무 운영 가이드에서 `default`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 General을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Production을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `loose`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Development/testing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `minimal`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Essential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `comprehensive`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ci_cd`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Optimized for CI/CD 파이프라인 |
-| 실무 운영 가이드에서 `schema_only`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Structure 검증 only |
-| 실무 운영 가이드에서 `format_only`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Format/pattern을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `default` | 일반 목적 |
+| `strict` | 운영 데이터 |
+| `loose` | 개발/테스트 |
+| `minimal` | 필수 규칙만 |
+| `comprehensive` | 사용 가능한 모든 규칙 |
+| `ci_cd` | CI/CD 파이프라인에 최적화 |
+| `schema_only` | 구조 검증만 |
+| `format_only` | 형식/패턴 규칙만 |
 
-### Export Formats
+### 포맷 내보내기
 
 ```python
 from truthound.profiler import generate_suite
@@ -703,9 +703,9 @@ with open("rules.json", "w") as f:
     json.dump(suite.to_dict(), f, indent=2)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 캐싱과 증분 프로파일링
+## 캐싱과 증분 프로파일링 <span id="caching-incremental-profiling"></span>
 
 네이티브 캐시 키와 구성한 backend를 사용합니다. 파일 읽기 오류는 손상 항목을
 보존하고 `ProfileCacheReadError`를 발생시키며, 교체 실패는 기존 항목을 유지하고
@@ -744,11 +744,11 @@ print(incremental.last_skipped_columns)
 
 ---
 
-## 복원력 & Timeout
+## 복원력 & 타임아웃 <span id="resilience-timeout"></span>
 
-### Process Isolation
+### 프로세스 격리
 
-실무 운영 가이드에서 Polars, Python을(를) 다루는 항목입니다:
+Polars 작업은 파이썬 신호로 중단할 수 없습니다. 프로파일러는 프로세스 격리를 사용합니다:
 
 ```python
 from truthound.profiler import ProcessTimeoutExecutor
@@ -765,9 +765,9 @@ except TimeoutError:
     print("Profiling timed out")
 ```
 
-### Circuit Breaker
+### 서킷 브레이커
 
-실무 운영 가이드에서 Prevent을(를) 다루는 항목입니다:
+회로 차단기 패턴으로 캐스케이드 고장 방지:
 
 ```python
 from truthound.profiler import CircuitBreaker, CircuitBreakerConfig
@@ -782,9 +782,9 @@ with breaker:
     result = risky_operation()
 ```
 
-### Resilient 캐시
+### 복원력 캐시
 
-실무 운영 가이드에서 Automatic을(를) 다루는 항목입니다:
+캐시 백엔드 간의 자동 폴백:
 
 ```python
 from truthound.profiler import ResilientCacheBackend, FallbackChain
@@ -796,11 +796,11 @@ cache = ResilientCacheBackend(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 관측성
+## 관측성 <span id="observability"></span>
 
-### OpenTelemetry 통합
+### OpenTelemetry 연동
 
 ```python
 from truthound.profiler import ProfilerTelemetry, traced
@@ -820,7 +820,7 @@ with telemetry.span("custom_operation") as span:
     # Operation
 ```
 
-### 메트릭 Collection
+### 메트릭 컬렉션
 
 ```python
 from truthound.profiler import MetricsCollector
@@ -853,21 +853,21 @@ profile = StreamingProfiler(chunk_size=100_000).profile_file(
 
 ---
 
-## Distributed Processing
+## 분산 처리 <span id="distributed-processing"></span>
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+분산 처리 모듈은 여러 코어 또는 노드에 걸쳐 병렬 프로파일링을 가능하게 하여 대규모 데이터 세트에 대한 선형 확장성을 달성합니다.
 
-### Available Backends
+### 사용 가능한 백엔드
 
-| 실무 운영 가이드에서 Backend을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Execution, Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Status을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 백엔드 | 설명 | 실행 전략 | 상태 |
 |---------|-------------|-------------------|--------|
-| 실무 운영 가이드에서 `local`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Multi-threaded을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ThreadPoolExecutor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Ready을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `process`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Multi-process을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ProcessPoolExecutor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Ready을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `spark`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Apache, Spark을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SparkContext-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Framework을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `dask`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Dask을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Delayed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Framework을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ray`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Ray을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Actor-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Framework을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `local` | 다중 스레드 로컬 | ThreadPoolExecutor 적응형 사이징 | ✅ 준비 완료 |
+| `process` | 다중 프로세스 로컬 | ProcessPoolExecutor 고립 | ✅ 준비 완료 |
+| `spark` | 아파치 Spark | SparkContext 기반 분포 | ⚠️ 프레임워크 |
+| `dask` | Dask 배포 | 지연된 계산 그래프 | ⚠️ 프레임워크 |
+| `ray` | 레이 프레임 워크 | 배우 기반 병렬 처리 | ⚠️ 프레임워크 |
 
-### Usage
+### 사용법
 
 ```python
 from truthound.profiler import DistributedProfiler, BackendType
@@ -885,18 +885,18 @@ profiler = DistributedProfiler.create(
 profile = profiler.profile("hdfs://data/large.parquet")
 ```
 
-### Partition Strategies
+### 파티션 전략
 
-| 실무 운영 가이드에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Optimal, Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 설명 | 최적의 사용 사례 |
 |----------|-------------|------------------|
-| 실무 운영 가이드에서 `row_based`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Split을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Large을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `column_based`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 프로파일 컬럼 in parallel | Many 컬럼, limited rows |
-| 실무 운영 가이드에서 `hybrid`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Combine을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Balanced을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `hash`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Hash-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Reproducible 결과 |
+| `row_based` | 행 범위로 나누기 | 큰 행 수, 균일한 열 |
+| `column_based` | 프로필 열 병렬화 | 많은 열, 제한된 행 |
+| `hybrid` | 두 전략을 결합 | 균형 잡힌 데이터 세트 |
+| `hash` | 해시 기반 파티션 | 재현 가능한 결과 |
 
-### Execution Backend Selection
+### 실행 백엔드 선택
 
-실무 운영 가이드에서 `AdaptiveStrategy`, AdaptiveStrategy을(를) 다루는 항목입니다:
+`AdaptiveStrategy`은 작동 특성에 따라 최적의 실행 백엔드를 자동으로 선택합니다.
 
 ```python
 from truthound.profiler import AdaptiveStrategy, ExecutionBackend
@@ -913,32 +913,32 @@ backend = strategy.select(
 # Returns: ExecutionBackend.PROCESS for CPU-bound with large data
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 프로파일 Comparison & 드리프트 Detection
+## 프로필 비교 및 드리프트 감지 <span id="profile-comparison-drift-detection"></span>
 
-실무 운영 가이드에서 Compare을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+시간에 따른 프로파일을 비교하여 데이터 드리프트 및 스키마 변경을 감지합니다.
 
-### 드리프트 Types
+### 드리프트 유형
 
-| 드리프트 Type | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 드리프트 유형 | 설명 |
 |------------|-------------|
-| 실무 운영 가이드에서 `COMPLETENESS`, COMPLETENESS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Changes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `UNIQUENESS`, UNIQUENESS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Changes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `DISTRIBUTION`, DISTRIBUTION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Changes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `RANGE`, RANGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Changes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CARDINALITY`, CARDINALITY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Changes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `COMPLETENESS` | null 비율의 변화 |
+| `UNIQUENESS` | 고유 값 비율의 변화 |
+| `DISTRIBUTION` | 값의 분포 변화 |
+| `RANGE` | 최소/최대 값의 변화 |
+| `CARDINALITY` | 개별 값 개수의 변화 |
 
-### 드리프트 Severity
+### 드리프트 심각도
 
-| 실무 운영 가이드에서 Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 심각도 | 설명 |
 |----------|-------------|
-| 실무 운영 가이드에서 `LOW`, LOW을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Minor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `MEDIUM`, MEDIUM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Notable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `HIGH`, HIGH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Significant을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CRITICAL`, CRITICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Breaking을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `LOW` | 사소한 변화, 정보 |
+| `MEDIUM` | 주목할만한 변경 사항, 검토 권장 |
+| `HIGH` | 중요한 변화, 조사가 필요함 |
+| `CRITICAL` | 변화, 즉각적인 조치가 필요합니다. |
 
-### Usage
+### 사용법
 
 ```python
 from truthound.profiler import (
@@ -967,7 +967,7 @@ for drift in drifts:
     print(f"{drift.column}: {drift.drift_type} ({drift.severity})")
 ```
 
-### Custom Thresholds
+### 사용자 지정 임계값
 
 ```python
 from truthound.profiler import DriftThresholds
@@ -983,7 +983,7 @@ thresholds = DriftThresholds(
 comparison = compare_profiles(profile_old, profile_new, thresholds=thresholds)
 ```
 
-### Individual 드리프트 Detectors
+### 개인 드리프트 감지기
 
 ```python
 from truthound.profiler import (
@@ -1002,22 +1002,22 @@ if drift.detected:
     print(f"Null ratio changed: {drift.old_value:.2%} -> {drift.new_value:.2%}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Quality Scoring
+## 품질 점수 <span id="quality-scoring"></span>
 
-실무 운영 가이드에서 Evaluate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+품질에 대한 생성된 검증 규칙을 평가하고 점수를 매깁니다.
 
-### Quality Levels
+### 품질 수준
 
-| 실무 운영 가이드에서 Level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Score, Range을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수준 | 점수 범위 | 설명 |
 |-------|-------------|-------------|
-| 실무 운영 가이드에서 `EXCELLENT`, EXCELLENT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `GOOD`, GOOD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Balanced을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `FAIR`, FAIR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Acceptable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `POOR`, POOR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Needs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `EXCELLENT` | 0.9 - 1.0 | 높은 정밀도 및 리콜 |
+| `GOOD` | 0.7 - 0.9 | 균형있는 퀄리티 |
+| `FAIR` | 0.5 - 0.7 | Caveats에 수락가능한 |
+| `POOR` | 0.0 - 0.5 | 개선이 필요함 |
 
-### Usage
+### 사용법
 
 ```python
 from truthound.profiler import (
@@ -1042,7 +1042,7 @@ quality = estimate_quality(rule, lf)
 print(f"Estimated quality: {quality.level}")
 ```
 
-### Quality Estimators
+### 품질 평가
 
 ```python
 from truthound.profiler import (
@@ -1064,7 +1064,7 @@ estimator = HeuristicQualityEstimator()
 result = estimator.estimate(rule, lf)
 ```
 
-### Trend Analysis
+### 동향 분석
 
 ```python
 from truthound.profiler import QualityTrendAnalyzer
@@ -1080,21 +1080,21 @@ print(f"Trend direction: {trend.direction}")  # IMPROVING, STABLE, DECLINING
 print(f"Forecast: {trend.forecast_quality}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## ML-based Type Inference
+## ML 기반 타입 추론 <span id="ml-based-type-inference"></span>
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+향상된 의미 유형 추론을 위해 기계 학습 모델을 사용합니다.
 
-### Inference Models
+### 추론 모델
 
-| 실무 운영 가이드에서 Model을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 모델 | 설명 | 사용 사례 |
 |-------|-------------|----------|
-| 실무 운영 가이드에서 `RuleBasedModel`, RuleBasedModel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Pattern을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Fast을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `NaiveBayesModel`, NaiveBayesModel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Probabilistic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `EnsembleModel`, EnsembleModel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Combines을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `RuleBasedModel` | 패턴 매칭 규칙 | 빠른, 결정적 |
+| `NaiveBayesModel` | 확률적 분류기 | 혼합 된 유형에 적합 |
+| `EnsembleModel` | 여러 모델을 결합 | 최고의 정확도 |
 
-### Usage
+### 사용법
 
 ```python
 from truthound.profiler import (
@@ -1127,7 +1127,7 @@ for col, result in results.items():
     print(f"{col}: {result.inferred_type} ({result.confidence:.0%})")
 ```
 
-### Feature Extractors
+### 기능 추출기
 
 ```python
 from truthound.profiler import (
@@ -1147,7 +1147,7 @@ features = value_extractor.extract(column_values)
 # Features: ['has_at_symbol', 'avg_length', 'digit_ratio', ...]
 ```
 
-### Custom Models
+### 사용자 정의 모델
 
 ```python
 from truthound.profiler import InferenceModel, InferenceResult
@@ -1165,24 +1165,24 @@ from truthound.profiler import InferenceModelRegistry
 InferenceModelRegistry.register("my_model", MyCustomModel)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Automatic Threshold Tuning
+## 자동 임계값 조정 <span id="automatic-threshold-tuning"></span>
 
-실무 운영 가이드에서 Automatically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 특성에 따라 유효성 검사 임계값을 자동으로 조정합니다.
 
-### Tuning Strategies
+### 튜닝 전략
 
-| 실무 운영 가이드에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 설명 |
 |----------|-------------|
-| 실무 운영 가이드에서 `CONSERVATIVE`, CONSERVATIVE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Strict을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `BALANCED`, BALANCED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Balance을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `PERMISSIVE`, PERMISSIVE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Relaxed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ADAPTIVE`, ADAPTIVE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Learns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `STATISTICAL`, STATISTICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `DOMAIN_AWARE`, DOMAIN_AWARE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Incorporates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `CONSERVATIVE` | 엄격한 임계값으로 오탐 감소 |
+| `BALANCED` | 정밀도와 리콜 사이의 균형 |
+| `PERMISSIVE` | 완화된 임계값으로 미탐 감소 |
+| `ADAPTIVE` | 데이터로부터 최적의 임계값을 학습합니다. |
+| `STATISTICAL` | 통계적 신뢰 구간 사용 |
+| `DOMAIN_AWARE` | 도메인 지식 통합 |
 
-### Usage
+### 사용법
 
 ```python
 from truthound.profiler import (
@@ -1217,7 +1217,7 @@ for col, col_thresholds in thresholds.column_thresholds.items():
     print(f"  max_value: {col_thresholds.max_value}")
 ```
 
-### A/B Testing Thresholds
+### A/B 테스트 임계값
 
 ```python
 from truthound.profiler import ThresholdTester, ThresholdTestResult
@@ -1236,33 +1236,33 @@ print(f"Precision: {result.best_precision:.2%}")
 print(f"Recall: {result.best_recall:.2%}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 프로파일 Visualization
+## 프로필 시각화 <span id="profile-visualization"></span>
 
-Generate HTML 리포트 from 프로파일 결과.
+프로필 결과에서 HTML 보고서를 생성합니다.
 
-### Chart Types
+### 차트 종류
 
-| 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 유형 | 설명 |
 |------|-------------|
-| 실무 운영 가이드에서 `BAR`, BAR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Bar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `HISTOGRAM`, HISTOGRAM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Distribution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `PIE`, PIE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Pie을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `LINE`, LINE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Trend을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `HEATMAP`, HEATMAP을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Correlation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `BAR` | 범주형 데이터의 막대 차트 |
+| `HISTOGRAM` | 분포 히스토그램 |
+| `PIE` | 비율에 대한 원형 차트 |
+| `LINE` | 트렌드 라인 |
+| `HEATMAP` | 관련 열지도 |
 
-### Themes
+### 테마
 
-| 실무 운영 가이드에서 Theme을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 테마 | 설명 |
 |-------|-------------|
-| 실무 운영 가이드에서 `LIGHT`, LIGHT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Light을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `DARK`, DARK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Dark을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CORPORATE`, CORPORATE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Professional을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `MINIMAL`, MINIMAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Clean을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `COLORFUL`, COLORFUL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Vibrant을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `LIGHT` | 밝은 배경 테마 |
+| `DARK` | 어두운 배경 테마 |
+| `CORPORATE` | 전문 비즈니스 테마 |
+| `MINIMAL` | 깨끗한 최소한의 디자인 |
+| `COLORFUL` | 생생한 색상 구성표 |
 
-### Usage
+### 사용법
 
 ```python
 from truthound.profiler import (
@@ -1297,7 +1297,7 @@ exporter.export(profile, "report.html", format="html")
 exporter.export(profile, "report.pdf", format="pdf")
 ```
 
-### Section Renderers
+### 섹션 렌더러
 
 ```python
 from truthound.profiler import (
@@ -1320,7 +1320,7 @@ from truthound.profiler import section_registry
 section_registry.register(MySectionRenderer())
 ```
 
-### Compare Profiles 리포트
+### 프로필 보고서 비교
 
 ```python
 from truthound.profiler import compare_profile_reports
@@ -1331,25 +1331,25 @@ with open("comparison_report.html", "w") as f:
     f.write(html)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Internationalization (i18n)
+## 국제화 (i18n) <span id="internationalization-i18n"></span>
 
-실무 운영 가이드에서 Multi-language을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+프로파일러 메시지 및 보고서에 대한 다국어 지원.
 
-### Supported Locales
+### 지원되는 언어
 
-| 실무 운영 가이드에서 Locale을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Language을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 언어 | 언어 |
 |--------|----------|
-| 실무 운영 가이드에서 `en`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 English을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ko`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Korean을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ja`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Japanese을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `zh`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Chinese을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `de`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 German을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `fr`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 French을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `es`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Spanish을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `en` | 영어(기본값) |
+| `ko` | 한국어 |
+| `ja` | 일본어 |
+| `zh` | 중국어 |
+| `de` | 독일어 |
+| `fr` | 프랑스어 |
+| `es` | 스페인어 |
 
-### Usage
+### 사용법
 
 ```python
 from truthound.profiler import (
@@ -1376,7 +1376,7 @@ with locale_context("ja"):
     print(msg)  # Japanese message
 ```
 
-### Custom Messages
+### 사용자 지정 메시지
 
 ```python
 from truthound.profiler import register_messages, MessageCatalog
@@ -1392,7 +1392,7 @@ from truthound.profiler import load_messages_from_file
 load_messages_from_file("my_messages.yaml", locale="ko")
 ```
 
-### I18n Exceptions
+### I18n 예외
 
 ```python
 from truthound.profiler import (
@@ -1412,26 +1412,26 @@ except I18nAnalysisError as e:
     print(e.localized_message)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Incremental 검증
+## 증분 검증 <span id="incremental-validation"></span>
 
-실무 운영 가이드에서 Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+정확성을 위해 증분 프로파일링 결과 검증
 
 ### 검증기
 
-| 검증기 | 실무 운영 가이드에서 Purpose을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 검증기 | 목적 |
 |-----------|---------|
-| 실무 운영 가이드에서 `ChangeDetectionAccuracyValidator`, ChangeDetectionAccuracyValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Validates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SchemaChangeValidator`, SchemaChangeValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Validates 스키마 change detection |
-| 실무 운영 가이드에서 `StalenessValidator`, StalenessValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Validates 프로파일 freshness |
-| 실무 운영 가이드에서 `FingerprintConsistencyValidator`, FingerprintConsistencyValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Validates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `FingerprintSensitivityValidator`, FingerprintSensitivityValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Validates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ProfileMergeValidator`, ProfileMergeValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Validates 프로파일 merging |
-| 실무 운영 가이드에서 `DataIntegrityValidator`, DataIntegrityValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Validates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `PerformanceValidator`, PerformanceValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Validates 성능 metrics |
+| `ChangeDetectionAccuracyValidator` | 변경 감지 정확도 검증 |
+| `SchemaChangeValidator` | 스키마 변경 감지 검사 |
+| `StalenessValidator` | 프로필 신선도 검사 |
+| `FingerprintConsistencyValidator` | 지문 일관성 검증 |
+| `FingerprintSensitivityValidator` | 지문 민감도 검사 |
+| `ProfileMergeValidator` | 프로파일 병합 검증 |
+| `DataIntegrityValidator` | 데이터 무결성 검증 |
+| `PerformanceValidator` | 성능 지표 검증 |
 
-### Usage
+### 사용법
 
 ```python
 from truthound.profiler import (
@@ -1469,7 +1469,7 @@ result = validate_fingerprints(
 )
 ```
 
-### 사용자 정의 검증기s
+### 사용자 정의 검증기
 
 ```python
 from truthound.profiler import BaseValidator, ValidatorProtocol
@@ -1488,7 +1488,7 @@ from truthound.profiler import validator_registry, register_validator
 register_validator(MyCustomValidator())
 ```
 
-### 검증 Runner
+### 검사 러너
 
 ```python
 from truthound.profiler import ValidationRunner, ValidationConfig
@@ -1508,11 +1508,11 @@ print(f"High: {result.high_count}")
 print(f"Passed: {result.passed}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 설정 레퍼런스
+## 설정 레퍼런스 <span id="configuration-reference"></span>
 
-### 프로파일러Config
+### ProfilerConfig
 
 ```python
 @dataclass
@@ -1540,22 +1540,22 @@ class ProfilerConfig:
     n_jobs: int = 1
 ```
 
-실무 운영 가이드에서 `ProcessTimeoutExecutor`, `ProfileCache`, Note, Timeout, ProcessTimeoutExecutor, ProfileCache을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**참고**: 시간 초과 및 캐싱은 `ProcessTimeoutExecutor` 및 `ProfileCache` 클래스를 통해 별도로 처리됩니다.
 
 ### 환경 변수
 
-| 실무 운영 가이드에서 Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 변수 | 설명 | 기본값 |
 |----------|-------------|---------|
-| 실무 운영 가이드에서 `TRUTHOUND_CACHE_DIR`, TRUTHOUND_CACHE_DIR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 캐시 directory | 실무 운영 가이드에서 `.truthound/cache`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TRUTHOUND_SAMPLE_SIZE`, TRUTHOUND_SAMPLE_SIZE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `50000`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TRUTHOUND_TIMEOUT`, TRUTHOUND_TIMEOUT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `120`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TRUTHOUND_LOG_LEVEL`, TRUTHOUND_LOG_LEVEL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 로깅 level | 실무 운영 가이드에서 `INFO`, INFO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `TRUTHOUND_CACHE_DIR` | 캐시 디렉터리 | `.truthound/cache` |
+| `TRUTHOUND_SAMPLE_SIZE` | 기본 샘플 크기 | `50000` |
+| `TRUTHOUND_TIMEOUT` | 기본 시간 초과(초) | `120` |
+| `TRUTHOUND_LOG_LEVEL` | 로깅 수준 | `INFO` |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## API 레퍼런스
+## API 레퍼런스 <span id="api-reference"></span>
 
-### Main Functions
+### 주요 기능
 
 ```python
 import polars as pl
@@ -1576,13 +1576,9 @@ suite = generate_suite(
 save_suite(suite, "rules.json", format="json")
 ```
 
-`profile_dataframe`은 모듈 수준 편의 함수이며 기존 `DataProfiler`에는
-`profiler.profile(df.lazy())`를 사용합니다. preset은 `SuiteGeneratorConfig` 설정이며
-`generate_suite`의 인수가 아닙니다. `suite.execute(..., timeout_seconds=...)`는
-검증기별 소유 프로세스를 사용하므로 callable과 상태는 pickle 가능해야 합니다.
-스레드 시간 초과는 종료를 주장하거나 실행 중인 작업을 자동 재시도하지 않습니다.
+`profile_dataframe`은 모듈 수준의 편의 함수입니다. 기존 `DataProfiler`에서 `profiler.profile(df.lazy())`을 사용하십시오. 사전 설정은 `SuiteGeneratorConfig`에 속하며 `preset` 인수는 `generate_suite`에 속하지 않습니다. Per-validator `suite.execute(..., timeout_seconds=...)`은 소유 된 네이티브 프로세스를 사용합니다. 호출 가능 및 검증기는 picklable이어야합니다. 스레드 타임 아웃은 종료를 주장하지 않으며 자동으로 계속 실행중인 작업을 다시 시도하지 않습니다.
 
-### Data Types
+### 데이터 형식
 
 ```python
 class DataType(str, Enum):
@@ -1623,7 +1619,7 @@ class DataType(str, Enum):
     UNKNOWN = "unknown"
 ```
 
-### Strictness Levels
+### 엄격함 수준
 
 ```python
 class Strictness(Enum):
@@ -1632,11 +1628,11 @@ class Strictness(Enum):
     STRICT = "strict"    # Tight constraints
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 예시
+## 예제
 
-### Basic 프로파일링 파이프라인
+### 기본 프로파일링 파이프 라인
 
 ```python
 from truthound.profiler import (
@@ -1672,7 +1668,7 @@ suite = generate_suite(profile)
 save_suite(suite, "sales_rules.yaml", format="yaml")
 ```
 
-### Streaming Large 파일
+### 대용량 파일 스트리밍
 
 ```python
 from truthound.profiler import (
@@ -1695,7 +1691,7 @@ for chunk in pl.scan_csv("huge_file.csv").iter_slices(100000):
 results = matcher.finalize()
 ```
 
-### CI/CD 통합
+### CI/CD 연동
 
 ```yaml
 # .github/workflows/data-quality.yml
@@ -1723,23 +1719,23 @@ jobs:
             --strict
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 스키마 버전 관리
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+프로파일러는 프로파일 직렬화를 위한 의미 버전 관리를 구현하여 버전 간에 이전 및 이전 호환성을 보장합니다.
 
-### Version Format
+### 버전 형식
 
 ```
 major.minor.patch
 ```
 
-- 실무 운영 가이드에서 Breaking을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 New을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Bug을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **major**: 마이그레이션을 요구하는 변경 내용
+- **minor**: 새로운 기능, 이전 버전과 호환
+- **patch**: 버그 수정, 완벽하게 호환
 
-### Automatic 마이그레이션
+### 자동 마이그레이션
 
 ```python
 from truthound.profiler import ProfileSerializer, SchemaVersion
@@ -1755,7 +1751,7 @@ data = serializer.serialize(profile)
 # Includes schema_version field for future compatibility
 ```
 
-### 검증
+### 검사
 
 ```python
 from truthound.profiler import SchemaValidator, ValidationResult
@@ -1772,15 +1768,15 @@ else:
     print(f"Invalid: {result.errors}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 Schema, Evolution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Drift, Detection, Detect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Quality, Scoring, Evaluate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [검증기 Guide](../validators.md)
-- 실무 운영 가이드에서 Statistical, Methods을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [스키마 진화](schema-evolution.md) - 스키마 버전 관리, 기록 및 모니터링
+- [드리프트 감지](drift-detection.md) - 데이터 분포 변화 탐지
+- [품질 점수](quality-scoring.md) - 데이터 품질 평가
+- [검증기 가이드](../validators.md)
+- [통계 기법](../statistical-methods.md)
 - [체크포인트 & CI/CD](../checkpoints.md)
-- 실무 운영 가이드에서 Storage, Backends을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [예시](../../tutorials/examples.md)
+- [저장소 백엔드](../stores.md)
+- [예제](../../tutorials/examples.md)

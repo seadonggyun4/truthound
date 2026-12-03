@@ -1,22 +1,22 @@
 # 문서 명령
 
-CLI 명령 실행에서 Documentation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 품질 보고서를 만드는 문서 생성 명령.
 
 ## 개요
 
-| CLI 명령 실행에서 Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Primary, Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 명령 | 설명 | 주요 사용 사례 |
 |---------|-------------|------------------|
-| CLI 명령 실행에서 `generate`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Generate HTML/PDF 리포트 | Static 리포트 creation |
-| CLI 명령 실행에서 `themes`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Theme을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| [`generate`](generate.md) | HTML/PDF 보고서 생성 | 정적 보고서 생성 |
+| [`themes`](themes.md) | 사용 가능한 테마 목록 | 테마 선택 |
 
-## What are Data Docs?
+## Data Docs은 무엇일까요?
 
-CLI 명령 실행에서 Data Docs, Data, Docs을(를) 다루는 항목입니다:
+Data Docs은 프로필 데이터에서 생성 된 사람이 읽을 수있는 보고서입니다.
 
-- CLI 명령 실행에서 HTML, Static, Self-contained을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- **PDF 리포트** - Print-ready documentation
-- CLI 명령 실행에서 CI/CD, Store을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Shareable, Email, Slack을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **정적 HTML 파일** - 독립적 인 서버가 필요하지 않습니다.
+- **PDF 보고서** - 인쇄 가능한 문서
+- **CI/CD 아티팩트** - 빌드 출력으로 저장
+- **공유 가능** - 이메일, 슬랙 또는 웹 호스팅
 
 ## 워크플로우
 
@@ -29,9 +29,9 @@ graph LR
     D --> F[report.pdf]
 ```
 
-## Quick 예시
+## 간단한 예제
 
-### Generate HTML 리포트
+### HTML 보고서 생성
 
 ```bash
 # Basic HTML report
@@ -41,15 +41,15 @@ truthound docs generate profile.json -o report.html
 truthound docs generate profile.json -o report.html --title "Q4 Data Report" --theme dark
 ```
 
-### Generate PDF 리포트
+### PDF 보고서 생성
 
 ```bash
 # PDF output
 truthound docs generate profile.json -o report.pdf --format pdf
 ```
 
-!!! warning "참고"
-CLI 명령 실행에서 PDF, WeasyPrint, Pango, Cairo을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! warning "PDF 시스템 종속성"
+    PDF 내보내기에는 WeasyPrint **and** 시스템 라이브러리 (Pango, Cairo 등)가 필요합니다.
 
     ```bash
     # macOS
@@ -62,29 +62,29 @@ CLI 명령 실행에서 PDF, WeasyPrint, Pango, Cairo을(를) 기준으로 데�
     pip install truthound[pdf]
     ```
 
-CLI 명령 실행에서 Data Docs, See, Data, Docs, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+    [Data Docs 안내](../../guides/datadocs/pdf-export.md#1-system-library-installation) 문의드립니다.
 
-### List Themes
+### 테마 목록
 
 ```bash
 truthound docs themes
 ```
 
-## 리포트 Features
+## 보고서 기능
 
-### Chart Rendering
+### 차트 렌더링
 
-CLI 명령 실행에서 Chart을(를) 다루는 항목입니다:
+차트 라이브러리 선택 자동:
 
-| CLI 명령 실행에서 Output, Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Chart, Renderer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 출력 형식 | 차트 렌더러 | 설명 |
 |---------------|----------------|-------------|
-| CLI 명령 실행에서 HTML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 ApexCharts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Modern을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 PDF을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 SVG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 PDF, Zero-dependency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **HTML** | ApexCharts | 도구 설명 및 애니메이션이 포함 된 최신 대화 형 차트 |
+| **PDF** | SVG | PDF 렌더링에 최적화된 제로 의존성 |
 
-!!! tip "참고"
-CLI 명령 실행에서 Charts, Dark을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! tip "테마 인식 차트"
+    차트는 선택한 테마에 자동으로 적응합니다. 어두운 모드 보고서는 최적의 가독성을 위해 모든 차트 요소(축 레이블, 범례, 도구 설명)에 밝은 색의 텍스트를 사용합니다.
 
-### Theme Options
+### 테마 설정
 
 | Theme | 설명 |
 |-------|-------------|
@@ -92,7 +92,7 @@ CLI 명령 실행에서 Charts, Dark을(를) 기준으로 데이터 품질 검�
 | `dark` | 같은 A4 정보 구조를 유지하는 다크 보고서 스타일 |
 | `minimal` | 흑백/저채도 중심의 간결한 A4 보고서 스타일 |
 
-## Use Cases
+## 사용 사례
 
 ### 1. CI/CD 통합
 
@@ -110,7 +110,7 @@ CLI 명령 실행에서 Charts, Dark을(를) 기준으로 데이터 품질 검�
     path: report.html
 ```
 
-### 2. Scheduled 리포트
+### 2. 예정 보고서
 
 ```bash
 # Daily report generation
@@ -118,7 +118,7 @@ truthound profile daily_data.csv --format json -o profile.json
 truthound docs generate profile.json -o "report_$(date +%Y%m%d).html" --title "Daily Data Report"
 ```
 
-### 3. Email Distribution
+### 3. 이메일 배포
 
 ```bash
 # Generate PDF for email
@@ -127,11 +127,11 @@ truthound docs generate profile.json -o report.pdf --format pdf --theme light
 
 ## 다음 단계
 
-- [generate](generate.md) - Generate 리포트
-- CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [generate](generate.md) - 보고서 생성
+- [themes](themes.md) - 사용 가능한 테마 목록
 
-## 함께 보기
+## 관련 문서
 
-- CLI 명령 실행에서 Data Docs, Data, Docs, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [프로파일 command](../core/profile.md)
-- CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [Data Docs 안내](../../guides/datadocs.md)
+- [프로필 명령](../core/profile.md)
+- [자동 프로필 명령](../profiler/auto-profile.md)

@@ -1,12 +1,12 @@
 ---
-title: Health Check
+title: "상태 점검"
 ---
 
-# Health Check
+# 상태 점검
 
-오케스트레이션 실행에서 Monitors을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+구성 요소 상태를 모니터링하고 시스템 상태를 확인합니다.
 
-## Basic Usage
+## 기본 사용법
 
 ```python
 from common.health import health_check, HealthCheckConfig, HealthCheckResult
@@ -24,7 +24,7 @@ def check_cache():
     return HealthCheckResult.unhealthy("cache", message="Cache unavailable")
 ```
 
-## Preset 설정s
+## 프리셋 설정
 
 ```python
 from common.health import (
@@ -35,18 +35,18 @@ from common.health import (
 )
 ```
 
-## Status Values
+## 상태 값
 
-| 오케스트레이션 실행에서 Status을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 상태 | 설명 |
 |--------|-------------|
-| 오케스트레이션 실행에서 `HEALTHY`, HEALTHY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Fully을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `DEGRADED`, DEGRADED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Operational을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `UNHEALTHY`, UNHEALTHY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Not을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `UNKNOWN`, UNKNOWN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Status을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `HEALTHY` | 완전 작동 |
+| `DEGRADED` | 운영하지만 성능이 떨어지는 |
+| `UNHEALTHY` | 작동하지 않음 |
+| `UNKNOWN` | 상태를 결정할 수 없습니다 |
 
-## Composite Health Check
+## 복합 상태 점검
 
-오케스트레이션 실행에서 Aggregates을(를) 다루는 항목입니다:
+여러 구성 요소의 상태를 집계합니다.
 
 ```python
 from common.health import (
@@ -73,17 +73,17 @@ print(f"System status: {result.status.name}")
 print(f"Healthy: {result.details['healthy_count']}/{result.details['total_count']}")
 ```
 
-## Aggregation Strategies
+## 집계 전략
 
-| 오케스트레이션 실행에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 설명 |
 |----------|-------------|
-| 오케스트레이션 실행에서 `WORST`, WORST을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `BEST`, BEST을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `MAJORITY`, MAJORITY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Majority을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `ALL_HEALTHY`, ALL_HEALTHY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 HEALTHY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `ANY_HEALTHY`, ANY_HEALTHY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 HEALTHY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `WORST` | 최악의 상태 사용 |
+| `BEST` | 최상의 상태 사용 |
+| `MAJORITY` | 다수결 |
+| `ALL_HEALTHY` | 모두가 건강할 때만 건강해지는 |
+| `ANY_HEALTHY` | 건강은 누구나 건강할 때 |
 
-## Registry Usage
+## 레지스트리 사용
 
 ```python
 from common.health import (
@@ -104,7 +104,7 @@ result = check_health("database")
 result = check_all_health(parallel=True)
 ```
 
-## Hooks
+## 훅
 
 ```python
 from common.health import (
@@ -129,7 +129,7 @@ print(metrics_hook.get_average_duration_ms("api"))
 print(metrics_hook.get_status_counts("api"))
 ```
 
-## Asynchronous Health Check
+## 비동기 상태 확인
 
 ```python
 from common.health import AsyncSimpleHealthChecker, AsyncHealthChecker

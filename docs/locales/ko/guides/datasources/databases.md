@@ -5,25 +5,33 @@ Truthound의 SQLite, DuckDB, PostgreSQL, MySQL, Oracle, SQL Server 연결과
 
 ## 개요
 
-| 데이터베이스 | 드라이버 | 설치 | 기본 포함 |
-|--------------|----------|------|-----------|
-| SQLite | `sqlite3` | 별도 설치 없음 | 예 |
+SQL 데이터베이스 소스는 연결 풀링, 쿼리 푸시다운 최적화, 유효성 검사를 위한 테이블 및 쿼리 모드를 모두 제공합니다.
+
+| 데이터베이스 | 드라이버 | 설치 | 내장 |
+|----------|--------|--------------|----------|
+| SQLite | `sqlite3` | 내장 | 예 |
 | DuckDB | `duckdb` | `pip install truthound[duckdb]` | 아니요 |
 | PostgreSQL | `psycopg2` | `pip install truthound[postgresql]` | 아니요 |
 | MySQL | `pymysql` | `pip install truthound[mysql]` | 아니요 |
-| Oracle | `oracledb` | `pip install truthound[oracle]` | 아니요 |
-| SQL Server | `pymssql` (`pyodbc`도 사용 가능) | `pip install truthound[sqlserver]` | 아니요 |
+| 오라클 | `oracledb` | `pip install truthound[oracle]` | 아니요 |
+| SQL 서버 | `pymssql` (`pyodbc`)도 허용됩니다. | `pip install truthound[sqlserver]` | 아니요 |
 
-## 공통 계약
+## 일반적인 특징
 
-- thread-safe connection pool
-- table mode와 지원되는 provider의 query mode
-- SQL pushdown과 schema inference
-- 공통 schema query 또는 provider-native metadata 조회 전략
-- tuple, mapping, driver row를 column name 기준으로 정규화
-- `fetch_size` batch와 `materialization_row_limit`를 적용한 bounded fallback
+모든 SQL 데이터 소스는 다음 기능을 공유합니다.
 
-SQL DataSource는 위치 인자가 아니라 `source` keyword로 전달합니다.
+- **연결 풀링**: 스레드 안전 연결 풀
+- **테이블 모드**: 기존 테이블 검증
+- **쿼리 모드**: 사용자 지정 SQL 쿼리 결과 검증
+- **SQL 푸시다운**: 데이터베이스에서 직접 작업 실행
+- **스키마 추론**: 자동 컬럼 타입 검출
+- **스키마 전략**: 공유 스키마 쿼리 또는 제공자 네이티브 메타데이터 검색
+- **행 정규화**: 튜플, 매핑 및 드라이버 행 개체가 하나의 결과 계약을 공유
+- **한도가 있는 대체 실행**: Polars 폴백 읽기가 일괄 처리되고 무음 트렁션 전에 실패함
+
+### 퍼블릭 API 및 바운디드된 구현
+
+`source` 매개 변수를 통해 SQL 데이터 소스를 전달합니다. 위치 `data` 인수로 DataSource을 전달하는 것은 공개 계약의 일부가 아닙니다.
 
 ```python
 import truthound as th
@@ -32,9 +40,7 @@ validation = th.check(source=source)
 profile = th.profile(source=source)
 ```
 
-Polars fallback 기본 제한은 100,000행입니다. 제한을 넘으면 일부 데이터만
-성공으로 반환하지 않고 `DataSourceSizeError`를 발생시킵니다. 대용량 profile이나
-non-pushdown 작업은 `source.sample(10_000)`처럼 명시적인 sample을 사용합니다.
+정확한 SQL 가능 검사는 가능한 경우 쿼리 푸시다운을 사용합니다. Polars 폴백이 필요한 작업은 `materialization_row_limit`로 제한되고 `fetch_size` 배치에서 가져옵니다. 기본 폴백 한도는 100,000행입니다. Truthound은 소스가 한도를 초과할 때 `DataSourceSizeError`를 발생시킵니다.
 
 ```python
 from truthound.datasources.sql.base import SQLDataSourceConfig
@@ -43,22 +49,21 @@ config = SQLDataSourceConfig(
     fetch_size=10_000,
     materialization_row_limit=100_000,
 )
+
+# Use an explicit bounded source for profile or non-pushdown work.
+sampled_source = source.sample(10_000)
+profile = th.profile(source=sampled_source)
 ```
 
-### Provider 생성 계약
+`max_rows`은 전체 DataSource 안전 제한으로 남아 있습니다. `materialization_row_limit`는 더 엄격한 인메모리 폴백 제한입니다.
 
-공개 지원 목록의 SQL provider는 credential 또는 network 검사 전에 concrete
-class여야 합니다. provider는 공통 schema query 전략이나 native metadata 전략 중
-하나를 사용합니다. 두 전략을 모두 구현하지 않은 사용자 정의 provider는 생성
-시점에 schema strategy 오류로 실패합니다. release QA는 driver import뿐 아니라
-built artifact에서 SQL provider class 10종을 직접 import하고 concrete 상태를
-전수 검사합니다.
+### 공급자 건설 계약
 
 이 계약은 provider 생성 가능성을 증명할 뿐 외부 계정을 인증하지 않습니다.
 운영 지원에는 실제 credential 기반 read, validation/profile 결과, 재진입과 cleanup
 증거가 별도로 필요합니다.
 
-### Capabilities
+### 기능
 
 ```python
 from truthound.datasources import DataSourceCapability
@@ -75,9 +80,9 @@ source.capabilities
 
 ## SQLite
 
-실무 운영 가이드에서 SQLite, SQL, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+SQLite는 파이썬의 표준 라이브러리에 포함된 파일 기반 데이터베이스입니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.datasources.sql import SQLiteDataSource
@@ -89,9 +94,9 @@ source = SQLiteDataSource(table="users", database="data.db")
 source = SQLiteDataSource(table="users", database=":memory:")
 ```
 
-### Query Mode
+### 쿼리 모드
 
-실무 운영 가이드에서 SQL, Validate을(를) 다루는 항목입니다:
+테이블 대신 사용자 지정 SQL 쿼리 결과 유효성 검사:
 
 ```python
 # Table mode (validate existing table)
@@ -109,9 +114,9 @@ print(source.query_sql)        # "SELECT id, name FROM users WHERE active = 1"
 print(source.table_name)       # None
 ```
 
-### From DataFrame
+### DataFrame에서
 
-실무 운영 가이드에서 SQLite, Polars, SQL, Create, Pandas, DataFrame을(를) 다루는 항목입니다:
+팬더 또는 Polars DataFrame에서 SQLite 소스를 만듭니다.
 
 ```python
 import pandas as pd
@@ -145,7 +150,7 @@ config = SQLiteDataSourceConfig(
 source = SQLiteDataSource(table="users", config=config)
 ```
 
-### SQLite-Specific Methods
+### SQLite-특정 메서드
 
 ```python
 source = SQLiteDataSource(table="users", database="data.db")
@@ -167,7 +172,7 @@ source.analyze()    # Update statistics
 
 ## PostgreSQL
 
-실무 운영 가이드에서 PostgreSQL, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+PostgreSQL은 강력한 오픈 소스 관계형 데이터베이스입니다.
 
 ### 설치
 
@@ -177,7 +182,7 @@ pip install psycopg2-binary
 pip install psycopg2
 ```
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.datasources.sql import PostgreSQLDataSource
@@ -193,7 +198,7 @@ source = PostgreSQLDataSource(
 )
 ```
 
-### Connection String
+### 연결 문자열
 
 ```python
 source = PostgreSQLDataSource.from_connection_string(
@@ -203,7 +208,7 @@ source = PostgreSQLDataSource.from_connection_string(
 )
 ```
 
-### Query Mode
+### 쿼리 모드
 
 ```python
 # Validate results of a complex query
@@ -246,7 +251,7 @@ config = PostgreSQLDataSourceConfig(
 source = PostgreSQLDataSource(table="users", config=config)
 ```
 
-### PostgreSQL-Specific Methods
+### PostgreSQL 특정 방법
 
 ```python
 source = PostgreSQLDataSource(
@@ -281,7 +286,7 @@ source.vacuum(full=True)      # Full vacuum (locks table)
 
 ## MySQL
 
-실무 운영 가이드에서 MySQL, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+MySQL은 인기있는 오픈 소스 관계형 데이터베이스입니다.
 
 ### 설치
 
@@ -289,7 +294,7 @@ source.vacuum(full=True)      # Full vacuum (locks table)
 pip install pymysql
 ```
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.datasources.sql import MySQLDataSource
@@ -304,7 +309,7 @@ source = MySQLDataSource(
 )
 ```
 
-### Connection String
+### 연결 문자열
 
 ```python
 source = MySQLDataSource.from_connection_string(
@@ -342,7 +347,7 @@ config = MySQLDataSourceConfig(
 source = MySQLDataSource(table="users", config=config)
 ```
 
-### MySQL-Specific Methods
+### MySQL 특정 방법
 
 ```python
 source = MySQLDataSource(
@@ -377,9 +382,9 @@ source.analyze()    # Update statistics
 source.optimize()   # Defragment table
 ```
 
-## Connection Pooling
+## 연결 풀링
 
-실무 운영 가이드에서 SQL을(를) 다루는 항목입니다:
+모든 SQL 소스는 스레드 안전 연결 풀을 사용합니다.
 
 ```python
 from truthound.datasources.sql import SQLConnectionPool
@@ -414,9 +419,9 @@ config = SQLDataSourceConfig(
 )
 ```
 
-## Query Execution
+## 쿼리 실행
 
-실무 운영 가이드에서 SQL, Execute을(를) 다루는 항목입니다:
+사용자 정의 SQL 쿼리 실행:
 
 ```python
 source = PostgreSQLDataSource(table="users", ...)
@@ -443,9 +448,9 @@ stats_query = source.build_stats_query("age")
 # "SELECT COUNT(age) as count, AVG(age) as mean, ..."
 ```
 
-## 검증 Example
+## 검증 예제
 
-실무 운영 가이드에서 SQL, API을(를) 다루는 항목입니다:
+validation API와 함께 SQL 소스 사용:
 
 ```python
 import truthound as th
@@ -480,9 +485,9 @@ report = th.check(
 print(f"Found {len(report.issues)} issues")
 ```
 
-## Sampling
+## 샘플링
 
-실무 운영 가이드에서 SQL을(를) 다루는 항목입니다:
+SQL 소스는 서버 측 샘플링을 지원합니다.
 
 ```python
 source = PostgreSQLDataSource(table="users", ...)
@@ -495,9 +500,9 @@ print(sampled.full_table_name)
 # "(SELECT * FROM public.users LIMIT 10000) AS sampled"
 ```
 
-## Converting to Polars
+## 변환에 Polars
 
-실무 운영 가이드에서 Polars, Fetch, LazyFrame을(를) 다루는 항목입니다:
+모든 데이터를 Polars LazyFrame로 가져옵니다:
 
 ```python
 source = PostgreSQLDataSource(table="users", ...)
@@ -515,11 +520,11 @@ result = (
 )
 ```
 
-> 실무 운영 가이드에서 `to_polars_lazyframe()`, Warning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **경고**: `to_polars_lazyframe()`은 전체 데이터를 메모리로 읽습니다. 큰 테이블에는 표본 추출을 사용하세요.
 
-## Factory Functions
+## 팩토리 함수
 
-실무 운영 가이드에서 SQL, Convenience을(를) 다루는 항목입니다:
+SQL 소스를 만들기 위한 편의 기능:
 
 ```python
 from truthound.datasources import get_sql_datasource
@@ -540,7 +545,7 @@ source = get_sql_datasource(
 )
 ```
 
-## Error Handling
+## 오류 처리
 
 ```python
 from truthound.datasources.sql import PostgreSQLDataSource
@@ -574,9 +579,9 @@ except DataSourceError as e:
     print(f"Error: {e}")
 ```
 
-## Checking Availability
+## 사용 가능 여부 확인
 
-실무 운영 가이드에서 Check을(를) 다루는 항목입니다:
+데이터베이스 드라이버가 설치되어 있는지 확인하십시오.
 
 ```python
 from truthound.datasources.sql import get_available_sources, check_source_available
@@ -599,11 +604,11 @@ else:
     print("Install psycopg2-binary: pip install psycopg2-binary")
 ```
 
-## 권장 방식
+## 권장 사항
 
-1. 실무 운영 가이드에서 Configure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 `sample()`, Sample을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 Set, Prevent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 PostgreSQL, MySQL, SQL, `sslmode`, `ssl`, SSL, Configure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-6. 실무 운영 가이드에서 `check_source_available()`, Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **연결 풀링 사용** - 작업 부하에 적합한 풀 크기 구성
+2. **복잡한 조인에 쿼리 모드 사용** - 쿼리 결과 직접 검증
+3. **큰 테이블 샘플** - 유효성 검사 전에 `sample()` 사용
+4. **쿼리 시간 제한 설정** - 장기간 실행되는 쿼리 차단 방지
+5. **프로덕션에서 SSL 사용** - `sslmode`에 대해 PostgreSQL, `ssl`에 대해 MySQL를 구성합니다.
+6. **드라이버 가용성 확인** - 우아한 폴백에 `check_source_available()` 사용

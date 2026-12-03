@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from external_docs import (
+    ExternalSource,
     build_source_banner,
     discover_external_source_root,
     inject_source_banner,
@@ -75,22 +76,6 @@ def _load_korean_overlay(repo_root: Path, relative_path: Path, *, required: bool
     return None
 
 
-def _leading_source_banner(text: str) -> str:
-    _, body = _split_frontmatter(text)
-    lines = body.splitlines()
-    start = 0
-    while start < len(lines) and not lines[start].strip():
-        start += 1
-    if start >= len(lines) or not lines[start].startswith('!!! note "Upstream Source"'):
-        return ""
-    banner: list[str] = []
-    for line in lines[start:]:
-        if banner and line.strip() and not line.startswith(" "):
-            break
-        banner.append(line)
-    return "\n".join(banner).strip()
-
-
 def _split_frontmatter(text: str) -> tuple[str, str]:
     if not text.startswith("---\n"):
         return "", text
@@ -108,7 +93,8 @@ def _insert_after_frontmatter(text: str, insert: str) -> str:
     return f"{insert}\n\n{text.lstrip()}"
 
 
-def _localize_output(output_dir: Path, *, repo_root: Path, require_korean: bool) -> None:
+def _localize_output(output_dir: Path, *, repo_root: Path, require_korean: bool,
+                     external_sources: list[ExternalSource]) -> None:
     temp_dir = output_dir.with_name(f"{output_dir.name}-flat")
     if temp_dir.exists():
         shutil.rmtree(temp_dir)
@@ -136,9 +122,9 @@ def _localize_output(output_dir: Path, *, repo_root: Path, require_korean: bool)
     for markdown in ko_dir.rglob("*.md"):
         relative_path = markdown.relative_to(ko_dir)
         overlay = _load_korean_overlay(repo_root, relative_path, required=require_korean)
-        source_banner = _leading_source_banner(markdown.read_text(encoding="utf-8"))
-        if overlay is not None and source_banner:
-            overlay = _insert_after_frontmatter(overlay, source_banner)
+        source = match_external_source(relative_path, external_sources)
+        if overlay is not None and source is not None:
+            overlay = _insert_after_frontmatter(overlay, build_source_banner(relative_path, source, locale="ko"))
         markdown.write_text(
             overlay
             if overlay is not None
@@ -351,7 +337,7 @@ def main() -> int:
             manifest=manifest,
             overrides=overrides,
         )
-        _localize_output(output_dir, repo_root=repo_root, require_korean=True)
+        _localize_output(output_dir, repo_root=repo_root, require_korean=True, external_sources=load_external_sources(manifest))
         print(
             f"Staged {copied_docs} public markdown pages into "
             f"{output_dir.relative_to(repo_root)} using {manifest_path.relative_to(repo_root)}."
@@ -374,7 +360,7 @@ def main() -> int:
         manifest=manifest,
         overrides=overrides,
     )
-    _localize_output(output_dir, repo_root=repo_root, require_korean=False)
+    _localize_output(output_dir, repo_root=repo_root, require_korean=False, external_sources=load_external_sources(manifest))
     print(
         f"Staged {copied_docs} markdown pages into {output_dir.relative_to(repo_root)} "
         f"for {mkdocs_file.relative_to(repo_root)}."

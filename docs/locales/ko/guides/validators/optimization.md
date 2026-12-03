@@ -1,28 +1,28 @@
-# 검증기 Optimization
+# 검증자 최적화
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound의 최적화 모듈은 대규모 데이터 세트에서 검증자 실행 성능을 극대화하는 도구를 제공합니다.
 
 ## 개요
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+최적화 모듈은 다음 영역을 다룹니다.
 
-| 실무 운영 가이드에서 Area을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Module을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 주요 기능 |
+| 영역 | 모듈 | 주요 특징 |
 |------|--------|--------------|
-| 실무 운영 가이드에서 DAG, Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `orchestrator`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Dependency-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Graph, Algorithms을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `graph`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Cycle, DFS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Metric, Deduplication을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `metrics`, VE-3을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `SharedMetricStore`, Cross-validator, SharedMetricStore을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Conditional, Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `base`, VE-4을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `SkipCondition`, SkipCondition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Tier, Fallback을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `base`, VE-5을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Batch을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Covariance, Computation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `covariance`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Incremental, Woodbury을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Geographic, Operations을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `geo`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Vectorized, Haversine을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Aggregation, Optimization을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `aggregation`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Lazy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **프로파일링** | 실무 운영 가이드에서 `profiling`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **DAG 실행** | `orchestrator` | 의존성 기반 실행 순서, 병렬 실행 |
+| **그래프 알고리즘** | `graph` | 사이클 감지, 위상 정렬, DFS |
+| **지표 중복 제거** | `metrics` (VE-3)의 명세 | `SharedMetricStore`을 통한 교차 검증자 메트릭 캐싱 |
+| **조건부 실행** | `base` (VE-4)에 대하여 | `SkipCondition`, 의존성 기반 스킵 로직 |
+| **3단계 대체 경로** | `base` (VE-5)에 대하여 | 배치 → 검증기별 → 표현별 우아한 분해 |
+| **공분산 계산** | `covariance` | 증분 공분산, 우드버리 갱신 |
+| **지리학** | `geo` | 벡터화된 하베르신, 공간 색인 |
+| **통합 최적화** | `aggregation` | 지연 집계, 스트리밍 조인 |
+| **프로파일링** | `profiling` | 실행 시간, 메모리, 처리량 측정 |
 
-## DAG-Based Execution 오케스트레이션
+## DAG 기반 실행 오케스트레이션
 
-실무 운영 가이드에서 `ValidatorDAG`, ValidatorDAG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`ValidatorDAG`은 검증자 간의 종속성을 관리하고 최적의 실행 순서를 결정합니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.validators.optimization import (
@@ -49,24 +49,24 @@ strategy = ParallelExecutionStrategy(max_workers=4)
 results = plan.execute(lf, strategy)
 ```
 
-### Execution Phases (ValidatorPhase)
+### 실행 단계 (ValidatorPhase)
 
-실무 운영 가이드에서 Validators을(를) 다루는 항목입니다:
+검증기는 자동으로 실행 단계에 할당됩니다.
 
-| 실무 운영 가이드에서 Phase을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Priority을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 단계 | 설명 | 중요도 |
 |-------|-------------|----------|
-| 실무 운영 가이드에서 `SCHEMA`, SCHEMA을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 스키마 검증 (컬럼 existence, types) | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `COMPLETENESS`, COMPLETENESS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Null을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `UNIQUENESS`, UNIQUENESS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Duplicate detection, key 검증 | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `FORMAT`, FORMAT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Pattern matching, format 검증 | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `RANGE`, RANGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Value을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `STATISTICAL`, STATISTICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Statistics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CROSS_TABLE`, CROSS_TABLE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Multi-테이블 검증 | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CUSTOM`, CUSTOM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 User-defined을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `SCHEMA` | 스키마 유효성 검사(열 존재, 유형) | 1 |
+| `COMPLETENESS` | null 검사, 누락된 값 | 2 |
+| `UNIQUENESS` | 중복 감지, 키 검증 | 3 |
+| `FORMAT` | 패턴 매칭, 형식 검증 | 4 |
+| `RANGE` | 값 범위, 분포 검사 | 5 |
+| `STATISTICAL` | 통계, 이상치 | 6 |
+| `CROSS_TABLE` | 다중 테이블 검증 | 7 |
+| `CUSTOM` | 사용자 정의 | 8 |
 
 ### ValidatorNode
 
-실무 운영 가이드에서 Metadata, DAG을(를) 다루는 항목입니다:
+DAG에 검증기를 추가할 때 메타데이터를 지정할 수 있습니다.
 
 ```python
 from truthound.validators.optimization import ValidatorNode, ValidatorPhase
@@ -81,11 +81,11 @@ node = dag.add_validator(
 )
 ```
 
-### Execution Strategies
+### 실행 전략
 
 #### SequentialExecutionStrategy
 
-Executes 검증기 sequentially:
+검증자를 순차적으로 실행:
 
 ```python
 from truthound.validators.optimization import SequentialExecutionStrategy
@@ -96,7 +96,7 @@ result = plan.execute(lf, strategy)
 
 #### ParallelExecutionStrategy
 
-실무 운영 가이드에서 `ThreadPoolExecutor`, Parallel, ThreadPoolExecutor을(를) 다루는 항목입니다:
+`ThreadPoolExecutor`을 사용한 병렬 실행:
 
 ```python
 from truthound.validators.optimization import ParallelExecutionStrategy
@@ -105,15 +105,15 @@ strategy = ParallelExecutionStrategy(max_workers=8)
 result = plan.execute(lf, strategy)
 ```
 
-실무 운영 가이드에서 Parameters을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**매개 변수:**
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `max_workers`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `min(32, cpu_count + 4)`, Maximum, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `max_workers` | `int \| None` | `None` | 최대 작업자 수. None이면 `min(32, cpu_count + 4)`를 사용합니다. |
 
 #### AdaptiveExecutionStrategy
 
-실무 운영 가이드에서 Dynamically을(를) 다루는 항목입니다:
+레벨당 검증자 수를 기준으로 순차/평행 전략을 동적으로 선택합니다.
 
 ```python
 from truthound.validators.optimization import AdaptiveExecutionStrategy
@@ -127,7 +127,7 @@ result = plan.execute(lf, strategy)
 
 ### ExecutionResult
 
-실무 운영 가이드에서 Execution을(를) 다루는 항목입니다:
+실행 결과는 다양한 메트릭을 제공합니다:
 
 ```python
 result = plan.execute(lf, strategy)
@@ -153,7 +153,7 @@ metrics = result.get_metrics()
 # }
 ```
 
-### Convenience Functions
+### 편의 함수
 
 ```python
 from truthound.validators.optimization import (
@@ -175,9 +175,9 @@ result = execute_validators(
 )
 ```
 
-## Metric Deduplication (VE-3)
+## 지표 중복 제거 (VE-3)
 
-실무 운영 가이드에서 `null_count`, `email`, `SharedMetricStore`, SharedMetricStore을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+여러 검증자가 동일한 계산 메트릭(e.g., `null_count`(`email`))을 요구하는 경우, `SharedMetricStore`은 각 메트릭이 세션당 정확히 한 번 계산되도록 합니다.
 
 ### 아키텍처
 
@@ -189,7 +189,7 @@ ExpressionBatchExecutor._precompute_shared_metrics()
 └── Stores results in SharedMetricStore
 ```
 
-### Declaring Metric Dependencies
+### 지표 간 의존성 선언
 
 ```python
 from truthound.validators.base import Validator
@@ -212,21 +212,21 @@ class MyValidator(Validator):
             # Use cached value instead of recomputing
 ```
 
-### Available Common 메트릭
+### 사용 가능한 공통 메트릭
 
-| 실무 운영 가이드에서 Metric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Scope을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Expression을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 지표 | 범위 | 표현 |
 |--------|-------|------------|
-| 실무 운영 가이드에서 `row_count()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 테이블 | 실무 운영 가이드에서 `pl.len()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `null_count(col)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 | 실무 운영 가이드에서 `pl.col(col).is_null().sum()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `non_null_count(col)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 | 실무 운영 가이드에서 `pl.col(col).is_not_null().sum()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `n_unique(col)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 | 실무 운영 가이드에서 `pl.col(col).n_unique()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `mean(col)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 | 실무 운영 가이드에서 `pl.col(col).mean()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `std(col)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 | 실무 운영 가이드에서 `pl.col(col).std()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `min(col)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 | 실무 운영 가이드에서 `pl.col(col).min()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `max(col)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 | 실무 운영 가이드에서 `pl.col(col).max()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `sum(col)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 | 실무 운영 가이드에서 `pl.col(col).sum()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `quantile(col, q)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 | 실무 운영 가이드에서 `pl.col(col).quantile(q)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `median(col)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 | 실무 운영 가이드에서 `pl.col(col).median()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `row_count()` | 표 | `pl.len()` |
+| `null_count(col)` | 열 | `pl.col(col).is_null().sum()` |
+| `non_null_count(col)` | 열 | `pl.col(col).is_not_null().sum()` |
+| `n_unique(col)` | 열 | `pl.col(col).n_unique()` |
+| `mean(col)` | 열 | `pl.col(col).mean()` |
+| `std(col)` | 열 | `pl.col(col).std()` |
+| `min(col)` | 열 | `pl.col(col).min()` |
+| `max(col)` | 열 | `pl.col(col).max()` |
+| `sum(col)` | 열 | `pl.col(col).sum()` |
+| `quantile(col, q)` | 열 | `pl.col(col).quantile(q)` |
+| `median(col)` | 열 | `pl.col(col).median()` |
 
 ### SharedMetricStore API
 
@@ -249,23 +249,23 @@ missing = store.missing_keys([key1, key2, key3])
 stats = store.stats  # MetricStoreStats(hits, misses, size)
 ```
 
-## 실무 운영 가이드 개요
+## SkipCondition을 통한 조건부 실행 (VE-4)
 
-실무 운영 가이드에서 Validators을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Validator는 이전 validator 결과를 기반으로 건너뛸 조건을 선언할 수 있습니다. 이는 업스트림 validator가 이미 치명적인 문제를 감지한 경우 중복 작업을 제거합니다.
 
-### Priority Hierarchy
+### 우선 순위 계층
 
-실무 운영 가이드에서 Validators을(를) 다루는 항목입니다:
+검증기는 실행 주문의 우선 순위 수준으로 그룹화됩니다.
 
-| 실무 운영 가이드에서 Priority, Range을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 예시 |
+| 우선 순위 범위 | 분류 | 예제 |
 |----------------|----------|----------|
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 스키마 | 실무 운영 가이드에서 ColumnExistsValidator, ColumnTypeValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Completeness을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 NullValidator, NotNullValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Uniqueness을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 UniqueValidator, DuplicateValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Distribution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 RangeValidator, BetweenValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Referential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ForeignKeyValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 10–30 | 스키마 | ColumnExistsValidator, ColumnTypeValidator |
+| 50 | 완전성 | NullValidator, NotNullValidator |
+| 60 | 고유성 | UniqueValidator, DuplicateValidator |
+| 70–80 | 분포 | RangeValidator, BetweenValidator |
+| 90 | 참조 | ForeignKeyValidator |
 
-### Declaring Skip Conditions
+### Skip 조건 선언
 
 ```python
 from truthound.validators.base import Validator, SkipCondition
@@ -283,15 +283,15 @@ class DistributionValidator(Validator):
         ]
 ```
 
-### 3-Stage Dependency Resolution
+### 3단계 의존성 해결
 
-1. 실무 운영 가이드에서 `dependencies`, Dependency, FAILED/TIMEOUT/SKIPPED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 `ValidatorExecutionResult`, SkipCondition, ValidatorExecutionResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 `_filter_columns_by_context()`, Column을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **의존성 상태 확인**: 어떤 `dependencies` 검증기가 실패/TIMEOUT/SKIPPED → 스킵을 종료한 경우.
+2. **SkipCondition 평가**: 각 조건은 이전 `ValidatorExecutionResult`에 대해 평가됩니다.
+3. **열 컨텍스트 필터링**: `_filter_columns_by_context()`은 업스트림 결과를 기준으로 대상 열을 좁힙니다.
 
-## 3-Tier Expression Fallback (VE-5)
+## 3- 계층 표현식 폴백 (VE-5)
 
-실무 운영 가이드에서 `ExpressionBatchExecutor`, ExpressionBatchExecutor을(를) 다루는 항목입니다:
+`ExpressionBatchExecutor`은 결과 수집을 극대화하기 위해 점진적인 폴백을 구현합니다.
 
 ```
 Tier 1: Batch all validators → single lf.select([...]).collect()
@@ -307,15 +307,15 @@ Tier 3: Per-expression execution → individual collect() per expression
           "raise"   → re-raise the exception
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Graph Traversal Algorithms
+## 그래프 횡단 알고리즘
 
-실무 운영 가이드에서 Optimized을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+계층 및 관계 데이터 유효성 검사를 위한 최적화된 그래프 알고리즘.
 
 ### IterativeDFS
 
-실무 운영 가이드에서 Iterative을(를) 다루는 항목입니다:
+반복 제한을 피하기 위해 반복적 깊이 우선 탐색:
 
 ```python
 from truthound.validators.optimization import IterativeDFS
@@ -342,7 +342,7 @@ depths = dfs.compute_depths(roots=["A"])  # {"A": 0, "B": 1, "C": 1, "D": 2}
 
 ### TarjanSCC
 
-실무 운영 가이드에서 Tarjan, Strongly, Connected, Components을(를) 다루는 항목입니다:
+O(V+E) 사이클 감지를 위한 Tarjan의 강력한 연결 구성 요소 알고리즘:
 
 ```python
 from truthound.validators.optimization import TarjanSCC, CycleInfo
@@ -370,7 +370,7 @@ for cycle in cycles:
 
 ### TopologicalSort
 
-실무 운영 가이드에서 Topological, Kahn을(를) 다루는 항목입니다:
+Kahn 알고리즘을 사용한 위상 정렬:
 
 ```python
 from truthound.validators.optimization import TopologicalSort
@@ -397,7 +397,7 @@ if sorter.has_cycles():
 
 ### GraphTraversalMixin
 
-실무 운영 가이드에서 Mixin을(를) 다루는 항목입니다:
+검증기의 그래프 연산용 믹스인:
 
 ```python
 from truthound.validators.optimization import GraphTraversalMixin
@@ -432,13 +432,13 @@ class HierarchyValidator(BaseValidator, GraphTraversalMixin):
         self.clear_adjacency_cache()
 ```
 
-## Covariance Computation Optimization
+## 공분산 계산 최적화
 
-실무 운영 가이드에서 Efficient, Mahalanobis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Mahalanobis distance와 같은 다변량 방법에 대한 효율적인 공분산 계산
 
 ### IncrementalCovariance
 
-실무 운영 가이드에서 Incremental, Welford을(를) 다루는 항목입니다:
+Welford의 온라인 알고리즘을 사용한 증분 공분 :
 
 ```python
 from truthound.validators.optimization import IncrementalCovariance
@@ -462,7 +462,7 @@ print(result.n_samples)  # Sample count
 
 ### WoodburyCovariance
 
-실무 운영 가이드에서 Woodbury을(를) 다루는 항목입니다:
+효율적인 계수 k 갱신을 위한 우드버리 행렬 항등식
 
 ```python
 from truthound.validators.optimization import WoodburyCovariance
@@ -484,7 +484,7 @@ distances = cov.mahalanobis_batch(query_points)
 
 ### RobustCovarianceEstimator
 
-실무 운영 가이드에서 MCD, Minimum, Covariance, Determinant을(를) 다루는 항목입니다:
+이상값에 대한 MCD(Minimum Covariance Determinant) 추정:
 
 ```python
 from truthound.validators.optimization import RobustCovarianceEstimator
@@ -502,7 +502,7 @@ result = estimator.fit(large_data)
 
 ### BatchCovarianceMixin
 
-실무 운영 가이드에서 Mixin을(를) 다루는 항목입니다:
+검증자의 배치 공분산 계산용 믹스인:
 
 ```python
 from truthound.validators.optimization import BatchCovarianceMixin
@@ -522,17 +522,17 @@ class MahalanobisValidator(BaseValidator, BatchCovarianceMixin):
         woodbury = self.create_woodbury_covariance(data)
 ```
 
-**설정 Attributes:**
+**설정 속성:**
 
-| 실무 운영 가이드에서 Attribute을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 기본값 | 설명 |
 |-----------|---------|-------------|
-| 실무 운영 가이드에서 `_batch_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Batch을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `_robust_threshold`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `_regularization`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Regularization을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `_batch_size` | 10000 | 증분 처리를 위한 배치 크기 |
+| `_robust_threshold` | 5000 | 위의 서브샘플링된 강력한 추정값 사용 |
+| `_regularization` | 1e-6 | 정규화 매개 변수 |
 
-## Geographic Operations Optimization
+## 지리적 운영 최적화
 
-실무 운영 가이드에서 Vectorized을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+거리 및 다각형 검증 성능 향상을 위한 벡터화된 지리 공간 계산.
 
 ### VectorizedGeoMixin
 
@@ -616,18 +616,18 @@ class GeoValidator(BaseValidator, VectorizedGeoMixin):
 
 ### DistanceUnit
 
-실무 운영 가이드에서 Supported을(를) 다루는 항목입니다:
+지원된 거리 단위:
 
-| 실무 운영 가이드에서 Unit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Earth, Radius을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 단위 | 지구 반경 |
 |------|--------------|
-| 실무 운영 가이드에서 `METERS`, METERS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `KILOMETERS`, KILOMETERS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `MILES`, MILES을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `NAUTICAL_MILES`, NAUTICAL_MILES을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `METERS` | 6,371,000 m |
+| `KILOMETERS` | 6,371km 떨어짐 |
+| `MILES` | 3,958.8마일 |
+| `NAUTICAL_MILES` | 3,440.1 나노미터 |
 
 ### SpatialIndexMixin
 
-실무 운영 가이드에서 Efficient, BallTree을(를) 다루는 항목입니다:
+BallTree을 사용한 효율적인 공간 쿼리:
 
 ```python
 from truthound.validators.optimization import SpatialIndexMixin
@@ -660,9 +660,9 @@ class IndexedGeoValidator(BaseValidator, SpatialIndexMixin):
         self.clear_spatial_index()
 ```
 
-## Aggregation Optimization
+## 통합 최적화
 
-실무 운영 가이드에서 Polars, Leverage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+메모리 효율적인 집계 작업에 대한 Polars' 게으른 평가를 활용합니다.
 
 ### LazyAggregationMixin
 
@@ -763,7 +763,7 @@ class CrossTableValidator(BaseValidator, LazyAggregationMixin):
 
 ### AggregationExpressionBuilder
 
-실무 운영 가이드에서 Fluent을(를) 다루는 항목입니다:
+집합 표현식을 만들기 위한 유창한 인터페이스:
 
 ```python
 from truthound.validators.optimization import AggregationExpressionBuilder
@@ -791,9 +791,9 @@ result = lf.group_by("category").agg(exprs)
 
 ## 검증기 프로파일링
 
-실무 운영 가이드에서 Measure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+검증자 실행 성과를 측정하고 분석합니다.
 
-### 프로파일러Config
+### ProfilerConfig
 
 프로파일러 설정:
 
@@ -828,7 +828,7 @@ config = ProfilerConfig(
 )
 ```
 
-### Validator프로파일러
+### ValidatorProfiler
 
 ```python
 from truthound.validators.optimization import (
@@ -876,7 +876,7 @@ summary = profiler.summary()
 # }
 ```
 
-### Convenience Functions
+### 편의 함수
 
 ```python
 from truthound.validators.optimization import (
@@ -902,9 +902,9 @@ class MyValidator(Validator):
 profiler = get_default_profiler()
 ```
 
-### Validator메트릭
+### ValidatorMetrics
 
-실무 운영 가이드에서 Collected을(를) 다루는 항목입니다:
+수집된 메트릭:
 
 ```python
 metrics = profiler.get_metrics("MyValidator")
@@ -931,9 +931,9 @@ print(metrics.mean_issues)   # Mean issues
 print(metrics.error_counts)  # Error counts
 ```
 
-### 프로파일링Report
+### ProfilingReport
 
-리포트 generation:
+보고서 생성:
 
 ```python
 from truthound.validators.optimization import ProfilingReport
@@ -970,9 +970,9 @@ prometheus_metrics = profiler.to_prometheus()
 # ...
 ```
 
-## 통합 Example
+## 통합 예제
 
-실무 운영 가이드에서 Example을(를) 다루는 항목입니다:
+모든 최적화 기능을 함께 사용하는 예:
 
 ```python
 import polars as pl
@@ -1043,75 +1043,75 @@ print(session.to_json())
 
 ## API 레퍼런스
 
-### orchestrator Module
+### Orchestrator 모듈입니다
 
-| 실무 운영 가이드에서 Class/Function을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수업/기능 | 설명 |
 |----------------|-------------|
-| 실무 운영 가이드에서 `ValidatorDAG`, ValidatorDAG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기 dependency DAG |
-| 실무 운영 가이드에서 `ValidatorNode`, ValidatorNode을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기 node wrapper |
-| 실무 운영 가이드에서 `ValidatorPhase`, ValidatorPhase을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ExecutionPlan`, ExecutionPlan을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ExecutionLevel`, ExecutionLevel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Group을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ExecutionResult`, ExecutionResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Execution 결과 |
-| 실무 운영 가이드에서 `ExecutionStrategy`, ExecutionStrategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SequentialExecutionStrategy`, SequentialExecutionStrategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Sequential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ParallelExecutionStrategy`, ParallelExecutionStrategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Parallel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `AdaptiveExecutionStrategy`, AdaptiveExecutionStrategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Adaptive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `create_execution_plan()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Convenience을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `execute_validators()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Convenience을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `ValidatorDAG` | 검증기 종속성 DAG |
+| `ValidatorNode` | 검증기 노드 래퍼 |
+| `ValidatorPhase` | 실행 단계 enum |
+| `ExecutionPlan` | 실행 계획 |
+| `ExecutionLevel` | 병렬로 실행할 수 있는 검증기 그룹 |
+| `ExecutionResult` | 실행 결과 |
+| `ExecutionStrategy` | 실행 전략 추상 클래스 |
+| `SequentialExecutionStrategy` | 순차 실행 전략 |
+| `ParallelExecutionStrategy` | 병렬 실행 전략 |
+| `AdaptiveExecutionStrategy` | 적응형 실행 전략 |
+| `create_execution_plan()` | 실행계획 작성을 위한 편의기능 |
+| `execute_validators()` | 검증기 실행을 위한 편의 기능 |
 
-### graph Module
+### graph 모듈
 
-| 실무 운영 가이드에서 Class/Function을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수업/기능 | 설명 |
 |----------------|-------------|
-| 실무 운영 가이드에서 `IterativeDFS`, IterativeDFS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Iterative을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TarjanSCC`, TarjanSCC을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Tarjan, SCC을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TopologicalSort`, TopologicalSort을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Topological을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `GraphTraversalMixin`, GraphTraversalMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Graph을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CycleInfo`, CycleInfo을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Cycle을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `NodeState`, NodeState을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Node을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `IterativeDFS` | 반복 방식의 깊이 우선 탐색 |
+| `TarjanSCC` | 타잔 SCC 알고리즘 |
+| `TopologicalSort` | 토폴로지 정렬 |
+| `GraphTraversalMixin` | 그래프 트래버설 믹스인 |
+| `CycleInfo` | 사이클 정보 dataclass |
+| `NodeState` | 노드 상태 enum |
 
-### covariance Module
+### covariance 모듈
 
-| 실무 운영 가이드에서 Class/Function을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수업/기능 | 설명 |
 |----------------|-------------|
-| 실무 운영 가이드에서 `IncrementalCovariance`, IncrementalCovariance을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Welford을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `WoodburyCovariance`, WoodburyCovariance을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Woodbury을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `RobustCovarianceEstimator`, RobustCovarianceEstimator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 MCD-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `BatchCovarianceMixin`, BatchCovarianceMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Batch을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CovarianceResult`, CovarianceResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Covariance 결과 dataclass |
+| `IncrementalCovariance` | 웰포드의 증가 공분산 |
+| `WoodburyCovariance` | Woodbury 업데이트 공분산 |
+| `RobustCovarianceEstimator` | MCD 기반 강력한 추정 |
+| `BatchCovarianceMixin` | 배치 공분산 믹스인 |
+| `CovarianceResult` | 공분산 결과 데이터 클래스 |
 
-### geo Module
+### Geo 단위
 
-| 실무 운영 가이드에서 Class/Function을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수업/기능 | 설명 |
 |----------------|-------------|
-| 실무 운영 가이드에서 `VectorizedGeoMixin`, VectorizedGeoMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Vectorized을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SpatialIndexMixin`, SpatialIndexMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Spatial을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `DistanceUnit`, DistanceUnit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Distance을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `BoundingBox`, BoundingBox을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Bounding을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `VectorizedGeoMixin` | 벡터화된 지리적 작업 믹스인 |
+| `SpatialIndexMixin` | 공간 색인 mixin |
+| `DistanceUnit` | 거리 단위 열거 |
+| `BoundingBox` | 경계 상자 데이터 클래스 |
 
-### aggregation Module
+### 통합 모듈
 
-| 실무 운영 가이드에서 Class/Function을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수업/기능 | 설명 |
 |----------------|-------------|
-| 실무 운영 가이드에서 `LazyAggregationMixin`, LazyAggregationMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Lazy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `AggregationExpressionBuilder`, AggregationExpressionBuilder을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Aggregation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `AggregationResult`, AggregationResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Aggregation 결과 dataclass |
-| 실무 운영 가이드에서 `JoinStrategy`, JoinStrategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Join strategy 설정 |
+| `LazyAggregationMixin` | 게으른 집합 mixin |
+| `AggregationExpressionBuilder` | 집합 표현식 빌더 |
+| `AggregationResult` | 집계 결과 데이터 클래스 |
+| `JoinStrategy` | 전략 구성 참여 |
 
-### 프로파일링 Module
+### 프로파일링 모듈
 
-| 실무 운영 가이드에서 Class/Function을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수업/기능 | 설명 |
 |----------------|-------------|
-| 실무 운영 가이드에서 `ValidatorProfiler`, ValidatorProfiler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Main을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ProfilerConfig`, ProfilerConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 프로파일러 설정 |
-| 실무 운영 가이드에서 `ProfilerMode`, ProfilerMode을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 프로파일러 mode enum |
-| 실무 운영 가이드에서 `ValidatorMetrics`, ValidatorMetrics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기 metrics |
-| 실무 운영 가이드에서 `TimingMetrics`, TimingMetrics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Timing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `MemoryMetrics`, MemoryMetrics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ThroughputMetrics`, ThroughputMetrics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Throughput을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ProfilingSession`, ProfilingSession을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 프로파일링 session |
-| 실무 운영 가이드에서 `ExecutionSnapshot`, ExecutionSnapshot을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ProfilingReport`, ProfilingReport을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 리포트 generator |
-| 실무 운영 가이드에서 `profile_validator()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 프로파일링 context manager |
-| 실무 운영 가이드에서 `profiled()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 프로파일링 decorator |
+| `ValidatorProfiler` | 주 프로파일러 클래스 |
+| `ProfilerConfig` | 프로파일러 구성 |
+| `ProfilerMode` | 프로파일러 모드 열거 |
+| `ValidatorMetrics` | 검증기 측정 항목 |
+| `TimingMetrics` | 타이밍 측정 |
+| `MemoryMetrics` | 메모리 측정 항목 |
+| `ThroughputMetrics` | 처리량 측정 |
+| `ProfilingSession` | 프로파일링 세션 |
+| `ExecutionSnapshot` | 실행 스냅샷 |
+| `ProfilingReport` | 보고서 생성기 |
+| `profile_validator()` | 컨텍스트 관리자 프로파일링 |
+| `profiled()` | 프로파일링 데코레이터 |

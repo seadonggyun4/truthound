@@ -1,17 +1,17 @@
 # 결과 버전 관리
 
-실무 운영 가이드에서 Track을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+버전 기록을 추적하고, 변경 사항을 비교하고, 유효성 검사 결과를 롤백합니다.
 
 ## 개요
 
-실무 운영 가이드에서 `VersionedStore`, VersionedStore을(를) 다루는 항목입니다:
+`VersionedStore` 래퍼는 모든 베이스 스토어에 버전 관리 기능을 추가합니다.
 
-- 실무 운영 가이드에서 Version을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Commit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Rollback을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Diff을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Optimistic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Automatic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 버전 기록 추적
+- 메시지 서명
+- 이전 버전으로 롤백
+- 버전 간 차이
+- 낙관적 잠금
+- 이전 버전의 자동 정리
 
 ## 빠른 시작
 
@@ -60,25 +60,25 @@ config = VersioningConfig(
 )
 ```
 
-### 설정 Options
+### 설정 옵션
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `mode`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `VersioningMode`, VersioningMode을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `INCREMENTAL`, INCREMENTAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Version을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `max_versions`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Max을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `auto_cleanup`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Automatically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `track_changes`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Store을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `require_message`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Require을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `enable_branching`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `checksum_algorithm`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `sha256`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Checksum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `mode` | `VersioningMode` | `INCREMENTAL` | 버전 번호 전략 |
+| `max_versions` | `int` | `0` | 항목당 최대 버전 (0 = 무제한) |
+| `auto_cleanup` | `bool` | `True` | 이전 버전 자동 삭제 |
+| `track_changes` | `bool` | `True` | 자세한 변경 정보 저장 |
+| `require_message` | `bool` | `False` | 저장할 때 메시지 필요 |
+| `enable_branching` | `bool` | `False` | 버전 분기 사용 |
+| `checksum_algorithm` | `str` | `sha256` | 체크섬 알고리즘 (sha256, sha1, md5) |
 
-## 버전 관리 Strategies
+## 버전 전략
 
-실무 운영 가이드에서 Four을(를) 다루는 항목입니다:
+네 가지 버전 관리 전략을 사용할 수 있습니다.
 
-### Incremental (Default)
+### 증분 (기본값)
 
-실무 운영 가이드에서 Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+간단한 순차적 정수: 1, 2, 3...
 
 ```python
 from truthound.stores.versioning.strategies import IncrementalStrategy
@@ -88,11 +88,11 @@ strategy.format_version(1)   # "v1"
 strategy.format_version(10)  # "v10"
 ```
 
-### Semantic
+### 시맨틱
 
-실무 운영 가이드에서 Semantic, X.Y.Z을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+의미 버전 형식: X.Y.Z (major.minor.patch)
 
-실무 운영 가이드에서 `major * 10000 + minor * 100 + patch`, Internally을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+내부 저장됨: `major * 10000 + minor * 100 + patch`
 
 ```python
 from truthound.stores.versioning.strategies import SemanticStrategy
@@ -116,9 +116,9 @@ strategy.format_version(10101)  # "1.1.1"
 strategy.parse_version("2.0.0")  # 20000
 ```
 
-### Timestamp
+### 타임스탬프
 
-실무 운영 가이드에서 Unix, ISO을(를) 다루는 항목입니다:
+Unix 시간(밀리초 단위), ISO 형식으로 표시:
 
 ```python
 from truthound.stores.versioning.strategies import TimestampStrategy
@@ -132,9 +132,9 @@ strategy.format_version(version)
 # "2024-01-01T00:00:00"
 ```
 
-### Git-Like
+### Git처럼 사용하기
 
-실무 운영 가이드에서 Sequential을(를) 다루는 항목입니다:
+관련 내용 해시를 갖는 순차 정수:
 
 ```python
 from truthound.stores.versioning.strategies import GitLikeStrategy
@@ -156,7 +156,7 @@ strategy.get_content_hash(version)
 # "abc1234def5678..." (full SHA-256)
 ```
 
-### Using Strategies
+### 전략 을 사용 함
 
 ```python
 from truthound.stores.versioning.base import VersioningMode
@@ -174,9 +174,9 @@ store.save(result, message="Add new checks", metadata={"bump": "minor"})
 store.save(result, message="Breaking change", metadata={"bump": "major"})
 ```
 
-## Core Operations
+## 핵심 운영
 
-### Save with 버전 관리
+### 버전 관리로 저장
 
 ```python
 # Basic save
@@ -196,7 +196,7 @@ store.save(
 )
 ```
 
-### Retrieve Specific Version
+### 특정 버전 검색
 
 ```python
 # Get latest version
@@ -207,7 +207,7 @@ result_v1 = store.get(item_id, version=1)
 result_v3 = store.get(item_id, version=3)
 ```
 
-### Check Version Existence
+### 버전 존재 확인
 
 ```python
 # Check if item exists (any version)
@@ -217,7 +217,7 @@ store.exists(item_id)
 store.exists(item_id, version=2)
 ```
 
-### Delete Versions
+### 버전 삭제
 
 ```python
 # Delete specific version
@@ -227,9 +227,9 @@ store.delete(item_id, version=2)
 store.delete(item_id, delete_all_versions=True)
 ```
 
-## Version History
+## 버전 기록
 
-### Get History
+### 방문 기록
 
 ```python
 # Get all versions (newest first)
@@ -248,7 +248,7 @@ for info in history:
     print(f"  Size: {info.size_bytes} bytes")
 ```
 
-### Version Info
+### 버전 정보
 
 ```python
 from truthound.stores.versioning.base import VersionInfo
@@ -263,23 +263,23 @@ latest = store.get_latest_version_info(item_id)
 count = store.count_versions(item_id)
 ```
 
-### VersionInfo Fields
+### VersionInfo의 분야
 
-| 실무 운영 가이드에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 유형 | 설명 |
 |-------|------|-------------|
-| 실무 운영 가이드에서 `version`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Version을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `item_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Item을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `created_at`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `datetime`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Creation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `created_by`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Author을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `message`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Commit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `parent_version`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Previous을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `metadata`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `dict[str, Any]`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Additional을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `checksum`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Content을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `size_bytes`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `version` | `int` | 버전 번호 |
+| `item_id` | `str` | 항목 식별자 |
+| `created_at` | `datetime` | 생성 타임스탬프 |
+| `created_by` | `str \| None` | 작성자 |
+| `message` | `str \| None` | 메시지 서명 |
+| `parent_version` | `int \| None` | 이전 버전 |
+| `metadata` | `dict[str, Any]` | 추가 메타데이터 |
+| `checksum` | `str \| None` | 콘텐츠 체크섬 |
+| `size_bytes` | `int` | 데이터 크기 |
 
-## Diff and Rollback
+## Diff 및 롤백
 
-### Compare Versions
+### 버전 비교
 
 ```python
 # Compare two specific versions
@@ -297,7 +297,7 @@ for change in diff.changes:
     print(f"    New: {change['new_value']}")
 ```
 
-### VersionDiff Structure
+### VersionDiff 구조
 
 ```python
 from truthound.stores.versioning.base import VersionDiff, DiffType
@@ -324,9 +324,9 @@ diff = VersionDiff(
 )
 ```
 
-### Rollback
+### 롤백
 
-실무 운영 가이드에서 Rollback을(를) 다루는 항목입니다:
+롤백은 이전 버전을 복사하는 새 버전을 만듭니다.
 
 ```python
 # Rollback to version 1
@@ -345,9 +345,9 @@ history = store.get_version_history(item_id)
 # Latest version will have metadata: {"rollback_from": 2}
 ```
 
-## Optimistic Locking
+## 낙관적 인 잠금
 
-실무 운영 가이드에서 Prevent을(를) 다루는 항목입니다:
+동시 수정 충돌 방지:
 
 ```python
 from truthound.stores.versioning.base import VersionConflictError
@@ -368,9 +368,9 @@ except VersionConflictError as e:
     # Reload and retry
 ```
 
-## Custom Version Store
+## 사용자 정의 버전 저장소
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+기본적으로 버전 메타데이터는 메모리에 저장됩니다. 프로덕션의 경우, 영구 저장소를 구현하십시오.
 
 ```python
 from truthound.stores.versioning.base import VersionStore, VersionInfo
@@ -419,7 +419,7 @@ store = VersionedStore(
 )
 ```
 
-## Error Handling
+## 오류 처리
 
 ```python
 from truthound.stores.versioning.base import (
@@ -439,7 +439,7 @@ except VersionConflictError as e:
     print(f"Conflict: expected {e.expected_version}, got {e.actual_version}")
 ```
 
-## Composing with Other Features
+## 다른 기능으로 구성
 
 ```python
 from truthound.stores import get_store
@@ -463,6 +463,6 @@ cached = CachedStore(versioned, cache)
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 Retention, TTL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Caching, In-memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [관측성](observability.md) - 감사, metrics, tracing
+- [보존](retention.md) - TTL 및 보존 정책
+- [캐싱](caching.md) - 인메모리 캐싱 레이어
+- [관측성](observability.md) - 감사, 지표, 추적

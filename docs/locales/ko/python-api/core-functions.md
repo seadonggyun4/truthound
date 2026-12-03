@@ -1,12 +1,12 @@
-# Core Functions
+# 핵심 함수
 
-Python API 사용에서 Truthound, Main을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound에서 데이터를 읽고 품질을 검사하거나 스키마·프로파일을 만드는 함수입니다.
 
 ## th.read()
 
-Python API 사용에서 Polars, `datasources.get_datasource()`, Reads, DataFrame, Convenience을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+다양한 소스에서 데이터를 읽어 Polars DataFrame으로 반환합니다. 내부적으로 `datasources.get_datasource()`를 사용합니다.
 
-### Signature
+### 호출 형식
 
 ```python
 def read(
@@ -16,30 +16,30 @@ def read(
 ) -> pl.DataFrame:
 ```
 
-### Parameters
+### 매개변수
 
-| Python API 사용에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 타입 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| Python API 사용에서 `data`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Any`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 File, DataFrame, DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `sample_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Optional을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `**kwargs`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Any`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `get_datasource()`, Additional을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `data` | `Any` | 필수 | 파일 경로, DataFrame, 딕셔너리 또는 DataSource |
+| `sample_size` | `int` | `None` | 대용량 데이터에서 읽을 표본 크기(선택) |
+| `**kwargs` | `Any` | - | `get_datasource()`에 전달할 추가 인수 |
 
-### Supported Input Types
+### 지원하는 입력 타입
 
-| Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 타입 | 설명 | 예시 |
 |------|-------------|---------|
-| Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 파일 path | Python API 사용에서 `th.read("data.csv")`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `pl.DataFrame`, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Polars, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `th.read(df)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `pl.LazyFrame`, LazyFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Polars, LazyFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `th.read(lf)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `dict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼-oriented data | Python API 사용에서 `th.read({"a": [1,2,3], "b": ["x","y","z"]})`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| `dict` (설정) | 설정 with "path" key | Python API 사용에서 `th.read({"path": "data.csv", "delimiter": ";"})`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `BaseDataSource`, BaseDataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `th.read(source)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `str` | 파일 경로 | `th.read("data.csv")` |
+| `pl.DataFrame` | Polars DataFrame | `th.read(df)` |
+| `pl.LazyFrame` | Polars LazyFrame | `th.read(lf)` |
+| `dict` (데이터) | 열별로 구성한 데이터 | `th.read({"a": [1,2,3], "b": ["x","y","z"]})` |
+| `dict` (설정) | "path" 키가 있는 설정 | `th.read({"path": "data.csv", "delimiter": ";"})` |
+| `BaseDataSource` | DataSource 인스턴스 | `th.read(source)` |
 
-### Returns
+### 반환값
 
-Python API 사용에서 Polars, `pl.DataFrame`, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`pl.DataFrame` 형식으로 읽은 데이터를 반환합니다.
 
-### 예시
+### 예제
 
 ```python
 import truthound as th
@@ -65,14 +65,13 @@ df = th.read(pl.DataFrame({"x": [1, 2, 3]}))
 df = th.read("data.csv", has_header=False)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## th.check()
 
-Python API 사용에서 Truthound, Validates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound 3.0 커널에서 데이터를 검증하고 `ValidationRunResult`를 반환합니다.
 
-### Signature
+### 호출 형식
 
 ```python
 def check(
@@ -94,38 +93,38 @@ def check(
 ) -> ValidationRunResult:
 ```
 
-### Parameters
+### 매개변수
 
-| Python API 사용에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 타입 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| Python API 사용에서 `data`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Any`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Input, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `source`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `BaseDataSource`, BaseDataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `data`, DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `context`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 TruthoundContext, Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Explicit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `validators`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기]` | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, Specific, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `validator_config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `dict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Per-검증기 설정 dict |
-| Python API 사용에서 `min_severity`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Minimum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `schema`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | `스키마 \ | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Path을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 스키마 to validate against |
-| Python API 사용에서 `auto_schema`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Auto-learn and 캐시 스키마 |
-| Python API 사용에서 `parallel`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 DAG-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `max_workers`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Max을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `pushdown`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 SQL, Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `result_format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 ResultFormat을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 ResultFormatConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `SUMMARY`, SUMMARY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Detail, VE-1을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `catch_exceptions`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Isolate, VE-5을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `max_retries`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Retry, VE-5을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `exclude_columns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `list[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Columns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `data` | `Any` | `None` | 입력 데이터(DataFrame, 파일 경로, 딕셔너리) |
+| `source` | `BaseDataSource` | `None` | 데이터베이스 연결에 사용할 DataSource. 지정하면 `data`보다 우선합니다. |
+| `context` | `TruthoundContext` | `None` | 실행 산출물과 기준 데이터를 저장할 작업 공간·컨텍스트 지정 |
+| `validators` | `list[str \| Validator]` | `None` | 실행할 검증기 목록. `None`이면 규칙에 따라 검증 모음을 자동으로 선택합니다. |
+| `validator_config` | `dict` | `None` | 검증기별 설정 딕셔너리 |
+| `min_severity` | `str \| Severity` | `None` | 결과에 포함할 최소 심각도 |
+| `schema` | `Schema \| str \| Path` | `None` | 검증에 사용할 기준 스키마 |
+| `auto_schema` | `bool` | `False` | 스키마 자동 학습 및 캐싱 |
+| `parallel` | `bool` | `False` | DAG 기반 병렬 실행 사용 |
+| `max_workers` | `int` | `None` | 병렬 실행의 최대 스레드 수 |
+| `pushdown` | `bool` | `None` | SQL 소스에서 쿼리 푸시다운 사용 |
+| `result_format` | `str \| ResultFormat \| ResultFormatConfig` | `SUMMARY` | 검증 결과의 상세 수준(VE-1) |
+| `catch_exceptions` | `bool` | `True` | 예외가 발생한 검사를 격리하고 실행 계속(VE-5) |
+| `max_retries` | `int` | `0` | 일시적인 실패에 대한 재시도 횟수(VE-5) |
+| `exclude_columns` | `list[str]` | `None` | 모든 검증기에서 제외할 열 |
 
-### Returns
+### 반환값
 
-`ValidationRunResult` - Immutable 런타임 결과 with:
+`ValidationRunResult`는 다음 정보를 담은 불변 객체입니다.
 
-- Python API 사용에서 `checks`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 `issues`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- `execution_issues`: 검증기 실패 captured by exception isolation
-- Python API 사용에서 `execution_mode`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 `planned_execution_mode`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 `metadata`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `checks`: 개별 검사 실행 결과
+- `issues`: 실행 중 발견한 검증 문제를 모은 목록
+- `execution_issues`: 예외 격리로 기록된 검증기 실행 실패
+- `execution_mode`: 검사에 실제 사용한 실행 방식
+- `planned_execution_mode`: 실행 전 플래너가 선택한 전략
+- `metadata`: 컨텍스트, 실행 계획, 산출물 메타데이터
 
-### 예시
+### 예제
 
 ```python
 import truthound as th
@@ -207,13 +206,13 @@ run.write("validation-run.json")
 html = run.build_docs(title="Validation Overview")
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## th.learn()
 
-Learns a 스키마 from data.
+데이터에서 스키마를 학습합니다.
 
-### Signature
+### 호출 형식
 
 ```python
 def learn(
@@ -224,20 +223,20 @@ def learn(
 ) -> Schema:
 ```
 
-### Parameters
+### 매개변수
 
-| Python API 사용에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 타입 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| Python API 사용에서 `data`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Any`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Input, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `source`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `BaseDataSource`, BaseDataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `data`, DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `infer_constraints`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Infer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `categorical_threshold`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `20`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Max을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `data` | `Any` | `None` | 입력 데이터(파일 경로, DataFrame, 딕셔너리) |
+| `source` | `BaseDataSource` | `None` | 데이터베이스 연결에 사용할 DataSource. 지정하면 `data`보다 우선합니다. |
+| `infer_constraints` | `bool` | `True` | 최솟값·최댓값, 허용값 등 제약 조건 추론 |
+| `categorical_threshold` | `int` | `20` | 범주형으로 취급할 고유값 개수의 상한 |
 
-### Returns
+### 반환값
 
-Python API 사용에서 `Schema`, Schema, Inferred을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+열별 정의를 담은 `Schema` 객체입니다.
 
-### 예시
+### 예제
 
 ```python
 import truthound as th
@@ -268,13 +267,15 @@ source = PostgreSQLDataSource(table="users", host="localhost", database="mydb")
 schema = th.learn(source=source)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## th.scan()
 
-개인정보(PII) 패턴을 탐지합니다. 문자열 컬럼별 첫 1,000개 비결측값을 검사하고, 전체 비결측 건수로 발견 건수를 추정합니다. 전 행 검사를 보장하지 않습니다. 전체 프레임 대신 스칼라 집계와 지연 실행된 컬럼별 제한 표본을 수집합니다. PyArrow가 설치되어 있으면 로컬 Parquet는 1,024행 단일 스레드 배치로 읽고 동일 판정 함수를 사용합니다. 관련 모든 행 그룹의 Parquet footer에 완전한 null 통계가 있으면 정확한 비결측 건수를 재사용하고 각 컬럼의 기존 표본을 확보한 뒤 읽기를 종료합니다. 통계가 누락되면 배치 전체를 읽어 계수합니다. PyArrow가 없으면 지연 실행 경로를 사용합니다. 파일 읽기 버퍼나 매우 큰 개별 값에는 추가 메모리가 필요할 수 있으며 모든 환경의 메모리 상한을 보장하지 않습니다.
+데이터에서 개인식별정보(PII)를 탐지합니다.
 
-### Signature
+문자열 열마다 처음 1,000개의 비결측값을 검사합니다. 탐지 건수는 각 열 전체의 비결측값 수를 바탕으로 추정하므로 모든 행을 검사한 건수와 다를 수 있습니다. 스칼라 집계와 크기를 제한한 지연 표본 추출로 전체 프레임을 메모리에 올리지 않습니다. PyArrow를 설치한 경우 로컬 Parquet 파일은 단일 스레드에서 1,024행 단위로 읽고 동일한 점수 계산 방식을 사용합니다. 관련된 모든 행 그룹의 Parquet 푸터에 비결측값 수가 있으면 정확한 합계를 재사용하고, 각 열의 표본을 확보하는 즉시 해당 열의 읽기를 멈춥니다. 통계가 없으면 배치 단위로 끝까지 읽어 개수를 계산합니다. PyArrow가 없어도 지연 읽기를 사용할 수 있습니다. 읽기 버퍼나 개별 값이 큰 경우 메모리 사용량이 늘어나므로 프로세스 전체에 고정된 메모리 상한을 보장하지 않습니다.
+
+### 호출 형식
 
 ```python
 def scan(
@@ -283,18 +284,18 @@ def scan(
 ) -> PIIReport:
 ```
 
-### Parameters
+### 매개변수
 
-| Python API 사용에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 타입 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| Python API 사용에서 `data`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Any`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Input, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `source`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `BaseDataSource`, BaseDataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `data` | `Any` | `None` | 입력 데이터(파일 경로, DataFrame, 딕셔너리) |
+| `source` | `BaseDataSource` | `None` | 데이터베이스 연결에 사용할 DataSource |
 
-### Returns
+### 반환값
 
-`PIIReport` - 리포트 with PII findings.
+`PIIReport`에 개인식별정보 탐지 결과를 담아 반환합니다.
 
-### 예시
+### 예제
 
 ```python
 import truthound as th
@@ -319,13 +320,13 @@ source = PostgreSQLDataSource(table="users", host="localhost", database="mydb")
 pii_report = th.scan(source=source)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## th.mask()
 
-Python API 사용에서 Masks, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+DataFrame의 민감한 값을 마스킹합니다.
 
-### Signature
+### 호출 형식
 
 ```python
 def mask(
@@ -338,29 +339,29 @@ def mask(
 ) -> pl.DataFrame:
 ```
 
-### Parameters
+### 매개변수
 
-| Python API 사용에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 타입 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| Python API 사용에서 `data`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Any`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Input, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `source`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `BaseDataSource`, BaseDataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `columns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `list[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 to mask (auto-detect if None) |
-| Python API 사용에서 `strategy`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `"redact"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Masking을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Raise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `data` | `Any` | `None` | 입력 데이터(파일 경로, DataFrame, 딕셔너리) |
+| `source` | `BaseDataSource` | `None` | 데이터베이스 연결에 사용할 DataSource |
+| `columns` | `list[str]` | `None` | 마스킹할 열. None이면 자동 탐지합니다. |
+| `strategy` | `str` | `"redact"` | 마스킹 방식 |
+| `strict` | `bool` | `False` | 지정한 열이 없을 때 오류 발생 |
 
-### Strategies
+### 마스킹 방식
 
-| Python API 사용에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방식 | 설명 | 예시 |
 |----------|-------------|---------|
-| Python API 사용에서 `redact`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Replace을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `john@example.com`, `****`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `hash`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `john@example.com`, `a8b9c0d1e2f3g4h5`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `fake`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Hash-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `john@example.com`, `user_a8b9c0d1@fake.com`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `redact` | 별표로 치환 | `john@example.com` → `****` |
+| `hash` | xxhash3 해시(16자) | `john@example.com` → `a8b9c0d1e2f3g4h5` |
+| `fake` | 해시를 사용해 같은 입력을 항상 같은 가상 값으로 치환 | `john@example.com` → `user_a8b9c0d1@fake.com` |
 
-### Returns
+### 반환값
 
-Python API 사용에서 `pl.DataFrame`, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+마스킹한 값을 담은 `pl.DataFrame`입니다.
 
-### 예시
+### 예제
 
 ```python
 import truthound as th
@@ -387,13 +388,13 @@ masked = th.mask(df, columns=["email"], strict=True)
 masked = th.mask("customers.csv", columns=["email"])
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## th.프로파일()
+## th.profile()
 
-Python API 사용에서 Generates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터의 통계 프로파일을 생성합니다.
 
-### Signature
+### 호출 형식
 
 ```python
 def profile(
@@ -402,18 +403,18 @@ def profile(
 ) -> ProfileReport:
 ```
 
-### Parameters
+### 매개변수
 
-| Python API 사용에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 타입 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| Python API 사용에서 `data`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Any`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Input, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `source`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `BaseDataSource`, BaseDataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `data` | `Any` | `None` | 입력 데이터(파일 경로, DataFrame, 딕셔너리) |
+| `source` | `BaseDataSource` | `None` | 데이터베이스 연결에 사용할 DataSource |
 
-### Returns
+### 반환값
 
-`ProfileReport` - 프로파일 with 컬럼 statistics.
+`ProfileReport`에 열별 통계를 담아 반환합니다.
 
-### 예시
+### 예제
 
 ```python
 import truthound as th
@@ -441,14 +442,13 @@ profile.print()
 json_output = profile.to_json(indent=2)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## compare() in truthound.드리프트
+## truthound.drift의 compare() <span id="compare-in-truthounddrift"></span>
 
-Python API 사용에서 `truthound.drift`, `truthound`, Drift을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+드리프트 비교 함수는 최상위 `truthound` 패키지 대신 `truthound.drift`에서 가져옵니다.
 
-### Signature
+### 호출 형식
 
 ```python
 from truthound.drift import compare
@@ -463,56 +463,56 @@ def compare(
 ) -> DriftReport:
 ```
 
-### Parameters
+### 매개변수
 
-| Python API 사용에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 타입 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| Python API 사용에서 `baseline`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Any`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Baseline을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `current`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Any`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Current을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `columns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `list[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Columns, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `method`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `"auto"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Detection을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `threshold`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Custom 드리프트 threshold |
-| Python API 사용에서 `sample_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Sample을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `baseline` | `Any` | 필수 | 비교 기준 데이터 |
+| `current` | `Any` | 필수 | 비교할 현재 데이터 |
+| `columns` | `list[str]` | `None` | 비교할 열. None이면 공통 열 전체를 비교합니다. |
+| `method` | `str` | `"auto"` | 탐지 방법 |
+| `threshold` | `float` | `None` | 사용자 지정 드리프트 임계값 |
+| `sample_size` | `int` | `None` | 대용량 데이터에서 추출할 표본 크기 |
 
-### Methods
+### 메서드
 
-Python API 사용에서 Statistical, Tests을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**통계 검정(p값 기준)**
 
-| Python API 사용에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 Type | Python API 사용에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 설명 | 열 타입 | 적합한 용도 |
 |--------|-------------|-------------|----------|
-| Python API 사용에서 `auto`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Automatic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 General을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `ks`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Kolmogorov-Smirnov을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Continuous을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `psi`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Population, Stability, Index을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | ML 모니터링 |
-| Python API 사용에서 `chi2`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Chi-squared을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Categorical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Categorical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `cvm`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Mises을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Tail을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `anderson`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Anderson-Darling을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Extreme을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `auto` | 자료형에 따라 자동 선택 | 모든 타입 | 일반적인 사용(권장) |
+| `ks` | 콜모고로프–스미르노프 검정 | 수치형만 지원 | 연속형 수치 데이터 |
+| `psi` | 모집단 안정성 지수(PSI) | 수치형만 지원 | 머신러닝 모니터링 |
+| `chi2` | 카이제곱 검정 | 범주형 | 범주형 |
+| `cvm` | 크라메르–폰 미제스 검정 | 수치형만 지원 | 분포 꼬리의 변화 |
+| `anderson` | 앤더슨–달링 검정 | 수치형만 지원 | 극단값 |
 
-**Divergence 메트릭:**
+**발산 지표**
 
-| Python API 사용에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 Type | Python API 사용에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 설명 | 열 타입 | 적합한 용도 |
 |--------|-------------|-------------|----------|
-| Python API 사용에서 `js`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Jensen-Shannon을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `kl`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Kullback-Leibler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Information을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `js` | 옌센–섀넌 발산 | 모든 타입 | 모든 분포 |
+| `kl` | 쿨백–라이블러 발산 | 수치형만 지원 | 정보 이론 |
 
-**Distance 메트릭:**
+**거리 지표**
 
-| Python API 사용에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 Type | Python API 사용에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 설명 | 열 타입 | 적합한 용도 |
 |--------|-------------|-------------|----------|
-| Python API 사용에서 `wasserstein`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Wasserstein, Earth, Mover을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Intuitive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `hellinger`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Hellinger을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Bounded을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `bhattacharyya`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Bhattacharyya을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Classification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `tv`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Total, Variation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Max을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `energy`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Energy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Location/scale을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `mmd`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Maximum, Mean, Discrepancy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 High-dimensional을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `wasserstein` | 바서슈타인 거리(Earth Mover’s Distance) | 수치형만 지원 | 직관적인 거리 해석 |
+| `hellinger` | 헬링거 거리 | 모든 타입 | 0에서 1 사이의 거리 |
+| `bhattacharyya` | 바타차리야 거리 | 모든 타입 | 분류 오차의 경계 |
+| `tv` | 총변동 거리 | 모든 타입 | 최대 확률 차이 |
+| `energy` | 에너지 거리 | 수치형만 지원 | 위치·척도 변화 |
+| `mmd` | 최대 평균 차이(MMD) | 수치형만 지원 | 고차원 데이터 |
 
-> Python API 사용에서 `ks`, `psi`, `kl`, `wasserstein`, `cvm`, `anderson`, `energy`, `mmd`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-> For non-numeric 컬럼, use `method="auto"`, `method="chi2"`, `method="js"`, `method="hellinger"`, `method="bhattacharyya"`, or `method="tv"`.
+> **주의:** `ks`, `psi`, `kl`, `wasserstein`, `cvm`, `anderson`, `energy`, `mmd`는 수치형 열에서만 사용할 수 있습니다.
+> 비수치형 열에는 `method="auto"`, `method="chi2"`, `method="js"`, `method="hellinger"`, `method="bhattacharyya"`, `method="tv"` 중 하나를 사용하세요.
 
-### Returns
+### 반환값
 
-`DriftReport` - Per-컬럼 드리프트 analysis.
+열별 드리프트 분석 결과를 담은 `DriftReport`입니다.
 
-### 예시
+### 예제
 
 ```python
 from truthound.drift import compare
@@ -555,13 +555,13 @@ drifted_cols = drift.get_drifted_columns()
 print(f"Drifted columns: {drifted_cols}")
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## DriftReport
 
-리포트 returned by `compare()` from `truthound.drift`.
+`truthound.drift`의 `compare()`가 반환하는 보고서입니다.
 
-### Definition
+### 정의
 
 ```python
 from truthound.drift.report import DriftReport, ColumnDrift
@@ -578,21 +578,21 @@ class DriftReport:
     columns: list[ColumnDrift]
 ```
 
-### Properties
+### 속성
 
-| Python API 사용에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 타입 | 설명 |
 |----------|------|-------------|
-| Python API 사용에서 `has_drift`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | True if any 컬럼 has 드리프트 |
-| Python API 사용에서 `has_high_drift`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 True, HIGH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `has_drift` | `bool` | 드리프트가 발견된 열이 하나라도 있으면 True |
+| `has_high_drift` | `bool` | 드리프트 수준이 HIGH인 열이 하나라도 있으면 True |
 
-### Methods
+### 메서드
 
-| Python API 사용에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Returns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 반환값 | 설명 |
 |--------|---------|-------------|
-| Python API 사용에서 `get_drifted_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `list[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 names with detected 드리프트 |
-| Python API 사용에서 `to_dict()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `dict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Convert을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `to_json(indent)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 JSON, Convert을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `print()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Print formatted 리포트 to stdout |
+| `get_drifted_columns()` | `list[str]` | 드리프트가 감지된 열 이름 |
+| `to_dict()` | `dict` | 딕셔너리로 변환 |
+| `to_json(indent)` | `str` | JSON 문자열로 변환 |
+| `print()` | `None` | 서식을 적용한 보고서를 표준 출력에 표시 |
 
 ### ColumnDrift
 
@@ -624,7 +624,7 @@ class DriftResult:
     details: str | None      # Additional details
 ```
 
-### DriftLevel Enum
+### DriftLevel 열거형
 
 ```python
 from truthound.drift.detectors import DriftLevel
@@ -636,7 +636,7 @@ class DriftLevel(str, Enum):
     HIGH = "high"      # Significant drift
 ```
 
-### 사용 예시
+### 사용 예제
 
 ```python
 from truthound.drift import compare
@@ -661,13 +661,13 @@ json_output = drift.to_json(indent=2)
 dict_output = drift.to_dict()
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## ResultFormat (VE-1)
 
-Python API 사용에서 Great Expectations, `result_format`, Controls, Great, Expectations을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Great Expectations의 `result_format` 매개변수와 마찬가지로, 검증 결과에 포함할 세부 정보의 수준을 정합니다.
 
-### ResultFormat Enum
+### ResultFormat 열거형
 
 ```python
 from truthound.types import ResultFormat
@@ -679,14 +679,14 @@ class ResultFormat(str, Enum):
     COMPLETE = "complete"          # + full unexpected_list, unexpected_rows, debug_query
 ```
 
-Python API 사용에서 Enrichment, Phases을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**수준별 추가 정보**
 
-| Python API 사용에서 Phase을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Data, Collected을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 단계 | 결과 수준 | 수집 항목 |
 |-------|-------|----------------|
-| Python API 사용에서 Phase을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Always을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `element_count`, `missing_count`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Phase을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 BASIC을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `partial_unexpected_list`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Phase을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 SUMMARY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `partial_unexpected_counts`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Phase을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 COMPLETE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `unexpected_rows`, `debug_query`, DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 1단계 | 항상 | `element_count`, `missing_count` |
+| 2단계 | BASIC 이상 | `partial_unexpected_list` (표본) |
+| 3단계 | SUMMARY 이상 | `partial_unexpected_counts` (값별 빈도) |
+| 4단계 | COMPLETE | `unexpected_rows` DataFrame, `debug_query` |
 
 ### ResultFormatConfig
 
@@ -708,9 +708,9 @@ config = ResultFormatConfig.from_any(ResultFormat.BASIC)
 config = ResultFormatConfig.from_any(None)  # Returns default SUMMARY
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Type Definitions
+## 타입 정의
 
 ### DataInput
 
@@ -744,12 +744,12 @@ Severity.CRITICAL > Severity.HIGH # True
 Severity.LOW < Severity.MEDIUM    # True
 ```
 
-!!! info "참고"
-Python API 사용에서 Truthound, `INFO`, `LOW`, INFO, LOW을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! info "INFO 심각도는 지원하지 않음"
+    Truthound에서 가장 낮은 심각도는 `LOW`입니다. `INFO`는 정의되어 있지 않습니다.
 
-## 함께 보기
+## 관련 문서
 
-- [스키마](schema.md) - 스키마 classes
-- [검증기](validators.md) - 검증기 interface
-- Python API 사용에서 Data, Sources, Database을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 CLI, Reference, Command-line을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [스키마](schema.md) 클래스
+- [검증기](validators.md) 인터페이스
+- [데이터소스](datasources.md)와 데이터베이스 연결
+- [CLI 레퍼런스](../cli/index.md)에서 같은 작업의 명령줄 사용법 확인

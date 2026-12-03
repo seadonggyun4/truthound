@@ -1,56 +1,56 @@
 ---
-title: Prefect 태스크
+title: "Prefect 작업"
 ---
 
-# Prefect 태스크
+# Prefect 작업
 
-오케스트레이션 실행에서 Prefect, Tasks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+작업은 가장 쉬운 Prefect 실행 표면입니다. 흐름이 이미 존재하고 블록 구성을 지속하지 않고 유효성 검사를 삽입하려는 경우 사용하십시오.
 
-## Pre-built 태스크
+## 사전 구축된 작업
 
 ### `data_quality_check_task`
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+흐름 내에서 표준 검증에 사용하십시오.
 
 ### `data_quality_profile_task`
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+흐름이 데이터 세트를 프로파일링해야 할 때 사용하십시오.
 
 ### `data_quality_learn_task`
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이를 사용하여 기준선 데이터에서 후보 규칙을 학습합니다.
 
-## Specialized 태스크
+## 특수 작업
 
-오케스트레이션 실행에서 Other을(를) 다루는 항목입니다:
+다른 유용한 도우미는 다음과 같습니다.
 
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- auto-스키마 check helpers
-- 프로파일 presets
-- streaming 태스크
+- 엄격한 및 관대 체크 사전 설정
+- 자동 schema 검사 도우미
+- 프로필 사전 설정
+- 스트리밍 작업
 
-## 태스크 Factories
+## 태스크 팩토리
 
-오케스트레이션 실행에서 `create_check_task`, `create_profile_task`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+공유 로직을 다시 작성하지 않고 재사용 가능한 작업 구성을 원할 경우 `create_check_task`, `create_profile_task` 및 관련 팩토리 도우미를 사용합니다.
 
-## 태스크 설정
+## 작업 설정
 
-오케스트레이션 실행에서 `CheckTaskConfig`, `ProfileTaskConfig`, `LearnTaskConfig`, CheckTaskConfig, ProfileTaskConfig, LearnTaskConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`CheckTaskConfig`, `ProfileTaskConfig` 및 `LearnTaskConfig`는 작업 배선을 일관되게 유지하면서 작업 수준 정책 선택을 노출합니다.
 
-## 태스크 Chaining
+## 작업 체인
 
-오케스트레이션 실행에서 Prefect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Prefect 작업은 부하를 분리하고, 검증하고, 프로파일링하고, 통지하고, 단계를 유지할 때 잘 구성됩니다.
 
-## Using With Blocks
+## 블록 사용
 
-오케스트레이션 실행에서 `DataQualityBlock`, Pass, DataQualityBlock을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+흐름이 임시 기본값 대신 저장된 구성을 사용해야 할 때 `DataQualityBlock`을 전달합니다.
 
 ## 재시도 설정
 
-오케스트레이션 실행에서 Keep을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+비즈니스 로직 재시도 및 플랫폼 재시도를 이해할 수 있게 유지. 과도한 재시도 설정 뒤에 구성 실수를 숨기지 마십시오.
 
-## Related Reading
+## 함께 읽을 문서
 
-- 오케스트레이션 실행에서 Blocks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [플로우](flows.md)
-- 오케스트레이션 실행에서 Deployment, Patterns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [블록](blocks.md)
+- [플로](flows.md)
+- [배포 패턴](deployment-patterns.md)

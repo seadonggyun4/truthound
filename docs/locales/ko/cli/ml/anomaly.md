@@ -1,102 +1,102 @@
-# truthound ml 이상치
+# truthound ml anomaly
 
-CLI 명령 실행에서 Detect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+통계 및 기계 학습 방법을 사용하여 데이터의 이상 현상을 감지합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound ml anomaly <file> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `file`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, Path, CSV, Parquet, NDJSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `file` | 예 | 데이터 파일 경로(CSV, JSON, Parquet, NDJSON, JSONL) |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--method`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-m`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `zscore`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Detection을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--contamination`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-c`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `0.1`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Expected 이상치 ratio (0.0-0.5) |
-| CLI 명령 실행에서 `--columns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 to analyze (comma-separated) |
-| CLI 명령 실행에서 `--sample`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-s`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Sample을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 파일 path |
-| CLI 명령 실행에서 `--format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-f`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `console`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--method` | `-m` | `zscore` | 검출 방법 (zscore, iqr, mad, isolation_forest) |
+| `--contamination` | `-c` | `0.1` | 예상 이상 비율 (0.0-0.5) |
+| `--columns` | | 모든 숫자 | 분석할 열(comma-separated) |
+| `--sample` | `-s` | 모든 행 | 대규모 데이터 집합의 샘플 크기 |
+| `--output` | `-o` | None | 출력 파일 경로 |
+| `--format` | `-f` | `console` | 출력 형식(console, json) |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `ml anomaly`을(를) 다루는 항목입니다:
+`ml anomaly` 명령은 이상값과 비정상적인 데이터 포인트를 감지합니다.
 
-1. CLI 명령 실행에서 Analyzes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Applies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. CLI 명령 실행에서 Reports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. **Provides** 컬럼-level statistics
+1. 이상현상에 대한 **분석** 숫자 열
+2. **적용** 선택 검출 방법
+3. **보고서** 점수와 변칙 행
+4. **제공** 열 수준 통계
 
-## Detection Methods
+## 검출 방법
 
-### Z-Score (`zscore`)
+### Z-점수 (`zscore`)
 
-CLI 명령 실행에서 Detects을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+평균에서 크게 벗어나는 값을 검색합니다.
 
-- CLI 명령 실행에서 `z = (x - μ) / σ`, Formula을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Threshold, Typically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Best, Normally을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Limitation, Sensitive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **공식**: `z = (x - μ) / σ`
+- **임계값**: 일반적으로 |z| > 3
+- **권장 용도**: 일반적으로 분산된 데이터
+- **제한**: 평균/std 계산에서 이상값에 민감함
 
 ```bash
 truthound ml anomaly data.csv --method zscore
 ```
 
-### Interquartile Range (`iqr`)
+### 사분위 범위 (`iqr`)
 
-CLI 명령 실행에서 Detects, IQR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+IQR 울타리 외부의 값을 감지합니다.
 
-- CLI 명령 실행에서 `outlier if x < Q1 - 1.5*IQR or x > Q3 + 1.5*IQR`, Formula, IQR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 IQR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Best, Skewed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Advantage, Robust을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **공식**: `outlier if x < Q1 - 1.5*IQR or x > Q3 + 1.5*IQR`
+- **IQR**: Q3 - Q1 (상대적 범위)
+- **권장 용도**: 스큐드 분포
+- **장점**: 극한 이상값에 대한 견고성
 
 ```bash
 truthound ml anomaly data.csv --method iqr
 ```
 
-### Median Absolute Deviation (`mad`)
+### 중간 절대 편차 (`mad`)
 
-CLI 명령 실행에서 Detects을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+강력한 중앙값 기반 통계를 사용하여 값을 검색합니다.
 
-- CLI 명령 실행에서 `MAD = median(|x - median(x)|)`, Formula, MAD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Threshold, MAD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Best, Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Advantage, Most을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **공식**: `MAD = median(|x - median(x)|)`
+- **임계값**: |x - median| / MAD > 3.5
+- **권장 용도**: 극단적인 이상값을 가진 데이터
+- **장점**: 이상값에 가장 강력한
 
 ```bash
 truthound ml anomaly data.csv --method mad
 ```
 
-### Isolation Forest (`isolation_forest`)
+### 격리 숲 (`isolation_forest`)
 
-Machine learning-based 이상치 detection.
+머신러닝 기반 변칙 탐지
 
-- CLI 명령 실행에서 Algorithm, Random을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Advantage, Detects을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Best, High-dimensional을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `contamination`, Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **알고리즘**: 변칙을 격리하는 무작위의 숲
+- **장점**: 복잡하고 다양한 변칙을 감지
+- **권장 용도**: 고차원 데이터, 복잡한 패턴
+- **매개변수**: `contamination` 제어 감도
 
 ```bash
 truthound ml anomaly data.csv --method isolation_forest --contamination 0.05
 ```
 
-## 예시
+## 예제
 
-### Basic 이상치 Detection
+### 기본 이상 감지
 
 ```bash
 truthound ml anomaly data.csv
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Anomaly Detection Results (zscore)
 ==================================================
@@ -112,17 +112,17 @@ Top anomalies:
   ...
 ```
 
-### Specific 컬럼
+### 특정 열
 
-Analyze only selected 컬럼:
+선택한 열만 분석:
 
 ```bash
 truthound ml anomaly data.csv --columns age,salary,score
 ```
 
-### Custom Contamination
+### 사용자 정의 오염
 
-Adjust expected 이상치 ratio:
+예상 이상 비율을 조정:
 
 ```bash
 # Expect 5% anomalies (more selective)
@@ -132,7 +132,7 @@ truthound ml anomaly data.csv --contamination 0.05
 truthound ml anomaly data.csv --contamination 0.2
 ```
 
-### Statistical Methods
+### 통계 기법
 
 ```bash
 # Z-score for normal distributions
@@ -145,13 +145,13 @@ truthound ml anomaly data.csv --method iqr
 truthound ml anomaly data.csv --method mad
 ```
 
-### JSON Output
+### JSON 출력
 
 ```bash
 truthound ml anomaly data.csv --format json -o anomalies.json
 ```
 
-Output 파일 (`anomalies.json`):
+출력 파일(`anomalies.json`):
 ```json
 {
   "file": "data.csv",
@@ -193,32 +193,32 @@ Output 파일 (`anomalies.json`):
 }
 ```
 
-## Method Comparison
+## 방법 비교
 
-| CLI 명령 실행에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Speed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Robustness을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Multivariate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 속도 | 강건함 | 다변량 | 권장 용도 |
 |--------|-------|------------|--------------|----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Fast을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Low을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Normal을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Fast을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Skewed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Fast을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Complex을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| zscore | 빠른 | 낮음 | 아니요 | 일반 분포 |
+| iqr | 빠른 | 중간 | 아니요 | 데이터 크기 조정 |
+| mad | 빠른 | 높음 | 아니요 | 이상값이 있는 데이터 |
+| isolation_forest | 중간 | 높음 | 예 | 복잡한 패턴 |
 
-## Use Cases
+## 사용 사례
 
-### 1. 데이터 품질 Check
+### 1. 데이터 품질 확인
 
 ```bash
 # Find data entry errors
 truthound ml anomaly customer_data.csv --method mad --format json -o errors.json
 ```
 
-### 2. Fraud Detection
+### 2. 사기 탐지
 
 ```bash
 # Detect suspicious transactions
 truthound ml anomaly transactions.csv --method isolation_forest --contamination 0.01
 ```
 
-### 3. 센서 Data 모니터링
+### 3. 센서 데이터 모니터링
 
 ```bash
 # Find sensor malfunctions
@@ -245,7 +245,7 @@ truthound ml anomaly sensor_readings.csv --columns temperature,pressure --method
 
 ## 성능
 
-CLI 명령 실행에서 `--sample`을(를) 다루는 항목입니다:
+큰 데이터 집합의 경우 `--sample` 옵션을 사용하여 임의의 하위 집합을 처리합니다.
 
 ```bash
 # Sample 100,000 rows for faster processing
@@ -259,22 +259,22 @@ truthound ml anomaly large_data.parquet --method iqr
 truthound ml anomaly large_data.parquet --method mad --sample 50000
 ```
 
-CLI 명령 실행에서 Sampling을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+샘플링은 재현성을 위해 고정된 시드(42)를 사용한다.
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 오류 (잘못된 인수, 파일을 찾을 수 없음, 또는 다른 오류) |
 
-## Related Commands
+## 관련 명령
 
-- [`ml drift`](drift.md) - Detect data 드리프트
-- [`ml learn-rules`](learn-rules.md) - Learn 검증 rules
-- [`check`](../core/check.md) - Rule-based 검증
+- [`ml drift`](drift.md) - 데이터 드리프트 감지
+- [`ml learn-rules`](learn-rules.md) - 검증 규칙 알아보기
+- [`check`](../core/check.md) - 규칙 기반 유효성 검사
 
-## 함께 보기
+## 관련 문서
 
-- CLI 명령 실행에서 Statistical, Methods을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Advanced, Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [통계 기법](../../concepts/statistical-methods.md)
+- [고급 기능](../../concepts/advanced.md)

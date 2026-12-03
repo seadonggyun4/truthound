@@ -1,8 +1,8 @@
-# Storage Backends Guide
+# 스토리지 백엔드 가이드
 
-실무 운영 가이드에서 Truthound, API, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 가이드는 Truthound의 Python API를 사용하여 지속적인 검증 결과를 다룹니다. 스토리지 백엔드 구성, 엔터프라이즈 기능 결합 및 결과 수명주기 관리를위한 실용적인 워크플로가 포함됩니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 빠른 시작
 
@@ -23,11 +23,11 @@ run_id = store.save(stored_result)
 loaded = store.get(run_id)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Common 워크플로우s
+## 주요 워크플로우
 
-### 워크플로우 1: Production Storage with S3
+### 워크 플로우 1 : S3가있는 운영 저장 장치
 
 ```python
 from truthound.stores import get_store
@@ -55,7 +55,7 @@ run_id = store.save(stored_result)
 print(f"Saved as: {run_id}")
 ```
 
-### 워크플로우 2: Combining 버전 관리 + 캐싱 + 관측성
+### 워크 플로우 2 : 버전 결합 + 캐싱 + 관찰
 
 ```python
 from truthound.stores import get_store
@@ -100,7 +100,7 @@ history = versioned.get_history(run_id, limit=5)
 versioned.rollback(run_id, version=3)
 ```
 
-### 워크플로우 3: Query Historical 결과
+### Workflow 3: 쿼리 역사적 결과
 
 ```python
 from truthound.stores import get_store
@@ -124,7 +124,7 @@ for result in results:
     print(f"{result.run_time}: {result.issue_count} issues")
 ```
 
-### 워크플로우 4: 보존 Policy with Auto-Cleanup
+### 워크플로우 4. 보존 정책에 따라 자동 정리
 
 ```python
 from truthound.stores import get_store
@@ -151,22 +151,22 @@ store = RetentionStore(base, policy, cleanup_interval_hours=24)
 # Results older than 90 days are automatically cleaned up
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Full Documentation
+## 전체 문서
 
-실무 운영 가이드에서 Truthound, CRUD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 지속적인 검증 결과, 스키마 및 프로파일을 위한 유연한 스토리지 백엔드를 제공합니다. 모든 저장소는 CRUD 작업, 쿼리 및 버전 관리, 캐싱 및 복제와 같은 선택적 기능을 지원하는 공통 인터페이스를 구현합니다.
 
-## Backend Comparison
+## 백엔드 비교
 
-| 실무 운영 가이드에서 Backend을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Persistence을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Scalability을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Dependencies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 백엔드 | 사용 사례 | 지속성 | 확장 가능성 | 의존성 |
 |---------|----------|-------------|-------------|--------------|
-| 실무 운영 가이드에서 FileSystem을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Local을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 파일-based | 실무 운영 가이드에서 Single을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Testing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Single을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 AWS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Cloud을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Unlimited을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `boto3`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 GCS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 GCP을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Cloud을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Unlimited을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `google-cloud-storage`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Azure, Blob을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Azure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Cloud을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Unlimited을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `azure-storage-blob`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| [데이터베이스](cloud-storage.md#database-store) | 실무 운영 가이드에서 SQL, SQL-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 | 실무 운영 가이드에서 Depends을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `sqlalchemy`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| [FileSystem](filesystem.md) | 지역 개발, 단일 노드 | 파일 기반 | 단일 기계 | None |
+| [메모리](filesystem.md#memory-store) | 테스트, 임시 | None | 단일 공정 | None |
+| [S3](cloud-storage.md#s3-store) | AWS 운영 | 클라우드 | 무제한 | `boto3` |
+| [GCS](cloud-storage.md#gcs-store) | GCP 운영 | 클라우드 | 무제한 | `google-cloud-storage` |
+| [Azure Blob에서의](cloud-storage.md#azure-blob-store) | Azure 운영 환경 | 클라우드 | 무제한 | `azure-storage-blob` |
+| [데이터베이스](cloud-storage.md#database-store) | SQL 기반 스토리지 | 데이터베이스 | DB에 따라 다름 | `sqlalchemy` |
 
 ## 설치
 
@@ -186,7 +186,7 @@ pip install truthound[all-stores]
 
 ## 빠른 시작
 
-### Using the Factory
+### 팩토리 사용
 
 ```python
 from truthound.stores import get_store
@@ -209,7 +209,7 @@ store = get_store(
 )
 ```
 
-### Direct Instantiation
+### 직접 순간화
 
 ```python
 from truthound.stores.backends.filesystem import FileSystemStore, FileSystemConfig
@@ -232,9 +232,9 @@ store = S3Store(
 )
 ```
 
-## Common Operations
+## 공통 작업
 
-실무 운영 가이드에서 `ValidationStore`, ValidationStore을(를) 다루는 항목입니다:
+모든 저장소는 `ValidationStore` 프로토콜을 구현합니다.
 
 ```python
 from truthound.stores.results import ValidationResult
@@ -275,34 +275,34 @@ results = store.query(query)
 store.close()
 ```
 
-## StoreQuery Parameters
+## StoreQuery의 모수
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 유형 | 설명 |
 |-----------|------|-------------|
-| 실무 운영 가이드에서 `data_asset`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Filter by data 자산 name |
-| 실무 운영 가이드에서 `start_time`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `end_time`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `status`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `success`, `failure`, `error`, Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `tags`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `limit`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Maximum 결과 to return |
-| 실무 운영 가이드에서 `offset`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Skip first N 결과 (default: 0) |
-| 실무 운영 가이드에서 `order_by`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `run_time`, Sort을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ascending`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, Sort, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `data_asset` | `str \| None` | 데이터 자산 이름으로 필터링 |
+| `start_time` | `datetime \| None` | 이 시간 이후 결과 필터링 |
+| `end_time` | `datetime \| None` | 이 시간 전에 결과 필터링 |
+| `status` | `str \| None` | 상태별 필터링 (`success`, `failure`, `error`) |
+| `tags` | `dict[str, str] \| None` | 태그로 필터링 |
+| `limit` | `int \| None` | 반환할 최대 결과 |
+| `offset` | `int` | 첫 번째 N개의 결과 건너뛰기 (기본값: 0) |
+| `order_by` | `str` | 정렬 필드 (기본값: `run_time`) |
+| `ascending` | `bool` | 정렬 순서 (기본값: `False`) |
 
-## Enterprise Features
+## 기업 기능
 
-실무 운영 가이드에서 Truthound을(를) 다루는 항목입니다:
+Truthound의 저장소은 포장지 저장소을 통해서 진보된 특징을 지원합니다:
 
-| 실무 운영 가이드에서 Feature을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Module을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 기능 | 모듈 | 설명 |
 |---------|--------|-------------|
-| [버전 관리](versioning.md) | 실무 운영 가이드에서 `stores/versioning/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Version을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| [보존](retention.md) | 실무 운영 가이드에서 `stores/retention/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 TTL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Tiering을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `stores/tiering/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Hot/Warm/Cold/Archive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| [캐싱](caching.md) | 실무 운영 가이드에서 `stores/caching/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 LRU, LFU, TTL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Replication을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `stores/replication/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Cross-region을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| [관측성](observability.md) | 실무 운영 가이드에서 `stores/observability/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 감사, metrics, tracing |
+| [버전 관리](versioning.md) | `stores/versioning/` | 버전 기록, diff, 롤백 |
+| [보존](retention.md) | `stores/retention/` | TTL 정책, 자동 정리 |
+| [티어링](tiering.md) | `stores/tiering/` | 핫/따뜻한/콜드/아카이브 스토리지 |
+| [캐싱](caching.md) | `stores/caching/` | LRU, LSU, TTL 캐시 |
+| [복제](replication.md) | `stores/replication/` | 지역 간 동기화 |
+| [관측성](observability.md) | `stores/observability/` | 감사, 메트릭, 추적 |
 
-### Composing Features
+### 구성 기능
 
 ```python
 from truthound.stores import get_store
@@ -338,9 +338,9 @@ store = ObservableStore(
 )
 ```
 
-## Error Handling
+## 오류 처리
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+모든 저장소은 일관된 예외를 발생시킵니다.
 
 ```python
 from truthound.stores.base import (
@@ -361,9 +361,9 @@ except StoreConnectionError as e:
 
 ## 설정 레퍼런스
 
-### Base 설정
+### 기본 설정
 
-실무 운영 가이드에서 `StoreConfig`, StoreConfig을(를) 다루는 항목입니다:
+모든 저장소은 `StoreConfig`을 확장합니다.
 
 ```python
 from truthound.stores.base import StoreConfig
@@ -374,9 +374,9 @@ config = StoreConfig(
 )
 ```
 
-### Compression
+### 압축
 
-실무 운영 가이드에서 Most을(를) 다루는 항목입니다:
+대부분의 저장소는 gzip 압축을 지원합니다.
 
 ```python
 # FileSystem
@@ -413,15 +413,15 @@ stores/
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 FileSystem, Store, Local을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Cloud, Storage, GCS, Azure, Blob을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Versioning, Version을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Caching, In-memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [FileSystem 스토어](filesystem.md) - 로컬 파일 저장
+- [클라우드 저장소](cloud-storage.md) - S3, GCS, Azure Blob(애즈베리 블록)
+- [버전 관리](versioning.md) - 결과의 버전 관리
+- [캐싱](caching.md) - 인메모리 캐싱 레이어
 
 
 ## 제한 반복 조회와 MCP
 
-`BaseStore.iter_query(query, batch_size)`는 양수 batch 크기를 요구하며 페이지 전체에 `query.limit`을 정확히 적용합니다. limit=0이면 반환하지 않습니다. `VersionedStore.config`와 `RetentionStore.config`는 내부 backend 설정을 제공합니다. opt-in [Core MCP 프로필](../mcp.md)은 운영자 factory의 backend 설정으로 승인된 네이티브 저장소 동작을 제공합니다.
+`BaseStore.iter_query(query, batch_size)`의 배치 크기는 양수여야 합니다. 페이지 전체에 걸쳐 `query.limit`의 합계 제한을 적용하며 0도 허용합니다. `VersionedStore.config`와 `RetentionStore.config`에서는 래핑한 백엔드 설정을 조회할 수 있습니다. 선택형 [MCP 프로파일 코어](../mcp.md#native-execution-engines-and-general-stores)는 팩토리가 소유한 백엔드 설정을 사용해 승인된 네이티브 저장소 작업을 제공합니다.
 
 ### 네이티브 스키마 마이그레이션 복구
 
@@ -646,14 +646,7 @@ provider 진단·자유 형식 추천 사유를 제외합니다. 팩토리의 `e
 
 ### 증분 코덱 세션
 
-팩토리는 `StoreCompressionStreamBinding(compressor_factory,
-decompressor_factory)`으로 `compression_streams`,
-`StoreEncryptionStreamBinding(encryptor_factory, decryptor_factory)`으로
-`encryption_streams`를 바인딩합니다. 압축 팩토리는 인자 없이 새 네이티브
-`StreamingCompressor`·`StreamingDecompressor`를 반환합니다. 암호화 팩토리는
-소유된 binary buffer를 받아 운영자의 key/AAD/알고리즘으로 설정한 네이티브
-`StreamingEncryptor`·`StreamingDecryptor`를 반환합니다. 코드·비밀 값은
-바인딩이 선택하며 호출자는 별칭만 제공합니다.
+팩토리는 `StoreCompressionStreamBinding(compressor_factory, decompressor_factory)`으로 `compression_streams`을, `StoreEncryptionStreamBinding(encryptor_factory, decryptor_factory)`으로 `encryption_streams`를 바인딩할 수 있습니다. 압축 팩토리는 인수 없이 호출되며 새 네이티브 `StreamingCompressor` 및 `StreamingDecompressor` 객체를 반환합니다. 암호화 팩토리는 소유권이 이전된 바이너리 버퍼를 받아 운영자의 키·AAD·알고리즘 설정이 적용된 네이티브 `StreamingEncryptor` 또는 `StreamingDecryptor`을 반환합니다. 코드와 비밀 값은 바인딩에서 결정하며 호출자는 별칭만 전달합니다.
 
 `stream_open`은 `codec_id`·`codec_kind`(`compression` 또는 `encryption`)·
 `direction`(`encode` 또는 `decode`)을 선택합니다. 암호화 decode는 암호문

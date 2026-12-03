@@ -1,16 +1,16 @@
 # 결과 캐싱
 
-실무 운영 가이드에서 In-memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+더 빠른 검증 결과 검색을 위한 인메모리 캐싱 레이어.
 
 ## 개요
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+캐싱 모듈은 다양한 제거 정책을 가진 고성능 인메모리 캐시를 제공합니다.
 
-- 실무 운영 가이드에서 LRU, Least, Recently, Used, Evicts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 LFU, Least, Frequently, Used, Evicts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 TTL, Time, Live, Evicts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 FIFO, First, Out, Evicts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 RANDOM, Random을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **LRU** (최근 사용 미만) - 최근 액세스하지 않은 항목 삭제
+- **LFU** (Least Frequently Used) - 가장 자주 접근하는 항목
+- **TTL** (Time to Live) - 만료 시간을 기준으로 항목을 제거합니다
+- **FIFO** (First In First Out) - 가장 오래된 항목 제거
+- **RANDOM** - 무작위 퇴거
 
 ## 빠른 시작
 
@@ -33,11 +33,11 @@ result = store.get("run-123")  # Cached on first access
 result = store.get("run-123")  # Served from cache
 ```
 
-## 캐시 Implementations
+## 캐시 구현
 
 ### LRUCache
 
-실무 운영 가이드에서 Least, Recently, Used을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Least Recently Used - 최근 사용 안한 항목 삭제
 
 ```python
 from truthound.stores.caching.backends import LRUCache
@@ -59,11 +59,11 @@ config = CacheConfig(
 cache = LRUCache(config=config)
 ```
 
-실무 운영 가이드에서 `OrderedDict`, OrderedDict을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`OrderedDict`를 사용해 O(1) 시간에 항목을 조회하고 제거합니다.
 
 ### LFUCache
 
-실무 운영 가이드에서 Least, Frequently, Used을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Least Frequently Used - 가장 낮은 액세스 수를 가진 항목을 제거합니다.
 
 ```python
 from truthound.stores.caching.backends import LFUCache
@@ -81,11 +81,11 @@ cache.get("rarely_used")  # Low access count
 # "rarely_used" evicted first when cache is full
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+효율적인 주파수 기반 퇴거를 위해 최소 힙을 사용합니다.
 
 ### TTLCache
 
-실무 운영 가이드에서 Time-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+자동 만료 정리를 통한 시간 기반 퇴거.
 
 ```python
 from truthound.stores.caching.backends import TTLCache
@@ -105,7 +105,7 @@ expired_count = cache.cleanup_expired()
 
 ### InMemoryCache
 
-실무 운영 가이드에서 Basic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+항목 제거 정책을 설정할 수 있는 기본 캐시입니다.
 
 ```python
 from truthound.stores.caching.backends import InMemoryCache
@@ -146,21 +146,21 @@ config = CacheConfig(
 )
 ```
 
-### 설정 Options
+### 설정 옵션
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `max_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `10000`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `max_memory_mb`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `100.0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ttl_seconds`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `3600.0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default, TTL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `eviction_policy`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `EvictionPolicy`, EvictionPolicy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `LRU`, LRU을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Eviction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `eviction_batch_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `100`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Entries을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `enable_statistics`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `warm_on_startup`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Pre-warm 캐시 on startup |
-| 실무 운영 가이드에서 `background_refresh`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Refresh을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `refresh_threshold_percent`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `20.0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Refresh을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `max_size` | `int` | `10000` | 최대 항목 |
+| `max_memory_mb` | `float` | `100.0` | 최대 메모리 MB |
+| `ttl_seconds` | `float` | `3600.0` | 초 단위의 기본 TTL |
+| `eviction_policy` | `EvictionPolicy` | `LRU` | 퇴거 전략 |
+| `eviction_batch_size` | `int` | `100` | 배치당 퇴거할 항목 |
+| `enable_statistics` | `bool` | `True` | 메트릭 추적 활성화 |
+| `warm_on_startup` | `bool` | `False` | 시작할 때 따뜻한 캐시 전처리 |
+| `background_refresh` | `bool` | `False` | 배경에 항목 새로 고침 |
+| `refresh_threshold_percent` | `float` | `20.0` | 임계값 새로 고침 |
 
-## Eviction Policies
+## 퇴거 정책
 
 ```python
 from truthound.stores.caching.base import EvictionPolicy
@@ -172,9 +172,9 @@ EvictionPolicy.FIFO     # First In First Out
 EvictionPolicy.RANDOM   # Random eviction
 ```
 
-## 캐시 Operations
+## 캐시 작업
 
-### Basic Operations
+### 기본 운영
 
 ```python
 # Set
@@ -194,7 +194,7 @@ exists = cache.exists("key")
 count = cache.clear()
 ```
 
-### Batch Operations
+### 배치 작업
 
 ```python
 # Set multiple
@@ -211,7 +211,7 @@ values = cache.get_many(["key1", "key2", "key3"])
 deleted_count = cache.delete_many(["key1", "key2"])
 ```
 
-### 메트릭
+### 지표
 
 ```python
 # Get metrics
@@ -231,24 +231,24 @@ print(f"Avg set time: {metrics.average_set_time_ms:.2f}ms")
 stats = cache.get_stats()
 ```
 
-### Cache메트릭 Fields
+### CacheMetrics의 분야
 
-| 실무 운영 가이드에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 설명 |
 |-------|-------------|
-| 실무 운영 가이드에서 `hits`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 캐시 hit count |
-| 실무 운영 가이드에서 `misses`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 캐시 miss count |
-| 실무 운영 가이드에서 `sets`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `evictions`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Eviction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `expirations`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Expiration을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Current을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `memory_bytes`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Current을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `hit_rate`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Hit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `average_get_time_ms`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Average을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `average_set_time_ms`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Average을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `hits` | 캐시 조회 수 |
+| `misses` | 캐시 미스 카운트 |
+| `sets` | 동작 카운트 설정 |
+| `evictions` | 퇴거 수 |
+| `expirations` | 만료 수 |
+| `size` | 현재 항목 수 |
+| `memory_bytes` | 현재 메모리 사용량 |
+| `hit_rate` | 히트율 비율 |
+| `average_get_time_ms` | 평균 지연 시간 |
+| `average_set_time_ms` | 평균 지연 시간 설정 |
 
 ## CacheEntry
 
-Internal 캐시 entry structure:
+내부 캐시 항목 구조:
 
 ```python
 from truthound.stores.caching.base import CacheEntry
@@ -275,9 +275,9 @@ remaining = entry.ttl_remaining_seconds
 entry.touch()  # Increments access_count, updates last_accessed
 ```
 
-## CachedStore Wrapper
+## CachedStore 래퍼
 
-실무 운영 가이드에서 Wrap을(를) 다루는 항목입니다:
+모든 저장소를 캐싱으로 래핑:
 
 ```python
 from truthound.stores.caching import CachedStore, CacheMode
@@ -297,9 +297,9 @@ CacheMode.WRITE_BEHIND   # Write to cache, async write to store
 CacheMode.CACHE_ASIDE    # Application manages cache explicitly
 ```
 
-## Real-World 예시
+## 실제 의 예
 
-### High-Throughput API
+### 높은 처리량 API
 
 ```python
 # Large cache with long TTL for API responses
@@ -312,30 +312,30 @@ config = CacheConfig(
 cache = LRUCache(config=config)
 ```
 
-### Development Environment
+### 개발 환경
 
 ```python
 # Small cache with short TTL
 cache = LRUCache(max_size=100, ttl_seconds=300)  # 5 min
 ```
 
-### Analytics Workload
+### 분석 워크로드
 
 ```python
 # LFU for frequently accessed reports
 cache = LFUCache(max_size=1000, ttl_seconds=7200)  # 2 hours
 ```
 
-### Short-Lived Sessions
+### 짧은 세션
 
 ```python
 # TTL cache for session data
 cache = TTLCache(ttl_seconds=900, max_size=10000)  # 15 min
 ```
 
-## Thread Safety
+## 스레드 안전
 
-실무 운영 가이드에서 `threading.RLock`, RLock을(를) 다루는 항목입니다:
+모든 캐시 구현은 `threading.RLock`을 사용하여 스레드로부터 안전합니다.
 
 ```python
 import threading
@@ -355,7 +355,7 @@ for t in threads:
     t.join()
 ```
 
-## Composing with Other Features
+## 다른 기능으로 구성
 
 ```python
 from truthound.stores import get_store
@@ -372,9 +372,9 @@ store = CachedStore(versioned, cache)
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 Replication, Cross-region을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [관측성](observability.md) - 감사, metrics, tracing
-- 실무 운영 가이드에서 Tiering, Hot/Warm/Cold/Archive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [복제](replication.md) - 지역 간 데이터 복제
+- [관측성](observability.md) - 감사, 지표, 추적
+- [티어링](tiering.md) - 핫/따뜻한/콜드/아카이브 스토리지
 
 
 CachedStore의 get/get_many/refresh/warm은 StoreNotFoundError만 부재로 처리합니다. 다른 하위 저장소 읽기 실패는 None이나 부분 성공으로 바꾸지 않고 전달합니다. 뒤 항목 읽기 실패 전에 앞 항목이 캐시에 반영됐을 수 있습니다. 실제 삭제된 기록을 refresh하면 오래된 캐시 항목을 제거합니다. 캐시 자체 오류도 숨기지 않습니다.
@@ -409,20 +409,6 @@ cache_resolution, retry에는 accept_duplicate_risk: true도 필요합니다. pr
 설치 worker 검증은 파일 저장소 flush·캐시 무효화·새 소유자의 읽기·소유 프로세스 종료를
 확인합니다.
 
-wrapper의 기본 캐시는 네이티브 InMemoryCache로 CacheConfig.eviction_policy를
-적용합니다. 네이티브 backend 4종 모두 내장 컨테이너·dataclass 필드·순환 참조 처리를
-포함한 제한된 Python 값 크기 추정으로 max_memory_mb를 적용합니다. 너무 큰 교체는
-기존 항목 삭제 전에 거부하고 일반 추가는 선택한 backend 정책으로 퇴출합니다. 전체
-프로세스 메모리 예약이 아닌 추정치이며 불투명 객체·외부 버퍼·변경 가능한 값·할당기
-부담은 다를 수 있습니다. 설정은 복사하고 유한하지 않은 한도/TTL은 거부합니다.
-enable_statistics=False는 hit/miss/set/퇴출·시간 집계를 끄되 크기·메모리 계산은 유지합니다.
+기본 래퍼 캐시는 네이티브 InMemoryCache을 통해 `CacheConfig.eviction_policy`을 적용합니다. 네 가지 네이티브 백엔드 모두 보관 중인 Python 값의 크기를 추정해 `max_memory_mb`를 적용합니다. 추정 범위에는 기본 컨테이너와 데이터클래스 필드가 포함되며 순환 참조는 반복 탐색하지 않습니다. 교체할 값이 한도를 넘으면 기존 항목을 삭제하기 전에 거부합니다. 일반 항목을 추가할 때는 선택한 백엔드 정책에 따라 항목을 제거합니다. 추정치와 실제 프로세스 힙 사용량은 불투명 객체, 외부 버퍼, 가변 값, 할당기 부하 등으로 차이가 날 수 있습니다. 설정은 복사하며 유한하지 않은 한도와 TTL은 거부합니다. `enable_statistics=False`은 적중·미적중·저장·제거 시간 측정을 끄지만 크기와 메모리 집계는 유지합니다.
 
-warm_on_startup=True는 wrapper 생성 시 영속 ID를 max_size개까지 읽습니다.
-background_refresh=True는 소유한 주기 스레드와 네이티브 expiring_keys 메타데이터로
-TTL이 설정 비율 이하인 store: 항목을 갱신합니다. TTL 0은 만료 갱신 스레드를 시작하지
-않습니다. 사용자 캐시는 갱신 활성화 시 이 메타데이터 port를 구현해야 하고 provider는
-작업 스레드 호출을 허용해야 합니다. 갱신은 wrapper 작업과 직렬화하고 I/O guard를
-검사하며 대기 쓰기를 먼저 flush합니다. 통계는 maintenance의 running/failures/refreshes를
-제공하고 원시 예외 본문 없이 실패를 집계하며 실패 후에도 순회 간격을 유지합니다.
-close는 갱신 스레드를 종료한 뒤 쓰기를 비웁니다. 프로세스 종료 후 캐시·갱신 이력·대기
-지연 쓰기는 남지 않습니다.
+`warm_on_startup=True`은 래퍼를 만들 때 영구 ID를 최대 `max_size`개 읽습니다. `background_refresh=True`는 자체 주기 실행 스레드와 네이티브 `expiring_keys(threshold_percent)` 메타데이터를 사용해 남은 TTL이 설정 비율보다 낮은 `store:` 항목을 갱신합니다. TTL이 0이면 만료 갱신 스레드를 시작하지 않습니다. 갱신을 활성화한 사용자 정의 캐시는 해당 메타데이터 인터페이스를 구현해야 하며 공급자는 이 스레드에서의 호출을 허용해야 합니다. 갱신은 래퍼 작업과 순서를 맞추고 입출력 보호 조건을 준수하며 대기 중인 쓰기를 먼저 반영합니다. 통계에서 유지보수 실행 여부와 실패·갱신 횟수를 확인할 수 있습니다. 원시 예외 텍스트 없이 실패 횟수만 집계하며 실패 후에도 다음 점검까지의 대기 시간을 유지합니다. 종료 시 유지보수를 중지하고 스레드 종료를 기다린 다음 대기 중인 쓰기를 처리합니다. 프로세스가 종료되면 캐시, 갱신 이력, 대기 중인 지연 쓰기 항목은 남지 않습니다.

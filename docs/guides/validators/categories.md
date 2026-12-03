@@ -754,7 +754,7 @@ Distributed timeout management for validation operations.
 - `CascadeTimeoutHandler` - Cascading timeout management
 - `GracefulDegradation` - Fallback on timeout
 
-See [Built-in Validators](built-in.md#20-distributed-timeout) for detailed usage.
+See [Built-in Validators](index.md#20-distributed-timeout) for detailed usage.
 
 ---
 

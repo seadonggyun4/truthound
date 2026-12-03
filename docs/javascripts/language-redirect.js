@@ -1,24 +1,36 @@
 (function () {
+  var storageKey = "truthound_docs_lang";
+
+  // Remember selections from the switcher on either language's pages.
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("a.md-select__link[hreflang]");
+    if (link) {
+      try {
+        window.localStorage.setItem(storageKey, link.hreflang);
+      } catch (_) {
+        // The ordinary link still works with storage disabled.
+      }
+    }
+  });
+
   var path = window.location.pathname;
-  if (/^\/(ko|en)(\/|$)/.test(path)) {
+  if (path !== "/" || document.referrer.startsWith(window.location.origin + "/")) {
     return;
   }
 
-  var storageKey = "truthound_docs_lang";
-  var stored = window.localStorage.getItem(storageKey);
-  var browserLanguages = navigator.languages || [navigator.language || ""];
-  var browserLang = browserLanguages.some(function (lang) {
-    return String(lang).toLowerCase().indexOf("ko") === 0;
-  })
-    ? "ko"
-    : "en";
+  var stored;
+  try {
+    stored = window.localStorage.getItem(storageKey);
+  } catch (_) {
+    return;
+  }
+  var languages = navigator.languages || [navigator.language || ""];
+  var preferred = languages.find(function (value) { return /^(ko|en)(?:-|$)/i.test(value); });
+  var browserLang = /^ko/i.test(preferred || "") ? "ko" : "en";
   var lang = stored === "ko" || stored === "en" ? stored : browserLang;
-
-  window.localStorage.setItem(storageKey, lang);
   if (lang === "ko") {
     return;
   }
 
-  var nextPath = "/en" + (path === "/" ? "/" : path);
-  window.location.replace(nextPath.replace(/\/{2,}/g, "/"));
+  window.location.replace("/en/" + window.location.search + window.location.hash);
 })();

@@ -1,12 +1,12 @@
-# Custom Renderers
+# 사용자 정의 렌더러
 
-실무 운영 가이드에서 Data Docs, Truthound, Data, Docs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound Data Docs은 사용자 정의 렌더러를 통해 확장 할 수 있습니다.
 
-## Template Renderers
+## 템플릿 렌더러
 
-### CustomRenderer (Base Class)
+### CustomRenderer (기본 클래스)
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 사용자 정의 렌더러의 기본 클래스입니다.
 
 ```python
 from truthound.datadocs.renderers.custom import CustomRenderer
@@ -22,7 +22,7 @@ class MyRenderer(CustomRenderer):
 
 ### StringTemplateRenderer
 
-실무 운영 가이드에서 `{key}`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`{key}` 자리 표시자를 사용하는 문자열 템플릿 렌더러입니다.
 
 ```python
 from truthound.datadocs.renderers.custom import StringTemplateRenderer
@@ -44,7 +44,7 @@ renderer = StringTemplateRenderer(
 
 ### FileTemplateRenderer
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+파일에서 템플릿을 로드하는 렌더러입니다.
 
 ```python
 from pathlib import Path
@@ -58,14 +58,14 @@ renderer = FileTemplateRenderer(
 )
 ```
 
-**엔진 Auto-detection:**
-- 실무 운영 가이드에서 `.j2`, `.jinja`, `.jinja2`, Jinja2을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `.html`, `{{`, `{%`, Jinja2을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Otherwise, String을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**엔진 자동 탐지:**
+- `.j2`, `.jinja`, `.jinja2` 확장 → 진자2
+- `.html` 포함 `{{` 또는 `{%` → Jinja2
+- 그렇지 않으면 → 문자열 포맷
 
 ### CallableRenderer
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+임의의 함수를 렌더러로 사용합니다.
 
 ```python
 from truthound.datadocs.renderers.custom import CallableRenderer
@@ -87,11 +87,11 @@ renderer = CallableRenderer(
 )
 ```
 
-## Template Context
+## 템플릿 컨텍스트
 
-실무 운영 가이드에서 `_build_context()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 렌더러는 `_build_context()` 메서드를 통해 템플릿 컨텍스트를 생성합니다.
 
-### Default Context Variables
+### 기본 컨텍스트 변수
 
 ```python
 context = {
@@ -111,7 +111,7 @@ context = {
 }
 ```
 
-### Custom Context Builder
+### 사용자 정의 컨텍스트 빌더
 
 ```python
 from truthound.datadocs.renderers.custom import CustomRenderer
@@ -129,9 +129,9 @@ renderer = CustomRenderer(
 )
 ```
 
-## Jinja2 Template 예시
+## Jinja2 템플릿 예제
 
-### Basic 리포트 Template
+### 기본 보고서 템플릿
 
 ```jinja2
 {# templates/report.html.j2 #}
@@ -199,7 +199,7 @@ renderer = CustomRenderer(
 </html>
 ```
 
-### Usage
+### 사용법
 
 ```python
 from pathlib import Path
@@ -228,9 +228,9 @@ ctx = ReportContext(
 html = renderer.render(ctx, theme=None)
 ```
 
-## Extending Chart Renderers
+## 차트 렌더러 확장
 
-### Registering Custom Chart Renderers
+### 사용자 정의 차트 렌더러 등록
 
 ```python
 from truthound.datadocs import (
@@ -273,7 +273,7 @@ class CustomApexChartsRenderer(BaseChartRenderer):
         return ["https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"]
 ```
 
-### Usage
+### 사용법
 
 ```python
 from truthound.datadocs import get_chart_renderer, ChartLibrary
@@ -282,9 +282,9 @@ renderer = get_chart_renderer(ChartLibrary.APEXCHARTS)
 html = renderer.render(chart_spec)
 ```
 
-## Extending Section Renderers
+## 섹션 렌더러 확장
 
-### Registering Custom Section Renderers
+### 사용자 정의 섹션 렌더러 등록하기
 
 ```python
 from truthound.datadocs import (
@@ -326,7 +326,7 @@ class KPIDashboardSection(BaseSectionRenderer):
         """
 ```
 
-### Using in ReportConfig
+### ReportConfig에서 사용
 
 ```python
 from truthound.datadocs import ReportConfig, SectionType
@@ -340,9 +340,9 @@ config = ReportConfig(
 )
 ```
 
-## Renderer Registry
+## 렌더러 레지스트리
 
-### Querying Registered Renderers
+### 등록된 렌더러를 쿼리하는 중...
 
 ```python
 from truthound.datadocs import renderer_registry
@@ -356,7 +356,7 @@ section_renderers = renderer_registry.list_section_renderers()
 # ['overview', 'columns', 'quality', ..., 'kpi_dashboard']
 ```
 
-### Getting Renderers
+### 렌더러를 얻기
 
 ```python
 from truthound.datadocs import (
@@ -369,7 +369,7 @@ chart_renderer = get_chart_renderer("apexcharts")
 section_renderer = get_section_renderer("overview")
 ```
 
-### Unregistering Renderers
+### 렌더러 등록 취소
 
 ```python
 from truthound.datadocs import renderer_registry
@@ -456,9 +456,9 @@ class CallableRenderer(CustomRenderer):
         ...
 ```
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 HTML, Reports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Charts, Chart을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [Sections](sections.md) - Section 설정
-- 실무 운영 가이드에서 Themes, Theme을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [HTML 리포트](html-reports.md) - HTML 보고서 생성
+- [차트](charts.md) - 차트 렌더링
+- [섹션](sections.md) - 섹션 구성
+- [테마](themes.md) - 테마 사용자 정의

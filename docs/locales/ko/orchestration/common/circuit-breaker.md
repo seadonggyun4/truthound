@@ -1,12 +1,12 @@
 ---
-title: Circuit Breaker
+title: "서킷 브레이커"
 ---
 
-# Circuit Breaker
+# 서킷 브레이커
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+회로 차단기 패턴은 시스템 안정성을 보장하기 위해 연속적인 실패 후 요청을 차단합니다.
 
-## Basic Usage
+## 기본 사용법
 
 ```python
 from common.circuit_breaker import circuit_breaker, CircuitBreakerConfig
@@ -28,7 +28,7 @@ async def async_call():
     return await api.async_get("/data")
 ```
 
-## Preset 설정s
+## 프리셋 설정
 
 ```python
 from common.circuit_breaker import (
@@ -43,13 +43,13 @@ def critical_operation():
     return payment_service.process()
 ```
 
-## States and Behavior
+## 상태 및 행동
 
-| 오케스트레이션 실행에서 State을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 상태 | 설명 |
 |-------|-------------|
-| 오케스트레이션 실행에서 `CLOSED`, CLOSED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Normal을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `OPEN`, OPEN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Failure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `HALF_OPEN`, HALF_OPEN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Recovery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `CLOSED` | 정상 작동, 요청 통과 |
+| `OPEN` | 실패 임계값을 초과했습니다. 요청이 차단되었습니다. |
+| `HALF_OPEN` | 복구 테스트, 제한된 요청 허용 |
 
 ```
 CLOSED --[failure threshold reached]--> OPEN --[recovery time elapsed]--> HALF_OPEN
@@ -63,7 +63,7 @@ CLOSED --[failure threshold reached]--> OPEN --[recovery time elapsed]--> HALF_O
   OPEN
 ```
 
-## Builder Pattern
+## 빌더 패턴
 
 ```python
 from common.circuit_breaker import CircuitBreakerConfig
@@ -78,7 +78,7 @@ config = config.with_exceptions(
 config = config.with_name("payment_api")
 ```
 
-## Hooks
+## 훅
 
 ```python
 from common.circuit_breaker import (
@@ -103,7 +103,7 @@ print(metrics_hook.rejected_count)  # Rejected request count
 print(metrics_hook.success_count)   # Success count
 ```
 
-## Registry Usage
+## 레지스트리 사용
 
 ```python
 from common.circuit_breaker import get_circuit_breaker, CircuitBreakerRegistry
@@ -118,7 +118,7 @@ registry.reset_all()                   # Reset all circuits
 states = registry.get_all_states()     # Query all states
 ```
 
-## Exception Handling
+## 예외 처리
 
 ```python
 from common.circuit_breaker import circuit_breaker, CircuitOpenError
@@ -135,10 +135,10 @@ except CircuitOpenError as e:
     result = get_cached_data()
 ```
 
-## 실패 Detectors
+## 실패 감지기
 
-| 오케스트레이션 실행에서 Detector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 감지기 | 설명 |
 |----------|-------------|
-| 오케스트레이션 실행에서 `TypeBasedFailureDetector`, TypeBasedFailureDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Exception을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `CallableFailureDetector`, CallableFailureDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Function-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `CompositeFailureDetector`, CompositeFailureDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Composite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `TypeBasedFailureDetector` | 예외 타입 기반 탐지 |
+| `CallableFailureDetector` | 기능 기반 감지 |
+| `CompositeFailureDetector` | 합성 검출기 |

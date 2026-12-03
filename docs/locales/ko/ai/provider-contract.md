@@ -1,41 +1,36 @@
-# Provider Contract
+# 공급자 인터페이스
 
-AI 제안, 분석, 승인 흐름에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound AI는 공급자별 SDK를 구조화된 요청·응답 인터페이스로 감쌉니다.
 
-## Core Types
+## 주요 자료형
 
-- AI 제안, 분석, 승인 흐름에서 `ProviderConfig`, ProviderConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `StructuredProviderRequest`, StructuredProviderRequest을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `StructuredProviderResponse`, StructuredProviderResponse을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `AIProvider`, AIProvider을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `ProviderConfig`
+- `StructuredProviderRequest`
+- `StructuredProviderResponse`
+- `AIProvider`
 
-AI 제안, 분석, 승인 흐름에서 OpenAI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 OpenAI, SDK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기본 공급자는 OpenAI입니다. 대시보드와 다른 소비자는 Truthound AI의 공개 인터페이스를 통해 공급자를 사용합니다.
 
-## Resolution Rules
+## 공급자와 모델 선택 순서
 
-AI 제안, 분석, 승인 흐름에서 Provider을(를) 다루는 항목입니다:
+공급자는 다음 순서로 선택합니다.
 
-1. AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. explicit provider 설정
-3. AI 제안, 분석, 승인 흐름에서 OpenAI-backed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. 호출자가 직접 전달한 공급자 인스턴스
+2. 호출자가 지정한 공급자 설정
+3. 기본 OpenAI 공급자
 
-AI 제안, 분석, 승인 흐름에서 Model을(를) 다루는 항목입니다:
+모델 이름은 다음 순서로 결정합니다.
 
-1. AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. provider 설정 model name
-3. AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. 호출 인자로 지정한 모델
+2. 공급자 설정에 기록된 모델
+3. 환경 설정에서 찾은 모델
 
-AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모델을 결정할 수 없으면 요청을 보내기 전에 설정 오류를 반환합니다.
 
-## Error Taxonomy
+## 오류 유형
 
-AI 제안, 분석, 승인 흐름에서 Provider을(를) 다루는 항목입니다:
+- `ProviderConfigurationError`: 공급자 설정 오류
+- `ProviderTransportError`: 전송 오류
+- `ProviderResponseError`: 응답 오류
 
-- AI 제안, 분석, 승인 흐름에서 `ProviderConfigurationError`, ProviderConfigurationError을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `ProviderTransportError`, ProviderTransportError을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `ProviderResponseError`, ProviderResponseError을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-
-AI 제안, 분석, 승인 흐름에서 CLI, CLIs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+CLI나 대시보드는 공급자별 예외 메시지를 해석할 필요 없이 위 오류 유형에 따라 적절한 안내를 표시할 수 있습니다.

@@ -1,7 +1,7 @@
-# CI/CD Guide Redirect
+# CI/CD 가이드 리다이렉트
 
-실무 운영 가이드에서 Truthound, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 호환성 페이지는 Truthound 3.0에 대한 표준 CI/CD 가이드를 가리킵니다.
 
-- [CI/CD 검증 Guide](ci-cd/index.md)
-- [체크포인트 Guide](checkpoints.md)
+- [CI/CD 검증 가이드](ci-cd/index.md)
+- [체크포인트 가이드](checkpoints.md)
 - [체크포인트 CI 플랫폼](checkpoint/ci-platforms.md)

@@ -1,35 +1,31 @@
 # CI/CD 리포터
 
-실무 운영 가이드에서 Truthound, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 주요 CI/CD 플랫폼에 최적화된 리포터를 제공합니다.
 
-실무 운영 가이드에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 Truthound, `RunPresentation`, Internally, RunPresentation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 `LegacyValidationResultView`, LegacyValidationResultView을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+CI 리포터들은 여전히 Truthound 3.0에 사용되는 `ValidationRunResult` 계약에서 시작합니다. 내부적으로는 공유 `RunPresentation`를 구축하고 `LegacyValidationResultView` 호환성 프로젝션을 포맷하므로 공급자별 이미터가 평평한 행과 요약 도우미를 계속 사용할 수 있습니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+이 분할은 의도적입니다 :
 
-- 실무 운영 가이드에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `RunPresentation`, RunPresentation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `LegacyValidationResultView`, LegacyValidationResultView을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 외부 호출자 입력: `ValidationRunResult`
+- 공유 렌더링 프로젝션: `RunPresentation`
+- CI 서식 레이어 : `LegacyValidationResultView`
 
-실무 운영 가이드에서 HTML, JSON, Markdown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+일반 JSON, Markdown 또는 HTML 아티팩트만 필요한 경우 CI 제품군 대신 기본 제공 유효성 검사 리포터를 사용하십시오.
 
-## Supported 플랫폼
+## 지원되는 플랫폼
 
-| 플랫폼 | 실무 운영 가이드에서 Reporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 주요 기능 |
+| 플랫폼 | 리포터 | 주요 특징 |
 |----------|----------|--------------|
-| 실무 운영 가이드에서 GitHub, Actions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GitHubActionsReporter`, GitHubActionsReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Annotations, Step, Summaries, Output, Variables을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 GitLab을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GitLabCIReporter`, GitLabCIReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON, Code, Quality, JUnit, XML, Collapsible, Sections을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Jenkins을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `JenkinsReporter`, JenkinsReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON, JUnit, XML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Azure, DevOps을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `AzureDevOpsReporter`, AzureDevOpsReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | VSO Commands, Variables, 태스크 결과 |
-| 실무 운영 가이드에서 CircleCI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CircleCIReporter`, CircleCIReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Test Metadata, 아티팩트 |
-| Bitbucket 파이프라인 | 실무 운영 가이드에서 `BitbucketPipelinesReporter`, BitbucketPipelinesReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 리포트, Annotations |
+| GitHub 액션 | `GitHubActionsReporter` | 주석, 단계 요약, 출력 변수 |
+| GitLab CI는이 | `GitLabCIReporter` | 코드 품질 JSON, JUnit XML, 접을 수 있는 섹션 |
+| 젠킨스 | `JenkinsReporter` | JUnit XML, 경고 - ng JSON 파일 |
+| Azure DevOps은 다음을 | `AzureDevOpsReporter` | VSO 명령, 변수, 작업 결과 |
+| CircleCI | `CircleCIReporter` | 테스트 메타데이터 및 산출물 |
+| Bitbucket 파이프라인 | `BitbucketPipelinesReporter` | 보고서, 주석 |
 
-## Auto-Detection
+## 자동 감지
 
-실무 운영 가이드에서 Automatically을(를) 다루는 항목입니다:
+CI 플랫폼을 자동으로 감지하고 적절한 리포터를 생성합니다.
 
 ```python
 from truthound.reporters.ci import get_ci_reporter, detect_ci_platform
@@ -44,7 +40,7 @@ reporter = get_ci_reporter("gitlab")
 reporter = get_ci_reporter("jenkins")
 ```
 
-### Retrieve Environment Information
+### 환경 정보 검색
 
 ```python
 from truthound.reporters.ci import get_ci_environment
@@ -58,11 +54,11 @@ print(f"Build ID: {env.build_id}")
 print(f"Build URL: {env.build_url}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## GitHub Actions
+## GitHub 액션
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters.ci import GitHubActionsReporter
@@ -71,17 +67,17 @@ reporter = GitHubActionsReporter()
 exit_code = reporter.report_to_ci(run_result)
 ```
 
-### 설정 Options
+### 설정 옵션
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `step_summary`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Write summary to GITHUB_STEP_SUMMARY 파일 |
-| 실무 운영 가이드에서 `use_groups`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `::group::`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `emoji_enabled`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Include을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `set_output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Set 워크플로우 output variables |
-| 실무 운영 가이드에서 `output_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"validation_result"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `step_summary` | `bool` | `True` | GITHUB_STEP_SUMMARY 파일에 요약 쓰기 |
+| `use_groups` | `bool` | `True` | `::group::` 명령 사용 |
+| `emoji_enabled` | `bool` | `True` | 이모티콘 포함 |
+| `set_output` | `bool` | `False` | 워크플로 출력 변수 설정 |
+| `output_name` | `str` | `"validation_result"` | 출력 변수 이름 접두사 |
 
-### 워크플로우 Example
+### 워크플로 예제
 
 ```yaml
 # .github/workflows/validate.yml
@@ -120,15 +116,15 @@ jobs:
           echo "Issues: ${{ steps.validate.outputs.validation_result_issues }}"
 ```
 
-### Output Format
+### 출력 형식
 
-실무 운영 가이드에서 Annotations을(를) 다루는 항목입니다:
+**주석** (코드 코멘트):
 ```
 ::error file=data.csv,line=10,title=NullValidator::Found 5 null values (5 occurrences)
 ::warning file=data.csv,line=20,title=RangeValidator::3 values out of range
 ```
 
-실무 운영 가이드에서 Step, Summary, Job을(를) 다루는 항목입니다:
+**단계 요약** (작업 요약에 표시):
 ```markdown
 ## ✅ Truthound Validation Report
 
@@ -142,11 +138,11 @@ jobs:
 ...
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## GitLab CI
+## GitLab CI는이
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters.ci import GitLabCIReporter
@@ -158,17 +154,17 @@ reporter = GitLabCIReporter(
 exit_code = reporter.report_to_ci(run_result)
 ```
 
-### 설정 Options
+### 설정 옵션
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `code_quality_path`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"gl-code-quality-report.json"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Code Quality 리포트 path |
-| 실무 운영 가이드에서 `junit_path`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"gl-junit-report.xml"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | JUnit 리포트 path |
-| 실무 운영 가이드에서 `output_format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"code_quality"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"code_quality"`, `"junit"`, `"both"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `include_fingerprint`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Include을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `collapse_sections`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `code_quality_path` | `str` | `"gl-code-quality-report.json"` | 코드 품질 보고서 경로 |
+| `junit_path` | `str` | `"gl-junit-report.xml"` | JUnit 보고서 경로 |
+| `output_format` | `str` | `"code_quality"` | `"code_quality"`, `"junit"`, `"both"` |
+| `include_fingerprint` | `bool` | `True` | 중복 제거를 위한 지문 포함 |
+| `collapse_sections` | `bool` | `True` | 접을 수 있는 섹션 사용 |
 
-### .gitlab-ci.yml Example
+### .gitlab-ci.yml 예제
 
 ```yaml
 validate:
@@ -191,7 +187,7 @@ validate:
     when: always
 ```
 
-### Code Quality 리포트 Format
+### 코드 품질 보고서 형식
 
 ```json
 [
@@ -209,11 +205,11 @@ validate:
 ]
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Jenkins
+## 젠킨스
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters.ci import JenkinsReporter
@@ -225,18 +221,18 @@ reporter = JenkinsReporter(
 exit_code = reporter.report_to_ci(run_result)
 ```
 
-### 설정 Options
+### 설정 옵션
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `junit_path`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"junit-report.xml"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JUnit, XML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `warnings_path`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"warnings-report.json"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `output_format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"junit"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"junit"`, `"warnings"`, `"both"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `testsuite_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Truthound, `"Truthound Validation"`, Validation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Test을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `include_stdout`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Include을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `use_pipeline_steps`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Use 파이프라인 step annotations |
+| `junit_path` | `str` | `"junit-report.xml"` | JUnit XML 경로 |
+| `warnings_path` | `str` | `"warnings-report.json"` | warnings-ng JSON 경로로 이동 |
+| `output_format` | `str` | `"junit"` | `"junit"`, `"warnings"`, `"both"` |
+| `testsuite_name` | `str` | `"Truthound Validation"` | 테스트 스위트 이름 |
+| `include_stdout` | `bool` | `True` | 시스템 아웃 포함 |
+| `use_pipeline_steps` | `bool` | `True` | 파이프라인 단계 주석 사용 |
 
-### Jenkinsfile Example
+### Jenkins파일 예제
 
 ```groovy
 pipeline {
@@ -268,7 +264,7 @@ exit(exit_code)
 }
 ```
 
-### JUnit XML Output
+### JUnit XML 출력
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -289,11 +285,11 @@ exit(exit_code)
 </testsuites>
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Azure DevOps
+## Azure DevOps은 다음을
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters.ci import AzureDevOpsReporter
@@ -305,18 +301,18 @@ reporter = AzureDevOpsReporter(
 exit_code = reporter.report_to_ci(run_result)
 ```
 
-### 설정 Options
+### 설정 옵션
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `set_variable`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Set 파이프라인 variables |
-| 실무 운영 가이드에서 `variable_prefix`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"TRUTHOUND"`, TRUTHOUND을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `upload_summary`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Upload을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `summary_path`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"truthound-summary.md"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Summary 파일 path |
-| 실무 운영 가이드에서 `use_task_commands`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Use 태스크.complete commands |
-| 실무 운영 가이드에서 `timeline_records`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `set_variable` | `bool` | `True` | 파이프라인 변수 설정 |
+| `variable_prefix` | `str` | `"TRUTHOUND"` | 변수 이름 접두사 |
+| `upload_summary` | `bool` | `True` | 마크다운 요약 업로드 |
+| `summary_path` | `str` | `"truthound-summary.md"` | 요약 파일 경로 |
+| `use_task_commands` | `bool` | `True` | task.complete 명령 사용 |
+| `timeline_records` | `bool` | `False` | 타임라인 레코드 만들기 |
 
-### azure-파이프라인.yml Example
+### azure-pipelines.yml 예제
 
 ```yaml
 trigger:
@@ -351,7 +347,7 @@ steps:
     displayName: 'Check results'
 ```
 
-### VSO Command Output
+### VSO 명령 출력
 
 ```
 ##vso[task.logissue type=error;sourcepath=data.csv;linenumber=10;code=NullValidator]Found 5 null values
@@ -361,11 +357,11 @@ steps:
 ##vso[task.complete result=Failed;]Validation failed with critical issues
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## CircleCI
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters.ci import CircleCIReporter
@@ -374,7 +370,7 @@ reporter = CircleCIReporter()
 exit_code = reporter.report_to_ci(run_result)
 ```
 
-### 설정.yml Example
+### config.yml 예
 
 ```yaml
 version: 2.1
@@ -404,11 +400,11 @@ jobs:
           path: test-results
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## Bitbucket 파이프라인
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters.ci import BitbucketPipelinesReporter
@@ -417,7 +413,7 @@ reporter = BitbucketPipelinesReporter()
 exit_code = reporter.report_to_ci(run_result)
 ```
 
-### bitbucket-파이프라인.yml Example
+### bitbucket-pipelines.yml 예제
 
 ```yaml
 pipelines:
@@ -437,31 +433,31 @@ pipelines:
             "
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Common 설정 (CIReporterConfig)
+## 공통 설정 (CIReporterConfig)
 
-실무 운영 가이드에서 `CIReporterConfig`, CIReporterConfig을(를) 다루는 항목입니다:
+모든 CI 리포터는 `CIReporterConfig` 기반 설정을 공유합니다:
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `fail_on_error`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Non-zero을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `fail_on_warning`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Non-zero을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `annotations_enabled`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `summary_enabled`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Generate summary 리포트 |
-| 실무 운영 가이드에서 `max_annotations`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `50`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `group_by_file`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Group annotations by 파일 |
-| 실무 운영 가이드에서 `include_passed`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Include을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `artifact_path`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 아티팩트 path |
-| 실무 운영 가이드에서 `custom_properties`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `dict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `{}`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 플랫폼-specific custom properties |
+| `fail_on_error` | `bool` | `True` | 오류 발생 시 0이 아닌 종료 코드 반환 |
+| `fail_on_warning` | `bool` | `False` | 경고 발생 시 0이 아닌 종료 코드 반환 |
+| `annotations_enabled` | `bool` | `True` | 코드 주석 생성 |
+| `summary_enabled` | `bool` | `True` | 요약 보고서 생성 |
+| `max_annotations` | `int` | `50` | 최대 주석 수 |
+| `group_by_file` | `bool` | `True` | 파일에 의한 그룹 주석 |
+| `include_passed` | `bool` | `False` | 전달된 항목 포함 |
+| `artifact_path` | `str \| None` | `None` | 아티팩트 경로 |
+| `custom_properties` | `dict` | `{}` | 플랫폼별 사용자 정의 속성 |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Annotation System
+## 주석 시스템
 
 ### AnnotationLevel
 
-실무 운영 가이드에서 Converts을(를) 다루는 항목입니다:
+유효성을 CI 플랫폼 주석 수준으로 변환합니다.
 
 ```python
 from truthound.reporters.ci import AnnotationLevel
@@ -473,16 +469,16 @@ level = AnnotationLevel.from_severity("medium")    # WARNING
 level = AnnotationLevel.from_severity("low")       # NOTICE
 ```
 
-| 실무 운영 가이드에서 Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Annotation, Level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 심각도 | 주석 수준 |
 |----------|------------------|
-| 실무 운영 가이드에서 `critical`, `high`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `ERROR`, ERROR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `medium`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `WARNING`, WARNING을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `low`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `NOTICE`, NOTICE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Other을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `INFO`, INFO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `critical`, `high` | `ERROR` |
+| `medium` | `WARNING` |
+| `low` | `NOTICE` |
+| 기타 | `INFO` |
 
 ### CIAnnotation
 
-플랫폼-independent annotation representation:
+플랫폼 독립적인 주석 표현:
 
 ```python
 from truthound.reporters.ci import CIAnnotation, AnnotationLevel
@@ -499,9 +495,9 @@ annotation = CIAnnotation(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Custom CI Reporter Registration
+## 사용자 정의 CI 리포터 등록
 
 ```python
 from truthound.reporters.ci import BaseCIReporter, register_ci_reporter, CIPlatform

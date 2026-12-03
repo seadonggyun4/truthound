@@ -1,56 +1,56 @@
 # truthound quick-suite
 
-CLI 명령 실행에서 `auto-profile`, `generate-suite`, Profile을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터를 프로파일링하고 한 번에 유효성 검사 스위트을 생성합니다. `auto-profile` 및 `generate-suite`을 결합한 편의 명령입니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound quick-suite <file> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `file`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, Path, CSV, Parquet, NDJSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `file` | 예 | 데이터 파일 경로(CSV, JSON, Parquet, NDJSON, JSONL) |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 파일 path |
-| CLI 명령 실행에서 `--format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-f`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `yaml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--strictness`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-s`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `medium`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Rule을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--include`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-i`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Rule, Categories을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--exclude`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-e`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Rule, Categories을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--min-confidence`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Minimum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-n`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Auto을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Suite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--preset`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-p`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Use preset 설정 |
-| CLI 명령 실행에서 `--sample-size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Sample을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--output` | `-o` | None | 출력 파일 경로 |
+| `--format` | `-f` | `yaml` | 출력 형식 (yaml, json, 파이썬, toml, 체크포인트) |
+| `--strictness` | `-s` | `medium` | 규칙 엄격성 (느슨한, 중간, 엄격한) |
+| `--include` | `-i` | 전체 | 포함 할 규칙 범주. 카테고리: 스키마, 완전성, 독창성, 체재, 분포, 패턴, 시간적, 관계, 이상 |
+| `--exclude` | `-e` | None | 제외 할 규칙 범주. 카테고리: 스키마, 완전성, 독창성, 형식, 분포, 패턴, 시간적, 관계, 이상 |
+| `--min-confidence` | | None | 최소 신뢰 수준(낮음, 중간, 높음) |
+| `--name` | `-n` | 자동 | 스위트 이름 |
+| `--preset` | `-p` | None | 사전 설정 사용 |
+| `--sample-size` | | None | 대규모 데이터 집합의 샘플 크기 |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `quick-suite`을(를) 다루는 항목입니다:
+`quick-suite` 명령은 다음을 수행하는 원스텝 워크플로우입니다.
 
-1. CLI 명령 실행에서 `auto-profile`, Profiles을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. **Generates** 검증 rules (like `generate-suite`)
-3. **Outputs** a ready-to-use 검증 suite
+1. **프로필** 데이터 파일 (예 : `auto-profile`)
+2. **생성** 유효성 검사 규칙(예: `generate-suite`)
+3. **출력** 즉시 사용 가능한 검증 스위트
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+이것은 실행과 동일합니다 :
 ```bash
 truthound auto-profile data.csv -o /tmp/profile.json --format json
 truthound generate-suite /tmp/profile.json -o suite.yaml
 ```
 
-## 예시
+## 예제
 
-### Basic Usage
+### 기본 사용법
 
 ```bash
 truthound quick-suite data.csv -o suite.yaml
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Quick Suite Generation
 ======================
@@ -66,7 +66,7 @@ Generating suite...
 Suite saved to: suite.yaml
 ```
 
-### With Preset
+### 사전 설정
 
 ```bash
 # Production-ready suite
@@ -79,7 +79,7 @@ truthound quick-suite data.csv -o checkpoint.yaml --preset ci_cd
 truthound quick-suite data.csv -o suite.yaml --preset minimal
 ```
 
-### Strictness Levels
+### 엄격함 수준
 
 ```bash
 # Loose: Relaxed thresholds
@@ -92,7 +92,7 @@ truthound quick-suite data.csv -o suite.yaml --strictness medium
 truthound quick-suite data.csv -o suite.yaml --strictness strict
 ```
 
-### Output Formats
+### 출력 형식
 
 ```bash
 # YAML (default)
@@ -111,7 +111,7 @@ truthound quick-suite data.csv -o suite.toml --format toml
 truthound quick-suite data.csv -o checkpoint.yaml --format checkpoint
 ```
 
-### Category Filtering
+### 카테고리 필터링
 
 ```bash
 # Only schema and completeness rules
@@ -121,29 +121,29 @@ truthound quick-suite data.csv -o suite.yaml --include schema,completeness
 truthound quick-suite data.csv -o suite.yaml --exclude format
 ```
 
-### Confidence Filtering
+### 신뢰 필터링
 
 ```bash
 # Only high-confidence rules
 truthound quick-suite data.csv -o suite.yaml --min-confidence high
 ```
 
-### Large Dataset Sampling
+### 대용량 데이터셋 샘플링
 
 ```bash
 # Sample 100,000 rows for profiling
 truthound quick-suite large_data.parquet -o suite.yaml --sample-size 100000
 ```
 
-### Custom Suite Name
+### 사용자 정의 스위트 이름
 
 ```bash
 truthound quick-suite customers.csv -o suite.yaml --name "Customer Validation Suite"
 ```
 
-## Output 예시
+## 출력 예제
 
-### YAML Output
+### YAML 산출
 
 ```yaml
 name: data_validation_suite
@@ -185,7 +185,7 @@ validators:
     confidence: 1.0
 ```
 
-### JSON Output
+### JSON 출력
 
 ```json
 {
@@ -210,7 +210,7 @@ validators:
 }
 ```
 
-### Python Output
+### 파이썬 출력
 
 ```python
 """
@@ -242,45 +242,45 @@ if __name__ == "__main__":
     print(report)
 ```
 
-## Available Presets
+## 사용 가능한 사전 설정
 
-| CLI 명령 실행에서 Preset을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Strictness을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Confidence을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 프리셋 | 엄격함 | 신뢰감 | 형식 | 설명 |
 |--------|------------|------------|--------|-------------|
-| CLI 명령 실행에서 `default`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Balanced을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Tight 검증 |
-| CLI 명령 실행에서 `loose`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Relaxed 검증 |
-| CLI 명령 실행에서 `minimal`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Essential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `comprehensive`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `schema_only`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 스키마 rules only |
-| CLI 명령 실행에서 `format_only`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `ci_cd`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트 | CLI 명령 실행에서 CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `development`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Dev-friendly을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `production`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Production-ready을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `default` | medium | medium | yaml | 균형 잡힌 설정 |
+| `strict` | strict | high | yaml | 엄격한 검증 |
+| `loose` | loose | low | yaml | 편안한 검증 |
+| `minimal` | medium | high | yaml | 필수 규칙만 |
+| `comprehensive` | strict | low | yaml | 가능한 규칙 |
+| `schema_only` | medium | high | yaml | 스키마 규칙 |
+| `format_only` | medium | medium | yaml | 형식 규칙만 |
+| `ci_cd` | medium | medium | checkpoint | CI/CD 최적화 |
+| `development` | loose | medium | python | Dev-friendly 코드 사용하기 |
+| `production` | strict | high | yaml | 운영 준비 |
 
-## Use Cases
+## 사용 사례
 
-### 1. Quick 파이프라인 Setup
+### 1. 빠른 파이프라인 설정
 
 ```bash
 # Generate validation rules for new data pipeline
 truthound quick-suite incoming_data.csv -o pipeline_rules.yaml --preset ci_cd
 ```
 
-### 2. 데이터 품질 Baseline
+### 2. 데이터 품질 기준
 
 ```bash
 # Create baseline rules from reference data
 truthound quick-suite reference_data.csv -o baseline.yaml --strictness strict
 ```
 
-### 3. Development Testing
+### 3. 개발 테스트
 
 ```bash
 # Generate test validators
 truthound quick-suite test_data.csv -o test_validators.py --preset development
 ```
 
-### 4. Production Deployment
+### 4. 운영 배치
 
 ```bash
 # Production-ready validation suite
@@ -298,25 +298,25 @@ truthound quick-suite prod_data.parquet -o prod_suite.yaml --preset production
   run: truthound check data.csv --schema validation.yaml --strict
 ```
 
-## Comparison: quick-suite vs auto-프로파일 + generate-suite
+## 비교 : 빠른 스위트 대 자동 프로필 + 생성 스위트
 
-| CLI 명령 실행에서 Aspect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | auto-프로파일 + generate-suite |
+| 가로 | quick-suite | 자동 프로필 + 생성 스위트 |
 |--------|-------------|-------------------------------|
-| CLI 명령 실행에서 Commands을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Intermediate 파일 | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Yes (프로파일.json) |
-| 프로파일 customization | CLI 명령 실행에서 Limited을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Full을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Suite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Full을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Full을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Quick을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Complex을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 명령 | 1 | 2 |
+| 중간 파일 | 아니요 | 예 (profile.json) |
+| 프로필 사용자 지정 | 제한 | 가득 찬 |
+| 스위트 맞춤 설정 | 가득 찬 | 가득 찬 |
+| 권장 용도 | 빠른 설정 | 복잡한 워크플로우 |
 
-## Related Commands
+## 관련 명령
 
-- [`auto-profile`](auto-profile.md) - Advanced 프로파일링 only
-- CLI 명령 실행에서 `generate-suite`, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `check`, Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [`profile`](../core/profile.md) - Basic 프로파일링
+- [`auto-profile`](auto-profile.md) - 고급 프로파일링 전용
+- [`generate-suite`](generate-suite.md) - 프로필에서 규칙 생성
+- [`check`](../core/check.md) - 스위트에서 유효성 검사 실행
+- [`profile`](../core/profile.md) - 기본 프로파일링
 
-## 함께 보기
+## 관련 문서
 
-- [프로파일러 Guide](../../guides/profiler.md)
-- [CI/CD 통합](../../guides/ci-cd.md)
-- [검증 Tutorial](../../tutorials/first-validation.md)
+- [프로파일러 가이드](../../guides/profiler.md)
+- [CI/CD 연동](../../guides/ci-cd.md)
+- [검증 튜토리얼](../../tutorials/first-validation.md)

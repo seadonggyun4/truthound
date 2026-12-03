@@ -1,36 +1,36 @@
-# 체크포인트 & CI/CD 통합 (Phase 6)
+# 체크포인트 & CI/CD 통합 (6단계)
 
-실무 운영 가이드에서 Truthound, Checkpoint, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound의 체크포인트 시스템은 엔터프라이즈급 CI/CD 통합을 통해 자동화된 데이터 품질 검증 파이프라인을 오케스트레이션하기 위한 포괄적인 프레임워크를 제공합니다.
 
-## 테이블 of Contents
+## 목차
 
 1. [개요](#overview)
 2. [빠른 시작](#quick-start)
-3. 실무 운영 가이드에서 Core, Components을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 Actions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 Triggers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-6. 실무 운영 가이드에서 Async, Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-7. 실무 운영 가이드에서 Transaction, Management을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-8. [CI/CD 통합](#cicd-integration)
+3. [핵심 구성 요소](#core-components)
+4. [동작](#actions)
+5. [트리거](#triggers)
+6. [비동기 실행](#async-execution)
+7. [거래 관리](#transaction-management)
+8. [CI/CD 연동](#cicd-integration)
 9. [CI 리포터](#ci-reporters)
-10. [체크포인트Runner](#checkpointrunner)
-11. 실무 운영 가이드에서 Registry을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-12. [Advanced 알림](#advanced-notifications)
-13. [권장 방식](#best-practices)
+10. [CheckpointRunner](#checkpointrunner)
+11. [레지스트리](#registry)
+12. [고급 알림](#advanced-notifications)
+13. [권장 사항](#best-practices)
 14. [API 레퍼런스](#api-reference)
-15. 실무 운영 가이드에서 Enterprise, Assessment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+15. [기업 평가](#enterprise-assessment)
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 개요
+## 개요 <span id="overview"></span>
 
-실무 운영 가이드에서 Checkpoints을(를) 다루는 항목입니다:
+체크포인트는 데이터 소스, 검증자, 작업 및 트리거를 수동 또는 자동으로 실행할 수 있는 재사용 가능한 검증 파이프라인으로 결합합니다.
 
-- 실무 운영 가이드에서 Automated, Validation, Pipelines, Define을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 CI/CD, Platform, Support, Native을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Async, Execution, Non-blocking을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Transaction, Management, Saga을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Flexible, Triggers, Schedule, Cron, Event, File-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **자동 검증 파이프라인**: 한 번 정의, 어디서든 실행
+- **12 CI/CD 플랫폼 지원**: 주요 CI 시스템과의 네이티브 통합
+- **비동기 실행**: 비차단, 높은 처리량 검증
+- **거래 관리**: 보상과 idempotency를 가진 사가 패턴
+- **유연한 트리거**: 스케줄, Cron, 이벤트 및 파일 기반 트리거
 
 ### 아키텍처
 
@@ -60,11 +60,11 @@
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 빠른 시작
+## 빠른 시작 <span id="quick-start"></span>
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.checkpoint import Checkpoint
@@ -93,7 +93,7 @@ result = checkpoint.run()
 print(result.summary())
 ```
 
-### CLI Usage
+### CLI 사용법
 
 ```bash
 # Initialize a sample configuration
@@ -112,11 +112,11 @@ truthound checkpoint list --config truthound.yaml
 truthound checkpoint validate truthound.yaml
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Core Components
+## 핵심 구성 요소 <span id="core-components"></span>
 
-### 체크포인트Config
+### CheckpointConfig
 
 ```python
 from truthound.checkpoint import Checkpoint, CheckpointConfig
@@ -187,30 +187,30 @@ checkpoints:
     run_on_weekdays: [0, 1, 2, 3, 4]  # Mon-Fri
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Actions
+## 동작 <span id="actions"></span>
 
-실무 운영 가이드에서 Actions, They을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+작업은 검증이 완료된 후에 실행됩니다. 결과를 저장하거나 알림을 보내거나 외부 시스템과 통합 할 수 있습니다.
 
-### Available Actions
+### 사용 가능한 동작
 
-| 실무 운영 가이드에서 Action을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 주요 기능 |
+| 작업 | 설명 | 주요 특징 |
 |--------|-------------|--------------|
-| 실무 운영 가이드에서 `StoreValidationResult`, StoreValidationResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Save 결과 to filesystem, S3, or GCS | 실무 운영 가이드에서 Partitioning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `UpdateDataDocs`, UpdateDataDocs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 HTML, Generate, HTML/Markdown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 History을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SlackNotification`, SlackNotification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Send, Slack을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Mentions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `EmailNotification`, EmailNotification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Send을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SMTP, SendGrid, SES을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `WebhookAction`, WebhookAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Call, HTTP을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Auth을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `PagerDutyAction`, PagerDutyAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Create/resolve, PagerDuty을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Auto-resolve을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `GitHubAction`, GitHubAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | GitHub Actions 통합 | 실무 운영 가이드에서 Summaries을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TeamsNotification`, TeamsNotification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Microsoft, Teams을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Adaptive, Cards을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `OpsGenieAction`, OpsGenieAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | OpsGenie 알림 management | 실무 운영 가이드에서 Priorities을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `DiscordNotification`, DiscordNotification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Discord을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Embeds을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TelegramNotification`, TelegramNotification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Telegram을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Markdown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CustomAction`, CustomAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Execute, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Full을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `StoreValidationResult` | 파일 시스템, S3 또는 GCS에 결과 저장 | 분할, 압축, 보유 |
+| `UpdateDataDocs` | HTML/Markdown 문서 생성 | 이력 추적 및 템플릿 |
+| `SlackNotification` | 웹훅을 통해 슬랙 메시지 보내기 | 언급, 사용자 정의 포맷 |
+| `EmailNotification` | 이메일 알림 보내기 | SMTP, SendGrid의 SES 지원 |
+| `WebhookAction` | HTTP 엔드포인트 호출 | 인증 유형, 사용자 정의 헤더 |
+| `PagerDutyAction` | PagerDuty 사건 생성/해결 | 성공에 대한 자동 해결 |
+| `GitHubAction` | GitHub 작업 통합 | 요약, 출력, 주석 |
+| `TeamsNotification` | Microsoft 팀 알림 | 적응 카드, 테마, 템플릿 |
+| `OpsGenieAction` | OpsGenie 경고 관리 | 우선 순위, 응답자, 에스컬레이션 |
+| `DiscordNotification` | 웹훅 알림 | 임베드, 멘션 |
+| `TelegramNotification` | 텔레그램 봇 알림 | Markdown, 사진 |
+| `CustomAction` | Python 콜백 또는 셸 명령 실행 | 완전한 유연성 |
 
-### Store검증Result
+### StoreValidationResult
 
 ```python
 from truthound.checkpoint.actions import StoreValidationResult
@@ -273,7 +273,7 @@ action = WebhookAction(
 
 ### TeamsNotification
 
-실무 운영 가이드에서 Microsoft, Teams, Adaptive, Cards을(를) 다루는 항목입니다:
+Microsoft Teams 알림(적응형 카드 포함):
 
 ```python
 from truthound.checkpoint.actions import (
@@ -315,7 +315,7 @@ action = create_failure_alert(
 
 ### OpsGenieAction
 
-실무 운영 가이드에서 OpsGenie을(를) 다루는 항목입니다:
+우선 순위와 응답자 OpsGenie 경고 관리 :
 
 ```python
 from truthound.checkpoint.actions import (
@@ -360,7 +360,7 @@ action = create_critical_alert(
 
 ### DiscordNotification
 
-실무 운영 가이드에서 Discord을(를) 다루는 항목입니다:
+웹훅 알림 설정하기:
 
 ```python
 from truthound.checkpoint.actions import DiscordNotification, DiscordConfig
@@ -388,7 +388,7 @@ action = DiscordNotification(
 
 ### TelegramNotification
 
-실무 운영 가이드에서 Telegram을(를) 다루는 항목입니다:
+텔레그램 봇 알림:
 
 ```python
 from truthound.checkpoint.actions import (
@@ -452,28 +452,28 @@ action = CustomAction(
 )
 ```
 
-### Notify Conditions
+### 알림 조건
 
-실무 운영 가이드에서 `notify_on`을(를) 다루는 항목입니다:
+모든 동작은 `notify_on` 파라미터를 지원합니다:
 
-| 실무 운영 가이드에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Triggers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 조건 | 트리거 켜짐 |
 |-----------|-------------|
-| 실무 운영 가이드에서 `always`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `success`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증 passed |
-| 실무 운영 가이드에서 `failure`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증 failed |
-| 실무 운영 가이드에서 `error`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 System을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `failure_or_error`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실패 or error |
-| 실무 운영 가이드에서 `not_success`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `always` | 모든 Run |
+| `success` | 검사 통과 |
+| `failure` | 검사 실패 |
+| `error` | 시스템 오류 발생 |
+| `failure_or_error` | 실패 또는 오류 |
+| `not_success` | 성공하지 못한 상태 |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Triggers
+## 트리거 <span id="triggers"></span>
 
-실무 운영 가이드에서 Triggers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+트리거는 체크포인트가 자동으로 실행되어야 하는지 여부를 결정합니다.
 
 ### ScheduleTrigger
 
-실무 운영 가이드에서 Time-interval을(를) 다루는 항목입니다:
+시간 간격 기반 실행:
 
 ```python
 from truthound.checkpoint.triggers import ScheduleTrigger
@@ -493,7 +493,7 @@ trigger = ScheduleTrigger(
 
 ### CronTrigger
 
-실무 운영 가이드에서 Standard을(를) 다루는 항목입니다:
+표준 cron 표현 지원 (5 또는 6 필드) :
 
 ```python
 from truthound.checkpoint.triggers import CronTrigger
@@ -513,7 +513,7 @@ trigger = CronTrigger(expression="30 0 9 * * 1")  # Monday 9:00:30
 
 ### EventTrigger
 
-실무 운영 가이드에서 Event-driven을(를) 다루는 항목입니다:
+필터링 및 디보닝을 통한 이벤트 기반 실행:
 
 ```python
 from truthound.checkpoint.triggers import EventTrigger
@@ -537,7 +537,7 @@ trigger.fire_event({
 
 ### FileWatchTrigger
 
-실무 운영 가이드에서 File을(를) 다루는 항목입니다:
+해시 기반 검증을 통한 파일 시스템 변경 감지:
 
 ```python
 from truthound.checkpoint.triggers import FileWatchTrigger
@@ -553,11 +553,11 @@ trigger = FileWatchTrigger(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Async Execution
+## 비동기 실행 <span id="async-execution"></span>
 
-실무 운영 가이드에서 `AsyncCheckpoint`, AsyncCheckpoint을(를) 다루는 항목입니다:
+처리량이 높은 시나리오의 경우 비차단 실행에는 `AsyncCheckpoint`을 사용하십시오.
 
 ```python
 import asyncio
@@ -584,7 +584,7 @@ async def main():
 asyncio.run(main())
 ```
 
-### Execution Strategies
+### 실행 전략
 
 ```python
 from truthound.checkpoint.async_base import (
@@ -613,7 +613,7 @@ checkpoint = AsyncCheckpoint(
 )
 ```
 
-### Running Multiple 체크포인트 Concurrently
+### 여러 체크포인트를 동시에 실행
 
 ```python
 from truthound.checkpoint import run_checkpoints_async
@@ -630,7 +630,7 @@ for result in results:
     print(f"{result.checkpoint_name}: {result.status}")
 ```
 
-### Async Callbacks
+### 비동기 콜백
 
 ```python
 async def on_complete(result):
@@ -646,15 +646,15 @@ checkpoint = AsyncCheckpoint(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Transaction Management
+## 거래 관리 <span id="transaction-management"></span>
 
-실무 운영 가이드에서 Truthound, Saga을(를) 다루는 항목입니다:
+Truthound은 Saga 패턴으로 엔터프라이즈급 트랜잭션 지원을 제공합니다.
 
-### Compensatable Actions
+### 보상적 행동
 
-실무 운영 가이드에서 Actions을(를) 다루는 항목입니다:
+실패시 다시 롤백 할 수있는 작업 :
 
 ```python
 from truthound.checkpoint.transaction import CompensatableAction
@@ -672,7 +672,7 @@ class DatabaseUpdateAction(CompensatableAction):
         return ActionResult(status="compensated")
 ```
 
-### Transaction Coordinator
+### 거래 코디네이터
 
 ```python
 from truthound.checkpoint.transaction import TransactionCoordinator
@@ -689,9 +689,9 @@ if result.needs_rollback:
     coordinator.compensate(result)
 ```
 
-### Idempotency
+### 이매진
 
-실무 운영 가이드에서 Prevent을(를) 다루는 항목입니다:
+중복된 실행 방지:
 
 ```python
 from truthound.checkpoint.idempotency import IdempotencyService
@@ -711,11 +711,11 @@ result = checkpoint.run()
 service.mark_completed(idempotency_key, result)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## CI/CD 통합
+## CI/CD 연동 <span id="cicd-integration"></span>
 
-### GitHub Actions
+### GitHub 액션
 
 ```yaml
 # .github/workflows/data-quality.yml
@@ -762,7 +762,7 @@ jobs:
           path: truthound_results/
 ```
 
-### GitLab CI
+### GitLab CI는이
 
 ```yaml
 # .gitlab-ci.yml
@@ -794,7 +794,7 @@ data-quality:
         - data/**/*
 ```
 
-### Jenkins
+### 젠킨스
 
 ```groovy
 // Jenkinsfile
@@ -874,7 +874,7 @@ workflows:
       - data-quality
 ```
 
-### Azure DevOps
+### Azure DevOps은 다음을
 
 ```yaml
 # azure-pipelines.yml
@@ -914,7 +914,7 @@ steps:
     condition: always()
 ```
 
-### Generate CI Configs
+### CI 구성 생성
 
 ```python
 from truthound.checkpoint.ci import (
@@ -939,30 +939,30 @@ write_ci_config("gitlab", checkpoint_name="daily_data_validation")
 write_ci_config("jenkins", checkpoint_name="daily_data_validation")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## CI 리포터
+## CI 리포터 <span id="ci-reporters"></span>
 
-실무 운영 가이드에서 Truthound을(를) 다루는 항목입니다:
+Truthound은 CI 환경을 자동으로 감지하고 해당 플랫폼에 맞는 리포터를 제공합니다:
 
-### Supported 플랫폼
+### 지원되는 플랫폼
 
-| 플랫폼 | 실무 운영 가이드에서 Detection을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 플랫폼 | 감지 | 주요 기능 |
 |----------|-----------|----------|
-| 실무 운영 가이드에서 GitHub, Actions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_ACTIONS=true`, GITHUB_ACTIONS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Step, Summary, Annotations, Outputs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 GitLab을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITLAB_CI=true`, GITLAB_CI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | dotenv 아티팩트, ANSI colors |
-| 실무 운영 가이드에서 Jenkins을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `JENKINS_URL`, JENKINS_URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | JUnit XML, Properties 파일 |
-| 실무 운영 가이드에서 CircleCI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CIRCLECI=true`, CIRCLECI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | test-결과, 아티팩트 |
-| 실무 운영 가이드에서 Azure, DevOps을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TF_BUILD=True`, TF_BUILD, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Build, Variables을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **Bitbucket 파이프라인** | 실무 운영 가이드에서 `BITBUCKET_BUILD_NUMBER`, BITBUCKET_BUILD_NUMBER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Pipes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Travis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRAVIS=true`, TRAVIS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 TeamCity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TEAMCITY_VERSION`, TEAMCITY_VERSION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Service을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Buildkite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE=true`, BUILDKITE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 API, Annotations을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Drone을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `DRONE=true`, DRONE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 AWS, CodeBuild을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CODEBUILD_BUILD_ID`, CODEBUILD_BUILD_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 BuildSpec을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 GCP, Cloud, Build을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDER_OUTPUT`, BUILDER_OUTPUT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **GitHub 액션** | `GITHUB_ACTIONS=true` | 단계 요약, 주석, 출력 |
+| **GitLab CI는이** | `GITLAB_CI=true` | 도텐브 아티팩트, ANSI 색상 |
+| **젠킨스** | `JENKINS_URL` | JUnit XML, 속성 파일 |
+| **CircleCI** | `CIRCLECI=true` | 테스트 결과 및 산출물 |
+| **Azure DevOps은 다음을** | `TF_BUILD=True` | 변수 빌드 |
+| **Bitbucket 파이프라인** | `BITBUCKET_BUILD_NUMBER` | 파이프 호환 가능 |
+| **트래비스 CI** | `TRAVIS=true` | 환경 매핑 |
+| **TeamCity** | `TEAMCITY_VERSION` | 서비스 메시지 |
+| **Buildkite에서이** | `BUILDKITE=true` | 주석 API |
+| **드론** | `DRONE=true` | 환경 변수 |
+| **AWS CodeBuild에는** | `CODEBUILD_BUILD_ID` | BuildSpec 호환 |
+| **GCP 클라우드 빌드** | `BUILDER_OUTPUT` | 환경 감지 |
 
-### Using CI 리포터
+### CI 리포터를 사용하여
 
 ```python
 from truthound.checkpoint.ci import (
@@ -989,7 +989,7 @@ reporter.set_output("total_issues", stats.total_issues)
 reporter.set_output("status", result.status.value)
 ```
 
-### GitHub Actions Reporter
+### GitHub 액션 리포터
 
 ```python
 from truthound.reporters.ci import GitHubActionsReporter
@@ -1010,7 +1010,7 @@ exit_code = reporter.report_to_ci(result)
 # - Sets output variables via GITHUB_OUTPUT
 ```
 
-### Custom Annotations
+### 사용자 정의 주석
 
 ```python
 from truthound.reporters.ci.base import CIAnnotation, AnnotationLevel
@@ -1028,11 +1028,11 @@ reporter.format_annotation(annotation)
 # Output: ::error file=data/users.csv,line=42,title=Data Quality Issue::Null values exceed threshold (15% > 5%)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 체크포인트Runner
+## CheckpointRunner
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+러너는 트리거를 사용하여 체크포인트의 자동 실행을 관리합니다.
 
 ```python
 from truthound.checkpoint import Checkpoint, CheckpointRunner
@@ -1079,11 +1079,11 @@ for result in runner.iter_results(timeout=60):
 runner.stop()
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Registry
+## 레지스트리 <span id="registry"></span>
 
-실무 운영 가이드에서 Register을(를) 다루는 항목입니다:
+글로벌 액세스를 위한 체크포인트 등록:
 
 ```python
 from truthound.checkpoint import (
@@ -1123,15 +1123,15 @@ if "my_check" in registry:
     print("Checkpoint exists")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Advanced 알림
+## 고급 알림 <span id="advanced-notifications"></span>
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 라우팅, 중복 제거, 스로틀링 및 에스컬레이션을 포함한 엔터프라이즈급 알림 관리를 제공합니다.
 
-### Rule-based Routing
+### 룰 기반 라우팅
 
-실무 운영 가이드에서 Route을(를) 다루는 항목입니다:
+조건에 따라 다른 동작에 대한 경로 알림:
 
 ```python
 from truthound.checkpoint.routing import ActionRouter, SeverityRule, Route
@@ -1163,13 +1163,13 @@ checkpoint = Checkpoint(
 )
 ```
 
-실무 운영 가이드에서 Available, Rules, SeverityRule, IssueCountRule, StatusRule, TagRule, PassRateRule, TimeWindowRule을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**사용 가능한 규칙**: SeverityRule, IssueCountRule, StatusRule, TagRule, PassRateRule, TimeWindowRule, DataAssetRule, MetadataRule, ErrorRule, AlwaysRule, NeverRule
 
-실무 운영 가이드에서 `AllOf`, `AnyOf`, `NotRule`, Combinators, AllOf, AnyOf, NotRule을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**결합자**: 복잡한 조건에 대해 `AllOf`, `AnyOf`, `NotRule`
 
-### Notification Deduplication
+### 알림 중복 제거
 
-실무 운영 가이드에서 Prevent을(를) 다루는 항목입니다:
+시간 창 내에서 중복된 알림을 방지하려면:
 
 ```python
 from truthound.checkpoint.deduplication import (
@@ -1194,13 +1194,13 @@ if not deduplicator.is_duplicate(fingerprint):
     deduplicator.mark_sent(fingerprint)
 ```
 
-실무 운영 가이드에서 Window, Strategies, Sliding, Tumbling, Session, Adaptive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**창 전략**: 슬라이딩, 텀블링, 세션, 적응형
 
-실무 운영 가이드에서 Storage, Backends, InMemory, Redis, Streams을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**저장소 백엔드**: InMemory, 레디스 스트림
 
-### Rate Limiting / Throttling
+### 속도 제한 / 스로틀링
 
-실무 운영 가이드에서 Control을(를) 다루는 항목입니다:
+알림 주파수 제어:
 
 ```python
 from truthound.checkpoint.throttling import ThrottlerBuilder, ThrottlingMiddleware
@@ -1217,11 +1217,11 @@ middleware = ThrottlingMiddleware(throttler=throttler)
 throttled_action = middleware.wrap(slack_action)
 ```
 
-실무 운영 가이드에서 Algorithms, Token, Bucket, Fixed, Window, Sliding, Composite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**알고리즘**: 토큰 버킷, 고정 창, 슬라이딩 창, 컴포지트
 
-### Escalation Policies
+### 에스컬레이션 정책
 
-Multi-level 알림 escalation:
+다중 레벨 경고 확대:
 
 ```python
 from truthound.checkpoint.escalation import (
@@ -1247,17 +1247,17 @@ await engine.acknowledge("incident-123", acknowledged_by="john@company.com")
 await engine.resolve("incident-123", resolved_by="jane@company.com")
 ```
 
-실무 운영 가이드에서 States, PENDING, TRIGGERED, ACKNOWLEDGED, ESCALATED, RESOLVED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**주**: 펜딩 → TRIGGERED → 인증 → 절연 → 해결
 
-실무 운영 가이드에서 SQLite, SQL, Storage, Backends, InMemory, Redis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**저장소 백엔드**: InMemory, 레디스, SQLite
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 권장 방식
+## 권장 사항 <span id="best-practices"></span>
 
-### 1. Use 설정 파일
+### 1. 구성 파일 사용
 
-실무 운영 가이드에서 YAML, Store을(를) 다루는 항목입니다:
+버전 제어 YAML 파일에 체크포인트 정의 저장:
 
 ```yaml
 # truthound.yaml
@@ -1272,7 +1272,7 @@ checkpoints:
         store_path: ${RESULTS_PATH}
 ```
 
-### 2. Set Up Appropriate 알림
+### 2. 적절한 알림 설정
 
 ```python
 actions = [
@@ -1288,19 +1288,19 @@ actions = [
 ]
 ```
 
-### 3. Use Strict Mode in CI
+### 3. CI에서 Strict Mode 사용
 
 ```bash
 truthound checkpoint run my_check --strict
 ```
 
-실무 운영 가이드에서 `--strict`을(를) 다루는 항목입니다:
-- 실무 운영 가이드에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- The 체크포인트 status is "실패" or "error"
+strict mode (`--strict`)에서, 종료 코드 1은 다음과 같은 경우에 반환된다:
+- 모든 유효성 검사 문제가 발견됨(중요도에 관계없이)
+- 체크포인트 상태가 "failure" 또는 "error"인 경우
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이를 통해 CI 파이프라인이 모든 데이터 품질 문제에 대해 적절하게 실패할 수 있습니다.
 
-### 실무 운영 가이드 개요
+### 4. 큰 데이터 집합을 위한 Async 활용
 
 ```python
 # For large datasets, use async execution
@@ -1314,7 +1314,7 @@ checkpoint = AsyncCheckpoint(
 result = await checkpoint.run_async()
 ```
 
-### 5. Implement Idempotency for Production
+### 5. 운영을 위한 Idempotency 실시
 
 ```python
 from truthound.checkpoint.idempotency import IdempotencyService
@@ -1327,7 +1327,7 @@ if not service.is_duplicate(run_key):
     service.mark_completed(run_key, result)
 ```
 
-### 6. Monitor Trends Over Time
+### 6. 시간에 따른 추세 모니터링
 
 ```python
 StoreValidationResult(
@@ -1337,11 +1337,11 @@ StoreValidationResult(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## API 레퍼런스
+## API 레퍼런스 <span id="api-reference"></span>
 
-### 체크포인트Result
+### CheckpointResult
 
 ```python
 result = checkpoint.run()
@@ -1363,7 +1363,7 @@ result.from_dict(d)       # Deserialize from dictionary
 result.summary()          # Human-readable summary string
 ```
 
-### 체크포인트Status
+### CheckpointStatus
 
 ```python
 from truthound.checkpoint.checkpoint import CheckpointStatus
@@ -1414,63 +1414,63 @@ env.job_name        # str
 env.workflow_name   # str
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Enterprise Assessment
+## 기업 평가 <span id="enterprise-assessment"></span>
 
-### Feature Completeness
+### 기능 완전성
 
-| 실무 운영 가이드에서 Feature을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Status을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Notes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 기능 | 상태 | 참고 |
 |---------|--------|-------|
-| Core 체크포인트 | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Full을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Multiple, Actions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Trigger, Types을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 스케줄, Cron, Event, FileWatch |
-| 실무 운영 가이드에서 Async, Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Native을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Transaction, Management을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Saga을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Idempotency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Duplicate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 12 CI 플랫폼 | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Industry-leading을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 JUnit, XML, Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Jenkins/CI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Rule-based, Routing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 11 rules, combinators, Python/Jinja2 엔진 |
-| 실무 운영 가이드에서 Notification, Deduplication을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 InMemory/Redis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Rate, Limiting을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Token, Bucket을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Escalation, Policies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 State을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| Core 체크포인트 | ✅ | 완전한 구현 |
+| 다중 동작 | ✅ | 12 기본 제공 작업 |
+| 4개의 방아쇠 유형 | ✅ | 일정, 크론, 이벤트, FileWatch |
+| 비동기 실행 | ✅ | 네이티브 async/await |
+| 거래 관리 | ✅ | 사가 패턴 |
+| 이매진 | ✅ | 중복 방지 |
+| 12개 CI 플랫폼 | ✅ | 업계 최고의 커버리지 |
+| JUnit XML 출력 | ✅ | 젠킨스/CI |
+| 룰 기반 라우팅 | ✅ | 11 규칙, 조합기, 파이썬 / Jinja2 엔진 |
+| 알림 중복 제거 | ✅ | InMemory/레디스, 4가지 창 전략 |
+| 요청 빈도 제한 | ✅ | 토큰 버킷, 5개의 스로틀러 타입 |
+| 에스컬레이션 정책 | ✅ | 상태 기계, 3 스토리지 백엔드 |
 
-### Code 메트릭
+### 코드 메트릭
 
-| 실무 운영 가이드에서 Metric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Value을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 지표 | 값 |
 |--------|-------|
-| 실무 운영 가이드에서 Total, LOC을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Test, LOC을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **Test 파일** | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **CI 플랫폼** | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Action, Types을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Trigger, Types을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **전체 LOC** | ~25,000 |
+| **LOC 테스트** | ~4,600 |
+| **테스트 파일** | 5 |
+| **CI 플랫폼** | 12 |
+| **동작 유형** | 12 |
+| **트리거 유형** | 4 |
 
-### Comparison with Great Expectations
+### Great Expectations과 비교
 
-| 실무 운영 가이드에서 Feature을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Great Expectations, Great, Expectations을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 기능 | Great Expectations | Truthound |
 |---------|-------------------|-----------|
-| 체크포인트 Definition | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Multiple, Actions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 스케줄 Triggers | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Cron을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Event, Triggers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Limited을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Full을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 파일 Watch Triggers | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Async, Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Native을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Transaction/Saga을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Idempotency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CI 플랫폼 | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 JUnit, Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Plugin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Built-in을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Rule-based, Routing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Deduplication을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 InMemory/Redis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Rate, Limiting을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Token, Bucket을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Escalation, Policies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 APScheduler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 체크포인트 정의 | ✅ | ✅ |
+| 다중 동작 | ✅ | ✅ |
+| 스케줄 트리거 | ✅ | (+ 크론) |
+| 이벤트 트리거 | ♦ 제한 | ✅ 전체 지원 |
+| 파일 감시 트리거 | ❌ | ✅ |
+| 비동기 실행 | ❌ | ▸ 소녀 |
+| 거래/사가 | ❌ | ✅ |
+| 이매진 | ❌ | ✅ |
+| CI 플랫폼 | 3-4 | 12 |
+| JUnit 산출 | 플러그인 | ► 붙박이 |
+| 룰 기반 라우팅 | ❌ | § 11 규칙 |
+| 중복 제거 | ❌ | ₩ InMemory/레디 |
+| 요청 빈도 제한 | ❌ | ✅ 토큰 버킷 |
+| 에스컬레이션 정책 | ❌ | ✅ APScheduler |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 Data, Sources, Connecting을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Validators, Guide, Validator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Storage, Backends, Storing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Reporter, SDK, Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Examples, Complete을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [데이터 소스](../datasources.md) - 다양한 데이터 백엔드에 연결
+- [검증기 가이드](../validators.md) - 검증기 작성 및 마이그레이션 지침
+- [저장소 백엔드](../stores.md) - 유효성 검사 결과 저장
+- [리포터 SDK](../reporters.md) - 출력 형식 및 사용자 정의
+- [예제](../../tutorials/examples.md) - 전체 사용 예제

@@ -99,7 +99,7 @@ truthound docs generate profile.json -o report.pdf --format pdf
     pip install truthound[pdf]
     ```
 
-    See [Data Docs Guide](../../guides/datadocs.md#pdf-export-system-dependencies) for full installation instructions.
+    See [Data Docs Guide](../../guides/datadocs/pdf-export.md#1-system-library-installation) for full installation instructions.
 
 ### Complete Example
 

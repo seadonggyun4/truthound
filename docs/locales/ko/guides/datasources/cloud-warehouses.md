@@ -1,48 +1,41 @@
-# Cloud Data 웨어하우스 Data Sources
+# 클라우드 데이터 웨어하우스 데이터 소스
 
-## 설치와 실행 증거
-
-| 플랫폼 | 드라이버 | 설치 |
-|--------|----------|------|
-| BigQuery | `google-cloud-bigquery` | `pip install truthound[bigquery]` |
-| Snowflake | `snowflake-connector-python` | `pip install truthound[snowflake]` |
-| Redshift | `redshift-connector` | `pip install truthound[redshift]` |
-| Databricks | `databricks-sql-connector` | `pip install truthound[databricks]` |
-
-Cloud warehouse도 관계형 SQL source와 같은 row 정규화 및 bounded Polars
-fallback 계약을 사용합니다. 일부 결과를 전체 결과로 오인하지 않도록 제한을
-넘으면 `DataSourceSizeError`를 발생시킵니다.
-
-provider class import나 mock contract test만으로 실제 계정 지원을 선언할 수
-없습니다. 실제 credential 기반 read, `th.check(source=...)`,
-`th.profile(source=...)`, cleanup, 재진입 결과와 설치 artifact를 함께 기록해야
-합니다. credential이 없으면 통과가 아니라 **미검증**입니다.
-
-3.1.6부터 BigQuery, Snowflake, Redshift, Databricks 공개 class는 모두 concrete이며,
-사용하지 않는 schema-query abstract method 대신 기존 provider-native schema 조회를
-정식 전략으로 사용합니다. 이는 package 생성 계약이며 실제 credential 기반
-provider 인증을 대신하지 않습니다.
-
-실무 운영 가이드에서 Databricks, Truthound, Snowflake, Redshift, BigQuery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서에서는 Truthound: BigQuery, Snowflake, Redshift 및 Databricks의 클라우드 데이터 웨어하우스 데이터 원본에 대해 다룹니다.
 
 ## 개요
 
-실무 운영 가이드에서 `CloudDWDataSource`, Cloud, CloudDWDataSource을(를) 다루는 항목입니다:
+`CloudDWDataSource`에서 클라우드 데이터 웨어하우스 소스를 상속하고 공통 기능을 공유합니다.
 
-- 실무 운영 가이드에서 Credential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Cost-aware을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Cloud-native을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 자격 증명 관리(서비스 계정, 토큰, 환경 변수)
+- 비용 인식 쿼리 실행
+- 클라우드 네이티브 인증 방법
 
-| 플랫폼 | 실무 운영 가이드에서 Driver을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 설치 |
+| 플랫폼 | 드라이버 | 설치 |
 |----------|--------|--------------|
-| 실무 운영 가이드에서 BigQuery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `google-cloud-bigquery`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install google-cloud-bigquery db-dtypes`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Snowflake을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `snowflake-connector-python`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install snowflake-connector-python`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Redshift을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `redshift-connector`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install redshift-connector`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Databricks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `databricks-sql-connector`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pip install databricks-sql-connector`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| BigQuery | `google-cloud-bigquery` | `pip install truthound[bigquery]` |
+| Snowflake | `snowflake-connector-python` | `pip install truthound[snowflake]` |
+| 레드시프트 | `redshift-connector` | `pip install truthound[redshift]` |
+| 데이터브릭스 | `databricks-sql-connector` | `pip install truthound[databricks]` |
 
-## Google BigQuery
+## 런타임 및 증거 계약
 
-실무 운영 가이드에서 BigQuery, Google, Cloud을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+클라우드 웨어하우스 소스는 관계형 소스와 동일한 SQL 행 정규화 및 바인드된 Polars 폴백 계약을 사용합니다. 커서 열 이름으로 튜플 행, 매핑 행 및 드라이버 행 객체를 정규화합니다. 폴백 구체화는 제공자 호환 행 제한을 사용하고 일부 데이터 집합을 자동으로 반환하는 대신 `DataSourceSizeError`을 발생시킵니다.
+
+```python
+import truthound as th
+from truthound.datasources.sql.base import SQLDataSourceConfig
+
+config = SQLDataSourceConfig(materialization_row_limit=100_000)
+result = th.check(source=source)
+```
+
+수입 가능한 제공자 클래스 또는 계약 테스트는 실제 계정이 운영적으로 지원된다는 증거가 아닙니다. 공급자 인증은 설치된 Truthound 아티팩트, 드라이버 버전, 실제 자격 증명 백업 읽기, `th.check(source=...)`, `th.profile(source=...)`, 정리 및 재진입 결과를 기록해야합니다. 누락 된 자격 증명은 **unverified**로보고되며 결코 전달되지 않습니다.
+
+3.1.6, BigQuery, Snowflake, Redshift 및 Databricks는 구체적인 공개 클래스이며 사용되지 않는 스키마 쿼리 추상 방법없이 제공자 네이티브 스키마 검색 구현을 사용합니다. 이것은 자격 증명 기반 공급자 인증이 아닌 패키지 구성 계약입니다.
+
+## 구글 BigQuery
+
+BigQuery은 Google Cloud의 서버리스 데이터 웨어하우스입니다.
 
 ### 설치
 
@@ -50,7 +43,7 @@ provider 인증을 대신하지 않습니다.
 pip install google-cloud-bigquery db-dtypes
 ```
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.datasources.sql import BigQueryDataSource
@@ -62,9 +55,9 @@ source = BigQueryDataSource(
 )
 ```
 
-### Authentication Methods
+### 인증 방법
 
-#### Service Account JSON
+#### 서비스 계정 JSON
 
 ```python
 source = BigQueryDataSource(
@@ -75,7 +68,7 @@ source = BigQueryDataSource(
 )
 ```
 
-#### Application Default Credentials (ADC)
+#### 애플리케이션 기본 사용자 인증 정보(ADC)
 
 ```python
 # Uses GOOGLE_APPLICATION_CREDENTIALS environment variable
@@ -116,9 +109,9 @@ source = BigQueryDataSource(
 )
 ```
 
-### Cost Estimation
+### 비용 추정
 
-실무 운영 가이드에서 BigQuery을(를) 다루는 항목입니다:
+BigQuery는 건식 운영 비용 견적을 지원합니다:
 
 ```python
 source = BigQueryDataSource(
@@ -132,7 +125,7 @@ estimate = source._get_cost_estimate("SELECT * FROM my_table")
 # {'bytes_processed': 1073741824, 'estimated_cost_usd': 0.005}
 ```
 
-### BigQuery-Specific Methods
+### BigQuery 특정 방법
 
 ```python
 source = BigQueryDataSource(
@@ -166,9 +159,9 @@ job_id = source.export_to_gcs(
 )
 ```
 
-### From Query
+### 쿼리에서
 
-실무 운영 가이드에서 BigQuery, Create을(를) 다루는 항목입니다:
+쿼리에서 BigQuery 뷰를 만듭니다.
 
 ```python
 source = BigQueryDataSource.from_query(
@@ -186,7 +179,7 @@ source = BigQueryDataSource.from_query(
 
 ## Snowflake
 
-Snowflake is a cloud-native data 웨어하우스.
+Snowflake은 클라우드 네이티브 데이터 웨어하우스입니다.
 
 ### 설치
 
@@ -194,7 +187,7 @@ Snowflake is a cloud-native data 웨어하우스.
 pip install snowflake-connector-python
 ```
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.datasources.sql import SnowflakeDataSource
@@ -210,9 +203,9 @@ source = SnowflakeDataSource(
 )
 ```
 
-### Authentication Methods
+### 인증 방법
 
-#### Password Authentication
+#### 비밀번호 인증
 
 ```python
 source = SnowflakeDataSource(
@@ -224,7 +217,7 @@ source = SnowflakeDataSource(
 )
 ```
 
-#### SSO (External Browser)
+#### SSO (외부 브라우저)
 
 ```python
 source = SnowflakeDataSource(
@@ -236,7 +229,7 @@ source = SnowflakeDataSource(
 )
 ```
 
-#### Key-Pair Authentication
+#### 키 쌍 인증
 
 ```python
 source = SnowflakeDataSource(
@@ -263,7 +256,7 @@ source = SnowflakeDataSource(
 )
 ```
 
-#### OAuth Authentication
+#### OAuth 인증
 
 ```python
 from truthound.datasources.sql import SnowflakeConfig
@@ -309,7 +302,7 @@ config = SnowflakeConfig(
 )
 ```
 
-### Snowflake-Specific Methods
+### Snowflake 특정 방법
 
 ```python
 source = SnowflakeDataSource(
@@ -349,9 +342,9 @@ clustering = source.get_clustering_info()
 # {'clustering_key': 'LINEAR(user_id)'}
 ```
 
-## Amazon Redshift
+## 아마존 레드시프트
 
-실무 운영 가이드에서 Redshift, AWS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Redshift는 AWS의 데이터 웨어하우스 서비스입니다.
 
 ### 설치
 
@@ -361,7 +354,7 @@ pip install redshift-connector
 pip install psycopg2-binary
 ```
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.datasources.sql import RedshiftDataSource
@@ -377,9 +370,9 @@ source = RedshiftDataSource(
 )
 ```
 
-### Authentication Methods
+### 인증 방법
 
-#### Password Authentication
+#### 비밀번호 인증
 
 ```python
 source = RedshiftDataSource(
@@ -391,7 +384,7 @@ source = RedshiftDataSource(
 )
 ```
 
-#### IAM Authentication
+#### IAM 인증
 
 ```python
 source = RedshiftDataSource(
@@ -450,7 +443,7 @@ config = RedshiftConfig(
 )
 ```
 
-### Redshift-Specific Methods
+### Redshift-특정 방법
 
 ```python
 source = RedshiftDataSource(
@@ -498,9 +491,9 @@ source.unload_to_s3(
 )
 ```
 
-## Databricks
+## 데이터브릭스
 
-실무 운영 가이드에서 Databricks, Delta, Lake을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Databricks는 Delta Lake를 지원하는 통합 분석 플랫폼입니다.
 
 ### 설치
 
@@ -508,7 +501,7 @@ source.unload_to_s3(
 pip install databricks-sql-connector
 ```
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.datasources.sql import DatabricksDataSource
@@ -523,9 +516,9 @@ source = DatabricksDataSource(
 )
 ```
 
-### Authentication Methods
+### 인증 방법
 
-#### Personal Access Token (PAT)
+#### 개인 액세스 토큰 (PAT)
 
 ```python
 source = DatabricksDataSource(
@@ -538,7 +531,7 @@ source = DatabricksDataSource(
 )
 ```
 
-#### OAuth M2M (Machine-to-Machine)
+#### OAuth M2M (기계 간)
 
 ```python
 source = DatabricksDataSource(
@@ -582,7 +575,7 @@ config = DatabricksConfig(
 )
 ```
 
-### Databricks-Specific Methods (Delta Lake)
+### Databricks-특정 방법 (델타 호수)
 
 ```python
 source = DatabricksDataSource(
@@ -628,7 +621,7 @@ schemas = source.get_schemas(catalog="main")
 tables = source.get_tables(schema="default", catalog="main")
 ```
 
-### SQL 웨어하우스 vs Cluster
+### SQL웨어하우스 vs 클러스터
 
 ```python
 # SQL Warehouse (recommended for BI/analytics)
@@ -648,9 +641,9 @@ source = DatabricksDataSource(
 )
 ```
 
-## 검증 Example
+## 검증 예제
 
-실무 운영 가이드에서 API을(를) 다루는 항목입니다:
+validation API와 함께 클라우드 웨어하우스 소스 사용:
 
 ```python
 import truthound as th
@@ -684,9 +677,9 @@ report = th.check(
 print(f"Found {len(report.issues)} issues")
 ```
 
-## Converting to Polars
+## 변환에 Polars
 
-실무 운영 가이드에서 Polars, Fetch, LazyFrame을(를) 다루는 항목입니다:
+Polars LazyFrame로 데이터 가져오기:
 
 ```python
 source = BigQueryDataSource(
@@ -708,13 +701,13 @@ result = (
 )
 ```
 
-> 실무 운영 가이드에서 `to_polars_lazyframe()`, `max_rows`, Warning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **경고**: `to_polars_lazyframe()`은 전체 데이터를 메모리로 읽습니다. 큰 테이블에는 표본 추출이나 `max_rows`을 사용하세요.
 
-## 권장 방식
+## 권장 사항
 
-1. 실무 운영 가이드에서 Don을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 BigQuery, `maximum_bytes_billed`, Set, Configure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 `from_env()`, Store을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 Configure, Adjust을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 `max_rows`, `sample()`, Sample을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-6. 실무 운영 가이드에서 SQL, Warehouses, ETL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **서비스 계정 사용** - 프로덕션에서 개인 자격 증명을 사용하지 마십시오.
+2. **비용 한도 설정** - BigQuery에 대한 `maximum_bytes_billed` 구성
+3. **환경 변수 사용** - `from_env()`을 사용해 자격 증명을 안전하게 보관
+4. **연결 풀 설정** - 작업 부하에 맞게 풀 크기 조정
+5. **큰 테이블 샘플** - 유효성 검사 전에 `max_rows` 또는 `sample()` 사용
+6. **적절한 웨어하우스를 사용** - 분석용 SQL웨어하우스, ETL용 클러스터

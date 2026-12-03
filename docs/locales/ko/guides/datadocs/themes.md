@@ -1,8 +1,8 @@
-# Themes
+# 테마
 
 Truthound Data Docs는 세 가지 공개 built-in 테마와 custom theme 구성을 지원합니다. built-in 테마는 HTML과 PDF 모두에서 한국 공공기관/연구용 A4 보고서 스타일을 기준으로 설계됩니다.
 
-## Built-in Themes
+## 내장 테마
 
 | Theme | 설명 | 적합한 용도 |
 |-------|-------------|----------|
@@ -12,7 +12,7 @@ Truthound Data Docs는 세 가지 공개 built-in 테마와 custom theme 구성�
 
 `default`는 `light`로 매핑되는 hidden compatibility alias입니다. `professional`과 `modern`은 한 릴리스 동안 `light`로 매핑되는 deprecated alias이며 public theme listing API에는 반환되지 않습니다.
 
-## Theme Usage
+## 테마 사용
 
 ### CLI
 
@@ -47,7 +47,7 @@ builder = HTMLReportBuilder(theme=ReportTheme.DARK)
 theme_config = get_theme("dark")
 ```
 
-## Theme Structure
+## 테마 구조
 
 ### ThemeColors
 
@@ -142,7 +142,7 @@ assets = ThemeAssets(
 )
 ```
 
-### ThemeConfig (Complete Theme 설정)
+### ThemeConfig (완전한 테마 설정)
 
 ```python
 from truthound.datadocs.themes.base import (
@@ -174,9 +174,9 @@ theme = ThemeConfig(
 css_root = theme.to_css_vars()
 ```
 
-## Creating Custom Themes
+## 사용자 정의 테마 만들기
 
-### Method 1: Direct ThemeConfig Creation
+### 방법 1 : 직접 ThemeConfig 창조
 
 ```python
 from truthound.datadocs import (
@@ -215,7 +215,7 @@ builder = HTMLReportBuilder(config=config)
 html = builder.build(profile_dict)
 ```
 
-### Method 2: Extending Existing Themes
+### 방법 2: 기존 테마 확장
 
 ```python
 from truthound.datadocs.themes import get_theme
@@ -237,9 +237,9 @@ custom_theme = replace(
 )
 ```
 
-## Enterprise Theme (White-labeling)
+## 엔터프라이즈 테마(화이트 라벨링)
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+엔터프라이즈 환경을 위한 화이트 라벨링 테마입니다.
 
 ### BrandingConfig
 
@@ -297,7 +297,7 @@ theme = (
 )
 ```
 
-### Usage Example
+### 사용 예
 
 ```python
 from truthound.datadocs import HTMLReportBuilder, ReportConfig
@@ -316,9 +316,9 @@ builder = HTMLReportBuilder(config=config)
 html = builder.build(profile_dict)
 ```
 
-## CSS Variables
+## CSS 변수
 
-실무 운영 가이드에서 Themes, CSS을(를) 다루는 항목입니다:
+테마는 CSS 사용자 정의 속성으로 변환됩니다:
 
 ```css
 :root {
@@ -364,7 +364,7 @@ html = builder.build(profile_dict)
 
 ## API 레퍼런스
 
-### Theme-related Functions
+### Theme 관련 기능
 
 ```python
 from truthound.datadocs.themes import (
@@ -387,7 +387,7 @@ from truthound.datadocs.themes import THEMES
 print(THEMES.keys())
 ```
 
-### Predefined Theme Constants
+### 미리 정의된 테마 상수
 
 ```python
 from truthound.datadocs import (
@@ -400,8 +400,8 @@ from truthound.datadocs import (
 config = ReportConfig(custom_theme=DARK_THEME)
 ```
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 HTML, Reports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Charts, Chart을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Custom, Renderers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [HTML 리포트](html-reports.md) - HTML 보고서 생성
+- [차트](charts.md) - 차트 렌더링
+- [사용자 정의 렌더러](custom-renderers.md) - 맞춤형 렌더러 개발

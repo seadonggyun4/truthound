@@ -1,32 +1,32 @@
-# list-categories
+# 목록-카테고리
 
-CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+스위트 생성에 사용할 수 있는 규칙 범주를 나열합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound list-categories
 ```
 
-## Description
+## 설명
 
-CLI 명령 실행에서 Displays, Categories을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 지원되는 규칙 카테고리를 설명과 함께 표시합니다. 범주는 스위트 생성 중에 특정 유형의 유효성 검사 규칙을 포함하거나 제외하는 데 사용할 수 있습니다.
 
-## Available Categories
+## 사용 가능한 분류
 
-| CLI 명령 실행에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 설명 |
 |----------|-------------|
-| CLI 명령 실행에서 `schema`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Column을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `completeness`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Null을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `uniqueness`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Unique을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `distribution`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `pattern`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Regex을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `temporal`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Date/time 검증 |
-| CLI 명령 실행에서 `relationship`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Cross-컬럼 relationships |
-| CLI 명령 실행에서 `anomaly`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 이상치 detection rules |
+| `schema` | 열의 존재 여부, 자료형 및 구조 |
+| `completeness` | null 값과 데이터 완성도 |
+| `uniqueness` | 독특한 제약 조건과 카디널리티 |
+| `format` | 데이터 형식 유효성 검사(이메일, 전화 등) |
+| `distribution` | 통계 분포 검사 |
+| `pattern` | Regex 패턴 매칭 |
+| `temporal` | 날짜/시간 유효성 검사 |
+| `relationship` | 교차 열 관계 |
+| `anomaly` | 이상 감지 규칙 |
 
-## Example
+## 예제
 
 ```bash
 $ truthound list-categories
@@ -43,7 +43,7 @@ Available rule categories:
   anomaly        - Anomaly detection rules
 ```
 
-## Usage with generate-suite
+## 생성 스위트와 함께 사용
 
 ```bash
 # Include only schema and completeness rules
@@ -56,9 +56,9 @@ truthound generate-suite profile.json --exclude anomaly
 truthound generate-suite profile.json --include format
 ```
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `generate-suite`, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `quick-suite`, Profile을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `list-formats`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `list-presets`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`generate-suite`](generate-suite.md) - 프로필에서 유효성 검사 규칙 생성
+- [`quick-suite`](quick-suite.md) - 한 단계의 규칙을 프로파일링하고 생성
+- [`list-formats`](list-formats.md) - 사용 가능한 출력 형식 목록
+- [`list-presets`](list-presets.md) - 사용 가능한 구성 사전 설정 목록

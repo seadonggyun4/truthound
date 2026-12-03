@@ -1,10 +1,10 @@
-# Rule Generation
+# 규칙 생성
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서에서는 프로파일 결과에서 자동으로 유효성 검사 규칙을 생성하는 시스템에 대해 설명합니다.
 
 ## 개요
 
-실무 운영 가이드에서 `src/truthound/profiler/generators/base.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`src/truthound/profiler/generators/base.py`에 정의된 규칙 생성 시스템은 프로파일 분석 결과에 따라 자동으로 유효성 검사 규칙을 생성합니다.
 
 ## RuleCategory
 
@@ -23,7 +23,7 @@ class RuleCategory(str, Enum):
     ANOMALY = "anomaly"           # Anomaly validation
 ```
 
-## Strictness Levels
+## 엄격함 수준
 
 ```python
 class Strictness(str, Enum):
@@ -66,9 +66,9 @@ class RuleConfidence(str, Enum):
     HIGH = "high"      # High confidence
 ```
 
-## RuleGenerator ABC
+## RuleGenerator ABC에서
 
-실무 운영 가이드에서 Base을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 규칙 생성기의 기본 클래스입니다.
 
 ```python
 from abc import ABC, abstractmethod
@@ -95,11 +95,11 @@ class RuleGenerator(ABC):
         ...
 ```
 
-## Built-in Rule Generators
+## 내장 규칙 생성기
 
 ### SchemaRuleGenerator
 
-Generates 스키마 검증 rules.
+스키마 유효성 검사 규칙을 생성합니다.
 
 ```python
 from truthound.profiler.generators import SchemaRuleGenerator
@@ -115,7 +115,7 @@ rules = generator.generate(profile, Strictness.STRICT)
 
 ### CompletenessRuleGenerator
 
-Generates completeness 검증 rules.
+완전성 검증 규칙을 생성합니다.
 
 ```python
 from truthound.profiler.generators import CompletenessRuleGenerator
@@ -130,7 +130,7 @@ rules = generator.generate(profile)
 
 ### UniquenessRuleGenerator
 
-Generates uniqueness 검증 rules.
+고유성 검증 규칙을 생성합니다.
 
 ```python
 from truthound.profiler.generators import UniquenessRuleGenerator
@@ -145,7 +145,7 @@ rules = generator.generate(profile)
 
 ### PatternRuleGenerator
 
-Generates pattern 검증 rules.
+패턴 유효성 검사 규칙을 생성합니다.
 
 ```python
 from truthound.profiler.generators import PatternRuleGenerator
@@ -161,7 +161,7 @@ rules = generator.generate(profile)
 
 ### DistributionRuleGenerator
 
-Generates distribution 검증 rules.
+분포 검증 규칙을 생성합니다.
 
 ```python
 from truthound.profiler.generators import DistributionRuleGenerator
@@ -175,7 +175,7 @@ rules = generator.generate(profile)
 # - Cardinality validation
 ```
 
-## Unified Rule Generation
+## 통합 규칙 생성
 
 네이티브 `generate_suite`는 복원한 사전을 포함해 불완전한 프로파일에
 `IncompleteProfileError`를 발생시킵니다. 선택한 생성기가 실패하면 원래 예외 본문을
@@ -200,18 +200,18 @@ for rule in suite.rules:
     print(f"  Confidence: {rule.confidence}")
 ```
 
-## Presets
+## 미리 설정
 
-| 실무 운영 가이드에서 Preset을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 프리셋 | 설명 |
 |--------|-------------|
-| 실무 운영 가이드에서 `default`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 General을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Production을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `loose`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Development/testing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `minimal`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Essential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `comprehensive`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ci_cd`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CI/CD 파이프라인 optimized |
-| 실무 운영 가이드에서 `schema_only`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 스키마 검증 only |
-| 실무 운영 가이드에서 `format_only`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Format/pattern 검증 only |
+| `default` | 균형 규칙(balanced rules) |
+| `strict` | 엄격한 규칙(Strict Rules) |
+| `loose` | 개발/테스트(룰을 느슨하게 함) |
+| `minimal` | 필수 규칙만 |
+| `comprehensive` | 가능한 규칙 |
+| `ci_cd` | CI/CD 파이프라인 최적화 |
+| `schema_only` | 스키마 유효성 검사만 |
+| `format_only` | 형식/패턴 유효성 검사만 |
 
 ```python
 from truthound.profiler import generate_suite
@@ -228,9 +228,9 @@ suite = generate_suite(
 )
 ```
 
-## Rule Export
+## 규칙 내보내기
 
-### YAML Format
+### YAML 형식
 
 ```python
 from truthound.profiler.generators import save_suite
@@ -259,13 +259,13 @@ rules:
     severity: medium
 ```
 
-### JSON Format
+### JSON 형식
 
 ```python
 save_suite(suite, "rules.json", format="json")
 ```
 
-### Python Format
+### 파이썬 형식
 
 ```python
 save_suite(suite, "rules.py", format="python")
@@ -283,7 +283,7 @@ suite = Suite(
 )
 ```
 
-## Custom Rule Generators
+## 사용자 정의 규칙 생성기
 
 ```python
 from truthound.profiler.generators import RuleGenerator, GeneratedRule
@@ -318,7 +318,7 @@ class MyCustomGenerator(RuleGenerator):
         return []  # Generate only at table level
 ```
 
-## Rule Generator Registry
+## 규칙 생성 레지스트리
 
 ```python
 from truthound.profiler.generators import GeneratorRegistry
@@ -333,7 +333,7 @@ generator = GeneratorRegistry.get("schema")
 all_rules = GeneratorRegistry.generate_all(profile, Strictness.MEDIUM)
 ```
 
-## CLI Usage
+## CLI 사용법
 
 ```bash
 # Generate rules from profile
@@ -354,5 +354,5 @@ th quick-suite data.csv -o rules.yaml --include schema,completeness
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 Quality, Scoring, Evaluate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Threshold, Tuning, Automatic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [품질 점수](quality-scoring.md) - 생성된 규칙의 품질 평가
+- [임계값 조정](threshold-tuning.md) - 자동 임계값 조정

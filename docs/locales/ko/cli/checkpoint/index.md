@@ -1,24 +1,24 @@
-# 체크포인트 Commands
+# 체크포인트 명령
 
-CI/CD 파이프라인 통합 commands for automated 데이터 품질 검증.
+CI/CD 파이프라인 통합 명령을 통해 자동화된 데이터 품질 검증을 수행할 수 있습니다.
 
 ## 개요
 
-| CLI 명령 실행에서 Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Primary, Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 명령 | 설명 | 주요 사용 사례 |
 |---------|-------------|------------------|
-| CLI 명령 실행에서 `run`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Run 검증 체크포인트 | CI/CD 파이프라인 execution |
-| CLI 명령 실행에서 `list`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | List available 체크포인트 | 설정 discovery |
-| CLI 명령 실행에서 `validate`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Validate 설정 파일 | 설정 verification |
-| CLI 명령 실행에서 `init`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Initialize sample 설정 | CLI 명령 실행에서 Quick을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| [`run`](run.md) | 검증 체크포인트 실행 | CI/CD 파이프라인 실행 |
+| [`list`](list.md) | 사용 가능한 체크포인트 목록 | 설정 파일 탐색 |
+| [`validate`](validate.md) | 설정 파일 검사 | 설정 검증 |
+| [`init`](init.md) | 샘플 설정 초기화 | 빠른 설정 |
 
-## What is a 체크포인트?
+## 체크포인트 란 무엇입니까?
 
-A 체크포인트 is a reusable 검증 설정 that defines:
+체크포인트는 다음을 정의하는 재사용 가능한 유효성 검사 구성입니다.
 
-- CLI 명령 실행에서 Data, Files을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- **검증기**: Rules to apply
-- CLI 명령 실행에서 Notifications, Slack, GitHub을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- **Storage**: Where to persist 결과
+- **데이터 자산**: 유효성 검사할 파일 또는 데이터 원본
+- **검증기**: 규칙 적용
+- **알림**: 결과 전송 위치 (슬랙, 웹훅, GitHub)
+- **저장소**: 결과를 지속하는 곳
 
 ## 워크플로우
 
@@ -35,19 +35,19 @@ graph LR
     G --> I[Storage]
 ```
 
-### 1. Initialize 설정
+### 1. 설정 초기화
 
 ```bash
 truthound checkpoint init -o truthound.yaml
 ```
 
-### 2. Validate 설정
+### 2. 설정 검증
 
 ```bash
 truthound checkpoint validate truthound.yaml --strict
 ```
 
-### 3. Run 체크포인트
+### 3. 체크포인트 실행
 
 ```bash
 truthound checkpoint run my_checkpoint --config truthound.yaml --strict
@@ -55,7 +55,7 @@ truthound checkpoint run my_checkpoint --config truthound.yaml --strict
 
 ## 설정 파일
 
-체크포인트 설정 can be YAML or JSON:
+체크포인트 구성은 YAML 또는 JSON일 수 있습니다.
 
 ```yaml
 # truthound.yaml
@@ -127,7 +127,7 @@ checkpoints:
 
 ## 환경 변수
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+민감한 데이터에 환경 변수를 사용합니다.
 
 ```yaml
 actions:
@@ -142,9 +142,9 @@ actions:
     token: ${API_TOKEN}
 ```
 
-## CI/CD 통합
+## CI/CD 연동
 
-### GitHub Actions
+### GitHub 액션
 
 ```yaml
 name: Data Quality Check
@@ -183,7 +183,7 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 ```
 
-### GitLab CI
+### GitLab CI는이
 
 ```yaml
 data-quality:
@@ -198,7 +198,7 @@ data-quality:
       - .truthound/results/
 ```
 
-### Jenkins
+### 젠킨스
 
 ```groovy
 pipeline {
@@ -220,37 +220,37 @@ pipeline {
 }
 ```
 
-## Notification Providers
+## 알림 제공자
 
-| CLI 명령 실행에서 Provider을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 설정 | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 공급자 | 설정 | 설명 |
 |----------|---------------|-------------|
-| CLI 명령 실행에서 Slack을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `webhook_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Slack을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Webhook을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `url`, `headers`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Generic, HTTP을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 GitHub을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--github-summary`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | GitHub Actions 작업 summary |
-| CLI 명령 실행에서 Email을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `smtp`, `to`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Email을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 PagerDuty을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `routing_key`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | PagerDuty 알림 |
-| CLI 명령 실행에서 Teams을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `webhook_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Microsoft, Teams을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Discord을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `webhook_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Discord을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Telegram을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `bot_token`, `chat_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Telegram을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 슬랙 | `webhook_url` | 슬랙 수신 웹훅 |
+| 웹훅 | `url`, `headers` | 일반 HTTP 웹훅 |
+| GitHub | `--github-summary` | GitHub 작업 작업 요약 |
+| 이메일 | `smtp`, `to` | 이메일 알림 |
+| PagerDuty | `routing_key` | PagerDuty 경고 |
+| 팀 | `webhook_url` | 마이크로소프트 팀즈 |
+| 불화 | `webhook_url` | 웹훅 설정 |
+| 텔레그램 | `bot_token`, `chat_id` | 텔레그램 봇 |
 
-## Storage Backends
+## 저장소 백엔드
 
-| CLI 명령 실행에서 Backend을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 설정 | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 백엔드 | 설정 | 설명 |
 |---------|---------------|-------------|
-| CLI 명령 실행에서 Filesystem을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `path`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Local을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `bucket`, `prefix`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 AWS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 GCS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `bucket`, `prefix`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Google, Cloud, Storage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Azure, Blob을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `container`, `prefix`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Azure, Blob, Storage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 파일시스템 | `path` | 로컬 디렉토리 |
+| S3 | `bucket`, `prefix` | AWS S3에서 |
+| GCS | `bucket`, `prefix` | Google Cloud Storage |
+| Azure Blob에서의 | `container`, `prefix` | Azure Blob 스토리지 |
 
 ## 다음 단계
 
-- [run](run.md) - Run 검증 체크포인트
-- CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [validate](validate.md) - Validate 설정
-- [init](init.md) - Initialize 설정
+- [run](run.md) - 유효성 체크포인트 실행
+- [list](list.md) - 사용 가능한 체크포인트 목록
+- [validate](validate.md) - 구성 확인
+- [init](init.md) - 구성 초기화
 
-## 함께 보기
+## 관련 문서
 
-- [CI/CD 통합 Guide](../../guides/ci-cd.md)
-- CLI 명령 실행에서 Storage, Backends을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [Notification 설정](../../guides/notifications.md)
+- [CI/CD 통합 가이드](../../guides/ci-cd.md)
+- [저장소 백엔드](../../guides/stores.md)
+- [알림 설정](../../guides/notifications.md)

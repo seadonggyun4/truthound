@@ -36,6 +36,9 @@ theme:
     - content.code.copy
     - content.action.edit
 
+hooks:
+  - docs/scripts/docs_locale.py
+
 plugins:
   - search
   - i18n:
@@ -174,6 +177,122 @@ plugins:
             Release Notes: 릴리스 노트
             ADRs: ADR
             Legacy / Archive: 레거시 / 아카이브
+            3.0 Upgrade: 3.0 업그레이드
+            ADR 001 Validation Kernel: ADR 001 검증 커널
+            ADR 002 Plugin Platform: ADR 002 플러그인 플랫폼
+            ADR 003 Result Model: ADR 003 결과 모델
+            ADR 004 Migration Compatibility: ADR 004 마이그레이션 호환성
+            API Reference: API 레퍼런스
+            Adapter Behavior: 어댑터 동작
+            Adoption Playbook: 도입 가이드
+            Alerting and Automation: 알림과 자동화
+            Anomaly Detection: 이상 탐지
+            Approval and Apply Semantics: 승인 및 적용 방식
+            Architecture: 아키텍처
+            Archive Overview: 아카이브 개요
+            Artifact Schema: 산출물 스키마
+            Artifacts and Result Payloads: 산출물과 결과 데이터
+            Assets and Asset Checks: 자산과 자산 검사
+            Batch Processing: 배치 처리
+            Block Types and Runtime Context: 블록 유형과 런타임 컨텍스트
+            Blocks: 블록
+            CI and First-Party Suite: CI와 기본 검증 스위트
+            CI/CD and Production Rollout: CI/CD와 운영 배포
+            Capability Matrix: 기능 비교표
+            Checkpoint Commands: 체크포인트 명령
+            Choose a Platform: 플랫폼 선택
+            Circuit Breaker: 서킷 브레이커
+            Common Runtime APIs: 공통 런타임 API
+            Compatibility: 호환성
+            Concepts & Architecture: 개념과 아키텍처
+            Connections and Secrets: 연결과 시크릿
+            Custom Engine Authoring: 사용자 정의 엔진 개발
+            DAG Patterns: DAG 패턴
+            Datasources Architecture: 데이터 소스 아키텍처
+            Deployment Patterns: 배포 패턴
+            Drift and Anomaly Config: 드리프트 및 이상 탐지 설정
+            Engine APIs: 엔진 API
+            Engine Chain: 엔진 체인
+            Engine Resolution and Selection: 엔진 결정 및 선택
+            Engine Selection Guide: 엔진 선택 가이드
+            Engines: 엔진
+            Enterprise and Operations: 엔터프라이즈와 운영
+            Error Reporting: 오류 보고
+            Failure Catalog: 실패 유형
+            Flows: 플로
+            Generic Tests: 범용 테스트
+            Governance and Audit: 거버넌스와 감사
+            Health Checks: 상태 점검
+            Historical Releases: 이전 릴리스
+            Hooks: 훅
+            Input and Output Files: 입력 및 출력 파일
+            Install and Compatibility: 설치와 호환성
+            Jobs and Schedules: 작업과 일정
+            Latest Verified Benchmark Summary: 최근 검증한 벤치마크 결과
+            Lifecycle: 수명 주기
+            Lineage Commands: 계보 명령
+            Local MCP: 로컬 MCP
+            Macros and Operations: 매크로와 작업
+            Metadata and Result Payloads: 메타데이터와 결과 데이터
+            Migration: 마이그레이션
+            Multi-Tenant: 멀티테넌트
+            Namespaces and Secrets: 네임스페이스와 시크릿
+            Observability and Alerting: 관측성과 알림
+            Observability and Resilience: 관측성과 복원력
+            Operators: 오퍼레이터
+            Outputs and Metrics: 출력과 메트릭
+            Package Setup and Profiles: 패키지 설정과 프로파일
+            Package Upgrade Guidance: 패키지 업그레이드 가이드
+            Partitions and Automation: 파티션과 자동화
+            Platforms: 플랫폼
+            Plugin Platform: 플러그인 플랫폼
+            Preflight and Compatibility: 사전 점검과 호환성
+            Privacy and Redaction: 개인정보 보호와 비식별 처리
+            Production Readiness: 운영 준비 점검
+            Production Rollout: 운영 배포
+            Project Layout and Blocks: 프로젝트 구조와 블록
+            Prompt Hardening: 프롬프트 보호
+            Proposal Compiler: 제안 컴파일러
+            Provider Contract: 공급자 계약
+            Rate Limiting: 요청 빈도 제한
+            Recipes: 활용 예제
+            Releasing: 릴리스 절차
+            Repository CI: 저장소 CI
+            Resources: 리소스
+            Result Materialization: 결과 구체화
+            Result Serialization: 결과 직렬화
+            Retries, Caching, and Concurrency: 재시도, 캐싱 및 동시성
+            Retry: 재시도
+            Rollback Playbooks: 롤백 절차
+            Rollout Playbooks: 배포 절차
+            Rollout Topologies: 배포 구성
+            Run Analysis Evidence Model: 실행 분석 근거 모델
+            SLA and Callbacks: SLA와 콜백
+            SLA and Hooks: SLA와 훅
+            Schema Audit Contracts: 스키마 감사 계약
+            Scripts and Flow Templates: 스크립트와 플로 템플릿
+            Secrets: 시크릿
+            Sensors and Triggers: 센서와 트리거
+            Shared Runtime: 공유 런타임
+            Singular vs Generic Tests: 단일 테스트와 범용 테스트
+            Smoke and Release Gates: 스모크 테스트와 릴리스 기준
+            Source Resolution: 데이터 소스 결정
+            Source Resolution Cookbook: 데이터 소스 선택 예제
+            Statistical Methods: 통계 기법
+            Streaming Validation: 스트리밍 검증
+            System Boundary: 시스템 경계
+            Task Runners and Retries: 태스크 실행기와 재시도
+            Tasks: 태스크
+            Test Coverage: 테스트 범위
+            Troubleshooting: 문제 해결
+            Truthound Engine: Truthound 엔진
+            Variables, Secrets, and Profiles: 변수, 시크릿 및 프로파일
+            Warehouse Runtime Behavior: 웨어하우스 런타임 동작
+            Work Pools and Workers: 작업 풀과 워커
+            XCom and Result Payloads: XCom과 결과 데이터
+            Zero-Config: 제로 설정
+            Zero-Config Context: 제로 설정 컨텍스트
+            io_config Discovery: io_config 탐색
         - locale: en
           name: English
           build: true

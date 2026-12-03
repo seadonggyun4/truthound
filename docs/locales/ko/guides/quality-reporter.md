@@ -1,38 +1,34 @@
-# Quality Reporter Guide
+# 품질 리포터 가이드
 
-실무 운영 가이드에서 Quality, Reporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Quality Reporter 시스템은 Truthound의 규칙 품질 점수보고 하위 시스템입니다. 주요 리포터 표면과 관련이 있지만 `ValidationRunResult`에 사용 된 검증 실행 리포터와 동일하지는 않습니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+프로파일러 생성 품질 점수, 품질 필터 및 규칙 비교 워크플로를 사용할 때는 이 가이드를 사용하십시오.
 
-실무 운영 가이드에서 `truthound.reporters.quality`, `truthound.reporters`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 `get_reporter(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`truthound.reporters.quality`은 기본 `truthound.reporters` `get_reporter(...)` 레지스트리에 포함되지 않습니다.
 
 ## 개요
 
-실무 운영 가이드에서 Quality, Reporter을(를) 다루는 항목입니다:
+Quality Reporter 모듈은 여러 구성 요소로 구성됩니다.
 
-| 실무 운영 가이드에서 Component을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 구성 요소 | 설명 |
 |-----------|-------------|
-| **리포터** | 실무 운영 가이드에서 HTML, JSON, Generate, Console, Markdown, JUnit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Filters을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Composable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **엔진** | 실무 운영 가이드에서 Pipeline-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 CLI, Commands을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Command-line을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **리포터** | 다양한 형식의 보고서 생성 (Console, JSON, HTML, Markdown, JUnit) |
+| **필터** | 기준에 따라 점수를 선택하는 구성 가능한 필터 시스템 |
+| **엔진** | 캐싱 및 병렬 처리가 가능한 파이프라인 기반 보고서 생성 |
+| **CLI 명령** | 보고, 필터링 및 비교를 위한 명령줄 도구 |
 
-## Contract Boundary
+## 계약 경계
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+이 서브시스템은 다음을 사용합니다:
 
-- 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `get_quality_reporter(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 파이프라인: `QualityReportEngine` and `QualityReportPipeline`
+- 입력: 질 점수/reportable 목표
+- 팩토리: `get_quality_reporter(...)`
+- 파이프라인: `QualityReportEngine`와 `QualityReportPipeline`
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+이 서브시스템은 다음을 사용하지 않습니다:
 
-- 실무 운영 가이드에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.reporters.get_reporter(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `ValidationRunResult` 기본 입력
+- `truthound.reporters.get_reporter(...)`에서 내장 된 유효성 검사 리포터 레지스트리
 
 ## 빠른 시작
 
@@ -84,19 +80,19 @@ th quality summary scores.json
 
 ## 리포터
 
-### Available Formats
+### 사용 가능한 형식
 
-| 실무 운영 가이드에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Extension을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 형식 | 확장 기능 | 설명 |
 |--------|-----------|-------------|
-| 실무 운영 가이드에서 `console`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.txt`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Rich을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON, API, Structured, APIs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 HTML, Styled을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `markdown`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.md`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Markdown, GitHub을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `junit`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.xml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | JUnit XML for CI/CD 통합 |
+| `console` | `.txt` | 색상과 테이블이 있는 풍부한 터미널 출력 |
+| `json` | `.json` | API 및 처리를 위한 구조화된 JSON |
+| `html` | `.html` | 선택적 대화식 차트가 포함된 스타일링된 HTML |
+| `markdown` | `.md` | 문서 및 GitHub에 대한 마크 다운 |
+| `junit` | `.xml` | CI/CD 통합을 위한 JUnit XML |
 
-### Console Reporter
+### 콘솔 리포터
 
-실무 운영 가이드에서 Produces, Rich을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Rich library 마크업을 사용하여 다채로운 단말 출력을 생성합니다.
 
 ```python
 from truthound.reporters.quality import ConsoleQualityReporter
@@ -108,7 +104,7 @@ reporter = ConsoleQualityReporter(
 print(reporter.render(scores))
 ```
 
-실무 운영 가이드에서 Output을(를) 다루는 항목입니다:
+출력 예:
 ```
 Quality Score Report
 
@@ -121,9 +117,9 @@ Quality Score Report
 └────────────────┴───────────┴─────────┴───────────┴────────┴──────────┴──────┘
 ```
 
-### JSON Reporter
+### JSON 리포터
 
-실무 운영 가이드에서 JSON, Produces을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+구조화 된 JSON 출력을 생성합니다.
 
 ```python
 from truthound.reporters.quality import JsonQualityReporter
@@ -135,7 +131,7 @@ reporter = JsonQualityReporter(
 json_output = reporter.render(scores)
 ```
 
-실무 운영 가이드에서 Output을(를) 다루는 항목입니다:
+출력 구조:
 ```json
 {
   "scores": [
@@ -161,9 +157,9 @@ json_output = reporter.render(scores)
 }
 ```
 
-### HTML Reporter
+### HTML 리포터
 
-실무 운영 가이드에서 HTML, Produces, ApexCharts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+선택적인 대화식 차트 (ApexCharts)와 스타일 HTML을 생산합니다.
 
 ```python
 from truthound.reporters.quality import HtmlQualityReporter
@@ -180,9 +176,9 @@ reporter = HtmlQualityReporter(config=config)
 reporter.write(scores, "report.html")
 ```
 
-### Markdown Reporter
+### 마크다운 리포터
 
-실무 운영 가이드에서 Produces, Markdown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+문서화에 적합한 Markdown을 생성합니다.
 
 ```python
 from truthound.reporters.quality import MarkdownQualityReporter
@@ -194,9 +190,9 @@ reporter = MarkdownQualityReporter(
 md_output = reporter.render(scores)
 ```
 
-### JUnit Reporter
+### JUnit 리포터
 
-실무 운영 가이드에서 Produces, JUnit, XML, CI/CD, Scores을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+CI/CD 통합을 위한 JUnit XML을 생성합니다. 임계값 아래의 점수는 실패로 보고됩니다.
 
 ```python
 from truthound.reporters.quality.reporters import JUnitQualityReporter
@@ -205,11 +201,11 @@ reporter = JUnitQualityReporter(min_f1=0.7)
 xml_output = reporter.render(scores)
 ```
 
-## Filters
+## 필터
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+필터 시스템은 다양한 기준에 따라 품질 점수를 선택할 수있는 구성 가능한 방법을 제공합니다.
 
-### Basic Filters
+### 기본 필터
 
 ```python
 from truthound.reporters.quality.filters import QualityFilter
@@ -236,9 +232,9 @@ pattern_rules = QualityFilter.by_rule_type(include=["pattern"])
 recommended = QualityFilter.by_recommendation(should_use=True)
 ```
 
-### Combining Filters
+### 필터 결합
 
-실무 운영 가이드에서 Filters, AND, NOT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+필터는 AND, OR 및 NOT 연산자를 사용하여 결합할 수 있습니다.
 
 ```python
 # Using methods
@@ -266,9 +262,9 @@ filter_obj = QualityFilter.all_of(
 )
 ```
 
-### Custom Filters
+### 사용자 정의 필터
 
-실무 운영 가이드에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+조건 함수를 사용하여 사용자 지정 필터를 만듭니다.
 
 ```python
 # Custom predicate filter
@@ -282,9 +278,9 @@ long_names = QualityFilter.custom(
 result = long_names.apply(scores)
 ```
 
-### Filter from 설정
+### 설정에서 필터
 
-실무 운영 가이드에서 JSON, YAML, Create, YAML/JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+설정 객체로부터 필터를 만듭니다 (YAML/JSON 설정에 유용합니다).
 
 ```python
 from truthound.reporters.quality.config import QualityFilterConfig
@@ -301,11 +297,11 @@ filter_obj = QualityFilter.from_config(config)
 filtered_scores = filter_obj.apply(scores)
 ```
 
-## 리포트 엔진
+## 보고서 엔진
 
-실무 운영 가이드에서 Report, Engine을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+보고서 엔진은 보고서를 생성하기 위한 파이프라인 기반 접근 방식을 제공합니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters.quality.engine import (
@@ -333,7 +329,7 @@ result = generate_quality_report(scores, format="json")
 
 ### 파이프라인 API
 
-실무 운영 가이드에서 API을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+더 많은 제어를 위해 파이프라인 API를 직접 사용하십시오.
 
 ```python
 from truthound.reporters.quality.engine import QualityReportPipeline
@@ -355,7 +351,7 @@ print(f"Filtered count: {context.filtered_count}")
 print(f"Statistics: {context.statistics.to_dict()}")
 ```
 
-### Convenience Functions
+### 편의 함수
 
 ```python
 from truthound.reporters.quality.engine import (
@@ -379,11 +375,11 @@ ranked = compare_quality_scores(
 )
 ```
 
-## CLI Commands
+## CLI 명령
 
-### quality 리포트
+### 품질 보고서
 
-실무 운영 가이드에서 Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+다양한 형식으로 품질 보고서를 생성합니다.
 
 ```bash
 # Basic console report
@@ -405,9 +401,9 @@ th quality report scores.json -f html -o report.html --min-f1 0.8 --max 20
 th quality report scores.json --should-use-only
 ```
 
-### quality filter
+### 품질 필터
 
-실무 운영 가이드에서 Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기준에 따라 품질 점수를 필터링합니다.
 
 ```bash
 # Filter by minimum level
@@ -429,9 +425,9 @@ th quality filter scores.json --min-level good --invert
 th quality filter scores.json --min-level acceptable -o filtered.json
 ```
 
-### quality compare
+### 품질 비교
 
-실무 운영 가이드에서 Compare을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+품질 지표에 따라 규칙을 비교하고 순위를 매깁니다.
 
 ```bash
 # Rank by F1 score (default)
@@ -456,15 +452,15 @@ th quality compare scores.json --group-by level
 th quality compare scores.json -o comparison.json
 ```
 
-### quality summary
+### 품질 요약
 
-실무 운영 가이드에서 Display을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+요약 통계를 표시합니다.
 
 ```bash
 th quality summary scores.json
 ```
 
-실무 운영 가이드에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Quality Score Summary
 
@@ -500,7 +496,7 @@ Metric Averages:
 
 ### QualityReporterConfig
 
-실무 운영 가이드에서 Main을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+리포터의 기본 설정 클래스입니다.
 
 ```python
 from truthound.reporters.quality.config import (
@@ -544,7 +540,7 @@ config = QualityReporterConfig(
 )
 ```
 
-### Preset 설정s
+### 프리셋 설정
 
 ```python
 # Compact (minimal details)
@@ -557,9 +553,9 @@ config = QualityReporterConfig.detailed()
 config = QualityReporterConfig.full()
 ```
 
-## Custom 리포터
+## 사용자 지정 리포터
 
-실무 운영 가이드에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기본 클래스를 확장하여 사용자 지정 리포터를 만듭니다.
 
 ```python
 from truthound.reporters.quality.base import BaseQualityReporter
@@ -590,7 +586,7 @@ reporter = get_quality_reporter("csv")
 csv_output = reporter.render(scores)
 ```
 
-## 통합 예시
+## 통합 예제
 
 ### CI/CD 파이프라인
 
@@ -614,7 +610,7 @@ steps:
       files: quality.xml
 ```
 
-### Automated Alerting
+### 자동 경고
 
 ```python
 from truthound.reporters.quality import QualityFilter, generate_quality_report
@@ -634,7 +630,7 @@ if degraded:
     send_slack_alert(f"Quality Alert: {len(degraded)} rules degraded\n{result.content}")
 ```
 
-### Dashboard 통합
+### 대시보드 통합
 
 ```python
 from truthound.reporters.quality.base import QualityStatistics
@@ -653,18 +649,18 @@ metrics = {
 prometheus_client.push_metrics(metrics)
 ```
 
-## 권장 방식
+## 권장 사항
 
-1. 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
-   - 실무 운영 가이드에서 Console을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - 실무 운영 가이드에서 JSON, API, API/programmatic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - HTML for stakeholder 리포트
-   - 실무 운영 가이드에서 Markdown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - 실무 운영 가이드에서 JUnit, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. 당신의 사용 케이스를 위한 **적절한 형식을 사용하십시오.**:
+   - 빠른 검사를 위한 콘솔
+   - API/프로그래밍용 JSON
+   - 이해관계자 보고서를 위한 HTML
+   - 문서 표시
+   - CI/CD를 위한 JUnit
 
-2. 실무 운영 가이드에서 Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+2. **필터 일찍** 보고서 크기를 줄이고 관련 점수에 집중합니다.
 
-3. 실무 운영 가이드에서 Set을(를) 다루는 항목입니다:
+3. **품질 기준 설정** 도메인에 적합한:
    ```python
    from truthound.reporters.quality.config import QualityThresholds
 
@@ -676,39 +672,39 @@ prometheus_client.push_metrics(metrics)
    )
    ```
 
-4. 실무 운영 가이드에서 Monitor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+4. **모니터링 동향** 시간 동안 보고서를 저장하고 비교합니다.
 
-5. 실무 운영 가이드에서 Integrate, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+5. **CI/CD와 통합** 품질 회귀를 일찍 잡아.
 
 ## API 레퍼런스
 
-### Modules
+### 모듈
 
-- 실무 운영 가이드에서 `truthound.reporters.quality.protocols`, Protocol을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- `truthound.reporters.quality.config` - 설정 classes
-- 실무 운영 가이드에서 `truthound.reporters.quality.base`, Base을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.reporters.quality.filters`, Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.reporters.quality.formatters`, Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.reporters.quality.reporters`, Concrete을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.reporters.quality.factory`, Factory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- `truthound.reporters.quality.engine` - 리포트 엔진 and 파이프라인
+- `truthound.reporters.quality.protocols` - 프로토콜 정의
+- `truthound.reporters.quality.config` - 구성 클래스
+- `truthound.reporters.quality.base` - 기본 클래스 및 통계
+- `truthound.reporters.quality.filters` - 필터 시스템
+- `truthound.reporters.quality.formatters` - 출력 포맷터
+- `truthound.reporters.quality.reporters` - 리포터 구현체
+- `truthound.reporters.quality.factory` - 팩토리 함수
+- `truthound.reporters.quality.engine` - 엔진 및 파이프 라인 보고서
 
-### Key Classes
+### 키 클래스
 
-| 실무 운영 가이드에서 Class을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 클래스 | 설명 |
 |-------|-------------|
-| 실무 운영 가이드에서 `BaseQualityReporter`, BaseQualityReporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Abstract을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `QualityReporterConfig`, QualityReporterConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Main 설정 class |
-| 실무 운영 가이드에서 `QualityFilter`, QualityFilter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Factory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `QualityReportEngine`, QualityReportEngine을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | High-level 리포트 generation |
-| 실무 운영 가이드에서 `QualityReportPipeline`, QualityReportPipeline을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Composable 파이프라인 for 리포트 |
-| 실무 운영 가이드에서 `QualityStatistics`, QualityStatistics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Aggregate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `BaseQualityReporter` | 모든 리포터의 추상 기본 클래스 |
+| `QualityReporterConfig` | 주 구성 클래스 |
+| `QualityFilter` | 필터를 생성하는 팩토리 |
+| `QualityReportEngine` | 고급 보고서 생성 |
+| `QualityReportPipeline` | 보고서를 위한 구성 가능한 파이프라인 |
+| `QualityStatistics` | 집계 통계 계산기 |
 
-### Key Functions
+### 키 기능
 
-| 실무 운영 가이드에서 Function을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 함수 | 설명 |
 |----------|-------------|
-| 실무 운영 가이드에서 `get_quality_reporter(format, **kwargs)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `generate_quality_report(scores, format, ...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Generate 리포트 directly |
-| 실무 운영 가이드에서 `filter_quality_scores(scores, ...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `compare_quality_scores(scores, ...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Sort을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `get_quality_reporter(format, **kwargs)` | 형식 이름으로 리포터 만들기 |
+| `generate_quality_report(scores, format, ...)` | 보고서 직접 생성 |
+| `filter_quality_scores(scores, ...)` | 기준에 따라 점수 필터링 |
+| `compare_quality_scores(scores, ...)` | 점수 정렬 및 비교 |

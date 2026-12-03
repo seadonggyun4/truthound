@@ -1,8 +1,8 @@
-# Console Reporter
+# 콘솔 리포터
 
-실무 운영 가이드에서 Console, Reporter, Rich을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Console Reporter는 Rich 라이브러리를 사용하여 아름답게 채색된 유효성 검사 결과를 터미널로 출력합니다.
 
-## Basic Usage
+## 기본 사용법
 
 ```python
 from truthound.reporters import get_reporter
@@ -15,21 +15,21 @@ print(output)
 reporter.print(run_result)
 ```
 
-## 설정 Options
+## 설정 옵션
 
-실무 운영 가이드에서 `ConsoleReporterConfig`, ConsoleReporterConfig을(를) 다루는 항목입니다:
+`ConsoleReporterConfig`은 다음 옵션을 제공합니다.
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `color`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Enable, ANSI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `width`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Output, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `show_header`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Display을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `show_summary`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Display을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `show_issues_table`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Display issues 테이블 |
-| 실무 운영 가이드에서 `compact`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Compact을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `severity_colors`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `dict[str, str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Colors을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `color` | `bool` | `True` | ANSI 색상 출력 사용하기 |
+| `width` | `int \| None` | `None` | 출력 폭 (없음 = 단자 폭) |
+| `show_header` | `bool` | `True` | 헤더 섹션 표시 |
+| `show_summary` | `bool` | `True` | 요약 통계 표시 |
+| `show_issues_table` | `bool` | `True` | 문제 표 표시 |
+| `compact` | `bool` | `False` | 컴팩트 모드(간단한 출력) |
+| `severity_colors` | `dict[str, str]` | 기본 색상 맵 | 심각도 당 색상 |
 
-### Default Severity Colors
+### 기본 심각도 색상
 
 ```python
 DEFAULT_SEVERITY_COLORS = {
@@ -43,7 +43,7 @@ DEFAULT_SEVERITY_COLORS = {
 
 ## 사용 예시
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters import get_reporter
@@ -63,43 +63,43 @@ config = ConsoleReporterConfig(
 reporter = get_reporter("console", **config.__dict__)
 ```
 
-### Compact Mode
+### 컴팩트 모드
 
 ```python
 reporter = get_reporter("console", compact=True)
 output = reporter.render(result)
 ```
 
-실무 운영 가이드에서 Compact을(를) 다루는 항목입니다:
+컴팩트 모드는 단일 라인 요약을 출력합니다:
 ```
 ✓ Validation PASSED: 10/10 validators passed (100.0%) in 0.05s
 ```
 
-Or on 실패:
+또는 실패시 :
 ```
 ✗ Validation FAILED: 8/10 validators passed (80.0%) - 2 critical, 0 high, 0 medium, 0 low issues
 ```
 
-### Disable Colors
+### 색상 비활성화
 
-실무 운영 가이드에서 Colors을(를) 다루는 항목입니다:
+CI 환경이나 파일 출력에 대해 색상을 비활성화 할 수 있습니다.
 
 ```python
 reporter = get_reporter("console", color=False)
 ```
 
-### Direct Terminal Output
+### 직접 터미널 출력
 
-실무 운영 가이드에서 `print()`, Rich, Console을(를) 다루는 항목입니다:
+`print()` 메서드는 Rich Console을 통해 터미널로 직접 출력됩니다.
 
 ```python
 reporter = get_reporter("console")
 reporter.print(run_result)  # Direct terminal output
 ```
 
-## Output Format
+## 출력 형식
 
-### Full Output (Default)
+### 전체 출력 (기본값)
 
 ```
 ╭─────────────────────────────────────────────────────────────╮
@@ -135,7 +135,7 @@ Issues by Severity:
 └──────────────┴──────────┴───────────┴─────────────────────────┘
 ```
 
-## Class Attributes
+## 클래스 속성
 
 ```python
 class ConsoleReporter:
@@ -165,12 +165,12 @@ class ConsoleReporter(ValidationReporter[ConsoleReporterConfig]):
         ...
 ```
 
-## Dependencies
+## 의존성
 
-실무 운영 가이드에서 Console, Reporter, Rich을(를) 다루는 항목입니다:
+Console Reporter는 Rich 라이브러리를 사용합니다.
 
 ```bash
 pip install rich
 ```
 
-실무 운영 가이드에서 Truthound, Rich을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound의 기본 종속성에 리치가 포함되어 있습니다.

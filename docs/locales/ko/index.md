@@ -49,7 +49,16 @@ FACT-CHECK LOCK, 2026-07-01:
 observation만 포함할 수 있으므로 전체 산출물 원천으로 쓰지 않는다.
 -->
 
-최근 고정 runner 벤치마크는 공개 release artifact set의 비교 가능한 8개 release-grade 워크로드에서 Truthound Core가 Great Expectations보다 빠르게 완료됐음을 보여줍니다. 로컬 속도 향상은 `1.51x`에서 `11.70x`, SQLite pushdown 속도 향상은 `3.69x`에서 `7.58x` 범위였습니다. 자세한 근거는 [최신 검증 벤치마크 요약](releases/latest-benchmark-summary.md)을 참고하세요.
+최근 고정 runner 벤치마크는 공개 release artifact set의 비교 가능한 8개 release-grade 워크로드에서 Truthound Core가 Great Expectations보다 빠르게 완료됐음을 보여줍니다. 로컬 속도 향상은 `1.51x`에서 `11.70x`, SQLite pushdown 속도 향상은 `3.69x`에서 `7.58x` 범위였습니다. 로컬 실행의 최대 상주 메모리(RSS)는 Great Expectations의 35.88~48.16%였고, 비교한 모든 워크로드에서 검증 결과가 일치했습니다. 자세한 근거는 [최신 검증 벤치마크 요약](releases/latest-benchmark-summary.md)을 참고하세요.
+
+## 포털 구성
+
+| 영역 | 문서에서 확인할 수 있는 내용 |
+| --- | --- |
+| Core | [가이드](guides/index.md)에서 검증과 프로파일링 절차를, [레퍼런스](reference/index.md)에서 API와 명령을 찾을 수 있습니다. |
+| Orchestration | [플랫폼 선택](orchestration/choose-a-platform.md)에서 스케줄러별 연동 방식을 비교하고 [공유 런타임](orchestration/common/index.md)에서 플랫폼 공통 동작을 확인하세요. |
+| AI | [시스템 경계](ai/system-boundary.md), [제안 컴파일러](ai/proposal-compiler.md), [실행 분석 근거](ai/run-analysis-evidence.md), [승인과 적용](ai/approval-apply.md) 순서로 검토 과정을 따라갈 수 있습니다. |
+| Workflow | 데이터셋 저장소 콘솔에서 브랜치, 비교, 변경 검토, 릴리스 및 롤백을 관리하고 각 결정에 사용된 근거를 확인합니다. |
 
 ## 계속 읽기
 

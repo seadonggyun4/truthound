@@ -1,14 +1,14 @@
 ---
-title: Airflow SLA 모니터링
+title: "Airflow의 SLA 및 콜백"
 ---
 
-# Airflow SLA And Callbacks
+# Airflow의 SLA 및 콜백
 
-오케스트레이션 실행에서 Airflow, SLA, DAG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Airflow은 SLA와 경고 동작을 품질 검사에 연결하는 자연스러운 장소입니다. 자사 패키지는 통화 응답 배선과 DAG 동작을 Airflow 내에 유지하면서 미터법 정의 및 위반 시맨틱을 공유합니다.
 
 ## SLAConfig
 
-오케스트레이션 실행에서 `SLAConfig`, SLAConfig, DAG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+품질 작업 또는 품질이 지정된 DAG 단계에 대해 허용 가능한 지연 시간 및 고장 봉투를 정의하려면 `SLAConfig`을 사용하십시오.
 
 ```python
 from truthound_airflow import SLAConfig
@@ -19,23 +19,23 @@ config = SLAConfig(
 )
 ```
 
-오케스트레이션 실행에서 Typical을(를) 다루는 항목입니다:
+일반적인 질문은이 답변 :
 
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 퀄리티 높은 작품은 언제 볼 수 있을까요?
+- 콜백은 어떤 경우에 경고를 보내고 어떤 경우에 오류를 발생시켜야 하나요?
+- 어떻게 높은 심각도의 품질 회귀를 라우팅합니까?
 
-## SLA메트릭
+## SLAMetrics
 
-오케스트레이션 실행에서 Airflow, `SLAMetrics`, SLAMetrics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`SLAMetrics`은 모니터가 평가하는 공유 메트릭 페이로드입니다. Airflow 및 기타 호스트에서 동일한 핵심 논리를 사용할 수 있습니다.
 
 ## SLAViolation
 
-오케스트레이션 실행에서 `SLAViolation`, `SLAViolationType`, SLAViolation, SLAViolationType을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`SLAViolation` 및 `SLAViolationType`은 콜백 및 모니터가 소비하는 구조화된 출력입니다.
 
 ## SLAMonitor
 
-오케스트레이션 실행에서 `SLAMonitor`, SLAMonitor, SLA을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`SLAMonitor`은 구성된 SLA 계약에 대해 기록된 결과를 평가합니다.
 
 ```python
 from truthound_airflow import SLAMonitor, SLAConfig
@@ -48,21 +48,21 @@ monitor = SLAMonitor(
 )
 ```
 
-## Callback Types
+## 콜백 유형
 
-오케스트레이션 실행에서 Airflow을(를) 다루는 항목입니다:
+Airflow 패키지는 여러 콜백 도우미를 노출:
 
-- 오케스트레이션 실행에서 `DataQualitySLACallback`, DataQualitySLACallback을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `QualityAlertCallback`, QualityAlertCallback을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `CallbackChain`, CallbackChain을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `DataQualitySLACallback`
+- `QualityAlertCallback`
+- `CallbackChain`
 
-오케스트레이션 실행에서 Airflow, Airflow-native을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+구조화된 위반 정보를 Airflow 네이티브 경고 동작에 매핑하는 데 사용합니다.
 
-## Registry Support
+## 레지스트리 지원
 
-오케스트레이션 실행에서 `SLARegistry`, SLARegistry, DAGs, SLA을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`SLARegistry`은 여러 DAG가 인라인으로 다시 선언하는 대신 명명된 SLA 정의를 공유하도록 할 때 유용합니다.
 
-## Recommended Airflow Pattern
+## Airflow 패턴
 
 ```python
 from truthound_airflow import DataQualityCheckOperator, DataQualitySLACallback, SLAConfig
@@ -74,10 +74,10 @@ sla_callback = DataQualitySLACallback(
 check = DataQualityCheckOperator(task_id="quality_check", data_path="users.parquet")
 ```
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+중요한 설계 규칙은 콜백이나 모니터에서 연산자와 정책 에스컬레이션의 규칙 실행을 유지하는 것입니다.
 
-## Related Reading
+## 함께 읽을 문서
 
-- 오케스트레이션 실행에서 Operators을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [레시피](recipes.md)
+- [오퍼레이터](operators.md)
+- [활용 예제](recipes.md)
 - [문제 해결](troubleshooting.md)

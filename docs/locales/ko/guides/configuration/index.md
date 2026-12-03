@@ -1,8 +1,8 @@
-# 설정 Guide
+# 설정 가이드
 
-실무 운영 가이드에서 Truthound, API, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 가이드는 Truthound의 Python API를 사용하여 구성 관리를 다룹니다. 환경 설정, 비밀 관리, 로깅, 메트릭 및 복원력 패턴에 대한 실용적인 워크플로가 포함됩니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 빠른 시작
 
@@ -18,11 +18,11 @@ db_port = config.get_int("database.port", default=5432)
 debug = config.get_bool("debug", default=False)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Common 워크플로우s
+## 주요 워크플로우
 
-### 워크플로우 1: Production Environment Setup
+### 작업 흐름 1: 운영 환경 설정
 
 ```python
 from truthound.infrastructure.config import load_config, Environment
@@ -43,7 +43,7 @@ db_password = config.get("database.password")
 api_key = config.get("external_api.key")
 ```
 
-### 워크플로우 2: Structured 로깅 Setup
+### 워크 플로우 2 : 구조적 로깅 설정
 
 ```python
 from truthound.infrastructure.logging import setup_logging, LogConfig
@@ -70,7 +70,7 @@ logger.info(
 )
 ```
 
-### 워크플로우 3: Prometheus 메트릭
+### 워크 플로우 3 : Prometheus 메트릭
 
 ```python
 from truthound.infrastructure.metrics import MetricsCollector, start_http_server
@@ -89,7 +89,7 @@ metrics.validation_total.inc(labels={"status": "success"})
 metrics.issues_found.inc(len(report.issues))
 ```
 
-### 워크플로우 4: 복원력 Patterns
+### 워크 플로우 4 : 복원력 패턴
 
 ```python
 from truthound.common.resilience import ResilienceBuilder
@@ -112,7 +112,7 @@ source = PostgreSQLDataSource(table="users", host="db.example.com")
 result = resilience.execute(lambda: th.check(source=source))
 ```
 
-### 워크플로우 5: 감사 로깅 for Compliance
+### 워크플로우 5: 규정 준수를 위한 감사 로깅
 
 ```python
 from truthound.infrastructure.audit import AuditLogger, AuditConfig
@@ -138,11 +138,11 @@ audit.log(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Full Documentation
+## 전체 문서
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 엔터프라이즈급 구성 관리 시스템을 제공하여 여러 환경, 구성 소스, 유효성 검사 및 핫 리로딩을 지원합니다.
 
 ## 아키텍처
 
@@ -163,22 +163,22 @@ ConfigManager
 ConfigProfile (typed access)
 ```
 
-## 설정 Priority
+## 설정 우선 순위
 
-실무 운영 가이드에서 Configuration, Higher을(를) 다루는 항목입니다:
+구성 소스는 우선 순위 순서로 처리됩니다. 우선 순위가 높은 소스는 우선 순위가 낮은 소스보다 우선 순위가 낮은 소스를 우선합니다.
 
-| 소스 | 실무 운영 가이드에서 Priority을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 소스 | 중요도 | 설명 |
 |--------|----------|-------------|
-| Base 파일 (`base.yaml`) | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Common 설정 |
-| Environment 파일 (`production.yaml`) | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment-specific을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Local 파일 (`local.yaml`) | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Local을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Environment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 런타임 overrides |
-| 실무 운영 가이드에서 HashiCorp, Vault을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 시크릿 (highest priority) |
-| AWS 시크릿 Manager | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 시크릿 (highest priority) |
+| 기본 파일 (`base.yaml`) | 10 | 일반적인 구성 |
+| 환경 파일 (`production.yaml`) | 20 | 환경 관련 |
+| 로컬 파일 (`local.yaml`) | 30 | 로컬 재정의 (git-ignored) |
+| 환경 변수 | 100 | 런타임 오버라이드 |
+| HashiCorp Vault | 200 | 우선순위 (Priority) |
+| AWS Secrets Manager | 200 | 우선순위 (Priority) |
 
 ## 빠른 시작
 
-### Basic 설정 Loading
+### 기본 설정 로드
 
 ```python
 from truthound.infrastructure.config import load_config, get_config
@@ -192,7 +192,7 @@ db_port = config.get_int("database.port", default=5432)
 debug = config.get_bool("debug", default=False)
 ```
 
-### Full 설정 with All Sources
+### 모든 소스로 전체 설정
 
 ```python
 from truthound.infrastructure.config import (
@@ -214,9 +214,9 @@ config = load_config(
 )
 ```
 
-## Environments
+## 환경
 
-실무 운영 가이드에서 Truthound을(를) 다루는 항목입니다:
+Truthound은 다섯 가지 환경 유형을 지원합니다.
 
 ```python
 from truthound.infrastructure.config import Environment
@@ -229,27 +229,27 @@ class Environment(Enum):
     LOCAL = "local"
 ```
 
-### Environment Detection
+### 환경 감지
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+환경 변수는 다음과 같은 순서로 환경 변수를 감지합니다.
 
-1. 실무 운영 가이드에서 `TRUTHOUND_ENV`, TRUTHOUND_ENV을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 `ENVIRONMENT`, ENVIRONMENT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 `ENV`, ENV을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. `TRUTHOUND_ENV`
+2. `ENVIRONMENT`
+3. `ENV`
 
-실무 운영 가이드에서 `DEVELOPMENT`, DEVELOPMENT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+설정되지 않은 경우 기본값은 `DEVELOPMENT`입니다.
 
-### Environment Aliases
+### 환경 별명
 
-| 실무 운영 가이드에서 Input을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 입력 | 환경 |
 |-------|-------------|
-| 실무 운영 가이드에서 `dev`, `development`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 DEVELOPMENT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `test`, `testing`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 TESTING을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `stage`, `staging`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 STAGING을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `prod`, `production`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 PRODUCTION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `local`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 LOCAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `dev`, `development` | DEVELOPMENT |
+| `test`, `testing` | TESTING |
+| `stage`, `staging` | STAGING |
+| `prod`, `production` | PRODUCTION |
+| `local` | LOCAL |
 
-### Environment Properties
+### 환경 속성
 
 ```python
 config = load_config()
@@ -264,9 +264,9 @@ if config.is_development:  # True for DEVELOPMENT, LOCAL, and TESTING
     pass
 ```
 
-## Typed 설정 Access
+## 입력된 구성 액세스
 
-실무 운영 가이드에서 `ConfigProfile`, ConfigProfile을(를) 다루는 항목입니다:
+`ConfigProfile`은 구성 값에 대한 유형 안전 액세스를 제공합니다.
 
 ```python
 config = load_config()
@@ -294,9 +294,9 @@ options = config.get_dict("database.options", default={})
 secret = config.get("api.secret", required=True)
 ```
 
-## 설정 검증
+## 설정 검사
 
-Define a 스키마 to validate 설정:
+구성을 검증하기 위한 스키마를 정의합니다.
 
 ```python
 from truthound.infrastructure.config import (
@@ -328,23 +328,23 @@ if errors:
     raise ConfigValidationError(errors)
 ```
 
-### ConfigField Options
+### ConfigField의 선택권
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 설명 |
 |--------|------|-------------|
-| 실무 운영 가이드에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 설정 key (dot-separated) |
-| 실무 운영 가이드에서 `type`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Expected, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `required`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Whether을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `default`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `min_value`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Minimum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `max_value`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pattern`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Regex을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `choices`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Allowed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `description`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `name` | str | 설정 키 (점별로 구분) |
+| `type` | type | 예상된 Python 유형 |
+| `required` | bool | 필드가 필요한지 여부 |
+| `default` | 모두 | 찾을 수 없는 경우 기본값 |
+| `min_value` | float | 최소값 (숫자) |
+| `max_value` | float | 최대값 (숫자) |
+| `pattern` | str | 정규식 패턴 (문자열에 대한) |
+| `choices` | list | 허용된 값 |
+| `description` | str | 필드 설명 |
 
-## Default 스키마
+## 기본 스키마
 
-실무 운영 가이드에서 Truthound을(를) 다루는 항목입니다:
+Truthound은 공통 구성 필드가 있는 기본 스키마를 포함합니다.
 
 ```python
 from truthound.infrastructure.config import create_default_schema
@@ -352,23 +352,23 @@ from truthound.infrastructure.config import create_default_schema
 schema = create_default_schema()
 ```
 
-### Default Fields
+### 기본 필드
 
-| 실무 운영 가이드에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Constraints을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 유형 | 기본값 | 제약 |
 |-------|------|---------|-------------|
-| 실무 운영 가이드에서 `logging.level`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"INFO"`, INFO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 TRACE, DEBUG, INFO, WARNING, ERROR, CRITICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `logging.format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"console"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `metrics.enabled`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `metrics.port`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `9090`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `database.host`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"localhost"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `database.port`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `5432`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `database.pool_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `10`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `validation.timeout`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `300`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `validation.max_workers`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `4`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `logging.level` | str | `"INFO"` | TRACE, 제충, 정보, 경고, 과오, 비판적 |
+| `logging.format` | str | `"console"` | 콘솔, json, 로그 |
+| `metrics.enabled` | bool | `True` | - |
+| `metrics.port` | int | `9090` | 1-65535 |
+| `database.host` | str | `"localhost"` | - |
+| `database.port` | int | `5432` | 1-65535 |
+| `database.pool_size` | int | `10` | 1-100 |
+| `validation.timeout` | int | `300` | >= 1 |
+| `validation.max_workers` | int | `4` | 1-32 |
 
-## Hot Reload
+## 핫 리로드
 
-실무 운영 가이드에서 Configuration을(를) 다루는 항목입니다:
+소스가 변경될 때 자동으로 다시 로드를 지원합니다.
 
 ```python
 from truthound.infrastructure.config import load_config, reload_config
@@ -380,9 +380,9 @@ config = load_config(auto_reload=True)
 config = reload_config()
 ```
 
-### Reload Callbacks
+### 콜백 새로 고침
 
-실무 운영 가이드에서 Register을(를) 다루는 항목입니다:
+설정이 변경될 때 알 수 있는 콜백 등록:
 
 ```python
 from truthound.infrastructure.config import ConfigManager
@@ -397,9 +397,9 @@ manager.on_reload(on_config_change)
 config = manager.load()
 ```
 
-## 파일 Structure
+## 파일 구조
 
-Recommended 설정 파일 structure:
+권장 설정 파일 구조:
 
 ```
 config/
@@ -410,7 +410,7 @@ config/
 └── local.yaml       # Local overrides, git-ignored (priority 30)
 ```
 
-### Example: base.yaml
+### 예: base.yaml
 
 ```yaml
 logging:
@@ -431,7 +431,7 @@ metrics:
   port: 9090
 ```
 
-### Example: production.yaml
+### 예: production.yaml
 
 ```yaml
 logging:
@@ -446,21 +446,21 @@ metrics:
   push_gateway_url: http://pushgateway:9091
 ```
 
-## 설정 Guide Pages
+## 구성 가이드 페이지
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+다음 절에서 각 항목을 자세히 설명합니다.
 
-- 실무 운영 가이드에서 Configuration, Sources, File, Environment, Variables, Vault, AWS, Secrets을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Resilience, Patterns, Circuit, Breaker, Retry, Bulkhead, Rate, Limiter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Logging, Configuration, Enterprise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- **[메트릭 설정](metrics.md)** - Prometheus metrics
-- 실무 운영 가이드에서 Audit, Logging, Compliance을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Encryption, Data, Cloud, KMS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- **[환경 변수](environment-vars.md)** - Complete reference
+- **[설정 소스](sources.md)** - 파일, 환경 변수, Vault, AWS 비밀 관리자
+- **[탄력 패턴](resilience.md)** - 회로 차단기, 재시도, 벌크 헤드, 속도 제한기
+- **[로깅 설정](logging.md)** - 여러 개의 싱크로 엔터프라이즈 로깅
+- **[지표 설정](metrics.md)** - 프로메테우스 측정치
+- **[감사 로깅](audit.md)** - 규정 준수 및 감사 추적
+- **[암호화](encryption.md)** - 데이터 암호화 및 클라우드 KMS
+- **[환경 변수](environment-vars.md)** - 완전한 참조
 
-## 함께 보기
+## 관련 문서
 
-- [CI/CD 통합](../ci-cd.md) - 체크포인트 설정 in CI/CD
-- 실무 운영 가이드에서 Data, Sources, DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Storage, Backends, Store을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [데이터 프로파일링](../profiler/index.md) - 프로파일러 설정
+- [CI/CD 연동](../ci-cd.md) - CI/CD의 체크포인트 구성
+- [데이터 소스](../datasources/index.md) - DataSource 구성 세부사항
+- [저장소 백엔드](../stores/index.md) - 스토어 구성 옵션
+- [데이터 프로파일링](../profiler/index.md) - 프로파일러 구성

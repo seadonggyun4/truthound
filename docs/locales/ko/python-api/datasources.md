@@ -1,54 +1,54 @@
-# Data Sources
+# 데이터 소스
 
-Python API 사용에서 Multi-backend을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+다양한 데이터 시스템에 연결하기 위한 멀티 백엔드 데이터 소스 지원.
 
 ## 개요
 
-Python API 사용에서 Truthound, DataSource을(를) 다루는 항목입니다:
+Truthound은 DataSource 추상화를 통해 여러 데이터 백엔드를 지원합니다.
 
-| Python API 사용에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Sources을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 원본 |
 |----------|---------|
-| **파일** | Python API 사용에서 JSON, CSV, Parquet, NDJSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 DataFrames을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Polars, Pandas을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 SQL, Databases을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 PostgreSQL, SQLite, MySQL, SQL, DuckDB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Cloud, Warehouses을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Databricks, Snowflake, Redshift, BigQuery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Enterprise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 SQL, Oracle, Server을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Big, Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Apache, Spark을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 SQL, NoSQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 MongoDB, Elasticsearch을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Streaming을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Apache, Kafka, Kinesis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **파일** | CSV, Parquet, NDJSON, JSON을 사용하여 데이터 전송 |
+| **DataFrames** | Polars, 팬더 |
+| **SQL 데이터베이스** | PostgreSQL, MySQL, SQLite, DuckDB |
+| **클라우드 데이터 웨어하우스** | BigQuery, Snowflake, 레드 쉬프트, 데이터 브릭 |
+| **엔터프라이즈** | 오라클, SQL 서버 |
+| **빅 데이터** | 아파치 Spark |
+| **NoSQL** | MongoDB, 탄성 검색 (비동기) |
+| **스트리밍** | 아파치 카프카, 키네시스 (비동기) |
 
-## 설치 & Dependencies
+## 설치 및 의존성
 
-Python API 사용에서 SQLite, JSON, SQL, Python, Core, CSV, Parquet, NDJSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+각 데이터 소스는 특정 파이썬 패키지가 필요합니다. 코어 파일 형식 (CSV, JSON, Parquet, NDJSON, JSONL) 및 SQLite는 추가 종속성없이 내장되어 있습니다.
 
-| Python API 사용에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Data 소스 | Python API 사용에서 Required, Package을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Install, Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 데이터 소스 | 필요한 패키지 | 설치 명령 |
 |----------|-------------|------------------|-----------------|
-| Python API 사용에서 DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Polars을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Pandas을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pandas`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[pandas]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Spark을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pyspark`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[spark]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 SQL, Core을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 SQLite, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 DuckDB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `duckdb`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[duckdb]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 PostgreSQL, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `psycopg2`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[postgresql]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **DataFrame** | Polars | (내장) | - |
+| | 팬더 | `pandas` | `pip install truthound[pandas]` |
+| | Spark | `pyspark` | `pip install truthound[spark]` |
+| **코어 SQL** | SQLite | (내장) | - |
+| | DuckDB | `duckdb` | `pip install truthound[duckdb]` |
+| | PostgreSQL | `psycopg2` | `pip install truthound[postgresql]` |
 | | MySQL | `pymysql` | `pip install truthound[mysql]` |
-| Python API 사용에서 Cloud을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 BigQuery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `google-cloud-bigquery`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[bigquery]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Snowflake을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `snowflake-connector-python`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[snowflake]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Redshift을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `redshift-connector`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[redshift]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Databricks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `databricks-sql-connector`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[databricks]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Enterprise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Oracle을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `oracledb`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[oracle]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **클라우드 DW** | BigQuery | `google-cloud-bigquery` | `pip install truthound[bigquery]` |
+| | Snowflake | `snowflake-connector-python` | `pip install truthound[snowflake]` |
+| | 레드시프트 | `redshift-connector` | `pip install truthound[redshift]` |
+| | 데이터브릭스 | `databricks-sql-connector` | `pip install truthound[databricks]` |
+| **엔터프라이즈** | 오라클 | `oracledb` | `pip install truthound[oracle]` |
 | | SQL Server | `pymssql` (`pyodbc`도 사용 가능) | `pip install truthound[sqlserver]` |
-| Python API 사용에서 SQL, NoSQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 MongoDB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pymongo`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[mongodb]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Elasticsearch을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `elasticsearch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[elasticsearch]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Streaming을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Kafka을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `confluent-kafka`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[kafka]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Kinesis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `aiobotocore`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `pip install truthound[kinesis]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **파일** | Python API 사용에서 JSON, CSV, Parquet, NDJSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **NoSQL** | MongoDB | `pymongo` | `pip install truthound[mongodb]` |
+| | Elasticsearch에서 검색 | `elasticsearch` | `pip install truthound[elasticsearch]` |
+| **스트리밍** | 카프카 | `confluent-kafka` | `pip install truthound[kafka]` |
+| | 키네시스는 | `aiobotocore` | `pip install truthound[kinesis]` |
+| **파일** | NDJSON, JSON, Parquet, NDJSON, JSONL, 그리고 다른 모든 것 | (내장) | - |
 
-### Install Multiple Dependencies
+### 다중 종속성 설치
 
 ```bash
 # Install all enterprise data sources
 pip install truthound[enterprise]
 
-# Provider matrix의 모든 SQL driver 설치
+# Install every SQL provider driver used by the provider matrix
 pip install truthound[sql-connectors]
 
 # Install specific combinations
@@ -58,62 +58,34 @@ pip install truthound[postgresql,bigquery,spark]
 pip install truthound[all]
 ```
 
-### SQL row 및 materialization 계약
+### 소스 코드 위치
 
-`BaseSQLDataSource.execute_query()`는 tuple, mapping, `_mapping` driver row를
-cursor column name 기준 dictionary로 정규화합니다. `execute_scalar()`와
-`row_count`도 같은 계약을 사용합니다.
-
-`to_polars_lazyframe()`은 무제한 table dump가 아닙니다. `fetch_size` 단위로
-읽고 `materialization_row_limit`를 넘으면 `DataSourceSizeError`를 발생시킵니다.
-SQL source는 다음처럼 공개 facade의 `source` keyword로 전달합니다.
-
-SQL provider의 table schema 조회는 두 전략 중 하나를 사용합니다.
-
-- `_get_table_schema_query()`를 구현해 공통 DB-API query 경로를 사용합니다.
-- BigQuery metadata API나 warehouse별 `DESCRIBE`처럼 provider-native 조회가
-  필요하면 `_fetch_schema()`를 구현합니다.
-
-공개 지원 목록의 provider class는 모두 concrete여야 합니다. 사용자 정의 SQL
-provider는 생성 시 두 schema 전략 중 하나를 제공하는지 검증됩니다. release
-artifact도 `truthound[sql-connectors]` 설치 후 SQL provider class를 전수 검사하며,
-driver import만 성공한 상태는 provider 생성성 통과로 보지 않습니다.
-
-```python
-import truthound as th
-
-validation = th.check(source=source)
-profile = th.profile(source=source.sample(10_000))
-```
-
-### 소스 Code Locations
-
-| Python API 사용에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Data 소스 | 소스 파일 |
+| 분류 | 데이터 소스 | 원본 파일 |
 |----------|-------------|-------------|
-| Python API 사용에서 DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Polars을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/polars_source.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Pandas을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/pandas_source.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Spark을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/spark_source.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 SQL, Core을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 SQLite, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/sql/sqlite.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 DuckDB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/sql/duckdb.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 PostgreSQL, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/sql/postgresql.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 MySQL, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/sql/mysql.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Cloud을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 BigQuery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/sql/bigquery.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Snowflake을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/sql/snowflake.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Redshift을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/sql/redshift.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Databricks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/sql/databricks.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Enterprise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Oracle을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/sql/oracle.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 SQL, Server을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/sql/sqlserver.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 SQL, NoSQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 MongoDB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/nosql/mongodb.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Elasticsearch을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/nosql/elasticsearch.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 Streaming을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Kafka을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/streaming/kafka.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| | Python API 사용에서 Kinesis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/streaming/kinesis.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 파일 | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `datasources/adapters.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| DataFrame | Polars | `datasources/polars_source.py` |
+| | 팬더 | `datasources/pandas_source.py` |
+| | Spark | `datasources/spark_source.py` |
+| 코어 SQL | SQLite | `datasources/sql/sqlite.py` |
+| | DuckDB | `datasources/sql/duckdb.py` |
+| | PostgreSQL | `datasources/sql/postgresql.py` |
+| | MySQL | `datasources/sql/mysql.py` |
+| 클라우드 DW | BigQuery | `datasources/sql/bigquery.py` |
+| | Snowflake | `datasources/sql/snowflake.py` |
+| | 레드시프트 | `datasources/sql/redshift.py` |
+| | 데이터브릭스 | `datasources/sql/databricks.py` |
+| 엔터프라이즈 | 오라클 | `datasources/sql/oracle.py` |
+| | SQL 서버 | `datasources/sql/sqlserver.py` |
+| NoSQL | MongoDB | `datasources/nosql/mongodb.py` |
+| | Elasticsearch에서 검색 | `datasources/nosql/elasticsearch.py` |
+| 스트리밍 | 카프카 | `datasources/streaming/kafka.py` |
+| | 키네시스는 | `datasources/streaming/kinesis.py` |
+| 파일 | adapters | `datasources/adapters.py` |
 
 ## BaseDataSource
 
-Python API 사용에서 `BaseDataSource`, BaseDataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 데이터 소스는 `BaseDataSource`에서 상속됩니다.
 
-### Definition
+### 정의
 
 ```python
 from truthound.datasources.base import BaseDataSource
@@ -160,7 +132,30 @@ class BaseDataSource(ABC, Generic[ConfigT]):
         """Return sampled data source."""
 ```
 
-### Capabilities
+### SQL 행 및 구현 계약
+
+`BaseSQLDataSource.execute_query()`은 튜플 행에 대한 커서 열 이름으로 키 지정된 사전, PyMySQL `DictCursor`와 같은 매핑 행 및 `_mapping`을 노출하는 SQLAlchemy 스타일 행을 반환합니다. `execute_scalar()` 및 `row_count`는 동일한 정규화 계약을 사용합니다.
+
+`to_polars_lazyframe()`은 무제한 테이블 덤프가 아닌 제한 된 폴백입니다. `fetch_size` 배치로 읽고 `materialization_row_limit`를 적용합니다. 소스가 더 큰 경우 `DataSourceSizeError`을 발생시킵니다. 호출자는 SQL 푸시 다운을 사용하거나 명시 적으로 `source.sample(n)`를 호출해야합니다.
+
+SQL 공급자는 두 가지 지원되는 방법 중 하나에서 테이블 스키마를 찾을 수 있습니다.
+
+- `_get_table_schema_query()`을 구현하고 공유 DB-API 쿼리 경로를 사용하는 경우; 또는
+- 제공자 네이티브 메타데이터 API를 위해 `_fetch_schema()`을 구현합니다.
+  BigQuery 테이블 메타데이터 또는 웨어하우스 특정 `DESCRIBE` 작업.
+
+모든 광고된 제공자 클래스는 구체적이어야 합니다. Truthound은 사용자 지정 SQL 공급자가 구성될 때 적어도 하나의 스키마 전략을 구현한다는 것을 확인합니다. 릴리스 아티팩트는 또한 `truthound[sql-connectors]`을 설치한 후 모든 SQL 제공자 클래스를 검사합니다. 드라이버만 가져오는 것만으로는 충분하지 않습니다.
+
+다음과 같이 공개 facade를 통해 SQL 소스를 사용합니다.
+
+```python
+import truthound as th
+
+validation = th.check(source=source)
+profile = th.profile(source=source.sample(10_000))
+```
+
+### 기능
 
 ```python
 from truthound.datasources import DataSourceCapability
@@ -211,13 +206,13 @@ class ColumnType(Enum):
     UNKNOWN = "unknown"
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 파일 Sources
+## 파일 소스
 
 ### FileDataSource
 
-Python API 사용에서 Automatically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+확장자를 기반으로 파일 형식을 자동으로 검색합니다.
 
 ```python
 from truthound.datasources.polars_source import FileDataSource
@@ -251,9 +246,9 @@ config = FileDataSourceConfig(
 source = FileDataSource(config=config)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## DataFrame Sources
+## DataFrame 소스
 
 ### PolarsDataSource
 
@@ -289,9 +284,9 @@ data = {"col1": [1, 2, 3], "col2": ["a", "b", "c"]}
 source = DictDataSource(data)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## SQL Databases
+## SQL 데이터베이스
 
 ### SQLiteDataSource
 
@@ -313,7 +308,7 @@ source = SQLiteDataSource(
 
 ### DuckDBDataSource
 
-Python API 사용에서 Polars, DuckDB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+DuckDB은 Polars 통합이 뛰어난 프로세스 분석 데이터베이스입니다.
 
 ```python
 from truthound.datasources.sql import DuckDBDataSource
@@ -402,9 +397,9 @@ source = MySQLDataSource(
 )
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Cloud Data Warehouses
+## 클라우드 데이터 웨어하우스
 
 ### BigQueryDataSource
 
@@ -500,9 +495,9 @@ source = DatabricksDataSource(
 )
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Enterprise Databases
+## 엔터프라이즈 데이터베이스
 
 ### OracleDataSource
 
@@ -544,9 +539,9 @@ source = SQLServerDataSource(
 )
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Apache Spark
+## 아파치 Spark
 
 ### SparkDataSource
 
@@ -560,13 +555,13 @@ spark_df = spark.read.parquet("data.parquet")
 source = SparkDataSource(spark_df)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Factory Functions
+## 팩토리 함수
 
 ### get_datasource()
 
-Python API 사용에서 Auto-detect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+입력에서 소스 유형을 자동 감지합니다.
 
 ```python
 from truthound.datasources import get_datasource
@@ -587,11 +582,11 @@ source = get_datasource(pandas_df)            # PandasDataSource
 source = get_datasource({"col": [1, 2, 3]})   # DictDataSource
 ```
 
-> Python API 사용에서 SQLite, SQL, `get_datasource()`, `.db`, `get_sql_datasource()`, Note, NOT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고**: `get_datasource()`은 `.db` (SQLite) 파일을 직접 지원하지 않습니다. SQLite 데이터베이스에는 `get_sql_datasource()`을 사용하십시오.
 
 ### get_sql_datasource()
 
-Python API 사용에서 SQL, Create, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+연결 URL 또는 파일 경로에서 SQL 소스를 만듭니다.
 
 ```python
 from truthound.datasources import get_sql_datasource
@@ -606,9 +601,9 @@ source = get_sql_datasource(
 )
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Usage with Core Functions
+## 핵심 기능을 사용한 사용법
 
 ```python
 import truthound as th
@@ -636,11 +631,11 @@ source = PostgreSQLDataSource(table="users", host="localhost", database="mydb")
 masked_df = th.mask(source=source, strategy="hash")
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Query Pushdown
+## 쿼리 푸시다운
 
-Python API 사용에서 Truthound, SQL을(를) 다루는 항목입니다:
+SQL 소스의 경우 Truthound은 유효성 검사 기준을 데이터베이스에 푸시할 수 있습니다.
 
 ```python
 from truthound.datasources.sql import PostgreSQLDataSource
@@ -658,11 +653,11 @@ report = th.check(source=source, pushdown=True)
 # SELECT COUNT(*) FROM table WHERE column IS NULL
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Sampling
+## 샘플링
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+대규모 데이터 세트의 경우 샘플링을 사용하여 성능을 개선하십시오.
 
 ```python
 source = PostgreSQLDataSource(table="huge_table", host="localhost", database="mydb")
@@ -675,11 +670,11 @@ if source.needs_sampling():
 report = th.check(source=source)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Connection Pooling
+## 연결 풀링
 
-Python API 사용에서 SQL을(를) 다루는 항목입니다:
+SQL 소스는 연결 풀링을 지원합니다:
 
 ```python
 from truthound.datasources.sql.base import SQLDataSourceConfig
@@ -695,11 +690,11 @@ config = SQLDataSourceConfig(
 source = PostgreSQLDataSource(config=config)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## NoSQL Databases
+## NoSQL 데이터베이스
 
-### MongoDBDataSource (Async)
+### MongoDBDataSource (비동기식)
 
 ```python
 from truthound.datasources import from_mongodb
@@ -716,7 +711,7 @@ async with source:
     report = th.check(lf)
 ```
 
-### ElasticsearchDataSource (Async)
+### ElasticsearchDataSource (비동기식)
 
 ```python
 from truthound.datasources import from_elasticsearch
@@ -731,11 +726,11 @@ async with source:
     lf = await source.to_polars_lazyframe_async()
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Streaming 플랫폼
+## 스트리밍 플랫폼
 
-### KafkaDataSource (Async)
+### KafkaDataSource (비동기식)
 
 ```python
 from truthound.datasources import from_kafka
@@ -751,11 +746,11 @@ async with source:
         report = th.check(batch)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Async Factory Functions
+## 비동기 팩토리 기능
 
-Python API 사용에서 MongoDB, Elasticsearch, Kafka을(를) 다루는 항목입니다:
+비동기 데이터 소스 (MongoDB, Elasticsearch, Kafka)의 경우 :
 
 ```python
 from truthound.datasources import get_async_datasource
@@ -775,8 +770,8 @@ if is_async_source(source):
         lf = await source.to_polars_lazyframe_async()
 ```
 
-## 함께 보기
+## 관련 문서
 
-- Python API 사용에서 Data, Sources, Guide, Detailed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 DataSources, Architecture, Technical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 Performance, Guide, Optimization을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [데이터 원본 가이드](../guides/datasources.md) - 자세한 구성
+- [DataSources 아키텍처](../concepts/datasources-architecture.md) - 테크니컬 딥 다이빙
+- [공연안내](../guides/performance.md) - 최적화 팁

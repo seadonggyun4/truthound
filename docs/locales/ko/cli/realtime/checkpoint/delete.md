@@ -1,33 +1,33 @@
-# realtime 체크포인트 delete
+# 실시간 체크포인트 삭제
 
-Delete a 체크포인트.
+체크포인트를 삭제합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound realtime checkpoint delete <CHECKPOINT_ID> [OPTIONS]
 ```
 
-## Description
+## 설명
 
-CLI 명령 실행에서 Deletes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+스트리밍 검증 체크포인트를 삭제합니다. 기본적으로 삭제 전 확인을 요청합니다.
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 유형 | 필수 | 설명 |
 |----------|------|----------|-------------|
-| CLI 명령 실행에서 `CHECKPOINT_ID`, CHECKPOINT_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 TEXT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트 ID to delete |
+| `CHECKPOINT_ID` | TEXT | 예 | 삭제할 체크포인트 ID |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| CLI 명령 실행에서 `--dir`, `-d`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 PATH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `./checkpoints`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트 directory |
-| CLI 명령 실행에서 `--force`, `-f`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 FLAG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `false`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Skip을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--dir`, `-d` | PATH | `./checkpoints` | 체크포인트 디렉터리 |
+| `--force`, `-f` | FLAG | `false` | 확인 프롬프트 건너뛰기 |
 
-## 예시
+## 예제
 
-### Delete with confirmation
+### 확인 후 삭제
 
 ```bash
 $ truthound realtime checkpoint delete abc12345
@@ -35,41 +35,41 @@ Delete checkpoint 'abc12345'? [y/N]: y
 Checkpoint 'abc12345' deleted.
 ```
 
-### Delete without confirmation
+### 확인 없이 삭제
 
 ```bash
 $ truthound realtime checkpoint delete abc12345 --force
 Checkpoint 'abc12345' deleted.
 ```
 
-### Delete from custom directory
+### 사용자 정의 디렉터리에서 삭제
 
 ```bash
 truthound realtime checkpoint delete abc12345 --dir ./my_checkpoints
 ```
 
-## Warning
+## 경고
 
-!!! warning "참고"
-CLI 명령 실행에서 `--force`, Deleting, Once을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! warning "돌이킬 수 없는 가동"
+    체크포인트를 삭제하는 것은 되돌릴 수 없습니다. 삭제된 후에는 체크포인트에서 유효성 검사를 다시 시작할 수 없습니다. `--force` 플래그를 주의해서 사용하십시오.
 
-## Error Handling
+## 오류 처리
 
-If the 체크포인트 is not found:
+체크포인트가 발견되지 않는 경우:
 
 ```bash
 $ truthound realtime checkpoint delete nonexistent
 Error: Checkpoint 'nonexistent' not found
 ```
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+체크포인트 디렉터리가 존재하지 않는 경우:
 
 ```bash
 $ truthound realtime checkpoint delete abc12345 --dir ./missing
 Error: Checkpoint directory not found: ./missing
 ```
 
-## Related Commands
+## 관련 명령
 
-- [`realtime checkpoint list`](list.md) - List all 체크포인트
-- [`realtime checkpoint show`](show.md) - Show 체크포인트 details
+- [`realtime checkpoint list`](list.md) - 모든 체크포인트 목록
+- [`realtime checkpoint show`](show.md) - 체크포인트 상세 정보 표시

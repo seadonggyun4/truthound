@@ -1,12 +1,12 @@
 ---
-title: 로깅
+title: "로깅"
 ---
 
 # 로깅
 
-오케스트레이션 실행에서 Provides을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+구조화된 로깅, 민감한 데이터 마스킹 및 플랫폼별 어댑터를 제공합니다.
 
-## Basic Usage
+## 기본 사용법
 
 ```python
 from common.logging import get_logger, LogContext
@@ -39,9 +39,9 @@ def process_batch(data):
     return transform(data)
 ```
 
-## Sensitive Data Masking
+## 민감한 데이터 마스킹
 
-오케스트레이션 실행에서 Automatically을(를) 다루는 항목입니다:
+민감한 정보를 자동으로 마스킹합니다:
 
 ```python
 from common.logging import SensitiveDataMasker
@@ -53,9 +53,9 @@ logger.info("Connecting", password="secret")  # password=***MASKED***
 logger.info("DB: postgres://user:pass@host/db")  # pass -> ***MASKED***
 ```
 
-## 플랫폼 Adapters
+## 플랫폼 어댑터
 
-오케스트레이션 실행에서 Provides을(를) 다루는 항목입니다:
+각 플랫폼에 대한 로깅 핸들러를 제공합니다.
 
 ```python
 from common.logging import AirflowLoggerAdapter, DagsterLoggerAdapter, PrefectLoggerAdapter
@@ -71,11 +71,11 @@ adapter = DagsterLoggerAdapter(context)
 adapter = PrefectLoggerAdapter()
 ```
 
-## Logger Components
+## 로거 컴포넌트
 
 ### TruthoundLogger
 
-오케스트레이션 실행에서 Core을(를) 다루는 항목입니다:
+코어 로거 클래스:
 
 ```python
 from common.logging import TruthoundLogger
@@ -86,32 +86,32 @@ logger.warning("Warning", code=123)
 logger.error("Error", exception=e)
 ```
 
-### Handlers
+### 핸들러
 
-| 오케스트레이션 실행에서 Handler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 핸들러 | 설명 |
 |---------|-------------|
-| 오케스트레이션 실행에서 `StreamHandler`, StreamHandler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Console을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `BufferingHandler`, BufferingHandler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `NullHandler`, NullHandler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `StreamHandler` | 콘솔 출력 |
+| `BufferingHandler` | 메모리 버퍼링 |
+| `NullHandler` | 출력 없음 (테스트용) |
 
-### Formatters
+### 포맷터
 
-| 오케스트레이션 실행에서 Formatter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 포맷터 | 설명 |
 |-----------|-------------|
-| 오케스트레이션 실행에서 JSON, `JSONFormatter`, JSONFormatter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `TextFormatter`, TextFormatter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Text을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `JSONFormatter` | JSON 형식 출력 |
+| `TextFormatter` | 텍스트 형식 출력 |
 
-### Filters
+### 필터
 
-| 오케스트레이션 실행에서 Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필터 | 설명 |
 |--------|-------------|
-| 오케스트레이션 실행에서 `ContextFilter`, ContextFilter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Context-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `LevelFilter`, LevelFilter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Log을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `RegexFilter`, RegexFilter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Regex-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `ContextFilter` | 컨텍스트 기반 필터링 |
+| `LevelFilter` | 로그 수준 필터링 |
+| `RegexFilter` | Regex 기반 필터링 |
 
 ## LogContext
 
-오케스트레이션 실행에서 Nestable을(를) 다루는 항목입니다:
+중첩 가능한 컨텍스트 관리:
 
 ```python
 from common.logging import LogContext
@@ -125,7 +125,7 @@ with LogContext(request_id="abc123"):
 
 ## TimingResult
 
-성능 measurement 결과:
+성능 측정 결과:
 
 ```python
 from common.logging import get_performance_logger

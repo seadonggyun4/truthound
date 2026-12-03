@@ -1,26 +1,26 @@
-# Lineage Commands
+# 계보 명령
 
-CLI 명령 실행에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 계보 추적 및 시각화 명령.
 
 ## 개요
 
-| CLI 명령 실행에서 Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Primary, Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 명령 | 설명 | 주요 사용 사례 |
 |---------|-------------|------------------|
-| CLI 명령 실행에서 `show`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Display을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Explore을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `impact`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Analyze을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Change을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `visualize`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Documentation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| [`show`](show.md) | 계보 정보 표시 | 의존성 탐색 |
+| [`impact`](impact.md) | 변경 영향 분석 | 변경 관리 |
+| [`visualize`](visualize.md) | 계보 시각화 생성 | 문서 |
 
-## What is Data Lineage?
+## 데이터 계보(Data Lineage)란 무엇인가?
 
-CLI 명령 실행에서 Data을(를) 다루는 항목입니다:
+데이터 계보가 시스템을 통해 데이터의 흐름을 추적합니다.
 
-- CLI 명령 실행에서 Upstream을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Downstream을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Transformations을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **업스트림**: 데이터가 어디에서 오는지
+- **다운스트림**: 데이터가 이동하는 곳(소비자)
+- **변환**: 데이터 수정 방법
 
-## Lineage 파일 Format
+## 계보 파일 형식
 
-CLI 명령 실행에서 JSON, Lineage을(를) 다루는 항목입니다:
+계보 정보는 JSON 형식으로 저장됩니다.
 
 ```json
 {
@@ -80,9 +80,9 @@ graph LR
     E --> H[HTML/SVG/Mermaid]
 ```
 
-## Quick 예시
+## 간단한 예제
 
-### Show Lineage
+### 데이터 계보 표시
 
 ```bash
 # Show all lineage
@@ -95,7 +95,7 @@ truthound lineage show lineage.json --node analytics_table --direction upstream
 truthound lineage show lineage.json --format dot > lineage.dot
 ```
 
-### Analyze Impact
+### 영향 분석
 
 ```bash
 # Analyze impact of changing raw_data
@@ -105,7 +105,7 @@ truthound lineage impact lineage.json raw_data
 truthound lineage impact lineage.json raw_data --max-depth 2
 ```
 
-### Visualize
+### 시각화
 
 ```bash
 # Generate interactive D3 visualization
@@ -118,63 +118,63 @@ truthound lineage visualize lineage.json -o graph.svg --renderer graphviz
 truthound lineage visualize lineage.json -o graph.md --renderer mermaid
 ```
 
-## Visualization Renderers
+## 시각화 렌더러
 
-| CLI 명령 실행에서 Renderer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 렌더러 | 출력 | 주요 기능 |
 |----------|--------|----------|
-| CLI 명령 실행에서 `d3`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 HTML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Interactive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `cytoscape`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 HTML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Interactive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `graphviz`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 SVG/PNG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Static을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `mermaid`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Markdown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Embeddable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `d3` | HTML | 상호 작용하는, 팬/급상승, 공구 끝 |
+| `cytoscape` | HTML | 인터랙티브, 레이아웃, 검색 |
+| `graphviz` | SVG/PNG 이미지 | 정적, 출판 품질 |
+| `mermaid` | Markdown | 문서에 삽입 가능 |
 
-## Node Types
+## 노드 종류
 
-| CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Icon을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 유형 | 설명 | 아이콘 |
 |------|-------------|------|
-| CLI 명령 실행에서 `source`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Raw data 소스 | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `table`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 테이블 | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `file`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 파일-based data | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `stream`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Streaming 소스 | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `transformation`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `validation`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증 체크포인트 | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `model`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `report`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 리포트 | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `external`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 External을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `virtual`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Virtual/computed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `source` | 원시 데이터 소스 | 📥 |
+| `table` | 데이터베이스 테이블 | 🗃️ |
+| `file` | 파일 기반 데이터 | 📄 |
+| `stream` | 스트리밍 소스 | 🌊 |
+| `transformation` | 데이터 변환 | ⚙️ |
+| `validation` | 검증 체크포인트 | ✅ |
+| `model` | ML 모델 | 🤖 |
+| `report` | 출력 보고서 | 📊 |
+| `external` | 외부 시스템 | 🔗 |
+| `virtual` | 가상/계산된 데이터 집합 | 💭 |
 
-## Use Cases
+## 사용 사례
 
-### 1. Data Discovery
+### 1. 데이터 검색
 
 ```bash
 # Explore what feeds into a table
 truthound lineage show lineage.json --node my_table --direction upstream
 ```
 
-### 2. Change Impact Analysis
+### 2. 영향 분석 변경
 
 ```bash
 # Before changing a source, check what's affected
 truthound lineage impact lineage.json source_table -o impact_report.json
 ```
 
-### 3. Documentation
+### 3. 문서
 
 ```bash
 # Generate documentation for data catalog
 truthound lineage visualize lineage.json -o docs/lineage.html --renderer d3 --theme light
 ```
 
-### 4. Debugging
+### 4. 디버깅
 
 ```bash
 # Trace data flow to find issues
 truthound lineage show lineage.json --node failed_table --direction both
 ```
 
-## 통합 with OpenLineage
+## OpenLineage과의 통합
 
-CLI 명령 실행에서 OpenLineage, Truthound, API, Python을(를) 다루는 항목입니다:
+Truthound은 Python API를 통해 상호 운용성에 대한 OpenLineage 표준을 지원합니다.
 
 ```python
 from truthound.lineage.integrations.openlineage import OpenLineageEmitter
@@ -189,17 +189,17 @@ run = emitter.start_run("my-job")
 emitter.emit_complete(run, outputs=[...])
 ```
 
-!!! note "참고"
-CLI 명령 실행에서 OpenLineage, API, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-CLI 명령 실행에서 CLI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! note "OpenLineage API"
+    OpenLineage 통합은 Python API를 통해 사용할 수 있습니다.
+    CLI 명령으로 가져오기/내보내기 기능은 향후 릴리스에 사용할 예정입니다.
 
 ## 다음 단계
 
-- CLI 명령 실행에서 Display을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Analyze을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [show](show.md) - 계보 정보 표시
+- [impact](impact.md) - 변경 영향 분석
+- [visualize](visualize.md) - 시각화 생성
 
-## 함께 보기
+## 관련 문서
 
-- CLI 명령 실행에서 Advanced, Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [OpenLineage 통합](../../concepts/openlineage.md)
+- [고급 기능](../../concepts/advanced.md)
+- [OpenLineage 연동](../../concepts/openlineage.md)

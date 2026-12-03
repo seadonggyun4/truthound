@@ -1,50 +1,48 @@
 # Truthound 3.0 RC1 릴리스 노트
 
-> 릴리스 변경 사항에서 Truthound, Historical, Release, Notes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> 이 문서는 릴리스 후보의 기록입니다. 정식 버전의 변경 사항은 [Truthound 3.0 릴리스 노트](truthound-3.0.md)를 참고하세요.
 
-## Highlights
+## 주요 변경 사항
 
-릴리스 변경 사항에서 Truthound, RC1을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound 3.0 RC1은 2.x 호환 방식을 종료하고 새 커널 계약으로 전환한 첫 번째 릴리스 후보입니다.
 
-릴리스 변경 사항에서 Key을(를) 다루는 항목입니다:
+- `th.check()`는 `ValidationRunResult`를 반환합니다.
+- `TruthoundContext`와 `.truthound/` 작업 공간을 기본으로 사용합니다.
+- 검사를 지정하지 않으면 결정적 규칙으로 검증 모음을 선택합니다. 이전처럼 모든 검사를 실행하지 않습니다.
+- 체크포인트는 `validation_run`과 `validation_view`로 결과를 제공합니다.
+- 리포터와 검증 문서는 동일한 결과 모델을 사용합니다.
+- `truthound doctor --migrate-2to3` 명령으로 업그레이드에 필요한 변경 사항을 진단합니다.
 
-- 릴리스 변경 사항에서 ValidationRunResult, `th.check()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 릴리스 변경 사항에서 TruthoundContext, Truthound, `.truthound/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 릴리스 변경 사항에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 체크포인트 standardize on `validation_run` and `validation_view`
-- 릴리스 변경 사항에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- `truthound doctor --migrate-2to3` provides 마이그레이션 diagnostics
+## 공개 API
 
-## Public Contract
+최상위 패키지에서 다음 함수와 타입을 가져올 수 있습니다.
 
-릴리스 변경 사항에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+- 함수: `check`, `scan`, `mask`, `profile`, `learn`, `read`, `get_context`
+- 타입: `TruthoundContext`, `ValidationSuite`, `CheckSpec`, `SchemaSpec`, `ValidationRunResult`, `CheckResult`
 
-- 릴리스 변경 사항에서 `check`, `scan`, `mask`, `profile`, `learn`, `read`, `get_context`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 릴리스 변경 사항에서 ValidationRunResult, TruthoundContext, Truthound, `ValidationSuite`, `CheckSpec`, `SchemaSpec`, `CheckResult`, ValidationSuite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+드리프트, 머신러닝, 계보, 실시간 처리 등 고급 기능은 개별 네임스페이스에서 가져옵니다.
 
-릴리스 변경 사항에서 Advanced을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+## 기본 작업 공간
 
-## Zero-설정 Workspace
+Truthound가 다음 파일과 디렉터리를 자동으로 만듭니다.
 
-릴리스 변경 사항에서 Truthound을(를) 다루는 항목입니다:
+- `.truthound/config.yaml`
+- `.truthound/catalog/`
+- `.truthound/baselines/`
+- `.truthound/runs/`
+- `.truthound/docs/`
+- `.truthound/plugins/`
 
-- 릴리스 변경 사항에서 `.truthound/config.yaml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 릴리스 변경 사항에서 `.truthound/catalog/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 릴리스 변경 사항에서 `.truthound/baselines/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 릴리스 변경 사항에서 `.truthound/runs/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 릴리스 변경 사항에서 `.truthound/docs/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 릴리스 변경 사항에서 `.truthound/plugins/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+## 업그레이드
 
-## Upgrade Guidance
-
-릴리스 변경 사항에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+기존 프로젝트에서 업그레이드 전에 다음 명령을 실행합니다.
 
 ```bash
 truthound doctor . --migrate-2to3
 ```
 
-릴리스 변경 사항에서 Migration, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+진단 결과를 확인한 뒤 [3.0 마이그레이션 가이드](../guides/migration-3.0.md)를 참고하세요.
 
-## Status
+## 릴리스 기록
 
-릴리스 변경 사항에서 Truthound, Release, Notes, Latest, Verified, Benchmark, Summary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+정식 버전의 동작과 성능 측정값은 [3.0 릴리스 노트](truthound-3.0.md)와 [검증된 벤치마크 요약](latest-benchmark-summary.md)에 정리되어 있습니다.

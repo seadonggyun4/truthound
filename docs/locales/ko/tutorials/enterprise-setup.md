@@ -1,27 +1,27 @@
-# 엔터프라이즈 설정 Tutorial
+# 운영 환경 설정
 
-튜토리얼에서 Truthound, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+CI/CD 파이프라인과 체크포인트에 Truthound를 연결하고 검증 결과를 알림으로 보내는 방법을 실습합니다.
 
-## 개요
+## 실습 개요
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+다음 작업을 순서대로 진행합니다.
 
-- CI/CD 파이프라인 통합
-- 체크포인트-based 검증 workflows
-- 튜토리얼에서 Notification, Slack, Email, PagerDuty을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Production-grade 설정
+- CI/CD 파이프라인에 데이터 검증 추가
+- 체크포인트로 반복 검증 구성
+- Slack, 이메일, PagerDuty 등으로 알림 전송
+- 운영 환경에 맞는 설정 적용
 
-## Prerequisites
+## 준비 사항
 
-- 튜토리얼에서 Truthound, `pip install truthound[all]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 Access, CI/CD, GitHub, Actions, GitLab을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 Optional, Slack, URL, SMTP을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- Truthound 설치(`pip install "truthound[all]"`)
+- GitHub Actions, GitLab CI 등 사용할 CI/CD 플랫폼에 접근할 수 있는 권한
+- 선택 사항으로 Slack 웹훅 URL, 이메일 SMTP 설정 또는 사용할 알림 서비스의 인증 정보
 
-## CI/CD 통합
+## CI/CD 연동
 
 ### GitHub Actions
 
-튜토리얼에서 `.github/workflows/data-quality.yml`, Create을(를) 다루는 항목입니다:
+다음 내용을 `.github/workflows/data-quality.yml`에 저장합니다.
 
 ```yaml
 name: Data Quality Check
@@ -67,7 +67,7 @@ jobs:
 
 ### GitLab CI
 
-튜토리얼에서 `.gitlab-ci.yml`, Create을(를) 다루는 항목입니다:
+다음 내용을 `.gitlab-ci.yml`에 저장합니다.
 
 ```yaml
 data-quality:
@@ -116,7 +116,7 @@ pipeline {
 }
 ```
 
-### Python Script for CI
+### CI용 Python 스크립트
 
 ```python
 #!/usr/bin/env python3
@@ -155,11 +155,11 @@ if __name__ == "__main__":
     main()
 ```
 
-## 체크포인트 System
+## 체크포인트
 
-튜토리얼에서 Checkpoints을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+체크포인트를 정의하면 어떤 데이터를 검사할지, 어떤 조치를 실행할지와 그 결과를 함께 관리할 수 있습니다.
 
-### Basic 체크포인트
+### 기본 체크포인트
 
 ```python
 from truthound.checkpoint import Checkpoint, CheckpointConfig, CheckpointStatus
@@ -188,7 +188,7 @@ else:
         print(f"  Action: {action_result.action_name} - {action_result.status}")
 ```
 
-### 체크포인트 with Actions
+### 후속 조치가 있는 체크포인트
 
 ```python
 from truthound.checkpoint import Checkpoint, CheckpointConfig
@@ -236,9 +236,9 @@ checkpoint.add_action(webhook_action)
 result = checkpoint.run()
 ```
 
-### 체크포인트 YAML 설정
+### YAML로 체크포인트 구성
 
-튜토리얼에서 `checkpoints/sales_checkpoint.yaml`, Create을(를) 다루는 항목입니다:
+다음 내용을 `checkpoints/sales_checkpoint.yaml`에 저장합니다.
 
 ```yaml
 name: daily_sales_validation
@@ -274,15 +274,15 @@ metadata:
   schedule: daily
 ```
 
-튜토리얼에서 CLI, Run을(를) 다루는 항목입니다:
+CLI에서 실행합니다.
 
 ```bash
 truthound checkpoint run checkpoints/sales_checkpoint.yaml
 ```
 
-### 체크포인트 Registry
+### 체크포인트 레지스트리
 
-튜토리얼에서 Register을(를) 다루는 항목입니다:
+여러 체크포인트를 등록하고 관리할 수 있습니다.
 
 ```python
 from truthound.checkpoint import CheckpointRegistry
@@ -303,9 +303,9 @@ result = checkpoint.run()
 print(result.status)
 ```
 
-## Notification Setup
+## 알림 설정
 
-### Slack 통합
+### Slack 연동
 
 ```python
 from truthound.checkpoint.actions import SlackNotification, NotifyCondition
@@ -319,7 +319,7 @@ slack = SlackNotification(
 )
 ```
 
-### Email 통합
+### 이메일 연동
 
 ```python
 from truthound.checkpoint.actions import EmailNotification, NotifyCondition
@@ -335,7 +335,7 @@ email = EmailNotification(
 )
 ```
 
-### PagerDuty 통합
+### PagerDuty 연동
 
 ```python
 from truthound.checkpoint.actions import PagerDutyAction, NotifyCondition
@@ -346,7 +346,7 @@ pagerduty = PagerDutyAction(
 )
 ```
 
-### Discord 통합
+### Discord 연동
 
 ```python
 from truthound.checkpoint.actions import DiscordNotification, NotifyCondition
@@ -358,7 +358,7 @@ discord = DiscordNotification(
 )
 ```
 
-### Telegram 통합
+### Telegram 연동
 
 ```python
 from truthound.checkpoint.actions import TelegramNotification, NotifyCondition
@@ -370,7 +370,7 @@ telegram = TelegramNotification(
 )
 ```
 
-### Custom Webhook
+### 사용자 정의 웹훅
 
 ```python
 from truthound.checkpoint.actions import WebhookAction
@@ -391,11 +391,11 @@ webhook = WebhookAction(
 )
 ```
 
-## Advanced Notification Features
+## 고급 알림 설정
 
-### Rule-Based Routing
+### 규칙 기반 라우팅
 
-Route notifications based on 검증 결과:
+검증 결과에 따라 알림을 받을 대상을 선택합니다.
 
 ```python
 from truthound.checkpoint.routing import (
@@ -428,9 +428,9 @@ router.add_route(Route(rule=critical_rule, actions=[email]))
 checkpoint = Checkpoint(config, router=router)
 ```
 
-### Notification Deduplication
+### 중복 알림 제거
 
-튜토리얼에서 Prevent을(를) 다루는 항목입니다:
+같은 알림이 반복 전송되는 것을 방지합니다.
 
 ```python
 from truthound.checkpoint.deduplication import (
@@ -457,7 +457,7 @@ if not deduplicator.is_duplicate(fingerprint):
     deduplicator.mark_sent(fingerprint)
 ```
 
-### Rate Limiting
+### 전송 빈도 제한
 
 ```python
 from truthound.checkpoint.throttling import (
@@ -481,7 +481,7 @@ throttler = create_throttler(
 )
 ```
 
-### Escalation Policies
+### 단계별 대응 정책
 
 ```python
 from truthound.checkpoint.escalation import (
@@ -539,9 +539,9 @@ await engine.trigger(
 await engine.stop()
 ```
 
-## Storage Backends
+## 저장소 백엔드
 
-### S3 Storage
+### S3에 저장
 
 ```python
 from truthound.stores.backends.s3 import S3Store
@@ -563,7 +563,7 @@ run_id = store.save(stored_result)
 stored_result = store.get(run_id)
 ```
 
-### 데이터베이스 Storage
+### 데이터베이스에 저장
 
 ```python
 from truthound.stores.backends.database import DatabaseStore, PoolingConfig
@@ -581,7 +581,7 @@ store = DatabaseStore(
 run_id = store.save(stored_result)
 ```
 
-### Using Factory Function
+### 팩토리 함수로 저장소 생성
 
 ```python
 from truthound.stores import get_store
@@ -593,9 +593,9 @@ fs_store = get_store("filesystem", base_path=".truthound/results")
 s3_store = get_store("s3", bucket="my-bucket", region="us-west-2")
 ```
 
-## 모니터링 & 메트릭
+## 모니터링과 지표
 
-### Prometheus 통합
+### Prometheus 연동
 
 ```python
 from truthound.infrastructure.metrics import configure_metrics, get_metrics
@@ -627,7 +627,7 @@ metrics.checkpoint.execution_completed("daily_check", success=True, issues=5)
 # - truthound_validation_duration_seconds
 ```
 
-### Dashboard 통합
+### 대시보드 연동
 
 ```python
 # Export results for Grafana/DataDog
@@ -643,9 +643,9 @@ metrics = {
 # Send to your metrics backend
 ```
 
-## Environment 설정
+## 환경별 설정
 
-### Using 환경 변수
+### 환경 변수 사용
 
 ```python
 import os
@@ -663,7 +663,7 @@ if slack_webhook:
     checkpoint.add_action(SlackNotification(webhook_url=slack_webhook))
 ```
 
-### 설정 Profiles
+### 설정 프로필
 
 ```python
 from truthound.infrastructure.config import ConfigManager, ConfigProfile
@@ -700,9 +700,9 @@ print(f"Active profile: {manager.active_profile.name}")
 print(f"Settings: {manager.get_all_settings()}")
 ```
 
-## Pre-commit Hook
+## 커밋 전 검사
 
-튜토리얼에서 Add을(를) 다루는 항목입니다:
+커밋 전에 데이터 검증을 실행하도록 훅을 추가합니다.
 
 ```yaml
 # .pre-commit-config.yaml
@@ -717,9 +717,9 @@ repos:
         args: ['--strict', '--min-severity', 'high']
 ```
 
-## 권장 방식
+## 운영 지침
 
-### 1. Start with Baselines
+### 1. 기준 데이터 준비
 
 ```python
 # Create baseline schema before production
@@ -727,7 +727,7 @@ schema = th.learn("production_sample.csv", infer_constraints=True)
 schema.save("schemas/production_v1.yaml")
 ```
 
-### 2. Use Severity Filtering
+### 2. 심각도별 필터 적용
 
 ```python
 # Development: see all issues
@@ -737,7 +737,7 @@ run = th.check(data, min_severity="low")
 run = th.check(data, min_severity="medium", catch_exceptions=False)
 ```
 
-### 3. Version Your Schemas
+### 3. 스키마 버전 관리
 
 ```yaml
 # schemas/sales_v2.yaml
@@ -747,7 +747,7 @@ columns:
   ...
 ```
 
-### 4. Monitor Trends
+### 4. 추세 모니터링
 
 ```python
 # Track metrics over time using AnalyticsService
@@ -780,7 +780,7 @@ for anomaly in anomalies:
 
 ## 다음 단계
 
-- 튜토리얼에서 Data, Profiling, Tutorial을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 Custom, Validator, Tutorial, Build을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 CI/CD, Guide, Detailed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 CLI, Checkpoint, Commands을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [데이터 프로파일링](data-profiling.md)에서 데이터의 특성을 먼저 파악하세요.
+- [사용자 정의 검증기](custom-validator.md)에서 업무 규칙을 구현하세요.
+- [CI/CD 가이드](../guides/ci-cd.md)에서 상세 설정을 확인하세요.
+- [체크포인트 CLI 명령](../cli/checkpoint/index.md)에서 명령과 옵션을 조회하세요.

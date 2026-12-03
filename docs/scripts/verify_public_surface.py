@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlparse
 
+from check_rendered_fragments import broken_fragments
 from external_docs import (
     load_external_sources,
     load_mkdocs_config,
@@ -145,7 +146,7 @@ def main() -> int:
     sitemap_paths = _read_sitemap_paths(site_dir)
     search_paths = _read_search_paths(site_dir)
 
-    failures: list[str] = []
+    failures = broken_fragments(site_dir, load_mkdocs_config(mkdocs_file)["site_url"])
 
     unexpected_sitemap = sorted({path for path in sitemap_paths if path not in allowlisted_paths})
     if unexpected_sitemap:
@@ -188,22 +189,22 @@ def main() -> int:
         if external_source is None:
             continue
 
-        html_path = _html_path_for_doc(site_dir, doc_path)
-        if not html_path.exists():
-            failures.append(f"Missing rendered HTML for external docs page: {doc_path}")
-            continue
+        for locale in built_locales:
+            root = site_dir if locale == default_locale else site_dir / locale
+            html_path = _html_path_for_doc(root, doc_path)
+            if not html_path.exists():
+                failures.append(f"Missing rendered HTML for {locale} external docs page: {doc_path}")
+                continue
 
-        html = html_path.read_text(encoding="utf-8")
-        banner_marker = f"This page is part of {external_source.label}"
-        if banner_marker not in html:
-            failures.append(f"Missing source banner on external docs page: {doc_path}")
-
-        if external_source.repo_url not in html:
-            failures.append(f"Missing source repository link on external docs page: {doc_path}")
-
-        edit_url = upstream_edit_url(relative_path, external_source)
-        if edit_url not in html:
-            failures.append(f"Missing upstream edit link on external docs page: {doc_path}")
+            html = html_path.read_text(encoding="utf-8")
+            marker = (f"{external_source.label} 문서의 한국어판입니다." if locale == "ko"
+                      else f"This page is part of {external_source.label}")
+            if marker not in html:
+                failures.append(f"Missing source banner on {locale} external docs page: {doc_path}")
+            if external_source.repo_url not in html:
+                failures.append(f"Missing source repository link on {locale} external docs page: {doc_path}")
+            if upstream_edit_url(relative_path, external_source) not in html:
+                failures.append(f"Missing upstream edit link on {locale} external docs page: {doc_path}")
 
     if failures:
         print("Public docs surface verification failed:")

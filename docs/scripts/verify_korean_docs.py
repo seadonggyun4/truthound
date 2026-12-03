@@ -10,7 +10,14 @@ from urllib.parse import urljoin, urlsplit
 
 DISALLOWED = (
     "한국어 미러",
+    "을(를) 기준으로 데이터 품질 검증",
+    "을(를) 다루는 항목입니다",
+    "\ufffd",
     "Truthound Depot",
+    "Truthound 디포",
+    "트루하운드 디포",
+    "Truthound 데포",
+    "트루하운드 데포",
     "Data Docs Dashboard",
     "truthound-dashboard",
     "/dashboard/",
@@ -48,8 +55,8 @@ def _approved_core_ui_href(value: str, relative_page: str) -> bool:
         if not parsed.path.startswith(prefix):
             return False
         source = parsed.path.removeprefix(prefix)
-        if source.startswith(("ko/", "en/")):
-            source = source[3:]
+        if source.startswith("locales/ko/"):
+            source = source.removeprefix("locales/ko/")
         return source in CORE_UI_SOURCES
     return False
 
@@ -154,6 +161,13 @@ def main() -> int:
         for phrase in DISALLOWED:
             if phrase in policy_html:
                 failures.append(f"{html_path.relative_to(site_dir)} contains disallowed phrase: {phrase}")
+        if args.surface == "public" and html_path.name != "404.html" and "<article " in html:
+            article = html.partition("<article ")[2].partition(">")[2].partition("</article>")[0]
+            prose = _visible_text(article)
+            if _hangul_count(prose) < 20 or _english_word_count(prose) > max(120, _hangul_count(prose) * 0.9):
+                failures.append(f"{html_path.relative_to(site_dir)} lacks Korean article content")
+        if re.search(r"@@(?:CODE|TOKEN)\d+@@|⟦\s*\d+\s*⟧", text):
+            failures.append(f"{html_path.relative_to(site_dir)} contains an unresolved translation token")
         hangul = _hangul_count(text)
         english = _english_word_count(text)
         if html_path.name != "404.html" and hangul < 120:

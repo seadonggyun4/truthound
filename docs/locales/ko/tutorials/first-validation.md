@@ -1,6 +1,6 @@
-# 첫 검증 Redirect
+# 첫 검증 실습 안내
+
+실습 데이터를 준비하고 검증 결과를 읽는 방법은 [첫 검증 실습](../getting-started/first-validation.md)에서 확인할 수 있습니다. 설치를 마쳤다면 빠른 시작 예제로 기본 검사를 실행해 보세요.
 
 - [빠른 시작](../getting-started/quickstart.md)
 - [시작하기 개요](../getting-started/index.md)
-
-이 페이지는 짧은 연결 문서입니다. 관련 CLI와 가이드를 통해 데이터 품질 검증 워크플로우에서 필요한 실행 위치와 후속 문서를 빠르게 찾을 수 있습니다.

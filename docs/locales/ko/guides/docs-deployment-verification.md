@@ -23,96 +23,114 @@ Preview에는 Vercel 인증과 Preview 검색 제외 정책이 적용되며 소�
 
 ## 저장소 설정 확인
 
-- `mkdocs.yml`과 `mkdocs.public.yml`의 대표 주소가 Vercel인지 확인합니다.
-- full/public 문서 준비 후 각 빌드와 한국어 검증을 수행합니다.
-- `docs/public_docs.yml`의 공개 범위를 유지합니다. dashboard와 Depot는 공개하지 않습니다.
-- `docs/orchestration/`은 저장소 스냅샷, `docs/ai/`는 Core AI 기술 문서입니다.
-- 스냅샷을 갱신할 때만 `scripts/fetch-external-docs.sh orchestration`을 실행합니다.
-- 배너·아이콘·테마 설정은 유지합니다.
+- [ ] Vercel 소스 저장소는 `seadonggyun4/Truthound`
+- [ ] 운영 분지는 `main`입니다
+- [ ] 빌드 명령 `sh docs/scripts/build_site.sh`
+- [ ] 게시 디렉토리는 `site`입니다.
+- [ ] 배포된 사이트는 `https://www.truthound-docs.tech/`을 표준 문서 URL로 사용합니다.
+- [ ] docs 연산자 runbook은 public docs 호스트를 유일한 MkDocs 배포 표면으로 처리합니다.
 
-## Generated Site Checklist
+## Repo 설정 체크리스트
 
-실무 운영 가이드에서 `site/`, Vercel을(를) 다루는 항목입니다:
+- [ ] `mkdocs.yml` 세트 `site_url: https://www.truthound-docs.tech/`
+- [ ] `mkdocs.yml`은 단계적 전체 문서 트리에서 빌드
+- [ ] `mkdocs.public.yml`은 단계적 공개 문서 트리에서 빌드
+- [ ] repo 소유 문서 빌드 스크립트에서 `vercel.json` 점
+- [ ] `docs/public_docs.yml` 섹션 접두어 및 제외를 포함하여 공개 문서 매니페스트를 정의합니다.
+- [ ] `docs/orchestration/`은 `truthound-orchestration`에서 미러링된 확인된 스냅샷입니다.
+- [ ] `docs/ai/`은 공공의 `truthound.ai` 계약을 설명하는 로컬 유지 관리 기술 섹션입니다.
+- [ ] docs 검증은 대시 보드를 확인하고 Depot 페이지는 Vercel 사이트 내에서 호스팅되지 않습니다.
+- [ ] `scripts/fetch-external-docs.sh orchestration`은 오케스트레이션 스냅샷을 위한 표준 사전 출시 동기화 단계입니다.
+- [ ] 전체 및 공용 문서는 각각의 MkDocs 빌드 전에 실행
+- [ ] 브랜드 자산은 변하지 않습니다.
+  - [ ] `assets/truthound_banner.png`
+  - [ ] `assets/truthound_icon.png`은 MkDocs 로고 또는 파비콘 소스가 아닌 작은 정적 브랜드 자산으로 남아 있습니다.
+  - [ ] MkDocs 설정에서 기존 팔레트 구성
+  - [ ] MkDocs 설정이 `theme.logo` 또는 `theme.favicon`를 설정하지 않음
 
-- 실무 운영 가이드에서 `site/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/tutorials/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/cli/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/python-api/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/reference/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/ai/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/ai/system-boundary/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/orchestration/index.html`, Orchestration을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/orchestration/airflow/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/orchestration/airflow/observability-alerting/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/orchestration/common/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/orchestration/common/engine-resolution-selection/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/orchestration/engines/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/orchestration/engines/capability-matrix/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/orchestration/enterprise/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/orchestration/enterprise/rollout-topologies/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/releases/latest-benchmark-summary/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/releases/truthound-3.1/index.html`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/sitemap.xml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `site/search/search_index.json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `assets/truthound_banner.png`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Truthound, `assets/Truthound_icon_banner.png`, Truthound_icon_banner.png을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `docs/public_docs.yml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+## 생성된 사이트 체크리스트
 
-## Search and Sitemap Checklist
+로컬 또는 Vercel 빌드 후 `site/`에 따라 다음을 모두 확인합니다.
 
-- 실무 운영 가이드에서 `sitemap.xml`, `expected_page_count`, `docs/public_docs.yml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `sitemap.xml`을(를) 다루는 항목입니다:
-  - 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 CLI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 API, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - [ ] 성능
-  - [ ] 벤치마크 methodology
-  - 실무 운영 가이드에서 Great Expectations, Great, Expectations을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - [ ] latest verified 벤치마크 summary
-  - [ ] 오케스트레이션 overview
-  - [ ] 오케스트레이션 airflow
-  - [ ] 오케스트레이션 shared 런타임
-  - [ ] 오케스트레이션 shared 런타임 deep dive
-  - [ ] 오케스트레이션 engines
-  - [ ] 오케스트레이션 engines capability matrix
-  - [ ] 오케스트레이션 enterprise
-  - [ ] 오케스트레이션 enterprise rollout topologies
-- 실무 운영 가이드에서 `search_index.json`, `expected_page_count`, `docs/public_docs.yml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `search_index.json`을(를) 다루는 항목입니다:
-  - 실무 운영 가이드에서 TruthoundContext, Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 `truthound.ai`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 Great Expectations, Great, Expectations을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 `benchmark`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 `release-grade`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 Truthound, `Truthound Orchestration`, Orchestration을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `search_index.json`을(를) 다루는 항목입니다:
-  - 실무 운영 가이드에서 `shared runtime`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 `engine`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 `enterprise`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 `airflow`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 `prefect`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - 실무 운영 가이드에서 dbt을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `sitemap.xml`, `search_index.json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [ ] `site/index.html`에는 3.0 랜딩 카피와 확장된 포털 탐색이 포함되어 있습니다.
+- [ ] `site/tutorials/index.html` 존재
+- [ ] `site/cli/index.html` 존재
+- [ ] `site/python-api/index.html` 존재
+- [ ] `site/reference/index.html` 존재
+- [ ] `site/ai/index.html`은 AI 개요를 존재하고 렌더링합니다.
+- [ ] `site/ai/system-boundary/index.html`은 AI 경계 문서를 존재 하 고 렌더링합니다.
+- [ ] `site/orchestration/index.html` 존재 하 고 오케스트레이션 개요를 렌더링
+- [ ] `site/orchestration/airflow/index.html`은 통합 섹션 아래에 하나의 플랫폼 페이지를 존재하고 렌더링합니다.
+- [ ] `site/orchestration/airflow/observability-alerting/index.html`은 확장 된 플랫폼 하위 가이드를 존재 하 고 렌더링합니다.
+- [ ] `site/orchestration/common/index.html`이 존재하며 공유 런타임 개요를 렌더링합니다.
+- [ ] `site/orchestration/common/engine-resolution-selection/index.html`은 공유 런타임 딥 다이브를 존재하며 렌더링합니다.
+- [ ] `site/orchestration/engines/index.html`은 엔진 개요를 생성하고 렌더링합니다.
+- [ ] `site/orchestration/engines/capability-matrix/index.html`은 고급 엔진 가이드를 존재 하 고 렌더링합니다.
+- [ ] `site/orchestration/enterprise/index.html`은 엔터프라이즈 운영 개요를 존재하고 렌더링합니다.
+- [ ] `site/orchestration/enterprise/rollout-topologies/index.html`은 엔터프라이즈 운영 서브 가이드를 존재 하 고 렌더링합니다.
+- [ ] `site/releases/latest-benchmark-summary/index.html` 존재하며 검증 된 벤치 마크 번호를 보여줍니다
+- [ ] `site/releases/truthound-3.1/index.html`은 AI 표면과 문서의 릴리스 노트 구조 조정을 보여줍니다.
+- [ ] `site/sitemap.xml` 존재
+- [ ] `site/search/search_index.json` 존재
+- [ ] 홈 페이지 배너에서 해결 `assets/truthound_banner.png`
+- [ ] 벤치 마크 요약 아이콘 배너는 `assets/Truthound_icon_banner.png`에서 해결
+- [ ] 단계적 공개 문서 트리는 `docs/public_docs.yml`에서 공개 매니페스트 확장을 반영합니다.
+- [ ] 가져온 오케스트레이션 페이지는 생성된 소스 배너와 업스트림 편집 링크를 렌더링합니다.
 
-## Content Verification Checklist
+## 검색 및 사이트 맵 체크리스트
 
-- 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `RC1`, RC1을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `release-grade`, `fixed-runner benchmark verification`, `verified benchmark summary`, `GA`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Great Expectations, README, Great, Expectations을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Home, Core, Orchestration, Release, Notes, ADRs, Legacy, Archive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Core, Getting, Started, Tutorials, Guides, Reference, Concepts, Architecture을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Depot, MkDocs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.ai`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound-orchestration`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `https://github.com/seadonggyun4/truthound-orchestration/edit/main/docs/...`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [ ] `sitemap.xml`에는 `docs/public_docs.yml`에서 `expected_page_count`에 의해 선언 된 페이지의 수가 정확히 포함됩니다.
+- [ ] `sitemap.xml` 포함 사항:
+  - [ ] home
+  - [ ] tutorials
+  - [ ] CLI 참조
+  - [ ] AI 개요
+  - [ ] AI 시스템 경계
+  - [ ] 파이썬 API 참조
+  - [ ] performance
+  - [ ] 벤치마크 방법론
+  - [ ] Great Expectations 비교
+  - [ ] 최신 검증 된 벤치 마크 요약
+  - [ ] 오케스트레이션 개요
+  - [ ] 관현악 기류
+  - [ ] 오케스트레이션 공유 런타임
+  - [ ] 오케스트레이션 공유 런타임 딥 다이브
+  - [ ] 오케스트레이션 엔진
+  - [ ] 오케스트레이션 엔진 기능 매트릭스
+  - [ ] 오케스트레이션 엔터프라이즈 기능
+  - [ ] 오케스트레이션 엔터프라이즈 롤아웃 토폴로지
+- [ ] `search_index.json`에는 `docs/public_docs.yml`에서 `expected_page_count`에 의해 선언 된 페이지의 수가 정확히 포함됩니다.
+- [ ] `search_index.json` 포함:
+  - [ ] `TruthoundContext`
+  - [ ] `ValidationRunResult`
+  - [ ] `truthound.ai`
+  - [ ] `Great Expectations`
+  - [ ] `benchmark`
+  - [ ] `release-grade`
+  - [ ] `Truthound Orchestration`
+- [ ] `search_index.json`는 수입한 오케스트레이션 가족을 포함합니다:
+  - [ ] `shared runtime`
+  - [ ] `engine`
+  - [ ] `enterprise`
+  - [ ] `airflow`
+  - [ ] `prefect`
+  - [ ] `dbt`
+- [ ] `sitemap.xml`이나 `search_index.json`은 중복된 레거시 마크다운 파일을 명시적으로 제외하지 않습니다.
 
-## Local Verification Commands
+## 콘텐츠 검증 체크리스트
+
+- [ ] 홈 페이지는 전환 스냅샷이 아닌 완성된 3.0 릴리스처럼 읽습니다.
+- [ ] 주 문서는 `RC1`을 현재 릴리스 노트로 취급하지 않습니다.
+- [ ] 벤치마크 페이지는 반복된 `GA` 문구 대신 `release-grade`, `fixed-runner benchmark verification` 또는 `verified benchmark summary`를 사용합니다.
+- [ ] README와 문서 사이트는 현재 벤치 마크 위치 Great Expectations에 대해 동의합니다.
+- [ ] Home, Core, AI, Orchestration, Release Notes, ADR 및 Legacy / 아카이브는 모두 공개 탐색에서 검색 할 수 있습니다.
+- [ ] 코어 네이비에서 시작하기, 튜토리얼, 가이드, 레퍼런스, 개념과 아키텍처에 대해 공개
+- [ ] 대시보드와 디포 문서는 공개 MkDocs 표면 밖에 남아 있습니다.
+- [ ] AI 문서는 핵심 역 수입을 암시하지 않고 첨가제 `truthound.ai` 네임스페이스를 설명합니다.
+- [ ] 가져온 오케스트레이션 페이지는 `truthound-orchestration`을 업스트림 소스 저장소로 식별합니다.
+- [ ] 소스 배너 편집 링크 대상 `https://github.com/seadonggyun4/truthound-orchestration/edit/main/docs/...`
+
+## 로컬 확인 명령
 
 full 참조 문서는 선택형 Core UI 문서를 유지합니다. 한국어 검사에 `--surface full`을
 사용하면 알려진 Core UI 세 경로의 링크만 허용합니다. 한국어 분량 기준이나 외부 UI 링크
@@ -131,11 +149,11 @@ python -m mkdocs build --strict -f mkdocs.public.yml
 python docs/scripts/verify_public_surface.py --manifest docs/public_docs.yml --site-dir site
 ```
 
-## Related Reading
+## 함께 읽을 문서
 
-- [성능 and 벤치마크](performance.md)
-- [벤치마크 Methodology](benchmark-methodology.md)
-- 실무 운영 가이드에서 Latest, Verified, Benchmark, Summary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [성과와 벤치마크](performance.md)
+- [벤치마크 방법론](benchmark-methodology.md)
+- [최근 검증한 벤치마크 결과](../releases/latest-benchmark-summary.md)
 - [Truthound AI 개요](../ai/index.md)
 - [Truthound 오케스트레이션 개요](../orchestration/index.md)
 

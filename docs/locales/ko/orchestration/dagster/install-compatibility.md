@@ -1,39 +1,39 @@
 ---
-title: Dagster Install And 호환성
+title: "Dagster는 겸용성을 설치합니다"
 ---
 
-# Dagster Install And 호환성
+# Dagster는 겸용성을 설치합니다
 
-## Supported Dagster Line
+## 지원된 Dagster 선
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+현재 지원 앵커는 다음과 같습니다.
 
-- 오케스트레이션 실행에서 Dagster, `1.5.0`, `3.11`, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Dagster, `1.12.18`, `3.12`, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 최소 지원: Dagster `1.5.0` on Python `3.11`
+- 기본 지원: Dagster `1.12.18` on Python `3.12`
 
-오케스트레이션 실행에서 Always, Compatibility을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+업그레이드하기 전에 항상 [호환성](../compatibility.md)에서 릴리스 차단 매트릭스를 확인하십시오.
 
-## Install
+## 설치
 
 ```bash
 pip install truthound-orchestration[dagster] "truthound>=3.0,<4.0"
 ```
 
-## What To Verify After Install
+## 설치 후 무엇을 확인
 
-- 오케스트레이션 실행에서 `truthound_dagster`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- `DataQualityResource()` initializes in a small definitions 파일
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Dagster을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `truthound_dagster` 수입이 올바르다
+- `DataQualityResource()` 작은 정의 파일에서 초기화
+- 하나의 자산 또는 op는 간단한 검사를 실행할 수 있습니다.
+- Dagster 버전과 일치하는 자산 확인 도우미
 
-## Upgrade Guidance
+## 업그레이드 안내
 
-- 오케스트레이션 실행에서 Dagster, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Dagster을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 테스트된 튜플로 Dagster 및 Python 업그레이드
+- 자산 점검을 다시 테스트하기 전에 리소스 초기화 확인
+- Dagster 레인이 다르게 동작하는 경우, 먼저 호환성 레인 문제로 간주합니다.
 
-## Related Reading
+## 함께 읽을 문서
 
 - [Dagster 개요](index.md)
-- 오케스트레이션 실행에서 Resources을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [자산 and 자산 Checks](assets.md)
+- [리소스](resources.md)
+- [자산과 자산 검사](assets.md)

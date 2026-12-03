@@ -1,52 +1,52 @@
 # truthound realtime monitor
 
-CLI 명령 실행에서 Monitor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+스트리밍 검증 메트릭을 지속적으로 모니터링합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound realtime monitor <source> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `source`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Streaming을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `source` | 예 | 스트리밍 소스 (`mock`, `kafka:topic_name`, `kinesis:stream_name`) |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--interval`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-i`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `5`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 모니터링 interval in seconds |
-| CLI 명령 실행에서 `--duration`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-d`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `60`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 모니터링 duration in seconds (0=unlimited) |
+| `--interval` | `-i` | `5` | 초 단위의 모니터링 간격 |
+| `--duration` | `-d` | `60` | 모니터링 시간(초) (0=무제한) |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `realtime monitor`을(를) 다루는 항목입니다:
+`realtime monitor` 명령은 연속적인 지표 모니터링을 제공합니다.
 
-1. **Connects** to the streaming 소스
-2. **Collects** 검증 metrics at intervals
-3. CLI 명령 실행에서 Displays을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. CLI 명령 실행에서 Tracks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **연결** 스트리밍 소스
+2. 간격에서 **수집** 검증 메트릭
+3. **표시** 실시간 통계
+4. **트랙** 시간의 흐름
 
-## Supported Sources
+## 지원되는 소스
 
-| 소스 | CLI 명령 실행에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Dependency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 소스 | 형식 | 설명 | 의존성 |
 |--------|--------|-------------|------------|
-| CLI 명령 실행에서 Mock을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `mock`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Test mock data 소스 | CLI 명령 실행에서 Built-in을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Kafka을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `kafka:topic_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Apache, Kafka을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `aiokafka`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Kinesis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `kinesis:stream_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 AWS, Kinesis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `aiobotocore`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 모의 | `mock` | 테스트용 모의 데이터 소스 | 내장 |
+| Kafka | `kafka:topic_name` | Apache Kafka | `aiokafka` |
+| Kinesis | `kinesis:stream_name` | AWS Kinesis 스트림 | `aiobotocore` |
 
-## 예시
+## 예제
 
-### Basic 모니터링
+### 기본 모니터링
 
 ```bash
 truthound realtime monitor mock
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Realtime Monitoring
 ===================
@@ -71,7 +71,7 @@ Peak Throughput: 1,567 records/s
 ─────────────────────────────────────────────────────────────
 ```
 
-### Custom Interval
+### 사용자 정의 간격
 
 ```bash
 # Monitor every 10 seconds
@@ -81,7 +81,7 @@ truthound realtime monitor mock --interval 10
 truthound realtime monitor mock --interval 2
 ```
 
-### Custom Duration
+### 사용자 정의 기간
 
 ```bash
 # Monitor for 5 minutes
@@ -94,7 +94,7 @@ truthound realtime monitor mock --duration 3600
 truthound realtime monitor mock --duration 0
 ```
 
-### Kafka Topic 모니터링
+### Kafka 주제 모니터링
 
 ```bash
 # Basic Kafka monitoring
@@ -104,7 +104,7 @@ truthound realtime monitor kafka:my_topic
 truthound realtime monitor kafka:orders --interval 10 --duration 300
 ```
 
-CLI 명령 실행에서 Output, Kafka을(를) 다루는 항목입니다:
+Kafka를 가진 산출:
 ```
 Realtime Monitoring
 ===================
@@ -120,7 +120,7 @@ Time        Records/s    Issues/s    Pass Rate    Lag       Partitions
 ...
 ```
 
-### Kinesis Stream 모니터링
+### Kinesis 스트림 모니터링
 
 ```bash
 # Basic Kinesis monitoring
@@ -130,54 +130,54 @@ truthound realtime monitor kinesis:my_stream
 truthound realtime monitor kinesis:events --interval 5 --duration 600
 ```
 
-## 메트릭 Displayed
+## 표시 되는 통계
 
-| CLI 명령 실행에서 Metric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 지표 | 설명 |
 |--------|-------------|
-| CLI 명령 실행에서 `Records/s`, Records/s을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Records을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `Issues/s`, Issues/s을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증 issues per second |
-| CLI 명령 실행에서 `Pass Rate`, Pass, Rate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Percentage of records passing 검증 |
-| CLI 명령 실행에서 `Lag`, Lag을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Consumer, Kafka/Kinesis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `Partitions`, Partitions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Active, Kafka을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `Shards`, Shards을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Active, Kinesis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `Records/s` | 초당 처리되는 기록 |
+| `Issues/s` | 초당 검사 문제 |
+| `Pass Rate` | 유효성 검사에 통과된 레코드의 비율 |
+| `Lag` | 소비자 지연 (Kafka/Kinesis 전용) |
+| `Partitions` | 활성 파티션 (Kafka만 해당) |
+| `Shards` | 활성 샤드 (Kinesis 전용) |
 
-## Interval Guidelines
+## 간격 지침
 
-| CLI 명령 실행에서 Interval을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Overhead을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 간격 | 사용 사례 | 오버헤드 |
 |----------|----------|----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 High-resolution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Higher을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Normal 모니터링 | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Long-term을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Lower을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 1-2s | 고해상도 디버깅 | 더 높은 |
+| 5-10s | 정상적인 모니터링 | 중간 |
+| 30-60s | 장기 추세 | 아래쪽 |
 
-CLI 명령 실행에서 Recommendations을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Debugging을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Normal을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- **Long-term 모니터링**: 30-60 second intervals
+**추천:**
+- **디버깅**: 1-2초 간격
+- **정상 작동**: 5-10초 간격
+- **장기 모니터링**: 30-60 초 간격
 
-## Use Cases
+## 사용 사례
 
-### 1. Development Debugging
+### 1. 개발 디버깅
 
 ```bash
 # High-resolution monitoring for debugging
 truthound realtime monitor mock --interval 2 --duration 60
 ```
 
-### 2. Production 모니터링
+### 2. 운영 감시
 
 ```bash
 # Standard production monitoring
 truthound realtime monitor kafka:orders --interval 10 --duration 0
 ```
 
-### 3. 성능 Testing
+### 3. 성능 테스트
 
 ```bash
 # Monitor during load test
 truthound realtime monitor kafka:test_topic --interval 5 --duration 300
 ```
 
-### 4. Alerting 통합
+### 4. 경보 통합
 
 ```bash
 #!/bin/bash
@@ -192,7 +192,7 @@ truthound realtime monitor kafka:orders --interval 10 --duration 0 | while read 
 done
 ```
 
-### 5. CI/CD Health Check
+### 5. CI/CD 건강 검사
 
 ```yaml
 # GitHub Actions
@@ -203,40 +203,40 @@ done
       --duration 30 || true
 ```
 
-## Display Modes
+## 표시 모드
 
-### Console Mode (Default)
+### 콘솔 모드 (기본값)
 
-CLI 명령 실행에서 Real-time을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+색상 및 서식으로 디스플레이를 실시간으로 업데이트합니다.
 
-### JSON Output (Future)
+### JSON 출력 (미래)
 
 ```bash
 # JSON output for programmatic parsing (planned)
 truthound realtime monitor mock --format json
 ```
 
-## Keyboard Shortcuts
+## 키보드 단축키
 
-| CLI 명령 실행에서 Key을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Action을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 키 | 작업 |
 |-----|--------|
-| CLI 명령 실행에서 `Ctrl+C`, Ctrl을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Stop 모니터링 |
+| `Ctrl+C` | 모니터링 중지 |
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 모니터링 completed or stopped gracefully |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 모니터링 error |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Invalid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 모니터링이 완료되거나 정상적으로 중지되었습니다. |
+| 1 | 모니터링 오류 |
+| 2 | 유효하지 않은 인수 또는 연결 오류 |
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `realtime validate`, Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [`realtime checkpoint`](checkpoint/index.md) - Manage 체크포인트
+- [`realtime validate`](validate.md) - 스트리밍 데이터 검증
+- [`realtime checkpoint`](checkpoint/index.md) - 체크포인트 관리
 
-## 함께 보기
+## 관련 문서
 
-- [Realtime 개요](index.md)
-- [Prometheus 메트릭](../../concepts/advanced.md)
-- [CI/CD 통합](../../guides/ci-cd.md)
+- [실시간 개요](index.md)
+- [프로메테우스](../../concepts/advanced.md)
+- [CI/CD 연동](../../guides/ci-cd.md)

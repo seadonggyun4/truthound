@@ -1,27 +1,27 @@
-# realtime 체크포인트 list
+# 실시간 체크포인트 목록
 
-List available streaming 검증 체크포인트.
+사용 가능한 스트리밍 체크포인트을 나열합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound realtime checkpoint list [OPTIONS]
 ```
 
-## Description
+## 설명
 
-CLI 명령 실행에서 Lists, Displays을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+체크포인트 디렉토리에 저장된 모든 사용 가능한 스트리밍 검사점을 표시합니다. 검사점 ID, 생성 시간, 처리한 일괄 처리 횟수, 총 레코드 및 총 문제를 표시합니다.
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| CLI 명령 실행에서 `--dir`, `-d`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 PATH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `./checkpoints`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트 directory |
-| CLI 명령 실행에서 `--format`, `-f`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 TEXT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `console`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `console`, `json`, Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--dir`, `-d` | PATH | `./checkpoints` | 체크포인트 디렉터리 |
+| `--format`, `-f` | TEXT | `console` | 출력 형식 (`console`, `json`) |
 
-## 예시
+## 예제
 
-### List 체크포인트 in default directory
+### 기본 디렉터리에 체크포인트 목록
 
 ```bash
 $ truthound realtime checkpoint list
@@ -37,13 +37,13 @@ ghi11111     2026-01-15 14:20:00      100    100000       312
 Total: 3 checkpoint(s)
 ```
 
-### List 체크포인트 in custom directory
+### 사용자 정의 디렉터리에 체크포인트 목록
 
 ```bash
 truthound realtime checkpoint list --dir ./my_checkpoints
 ```
 
-### Output as JSON
+### JSON으로 출력
 
 ```bash
 $ truthound realtime checkpoint list --format json
@@ -59,18 +59,18 @@ $ truthound realtime checkpoint list --format json
 ]
 ```
 
-## Output Fields
+## 출력 필드
 
-| CLI 명령 실행에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 설명 |
 |-------|-------------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Unique 체크포인트 identifier |
-| CLI 명령 실행에서 Created을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Timestamp을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Batches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Number을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Records을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Total을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Issues을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Total을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| ID | 고유 체크포인트 식별자 |
+| 생성일 | 체크포인트을 만들 때 타임스탬프 |
+| 배치 | 처리 된 일괄 처리 수 |
+| 레코드 | 전체 레코드 수 확인됨 |
+| 문제 | 총 유효성 검사 문제 수 검색됨 |
 
-## Related Commands
+## 관련 명령
 
-- [`realtime checkpoint show`](show.md) - Show 체크포인트 details
-- [`realtime checkpoint delete`](delete.md) - Delete a 체크포인트
-- CLI 명령 실행에서 `realtime validate`, Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`realtime checkpoint show`](show.md) - 체크포인트 상세 정보 표시
+- [`realtime checkpoint delete`](delete.md) - 체크포인트 삭제
+- [`realtime validate`](../validate.md) - 스트리밍 데이터 검증

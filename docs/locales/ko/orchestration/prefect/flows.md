@@ -1,20 +1,20 @@
 ---
-title: Prefect 플로우
+title: "Prefect 흐름"
 ---
 
-# Prefect 플로우
+# Prefect 흐름
 
-오케스트레이션 실행에서 Truthound, Prefect, Flows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Prefect 팀이 실제 사용자 경험을 조립하는 곳입니다. 로드, 검증, 프로파일링, 학습, 통지 및 게시. Truthound 패키지는 데코레이터, 팩토리 및 작업 도우미를 제공하여 해당 흐름을 읽을 수 있도록 합니다.
 
-## 플로우 설정
+## 흐름 설정
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+이 패키지는 다음과 같은 흐름 지향 설정 유형을 노출합니다.
 
-- 오케스트레이션 실행에서 `FlowConfig`, FlowConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `QualityFlowConfig`, QualityFlowConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `PipelineFlowConfig`, PipelineFlowConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `FlowConfig`
+- `QualityFlowConfig`
+- `PipelineFlowConfig`
 
-## Basic Quality 검증 플로우
+## 기본 품질 검증 흐름
 
 ```python
 from prefect import flow, task
@@ -34,7 +34,7 @@ async def basic_quality_flow():
     return result
 ```
 
-## 플로우 With 프로파일링
+## 프로파일링을 통한 흐름
 
 ```python
 from prefect import flow
@@ -48,35 +48,35 @@ async def full_quality_flow():
     return {"check": check_future.result(), "profile": profile_future.result()}
 ```
 
-## 플로우 Decorators And Factories
+## 흐름 장식자 및 팩토리
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+같은 오케스트레이션 모양을 반복적으로 다시 만드는 대신 재사용 가능한 패턴을 원할 때 다음을 사용하십시오.
 
-- 오케스트레이션 실행에서 `quality_checked_flow`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `profiled_flow`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `validated_flow`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `create_quality_flow`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `create_validation_flow`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `create_pipeline_flow`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `quality_checked_flow`
+- `profiled_flow`
+- `validated_flow`
+- `create_quality_flow`
+- `create_validation_flow`
+- `create_pipeline_flow`
 
-## Recommended Usage Pattern
+## 권장된 사용 패턴
 
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 명시적 작업 호출로 시작
+- 설정을 공유할 때 저장된 블록으로 이동
+- 팀이나 데이터 세트에서 동일한 오케스트레이션 패턴이 반복될 때 흐름 장식자 또는 팩토리 채택
 
-## Deployment Guidance
+## 배포 지침
 
-오케스트레이션 실행에서 Keep을(를) 다루는 항목입니다:
+배포 문제를 검증 의미론과 분리하십시오:
 
-- 플로우 define 오케스트레이션
-- blocks define reusable 설정
-- 오케스트레이션 실행에서 Prefect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 흐름은 오케스트레이션을 정의합니다.
+- 블록은 재사용 가능한 설정을 정의합니다.
+- Prefect 배포는 일정, 작업 풀 및 환경 바인딩을 정의합니다.
 
-오케스트레이션 실행에서 See, Deployment, Patterns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+자세한 내용은 [배포 패턴](deployment-patterns.md)을 참조하십시오.
 
-## Related Reading
+## 함께 읽을 문서
 
 - [태스크](tasks.md)
-- 오케스트레이션 실행에서 SLA, Hooks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Deployment, Patterns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [SLA와 훅](sla.md)
+- [배포 패턴](deployment-patterns.md)

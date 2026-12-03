@@ -1,20 +1,20 @@
-# 스키마 Evolution
+# 스키마 진화
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 가이드에서는 시간이 지남에 따라 스키마 변경 사항을 감지, 추적 및 관리하기 위한 포괄적인 스키마 진화 시스템을 다룹니다.
 
 ## 개요
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+스키마 진화 모듈은 다음을 제공합니다.
 
-- 실무 운영 가이드에서 Change, Detection, Identify을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 History, Management, Version을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Continuous, Monitoring, Watch을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Impact, Analysis, Assess을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Advanced, Rename, Detection, Multiple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **변경 감지**: 스키마 차이 식별 (추가/제거 열, 변경 유형, 이름 변경)
+- **이력 관리**: 의미 버전 관리, diff 및 롤백을 포함한 버전 스키마
+- **지속적인 모니터링**: 실시간 경고로 변경 사항 스키마 감시
+- **영향 분석**: 호환성을 깨는 변경이 후속 시스템에 미치는 영향 평가
+- **고급 이름 바꾸기 감지**: 컬럼 이름 바꾸기를 감지하기 위한 다중 유사성 알고리즘
 
 ## 설치
 
-실무 운영 가이드에서 Truthound을(를) 다루는 항목입니다:
+스키마 진화 모듈은 코어 Truthound 패키지에 포함되어 있습니다.
 
 ```bash
 pip install truthound
@@ -22,7 +22,7 @@ pip install truthound
 
 ## 빠른 시작
 
-### Detect 스키마 Changes
+### 스키마 변경 사항 감지
 
 ```python
 from truthound.profiler.evolution import SchemaEvolutionDetector
@@ -45,7 +45,7 @@ for change in changes:
         print(f"  💡 Hint: {change.migration_hint}")
 ```
 
-실무 운영 가이드에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 [critical] Column 'email' removed (was type Utf8)
   ⚠️ BREAKING CHANGE
@@ -56,7 +56,7 @@ for change in changes:
   💡 Hint: New column - ensure consumers handle missing data for older records
 ```
 
-### Manage 스키마 History
+### 스키마 기록 관리
 
 ```python
 from truthound.profiler.evolution import SchemaHistory
@@ -87,7 +87,7 @@ print(diff.format_text())
 v3 = history.rollback(v1, reason="Incompatible with legacy systems")
 ```
 
-### Watch for Changes
+### 변경 사항 감시
 
 ```python
 from truthound.profiler.evolution import SchemaWatcher, FileSchemaSource
@@ -117,11 +117,11 @@ watcher.start(poll_interval=60)
 watcher.stop()
 ```
 
-## CLI Commands
+## CLI 명령
 
-### 스키마 Check
+### 스키마 확인
 
-실무 운영 가이드에서 Compare을(를) 다루는 항목입니다:
+스키마를 비교하고 변경 사항을 감지합니다.
 
 ```bash
 # Compare current schema to baseline
@@ -143,9 +143,9 @@ th schema-check current.json -b baseline.json --no-detect-renames
 th schema-check current.json -b baseline.json --similarity 0.7
 ```
 
-### 스키마 History
+### 스키마 역사
 
-Manage 스키마 version history:
+스키마 버전 기록 관리:
 
 ```bash
 # Initialize history storage
@@ -173,7 +173,7 @@ th schema-history rollback 1.0.0 --reason "Incompatible change" --yes
 
 ### 스키마 Diff
 
-실무 운영 가이드에서 Show을(를) 다루는 항목입니다:
+스키마 버전 간의 차이점 보이기:
 
 ```bash
 # Diff between two versions
@@ -187,9 +187,9 @@ th schema-diff 1.0.0 2.0.0 --format json
 th schema-diff 1.0.0 2.0.0 --format markdown
 ```
 
-### 스키마 Watch
+### Schema 공연
 
-실무 운영 가이드에서 Monitor을(를) 다루는 항목입니다:
+변경에 대한 스키마 모니터링:
 
 ```bash
 # Watch a single file
@@ -218,7 +218,7 @@ th schema-watch schema.json --once --only-breaking
 
 ### SchemaEvolutionDetector
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+스키마 변경을 감지하는 핵심 클래스:
 
 ```python
 from truthound.profiler.evolution import SchemaEvolutionDetector
@@ -242,23 +242,23 @@ print(f"Breaking changes: {summary.breaking_changes}")
 print(f"Compatibility: {summary.compatibility_level.value}")
 ```
 
-### Change Types
+### 형식 변경
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+시스템은 이러한 변경 유형을 감지합니다.
 
-| 실무 운영 가이드에서 Change, Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Breaking을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 형식 변경 | 헤어지라고? | 심각도 |
 |-------------|-----------|----------|
-| 실무 운영 가이드에서 `COLUMN_ADDED`, COLUMN_ADDED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 INFO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `COLUMN_REMOVED`, COLUMN_REMOVED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 CRITICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `COLUMN_RENAMED`, COLUMN_RENAMED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 CRITICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TYPE_CHANGED`, TYPE_CHANGED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Depends을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 WARNING/CRITICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `NULLABLE_CHANGED`, NULLABLE_CHANGED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Depends을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 INFO/CRITICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `COLUMN_ADDED` | 아니요 | INFO |
+| `COLUMN_REMOVED` | 예 | CRITICAL |
+| `COLUMN_RENAMED` | 예 | CRITICAL |
+| `TYPE_CHANGED` | 의존* | 경고/Critical |
+| `NULLABLE_CHANGED` | 의존* | 정보/CRITIAL |
 
-실무 운영 가이드에서 Type, Int32, Int64, Nullable, NonNullable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+*Type 변경 사항은 호환 업그레이드(e.g., Int32 → Int64)에 대해 중단되지 않습니다. Nullable→NonNullable가 깨졌습니다.
 
 ### SchemaHistory
 
-실무 운영 가이드에서 Manage을(를) 다루는 항목입니다:
+기록으로 스키마 버전 관리:
 
 ```python
 from truthound.profiler.evolution import SchemaHistory
@@ -297,18 +297,18 @@ if history.has_breaking_changes_since("1.0.0"):
 new_version = history.rollback("1.0.0", reason="Revert breaking change")
 ```
 
-### Version Strategies
+### 버전 전략
 
-| 실무 운영 가이드에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 예제 | 사용 사례 |
 |----------|---------|----------|
-| 실무 운영 가이드에서 `semantic`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Standard을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `incremental`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `timestamp`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Time-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `git`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Git-like을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `semantic` | 1.2.3 | 표준 버전 관리, 변경 유형에 따른 자동 범프 |
+| `incremental` | 1, 2, 3 | 간단한 증가 숫자 |
+| `timestamp` | 20260128.143052 | 시간 기반 버전 |
+| `git` | a1b2c3d4 | Git과 비슷한 짧은 해시 |
 
 ### ColumnRenameDetector
 
-실무 운영 가이드에서 Advanced을(를) 다루는 항목입니다:
+여러 알고리즘으로 고급 이름 바꾸기 감지:
 
 ```python
 from truthound.profiler.evolution import (
@@ -347,19 +347,19 @@ print(f"Unmatched added: {result.unmatched_added}")
 print(f"Unmatched removed: {result.unmatched_removed}")
 ```
 
-실무 운영 가이드에서 Similarity을(를) 다루는 항목입니다:
+유사성 알고리즘:
 
-| 실무 운영 가이드에서 Algorithm을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 알고리즘 | 권장 용도 |
 |-----------|----------|
-| 실무 운영 가이드에서 `LevenshteinSimilarity`, LevenshteinSimilarity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 General을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `JaroWinklerSimilarity`, JaroWinklerSimilarity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `NgramSimilarity`, NgramSimilarity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Partial을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TokenSimilarity`, TokenSimilarity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CompositeSimilarity`, CompositeSimilarity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Weighted을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `LevenshteinSimilarity` | 일반 편집 거리 |
+| `JaroWinklerSimilarity` | 짧은 문자열, 공통 접두사 |
+| `NgramSimilarity` | 부분 일치, 약어 |
+| `TokenSimilarity` | snake_case/camel케이스 이름 |
+| `CompositeSimilarity` | 가중 조합 (기본값) |
 
 ### SchemaWatcher
 
-Continuous 모니터링:
+지속적인 감시:
 
 ```python
 from truthound.profiler.evolution import (
@@ -395,9 +395,9 @@ watcher.stop()
 events = watcher.check_now()
 ```
 
-### Breaking Change 알림
+### 변경 알림
 
-실무 운영 가이드에서 Enhanced을(를) 다루는 항목입니다:
+영향 분석을 통한 향상된 경고:
 
 ```python
 from truthound.profiler.evolution import (
@@ -440,7 +440,7 @@ stats = manager.get_stats()
 print(f"Total: {stats['total']}, Open: {stats['open']}")
 ```
 
-Format 알림 for notifications:
+알림에 대한 경고 포맷:
 
 ```python
 # Slack
@@ -450,9 +450,9 @@ slack_payload = alert.format_slack_message()
 subject, html_body = alert.format_email()
 ```
 
-## Factory Functions
+## 팩토리 함수
 
-실무 운영 가이드에서 Create을(를) 다루는 항목입니다:
+사전 구성된 구성 요소 만들기:
 
 ```python
 from truthound.profiler.evolution import (
@@ -479,7 +479,7 @@ detector = create_rename_detector(
 )
 ```
 
-## 통합 예시
+## 통합 예제
 
 ### CI/CD 파이프라인
 
@@ -508,7 +508,7 @@ if breaking:
 print("✅ No breaking changes")
 ```
 
-### Airflow DAG
+### Airflow의 DAG
 
 ```python
 from airflow import DAG
@@ -535,7 +535,7 @@ with DAG("schema_monitor", schedule_interval="@daily") as dag:
     )
 ```
 
-### Slack 알림
+### 슬랙 알림
 
 ```python
 import requests
@@ -564,15 +564,15 @@ watcher.add_handler(AlertingEventHandler(manager))
 watcher.start()
 ```
 
-## 권장 방식
+## 권장 사항
 
-### 1. Version Strategy Selection
+### 1. 버전 전략 선택
 
-- 실무 운영 가이드에서 API, Semantic, Best, APIs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Timestamp, Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Git-like, Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **시맨틱**: API 및 공유 스키마에 적합
+- **타임스탬프**: 감사 추적에 가장 적합
+- **Git과 같은**: 개발 환경에 가장 적합
 
-### 2. Breaking Change Policy
+### 2. 변경 정책
 
 ```python
 # Define what constitutes breaking
@@ -586,7 +586,7 @@ BREAKING_TYPES = {
 MIN_DEPRECATION_DAYS = 30
 ```
 
-### 3. Rename Detection Tuning
+### 3. 검출 튜닝 이름 바꾸기
 
 ```python
 # Strict (production)
@@ -602,7 +602,7 @@ detector = ColumnRenameDetector(
 )
 ```
 
-### 4. 알림 설정
+### 4. 경고 설정
 
 ```python
 # Critical alerts only
@@ -617,25 +617,25 @@ watcher.add_handler(LoggingEventHandler(
 ))
 ```
 
-## Related 가이드
+## 관련 가이드
 
-- 실무 운영 가이드에서 Drift, Detection, Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Quality, Scoring, Impact을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [체크포인트 Basics](../checkpoint/basics.md) - CI/CD 통합
-- 실무 운영 가이드에서 Notifications, Alert을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [드리프트 감지](drift-detection.md) - 데이터 분포 드리프트
+- [품질 점수](quality-scoring.md) - 데이터 품질에 미치는 영향
+- [체크포인트 기본](../checkpoint/basics.md) - CI/CD 통합
+- [알림](../checkpoint/actions/notifications.md) - 경고 라우팅
 
 ## API 레퍼런스
 
-실무 운영 가이드에서 API, Full을(를) 다루는 항목입니다:
+전체 API 문서 제공:
 
-- 실무 운영 가이드에서 `truthound.profiler.evolution.SchemaEvolutionDetector`, SchemaEvolutionDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.profiler.evolution.SchemaHistory`, SchemaHistory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.profiler.evolution.SchemaWatcher`, SchemaWatcher을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.profiler.evolution.ColumnRenameDetector`, ColumnRenameDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.profiler.evolution.BreakingChangeAlertManager`, BreakingChangeAlertManager을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound.profiler.evolution.ImpactAnalyzer`, ImpactAnalyzer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `truthound.profiler.evolution.SchemaEvolutionDetector`
+- `truthound.profiler.evolution.SchemaHistory`
+- `truthound.profiler.evolution.SchemaWatcher`
+- `truthound.profiler.evolution.ColumnRenameDetector`
+- `truthound.profiler.evolution.BreakingChangeAlertManager`
+- `truthound.profiler.evolution.ImpactAnalyzer`
 
-## Declared Schema Compatibility
+## 선언된 스키마 호환성
 
 선언된 null 허용 여부는 `NullabilityCompatibilityChecker(old_nullable=..., new_nullable=...)`로 비교합니다. dtype에 nullability가 없으므로 값이나 표본에서 제약을 추정하지 않습니다. 공통 컬럼의 선언은 양쪽에 있어야 하고 실제 bool만 받습니다. nullable→non-nullable은 breaking입니다. `strict=True`는 보고된 문제를 모두 거부합니다. 규칙 예외·잘못된 verdict는 `CompatibilityAnalysisError`이며 완전 호환으로 바꾸지 않습니다. 실행 guard는 각 규칙 앞뒤에 적용합니다.
 

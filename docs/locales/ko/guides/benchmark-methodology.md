@@ -17,7 +17,7 @@ Truthound 벤치마크는 공개된 제로 설정 경로가 정확성을 유지�
 `check()` 호출은 여전히 문맥을 초기화하고 매 실행 결과·metric 이력 갱신·HTML
 문서를 영구 저장합니다. 저장을 끄거나 입력·wall-clock 판정 시간을 바꾸지 않습니다.
 
-## Measurement Model
+## 측정 방식 { #measurement-model }
 
 프레임워크와 워크로드의 각 observation에는 다음을 기록합니다.
 
@@ -46,7 +46,7 @@ Observation metadata는 `warm_durations_seconds`, `warm_process_cpu_seconds`, `i
 
 과거 `truthound-3.0-parity-gate` artifact는 원래 의미를 보존합니다. Warm 2회와 당시 필드가 없어 지정되지 않았던 thread budget을 v2로 바꾸거나 덮어쓰지 않습니다. 베이스라인 비교는 methodology, 워크로드 계약 fingerprint, 데이터셋 fingerprint, backend, exactness가 모두 일치해야 합니다. 호환되지 않는 베이스라인은 비교 불가로 거부하며 속도 향상이나 회귀 수치로 보고하지 않습니다.
 
-## Child Process Isolation
+## 자식 프로세스 격리 { #child-process-isolation }
 
 실행 시간과 메모리는 부모 runner가 아닌 자식 프로세스에서 수집합니다. 이를 통해 다음 영향을 줄입니다.
 
@@ -57,7 +57,7 @@ Observation metadata는 `warm_durations_seconds`, `warm_process_cpu_seconds`, `i
 
 어느 프레임워크든 자식 프로세스가 라이브러리를 import하기 전에 같은 thread budget을 적용합니다. 대상 환경 변수는 `POLARS_MAX_THREADS`, `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `NUMEXPR_NUM_THREADS`, `VECLIB_MAXIMUM_THREADS`, `TRUTHOUND_BENCHMARK_WORKER_THREADS`입니다. 실제 Polars pool 크기는 설정한 budget과 일치해야 합니다. 이는 참여 라이브러리의 pool 크기를 제한하는 것이며, 운영체제 thread가 하나뿐이거나 다른 호스트 작업의 영향이 없다는 뜻은 아닙니다.
 
-## Runner Policy
+## 실행기 정책 { #runner-policy }
 
 Truthound는 두 종류의 runner를 사용합니다.
 
@@ -93,7 +93,7 @@ Self-hosted macOS runner에서는 `actions/setup-python` 대신 `uv`로 관리�
 
 정확성 parity가 실패하면 시간이 더 빨라도 성능 비교는 실패입니다. V2 측정 방식 정정은 이 기준을 낮추지 않습니다. 기존 공개 수치는 과거 결과로 유지하며, 새로운 성능 주장은 명시한 methodology로 실제 검증한 새 artifact set이 있어야 합니다.
 
-## Published Wheel Verification
+## 배포된 wheel 검증 { #published-wheel-verification }
 
 릴리스 workflow는 source checkout 검증과 이미 공개된 wheel 검증을 구분합니다. `scripts/benchmarks/verify_release_package.py`는 후자를 준비·실행하며, 수정된 벤치마크 도구를 사용하더라도 설치된 Truthound 제품을 checkout 코드로 대체하지 않습니다.
 
@@ -121,7 +121,7 @@ truthound benchmark parity --suite release-ga --frameworks both --strict
 - 8개의 tier-1 local·SQLite 워크로드를 모두 실행해야 합니다.
 - 변경하지 않은 threshold를 포함한 전체 기본 v2 methodology를 사용해야 합니다.
 
-## Artifact Layout
+## 산출물 구조 { #artifact-layout }
 
 벤치마크 artifact root는 활성 프로젝트의 `.truthound/benchmarks/`입니다.
 
@@ -147,7 +147,7 @@ python docs/scripts/publish_benchmark_summary.py \
   --output docs/releases/latest-benchmark-summary.md
 ```
 
-## Related Reading
+## 함께 읽을 문서 { #related-reading }
 
 - [성능과 벤치마크](performance.md)
 - [Great Expectations 비교](gx-parity.md)

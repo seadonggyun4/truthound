@@ -1,6 +1,6 @@
 # truthound compare
 
-CLI 명령 실행에서 Compare을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+두 데이터 세트를 비교하고 데이터 드리프트를 검색합니다. 이 명령은 기준선과 현재 데이터 세트 간의 분포 변경을 식별합니다.
 
 ## 입력 검증
 
@@ -15,64 +15,64 @@ MMD 커널은 `rbf`·`linear`·`polynomial`만 허용하고 지정한 bandwidth�
 양수여야 합니다. 설정 변경 후 탐지할 때도 다시 검증합니다. KS는 값마다 전체 행을
 재탐색하지 않고 정렬된 경험분포를 순회하며 기존 점근 p-value 근사는 유지합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound compare <baseline> <current> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `baseline`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Path을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `current`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Path을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `baseline` | 예 | 기준선(참조) 데이터 파일의 경로 |
+| `current` | 예 | 비교할 현재 데이터 파일의 경로 |
 
-## Data 소스 Options
+## 데이터 소스 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--source-config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--sc`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, YAML, Path, JSON/YAML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--source-name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--source-config` | `--sc` | None | 듀얼 소스 비교를 위한 데이터 소스 설정 파일(JSON/YAML) 경로 |
+| `--source-name` | | None | 데이터 소스에 사용할 레이블 |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--columns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-c`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Comma-separated 컬럼 to compare |
-| CLI 명령 실행에서 `--method`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-m`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `auto`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Detection, Methods을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--threshold`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-t`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Auto을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Custom 드리프트 threshold |
-| CLI 명령 실행에서 `--sample-size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--sample`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Sample을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-f`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `console`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 파일 path |
-| CLI 명령 실행에서 `--strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `false`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Exit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--columns` | `-c` | 전체 | 비교할 콤마로 구분된 열 |
+| `--method` | `-m` | `auto` | 검출 방법 ([검출 방법](#detection-methods) 참조) |
+| `--threshold` | `-t` | 자동 | 사용자 정의 드리프트 임계값 |
+| `--sample-size` | `--sample` | None | 대규모 데이터 세트의 샘플 크기(무작위 샘플링) |
+| `--format` | `-f` | `console` | 출력 형식(console, json) |
+| `--output` | `-o` | None | 출력 파일 경로 |
+| `--strict` | | `false` | 드리프트가 감지되면 코드 1로 종료 |
 
-CLI 명령 실행에서 `auto`, `ks`, `psi`, `chi2`, `js`, `kl`, `wasserstein`, `cvm`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**사용 가능한 방법**: `auto`, `ks`, `psi`, `chi2`, `js`, `kl`, `wasserstein`, `cvm`, `anderson`, `hellinger`, `bhattacharyya`, `tv`, `energy`, `mmd`
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `compare`을(를) 다루는 항목입니다:
+`compare` 명령은 통계 분포를 비교하여 데이터 드리프트를 감지합니다.
 
-1. CLI 명령 실행에서 Distribution, Comparison, Compares을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Statistical, Tests, Applies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. CLI 명령 실행에서 Threshold, Evaluation, Determines을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. CLI 명령 실행에서 Column-by-Column, Analysis, Reports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **분포 비교**: 데이터 세트 간의 값 분포 비교
+2. **통계 시험**: 데이터 유형에 따라 적절한 테스트 적용
+3. **임계값 평가**: 변경이 중요한지 여부를 결정합니다
+4. **컬럼별 분석**: 각 열에 대한 보고서 표류
 
-Data 드리프트 can indicate:
-- 데이터 품질 issues in the 파이프라인
-- Changes in 소스 systems
-- Model 성능 degradation risk
-- 스키마 or business logic changes
+자료 드리프트는 나타낼 수 있습니다:
+- 파이프라인의 데이터 품질 문제
+- 소스 시스템의 변화
+- 성능 저하 위험 모델링
+- 비즈니스 논리 또는 비즈니스 논리의 변화
 
-## 예시
+## 예제
 
-### Basic Comparison
+### 기본 비교
 
 ```bash
 truthound compare baseline.csv current.csv
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Drift Detection Report
 ======================
@@ -96,17 +96,17 @@ Summary:
   Status: DRIFT DETECTED
 ```
 
-### Specific 컬럼
+### 특정 열
 
-Compare only selected 컬럼:
+선택한 열만 비교:
 
 ```bash
 truthound compare baseline.csv current.csv -c age,income,score
 ```
 
-### Specific Method
+### 특정 방법
 
-CLI 명령 실행에서 Force을(를) 다루는 항목입니다:
+특정 감지 방법을 강제 적용:
 
 ```bash
 # Kolmogorov-Smirnov test
@@ -149,9 +149,9 @@ truthound compare baseline.csv current.csv --method energy
 truthound compare baseline.csv current.csv --method mmd
 ```
 
-### Large Dataset Sampling
+### 대용량 데이터셋 샘플링
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+큰 데이터 세트의 경우 샘플링을 사용하여 더 빠른 비교를하십시오.
 
 ```bash
 # Sample 10,000 rows from each dataset
@@ -162,29 +162,29 @@ truthound compare large_baseline.parquet large_current.parquet \
     --sample-size 50000 --method psi --threshold 0.15
 ```
 
-### Custom Threshold
+### 사용자 지정 임계값
 
-Set a custom 드리프트 threshold:
+사용자 정의 드리프트 임계값 설정:
 
 ```bash
 truthound compare baseline.csv current.csv --threshold 0.1
 ```
 
-### Strict Mode (CI/CD)
+### 엄격한 모드 (CI/CD)
 
-CLI 명령 실행에서 Exit을(를) 다루는 항목입니다:
+표류가 감지되면 코드 1을 종료하십시오.
 
 ```bash
 truthound compare baseline.csv current.csv --strict
 ```
 
-### JSON Output
+### JSON 출력
 
 ```bash
 truthound compare baseline.csv current.csv --format json -o drift_report.json
 ```
 
-Output 파일:
+출력 파일:
 ```json
 {
   "baseline": {
@@ -222,256 +222,256 @@ Output 파일:
 }
 ```
 
-## Detection Methods
+## 검출 방법 <span id="detection-methods"></span>
 
-### Automatic Selection (`auto`)
+### 자동 선택 (`auto`)
 
-CLI 명령 실행에서 `auto`을(를) 다루는 항목입니다:
+기본 `auto` 메서드는 데이터 형식에 따라 최상의 테스트를 선택합니다.
 
-| CLI 명령 실행에서 Data, Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Method, Selected을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 데이터 형식 | 메서드 선택됨 |
 |-----------|-----------------|
-| CLI 명령 실행에서 Continuous을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Kolmogorov-Smirnov을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Categorical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Chi-squared을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Categorical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Jensen-Shannon을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Binary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Chi-squared을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 연속 숫자 | 콜모고로프-스미르노프 (KS) |
+| 범주형 (몇 가지 값) | 치 제곱 |
+| 여러 값(Many Values) | 젠슨-샤논 |
+| 이진 | 치 제곱 |
 
-### Kolmogorov-Smirnov (`ks`)
+### 콜모고로프-스미르노프 (`ks`)
 
-CLI 명령 실행에서 Best, Continuous을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+최적: 연속 숫자 데이터
 
-- CLI 명령 실행에서 Tests을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Returns, D-statistic, CDFs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Default, D-statistic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 두 샘플이 동일한 분포에서 왔는지 테스트
+- D-통계량(CDF 사이의 최대 거리)과 p-값을 반환합니다.
+- 기본 임계값: 0.05 (D 통계)
 
 ```bash
 truthound compare data1.csv data2.csv --method ks
 ```
 
-### Population Stability Index (`psi`)
+### 인구 안정 지수 (`psi`)
 
-CLI 명령 실행에서 Best, Model을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+용도: 모델 모니터링, 운영 ML
 
-- CLI 명령 실행에서 Measures을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Industry을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Interpretation을(를) 다루는 항목입니다:
-  - CLI 명령 실행에서 PSI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - CLI 명령 실행에서 PSI, Moderate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - CLI 명령 실행에서 PSI, Significant을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 빈 사이의 인구 이동 측정
+- 모델 모니터링을 위한 산업 표준
+- 통역:
+  - PSI < 0.1: 큰 변화 없음
+  - PSI 0.1-0.25: 보통의 변화
+  - PSI > 0.25: 중요한 변화
 
 ```bash
 truthound compare train.csv production.csv --method psi
 ```
 
-### Chi-Squared (`chi2`)
+### 치-스퀘어 (`chi2`)
 
-CLI 명령 실행에서 Best, Categorical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+가장 적합한: Categorical data
 
-- CLI 명령 실행에서 Tests을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Returns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Requires을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- categorical distribution의 독립성을 검증하는 방법
+- χ² 통계량과 p값을 반환합니다.
+- 카테고리당 충분한 샘플 크기 필요
 
 ```bash
 truthound compare categories_old.csv categories_new.csv --method chi2
 ```
 
-### Jensen-Shannon Divergence (`js`)
+### 젠슨 - 샤논 발산 (`js`)
 
-CLI 명령 실행에서 Best, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+용도: 모든 유통, 작은 샘플에 견고함
 
-- CLI 명령 실행에서 Symmetric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Range을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Works을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 분포 유사도의 대칭 측정
+- 범위: 0 (동일한) 에 1 (완전히 다른)
+- 숫자 및 범주형 데이터 모두에 대해 작동합니다.
 
 ```bash
 truthound compare data1.csv data2.csv --method js
 ```
 
-### Kullback-Leibler Divergence (`kl`)
+### 쿨백-리바이버 차이 (`kl`)
 
-CLI 명령 실행에서 Best, Measuring을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+최적 용도: 분포 간의 정보 손실 측정
 
-- CLI 명령 실행에서 Asymmetric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Numeric 컬럼 only
-- CLI 명령 실행에서 Interpretation을(를) 다루는 항목입니다:
-  - CLI 명령 실행에서 Very을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - CLI 명령 실행에서 Moderate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-  - CLI 명령 실행에서 Significant을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 비대칭 측도(KL(P||Q) ≠ KL(Q||P))
+- 숫자 열만
+- 통역:
+  - KL < 0.1: 아주 유사한
+  - KL 0.1-0.2: 온건한 다름
+  - KL > 0.2: 중요한 차이
 
 ```bash
 truthound compare baseline.csv current.csv --method kl
 ```
 
-### Wasserstein Distance (`wasserstein`)
+### 바서스타인 거리 (`wasserstein`)
 
-CLI 명령 실행에서 Best, Intuitive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+최적: 분포 간의 직관적인 "작업" 측정
 
-- CLI 명령 실행에서 Also, Earth, Mover, Distance을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Numeric 컬럼 only
-- CLI 명령 실행에서 Normalized을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Interpretable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 지구 이복의 거리 Earth Mover's Distance
+- 숫자 열만
+- 기준 표준 편차에 따라 정규화됨
+- 물리적인 거리로 해석 가능
 
 ```bash
 truthound compare baseline.csv current.csv --method wasserstein
 ```
 
-### Cramér-von Mises (`cvm`)
+### 크레이머 본 미제스 (`cvm`)
 
-CLI 명령 실행에서 Best, Detecting을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+용도: 분포의 꼬리 차이 감지
 
-- CLI 명령 실행에서 More을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Numeric 컬럼 only
-- CLI 명령 실행에서 Returns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- KS보다 꼬리 차이에 더 민감함
+- 숫자 열만
+- 반환 통계 및 p-값
+- 기본 임계값: p-값 < 0.05
 
 ```bash
 truthound compare baseline.csv current.csv --method cvm
 ```
 
-### Anderson-Darling (`anderson`)
+### 앤더슨 - 달링 (`anderson`)
 
-CLI 명령 실행에서 Best, Emphasizing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+용도: 분포 꼬리 차이 강조
 
-- CLI 명령 실행에서 Most을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Numeric 컬럼 only
-- CLI 명령 실행에서 Returns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Useful을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 꼬리 편차에 가장 민감함
+- 숫자 열만
+- 반환 통계 및 p-값
+- 극단적인 값 변화를 감지하는 데 유용함
 
 ```bash
 truthound compare baseline.csv current.csv --method anderson
 ```
 
-### Hellinger Distance (`hellinger`)
+### 헬린저 거리 (`hellinger`)
 
-CLI 명령 실행에서 Best, Comparing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+최적: 확률 분포와 경계 있는 메트릭 비교
 
-- CLI 명령 실행에서 Symmetric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Satisfies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Works을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Range을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 대칭 및 경계 [0, 1]
+- 삼각형 불평등을 만족시킨다 (true metric)
+- 숫자 및 범주형 데이터 모두에 대해 작동합니다.
+- 범위: 0 (동일한) 에 1 (완전히 다른)
 
 ```bash
 truthound compare baseline.csv current.csv --method hellinger
 ```
 
-CLI 명령 실행에서 `H(P,Q) = (1/√2) × √(Σ(√p_i - √q_i)²)`, Mathematical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+수학 정의: `H(P,Q) = (1/√2) × √(Σ(√p_i - √q_i)²)`
 
-### Bhattacharyya Distance (`bhattacharyya`)
+### 바타차리야 거리 (`bhattacharyya`)
 
-CLI 명령 실행에서 Best, Measuring을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+용도: 분포 중첩 및 분류 범위 측정
 
-- CLI 명령 실행에서 Related, Bayes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Works을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Range을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 리포트 Bhattacharyya coefficient in details
+- Bayes classification error 베이즈 분류 오류
+- 숫자 및 범주형 데이터 모두에 대해 작동합니다.
+- 범위는 [0, +∞)이며 0은 두 분포가 동일하다는 뜻입니다.
+- Bhattacharyya 계수에 대한 자세한 내용
 
 ```bash
 truthound compare baseline.csv current.csv --method bhattacharyya
 ```
 
-CLI 명령 실행에서 `D_B(P,Q) = -ln(Σ√(p_i × q_i))`, Mathematical, D_B을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+수학 정의: `D_B(P,Q) = -ln(Σ√(p_i × q_i))`
 
-### Total Variation Distance (`tv`)
+### 총 변이 거리 (`tv`)
 
-CLI 명령 실행에서 Best, Measuring을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+최적: 최대 확률 차이 측정
 
-- CLI 명령 실행에서 Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Symmetric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Satisfies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Works을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 간단한 해석: "가장 큰 확률 차이"
+- 대칭 및 경계 [0, 1]
+- 삼각형의 불평등을 만족시킨다
+- 숫자 및 범주형 데이터 모두에 대해 작동합니다.
 
 ```bash
 truthound compare baseline.csv current.csv --method tv
 ```
 
-CLI 명령 실행에서 `TV(P,Q) = (1/2) × Σ|p_i - q_i|`, Mathematical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+수학 정의: `TV(P,Q) = (1/2) × Σ|p_i - q_i|`
 
-### Energy Distance (`energy`)
+### 에너지 거리 (`energy`)
 
-CLI 명령 실행에서 Best, Detecting을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+최적의 대상: 위치 및 규모 차이 감지
 
-- CLI 명령 실행에서 True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Characterizes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Numeric 컬럼 only
-- CLI 명령 실행에서 Consistent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 삼각불평등 (Triangle Inequality)
+- 배포본을 완전히 특성화합니다
+- 숫자 열만
+- 일관된 통계 테스트
 
 ```bash
 truthound compare baseline.csv current.csv --method energy
 ```
 
-CLI 명령 실행에서 `E(P,Q) = 2×E[|X-Y|] - E[|X-X'|] - E[|Y-Y'|]`, Mathematical, X-Y, X-X, Y-Y을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+수학 정의: `E(P,Q) = 2×E[|X-Y|] - E[|X-X'|] - E[|Y-Y'|]`
 
-### Maximum Mean Discrepancy (`mmd`)
+### 최대 평균 불일치 (`mmd`)
 
-CLI 명령 실행에서 Best, High-dimensional을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+최상의 대상: 고차원 데이터와 커널 기반 비교
 
-- CLI 명령 실행에서 Non-parametric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Works을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Numeric 컬럼 only
-- CLI 명령 실행에서 Supports, RBF을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 비모수적(밀도 추정 필요 없음)
+- 높은 차원에서 잘 작동합니다.
+- 숫자 열만
+- 다양한 커널 지원 (RBF, 선형, 다항식)
 
 ```bash
 truthound compare baseline.csv current.csv --method mmd
 ```
 
-CLI 명령 실행에서 `MMD²(P,Q) = E[k(X,X')] + E[k(Y,Y')] - 2×E[k(X,Y)]`, Mathematical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+수학 정의: `MMD²(P,Q) = E[k(X,X')] + E[k(Y,Y')] - 2×E[k(X,Y)]`
 
-## Method Comparison
+## 방법 비교
 
-| CLI 명령 실행에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Categorical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Sensitivity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 숫자 | 범주형 | 감도 | 사용 사례 |
 |--------|---------|-------------|-------------|----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Excellent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Poor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 PSI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | ML 모니터링 |
-| CLI 명령 실행에서 Chi2을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Poor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Excellent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Low을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 General을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Poor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Information을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Wasserstein을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Excellent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Poor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Intuitive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 CvM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Excellent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Poor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Tail을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Anderson을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Excellent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Poor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Highest을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Extreme을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Hellinger을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Bounded을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Bhattacharyya을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Classification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Good을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Max을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Energy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Excellent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Poor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Location/scale을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 MMD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Excellent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Poor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 High-dimensional을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| KS | 좋은 정보 | 가난한 | 높음 | 통계적 테스트 |
+| PSI | 좋은 | 좋은 | 중간 | ML 모니터링 |
+| 치2 | 가난한 | 좋은 정보 | 중간 | 분류 변경 |
+| JS | 좋은 | 좋은 | 낮음 | 일반 목적 |
+| KL | 좋은 | 가난한 | 중간 | 정보 이론 |
+| 바세르슈타인은 | 좋은 정보 | 가난한 | 중간 | 직관적인 거리 |
+| CvM | 좋은 정보 | 가난한 | 높음 | 꼬리 감도 |
+| 앤더슨 | 좋은 정보 | 가난한 | 가장 높음 | 극한 값 |
+| 헬린저 | 좋은 | 좋은 | 중간 | 범위가 정해진 지표 |
+| 바타차리야 | 좋은 | 좋은 | 중간 | 분류 경계 |
+| TV | 좋은 | 좋은 | 중간 | 최대 확률 diff |
+| 에너지 | 좋은 정보 | 가난한 | 높음 | 위치/규모 |
+| MMD | 좋은 정보 | 가난한 | 높음 | 높은 차원 |
 
-## Use Cases
+## 사용 사례
 
-### 1. ML Model 모니터링
+### 1. ML 모델 모니터링
 
-Detect feature 드리프트 in production:
+운영에서 기능 드리프트 감지:
 
 ```bash
 # Compare training data to production
 truthound compare training_data.csv production_data.csv --method psi --strict
 ```
 
-### 2. Data 파이프라인 검증
+### 2. 데이터 파이프라인 검증
 
-CLI 명령 실행에서 Validate을(를) 다루는 항목입니다:
+기준선에 대한 일일 데이터 검증:
 
 ```bash
 # In CI/CD pipeline
 truthound compare baseline/data.csv daily/$(date +%Y%m%d).csv --strict
 ```
 
-### 3. A/B Test 검증
+### 3. A/B 테스트 검증
 
-CLI 명령 실행에서 Ensure을(를) 다루는 항목입니다:
+테스트 그룹이 비교되도록 합니다:
 
 ```bash
 truthound compare control_group.csv treatment_group.csv -c demographic_features
 ```
 
-### 4. 스키마 Evolution Detection
+### 4. 스키마 진화 탐지
 
-CLI 명령 실행에서 Detect을(를) 다루는 항목입니다:
+데이터 분포의 변경 사항 감지:
 
 ```bash
 truthound compare last_week.parquet this_week.parquet --format json -o weekly_drift.json
 ```
 
-## CI/CD 통합
+## CI/CD 연동
 
-### GitHub Actions
+### GitHub 액션
 
 ```yaml
 - name: Check Data Drift
@@ -486,7 +486,7 @@ truthound compare last_week.parquet this_week.parquet --format json -o weekly_dr
     path: drift.json
 ```
 
-### Scheduled 모니터링
+### 예약 모니터링
 
 ```yaml
 # Run daily drift check
@@ -506,22 +506,22 @@ jobs:
         run: truthound compare baseline.parquet latest.parquet --strict
 ```
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Success (no 드리프트, or 드리프트 found without `--strict`) |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 드리프트 detected with `--strict` flag |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Usage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 ( `--strict` 없이 발견 되는 드리프트 또는 드리프트 없음) |
+| 1 | `--strict` 플래그로 탐지된 드리프트 |
+| 2 | 사용 오류 (잘못된 인자) |
 
-## Related Commands
+## 관련 명령
 
-- [`check`](check.md) - Validate 데이터 품질
-- [`profile`](profile.md) - Generate data 프로파일
-- CLI 명령 실행에서 `ml drift`, Advanced, ML-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`check`](check.md) - 데이터 품질 검증
+- [`profile`](profile.md) - 데이터 프로필 생성
+- [`ml drift`](../ml/drift.md) - 고급 ML 기반 드리프트 감지
 
-## 함께 보기
+## 관련 문서
 
-- CLI 명령 실행에서 API, `compare()`, `truthound.drift`, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Statistical, Methods을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [ML 드리프트 Detection](../ml/drift.md)
+- [파이썬 API: `compare()`에서 `truthound.drift`](../../python-api/core-functions.md#compare-in-truthounddrift)
+- [통계 기법](../../concepts/statistical-methods.md)
+- [ML 드리프트 감지](../ml/drift.md)

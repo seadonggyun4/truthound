@@ -1,88 +1,88 @@
-# truthound ml 드리프트
+# truthound ml drift
 
-CLI 명령 실행에서 Detect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기계 학습 방법을 사용하여 두 데이터 세트 간의 데이터 드리프트를 검색합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound ml drift <baseline> <current> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `baseline`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, Path, CSV, Parquet, NDJSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `current`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, Path, CSV, Parquet, NDJSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `baseline` | 예 | 기준선 (참조) 데이터 파일 경로 (CSV, JSON, Parquet, NDJSON, JSONL) |
+| `current` | 예 | 비교할 현재 데이터 파일 경로(CSV, JSON, Parquet, NDJSON, JSONL) |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--method`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-m`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `feature`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Detection을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--threshold`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-t`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `0.1`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 드리프트 threshold (0.0-1.0) |
-| CLI 명령 실행에서 `--columns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 to compare (comma-separated) |
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 파일 path |
+| `--method` | `-m` | `feature` | 검출 방법 (배포, 특징, 다변량) |
+| `--threshold` | `-t` | `0.1` | 드리프트 임계 값 (0.0-1.0) |
+| `--columns` | | 전체 | 비교할 열(쉼표로 구분) |
+| `--output` | `-o` | None | 출력 파일 경로 |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `ml drift`을(를) 다루는 항목입니다:
+`ml drift` 명령은 ML 방법을 사용하여 데이터 배포의 변경 사항을 감지합니다.
 
-1. CLI 명령 실행에서 Compares을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Detects을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. **리포트** 드리프트 scores per 컬럼
-4. CLI 명령 실행에서 Identifies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **비교** 데이터 세트 간의 통계적 속성
+2. **감지**의 뜻깊은 배급 교대
+3. 란 당 **보고서**의 드리프트 점수
+4. **식별** 가장 영향을받는 기능
 
-## Detection Methods
+## 검출 방법
 
-### Distribution (`distribution`)
+### 배포 (`distribution`)
 
-Compares individual 컬럼 distributions.
+개별 열 분포를 비교합니다.
 
-- CLI 명령 실행에서 Tests, KS-test, Chi-squared을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Best, Feature-level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Speed, Fast을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Interpretability, High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **테스트**: KS-테스트 (숫자), Chi-제곱(카테고리)
+- **권장 용도**: 기능 수준 드리프트 감지
+- **속도**: 빠른
+- **해석**: 높은
 
 ```bash
 truthound ml drift baseline.csv current.csv --method distribution
 ```
 
-### Feature (`feature`)
+### 기능 (`feature`)
 
-CLI 명령 실행에서 Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+여러 테스트와 통계적 기능 비교.
 
-- CLI 명령 실행에서 Tests, Mean/std을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- **Best for**: ML feature 모니터링
-- CLI 명령 실행에서 Speed, Fast을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Interpretability, High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **테스트**: 평균/표준 시프트, 분포 테스트, 상관 관계 변경
+- **권장 용도**: ML 기능 모니터링
+- **속도**: 빠른
+- **해석**: 높은
 
 ```bash
 truthound ml drift baseline.csv current.csv --method feature
 ```
 
-### Multivariate (`multivariate`)
+### 다변량 (`multivariate`)
 
-CLI 명령 실행에서 Detects을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+조인트 분포에서 드리프트를 감지합니다.
 
-- CLI 명령 실행에서 Algorithm, Compares을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Best, Correlated을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Speed, Slower을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Advantage, Catches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **알고리즘**: 다변량 분포 비교
+- **권장 용도**: 상관 특징, 복잡한 드리프트 패턴
+- **속도**: 느리게
+- **장점**: 단일 열 테스트가 누락된 것을 잡아냅니다
 
 ```bash
 truthound ml drift baseline.csv current.csv --method multivariate
 ```
 
-## 예시
+## 예제
 
-### Basic 드리프트 Detection
+### 기본 드리프트 감지
 
 ```bash
 truthound ml drift baseline.csv current.csv
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 ML Drift Detection Report
 =========================
@@ -115,17 +115,17 @@ Recommendations:
   - Investigate 'score' distribution change
 ```
 
-### Specific 컬럼
+### 특정 열
 
-Compare only selected 컬럼:
+선택한 열만 비교:
 
 ```bash
 truthound ml drift baseline.csv current.csv --columns age,income,score
 ```
 
-### Custom Threshold
+### 사용자 지정 임계값
 
-Adjust 드리프트 sensitivity:
+드리프트 탐지 민감도 조정:
 
 ```bash
 # More sensitive (lower threshold)
@@ -135,15 +135,15 @@ truthound ml drift baseline.csv current.csv --threshold 0.05
 truthound ml drift baseline.csv current.csv --threshold 0.2
 ```
 
-### Multivariate Detection
+### 다변량 탐지
 
-Detect complex 드리프트 patterns:
+복잡한 드리프트 패턴 감지:
 
 ```bash
 truthound ml drift train_data.csv production_data.csv --method multivariate
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 ML Drift Detection Report
 =========================
@@ -165,13 +165,13 @@ Most Affected Feature Combinations:
   3. region × category: joint distribution changed
 ```
 
-### JSON Output
+### JSON 출력
 
 ```bash
 truthound ml drift baseline.csv current.csv --output drift_report.json
 ```
 
-Output 파일 (`drift_report.json`):
+출력 파일(`drift_report.json`):
 ```json
 {
   "baseline": {
@@ -223,41 +223,41 @@ Output 파일 (`drift_report.json`):
 }
 ```
 
-## Method Comparison
+## 방법 비교
 
-| CLI 명령 실행에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Speed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Complexity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Correlated, Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 속도 | 복잡성 | 관련 기능 | 권장 용도 |
 |--------|-------|------------|---------------------|----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Fast을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Low을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Quick을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Fast을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | ML 모니터링 |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Slow을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Complex 드리프트 |
+| 분포 | 빠른 | 낮음 | 아니요 | 빠른 검사 |
+| feature | 빠른 | 중간 | 아니요 | ML 모니터링 |
+| multivariate | 느리게 | 높음 | 예 | 복잡한 드리프트 |
 
-## Comparison: `ml drift` vs `compare`
+## 비교: `ml drift` 대 `compare`
 
-| CLI 명령 실행에서 Feature을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `ml drift`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `compare`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 기능 | `ml drift` | `compare` |
 |---------|------------|-----------|
-| CLI 명령 실행에서 Focus을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | ML-oriented 드리프트 detection | CLI 명령 실행에서 Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Methods을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Multivariate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Speed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Varies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Fast을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | ML 파이프라인 | CLI 명령 실행에서 General을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 초점 | ML 지향 드리프트 감지 | 통계적 테스트 |
+| 메서드 | 배포, 기능, 다변량 | ks, psi, chi2, js |
+| 다변량 | 예 | 아니요 |
+| 속도 | 다양함 | 빠른 |
+| 권장 용도 | ML 파이프라인 | 일반 용도 |
 
-## Use Cases
+## 사용 사례
 
-### 1. ML Model 모니터링
+### 1. ML 모델 모니터링
 
 ```bash
 # Check if production data has drifted from training
 truthound ml drift training_data.csv production_data.csv --method multivariate --threshold 0.1
 ```
 
-### 2. Feature Store 모니터링
+### 2. 특성 저장소 모니터링
 
 ```bash
 # Monitor feature drift daily
 truthound ml drift features_yesterday.parquet features_today.parquet --method feature
 ```
 
-### 3. A/B Test 검증
+### 3. A/B 테스트 검증
 
 ```bash
 # Ensure test groups are comparable
@@ -285,7 +285,7 @@ truthound ml drift control_group.csv treatment_group.csv --columns demographics
     "
 ```
 
-### 5. Retraining Trigger
+### 5. 재교육 트리거
 
 ```bash
 # Check drift and trigger retraining if needed
@@ -297,26 +297,26 @@ else
 fi
 ```
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 오류 (잘못된 인수, 파일을 찾을 수 없음, 또는 다른 오류) |
 
-> CLI 명령 실행에서 JSON, `--output result.json`, `has_drift`, Note, Drift, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고**: 드리프트 감지 결과가 출력에 보고되지만 종료 코드에는 영향을 미치지 않습니다. `--output result.json`을 사용하여 JSON 출력을 저장하고 CI/CD 결정을 위해 `has_drift` 필드를 구문 분석합니다.
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `compare`, Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [`ml anomaly`](anomaly.md) - 이상치 detection
-- [`ml learn-rules`](learn-rules.md) - Learn 검증 rules
+- [`compare`](../core/compare.md) - 통계 드리프트 감지
+- [`ml anomaly`](anomaly.md) - 이상 감지
+- [`ml learn-rules`](learn-rules.md) - 검증 규칙 알아보기
 
-## 함께 보기
+## 관련 문서
 
-- CLI 명령 실행에서 Statistical, Methods을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Advanced, Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [ML Model 모니터링](../../guides/ml-monitoring.md)
+- [통계 기법](../../concepts/statistical-methods.md)
+- [고급 기능](../../concepts/advanced.md)
+- [ML 모델 모니터링](../../guides/ml-monitoring.md)
 
 ## Python 개념 드리프트
 

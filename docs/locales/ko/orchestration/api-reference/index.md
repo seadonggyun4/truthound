@@ -1,54 +1,54 @@
 ---
-title: API 레퍼런스
+title: "API 레퍼런스"
 ---
 
 # API 레퍼런스
 
-## Shared 런타임 APIs
+## 공유 런타임 API
 
-### 엔진 Creation
+### 엔진 생성
 
 ```python
 from common.engines import EngineCreationRequest, create_engine
 ```
 
-오케스트레이션 실행에서 `create_engine(...)`, `EngineCreationRequest`, EngineCreationRequest을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`create_engine(...)`을 문자열 엔진 이름이나 `EngineCreationRequest`과 함께 사용합니다.
 
-### 런타임 Context
+### 런타임 컨텍스트
 
 ```python
 from common.engines import PlatformRuntimeContext, AutoConfigPolicy, normalize_runtime_context
 ```
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+런타임 컨텍스트 개체를 사용하여 플랫폼, 연결 힌트, 소스 설명자 및 제로 구성 정책을 설명합니다.
 
-### 소스 Resolution
+### 데이터 소스 결정
 
 ```python
 from common.engines import resolve_data_source
 ```
 
-Supported normalized 소스 kinds:
+지원되는 정규화된 소스 종류:
 
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 URI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- dataframe
+- 지역 경로
+- 원격 URI
+- SQL
+- callable
+- 일반 객체
 
-### 호환성 And Preflight
+### 겸용성과 preflight
 
 ```python
 from common.engines import build_compatibility_report, run_preflight
 ```
 
-오케스트레이션 실행에서 API, APIs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이러한 API는 엔진 결정, 직렬화 준비 상태 및 소스에 제공되지 않은 자격 증명이 필요한지 여부를 확인합니다.
 
-## 결과 Serialization
+## 결과 직렬화
 
 ```python
 from common.serializers import serialize_result_wire
 ```
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+공유 와이어 형식은 플랫폼 패키지가 구축해야 하는 계약입니다.

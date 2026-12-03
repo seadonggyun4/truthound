@@ -1,9 +1,9 @@
 # 벤치마크 명령
 
-CLI 명령 실행에서 Truthound, Performance을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound 작업을 측정하고 비교하기 위한 성능 테스트 명령.
 
-!!! note "참고"
-CLI 명령 실행에서 HTML, `pip install truthound[reports]`, Jinja2, Install을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! note "HTML 보고서 종속성"
+    HTML 벤치마크 보고서에는 Jinja2가 필요합니다. 설치: `pip install truthound[reports]`
 
 ## 빠른 시작
 
@@ -26,54 +26,54 @@ truthound benchmark parity --suite pr-fast --frameworks truthound
 
 ## 개요
 
-| CLI 명령 실행에서 Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Primary, Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 명령 | 설명 | 주요 사용 사례 |
 |---------|-------------|------------------|
-| CLI 명령 실행에서 `run`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Run 성능 benchmarks | 성능 testing |
-| CLI 명령 실행에서 `list`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Discovery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `compare`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Compare 벤치마크 결과 | CLI 명령 실행에서 Regression을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `parity`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Truthound, Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 릴리스-grade verification |
+| [`run`](run.md) | 성능 벤치마크 실행 | 성능 테스트 |
+| [`list`](list.md) | 사용 가능한 벤치마크 목록 | 발견 |
+| [`compare`](compare.md) | 벤치마크 결과 비교 | 회귀 감지 |
+| [`parity`](parity.md) | 리포 트랙 Truthound 대 GX 패리티 스위트 실행 | 릴리스 등급 확인 |
 
-!!! tip "참고"
-CLI 명령 실행에서 `profile`, `check`, `scan`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-CLI 명령 실행에서 `benchmark run profile`, `benchmark profile`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! tip "일반적인 실수"
+    `profile`, `check`, `scan`는 하위 명령이 아닌 **벤치마크 이름**입니다.
+    `benchmark run profile`이 아닌 `benchmark profile`을 사용하십시오.
 
-## What are 벤치마크?
+## 벤치마크란 무엇인가?
 
-CLI 명령 실행에서 Truthound, Benchmarks을(를) 다루는 항목입니다:
+벤치 마크는 Truthound 작업의 성능을 측정합니다.
 
-- CLI 명령 실행에서 Profiling, Measure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- **검증 benchmarks** - Measure 검증 throughput
-- CLI 명령 실행에서 I/O, Measure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Regression, Compare을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **프로파일링 벤치마크** - 데이터 프로파일링 속도 측정
+- **검증 벤치마크** - 검증 처리량 측정
+- **I/O 벤치마크** - 읽기/쓰기 성능 측정
+- **회귀 감지** - 기준선과 비교
 
-## 벤치마크 Suites
+## 벤치마크 스위트
 
-| CLI 명령 실행에서 Suite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Estimated, Time을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 검증 스위트 | 예상 시간 | 설명 | 사용 사례 |
 |-------|---------------|-------------|----------|
-| CLI 명령 실행에서 `quick`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Fast을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Quick을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `ci`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Automated 파이프라인 |
-| CLI 명령 실행에서 `full`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Core을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Comprehensive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `profiling`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 프로파일링-related benchmarks | 프로파일 성능 |
-| CLI 명령 실행에서 `validation`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증-related benchmarks | 검증기 성능 |
+| `quick` | ~5 초 | 빠른 검증 (1K 행) | 빠른 검사 |
+| `ci` | ~15 초 | CI/CD 최적화(10K 행) | 자동 파이프라인 |
+| `full` | ~30 초 | 핵심 벤치마크 (10K 행) | 종합적인 테스트 |
+| `profiling` | ~10 초 | 프로파일링 관련 벤치마크 | 프로필 성능 |
+| `validation` | ~10 초 | Validation 관련 벤치마크 | 검증기 성능 |
 
-## Parity Suites
+## 리뷰 쓰기
 
-| CLI 명령 실행에서 Suite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 검증 스위트 | 설명 |
 | --- | --- |
-| CLI 명령 실행에서 `pr-fast`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Truthound, Truthound-only을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `nightly-core`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Truthound, Local을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `nightly-sql`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 SQLite, SQL, DuckDB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `release-ga`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 SQLite, SQL, Local을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `pr-fast` | 리포 트랙된 로컬 정확한 워크로드에서의 Truthound 전용 연기 |
+| `nightly-core` | 지역 정확한 Truthound 대 GX 패리티 스위트 |
+| `nightly-sql` | SQLite 패리티와 DuckDB 그림자 작업 부하 |
+| `release-ga` | 로컬 정확한 + SQLite 정확한 고정 실행기 검증 스위트 |
 
-## Data Size Presets
+## 데이터 크기 사전 설정
 
-| CLI 명령 실행에서 Size을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Approximate, Rows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 크기 | 설명 | 대략적인 행 |
 |------|-------------|------------------|
-| CLI 명령 실행에서 `tiny`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Very을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `small`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Small을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `medium`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `large`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Large을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `xlarge`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Very을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `tiny` | 매우 작은 데이터 세트 | ~1,000 |
+| `small` | 작은 데이터셋 (기본값) | ~10,000 |
+| `medium` | 중간 데이터 세트 | ~100,000 |
+| `large` | 큰 데이터 세트 | ~1,000,000 |
+| `xlarge` | 매우 큰 데이터 세트 | ~10,000,000 |
 
 ## 워크플로우
 
@@ -90,9 +90,9 @@ graph LR
     I --> H
 ```
 
-## Quick 예시
+## 간단한 예제
 
-### Run 벤치마크
+### 벤치마크 실행
 
 ```bash
 # Run specific benchmark
@@ -108,7 +108,7 @@ truthound benchmark run --suite ci
 truthound benchmark run check --rows 1000000
 ```
 
-### List 벤치마크
+### 목록 벤치마크
 
 ```bash
 # List all benchmarks
@@ -118,7 +118,7 @@ truthound benchmark list
 truthound benchmark list --format json
 ```
 
-### Compare 결과
+### 결과 비교
 
 ```bash
 # Compare two benchmark results (JSON format auto-detected from .json extension)
@@ -131,11 +131,11 @@ truthound benchmark compare old.json new.json --threshold 5.0
 truthound benchmark parity --suite nightly-core --frameworks both --backend local --strict
 ```
 
-CLI 명령 실행에서 See, Latest, Verified, Benchmark, Summary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+[최근 검증한 벤치마크 결과](../../releases/latest-benchmark-summary.md)에 게시된 결과를 참조하십시오.
 
-## CI/CD 통합
+## CI/CD 연동
 
-### GitHub Actions
+### GitHub 액션
 
 ```yaml
 jobs:
@@ -164,7 +164,7 @@ jobs:
           path: benchmark_results.json
 ```
 
-### Baseline Management
+### 기준 관리
 
 ```bash
 # Save new baseline
@@ -174,25 +174,25 @@ truthound benchmark run --suite ci --save-baseline
 truthound benchmark run --suite ci --compare-baseline
 ```
 
-## 성능 메트릭
+## 성능 지표
 
-| CLI 명령 실행에서 Metric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 지표 | 설명 |
 |--------|-------------|
-| CLI 명령 실행에서 `execution_time`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Total을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `throughput`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Records을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `memory_peak`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Peak을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `iterations`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Number of 벤치마크 iterations |
+| `execution_time` | 총 실행 시간(초) |
+| `throughput` | 초당 처리되는 기록 |
+| `memory_peak` | 피크 메모리 사용량(MB) |
+| `iterations` | 벤치마크 반복 횟수 |
 
-## Use Cases
+## 사용 사례
 
-### 1. Quick Development Feedback
+### 1. 빠른 개발 피드백
 
 ```bash
 # Fast verification during development (~5 seconds)
 truthound benchmark run --suite quick
 ```
 
-### 2. CI/CD 성능 Testing
+### 2. CI/CD 성능 테스트
 
 ```bash
 # CI-optimized suite (~15 seconds)
@@ -200,7 +200,7 @@ truthound benchmark run --suite quick
 truthound benchmark run --suite ci -o results.json
 ```
 
-### 3. Regression Detection
+### 3. 회귀 탐지
 
 ```bash
 # Before changes
@@ -210,7 +210,7 @@ truthound benchmark run --suite ci --save-baseline
 truthound benchmark run --suite ci --compare-baseline
 ```
 
-### 4. Size Scaling Analysis
+### 4. 크기 스케일링 분석
 
 ```bash
 # Test different data sizes (JSON format auto-detected)
@@ -219,21 +219,21 @@ for size in tiny small medium large; do
 done
 ```
 
-### 5. Comprehensive Testing
+### 5. 포괄적인 테스트
 
 ```bash
 # Full suite for thorough testing (~30 seconds)
 truthound benchmark run --suite full --iterations 5
 ```
 
-## Command 레퍼런스
+## 명령 참조
 
-- CLI 명령 실행에서 Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [compare](compare.md) - Compare 벤치마크 결과
-- CLI 명령 실행에서 Truthound, Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [run](run.md) - 성능 벤치마크 실행
+- [list](list.md) - 사용 가능한 벤치 마크 목록
+- [compare](compare.md) - 벤치마크 결과 비교
+- [parity](parity.md) - GX 패리티 스위트와 Truthound 실행
 
-## 함께 보기
+## 관련 문서
 
-- [성능 Guide](../../guides/performance.md)
-- [CI/CD 통합](../../guides/ci-cd.md)
+- [공연안내](../../guides/performance.md)
+- [CI/CD 연동](../../guides/ci-cd.md)

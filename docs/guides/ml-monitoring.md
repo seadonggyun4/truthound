@@ -145,7 +145,7 @@ unknown pending work. A successful `shutdown` is acknowledged only after monitor
 and factory cleanup finish. The same key may replay that result; further native
 commands are rejected. Resource release alone is not proof that a slow factory
 finalizer completed. These source features are not part of the published 3.2.0
-package. See the [MCP guide](mcp.md#core-profile-unreleased-source-checkout).
+package. See the [MCP guide](mcp.md#core-profile-330).
 
 
 Stopping also waits for in-flight foreground model operations before stopping the

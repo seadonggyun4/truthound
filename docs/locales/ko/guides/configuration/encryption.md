@@ -1,6 +1,6 @@
-# Encryption 설정
+# 암호화 설정
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 정지 암호화를 제공하며, 여러 키 관리 공급자를 지원합니다.
 
 ## 빠른 시작
 
@@ -60,11 +60,11 @@ config = EnterpriseEncryptionConfig(
 )
 ```
 
-## Key Providers
+## 주요 공급자
 
 ### LocalKeyProvider
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+개발 및 테스트 전용.
 
 ```python
 from truthound.infrastructure.encryption import LocalKeyProvider
@@ -79,7 +79,7 @@ configure_encryption(provider=provider)
 
 ### VaultKeyProvider
 
-HashiCorp Vault Transit 엔진.
+HashiCorp Vault 전송 엔진.
 
 ```python
 from truthound.infrastructure.encryption import VaultKeyProvider
@@ -94,16 +94,16 @@ provider = VaultKeyProvider(
 configure_encryption(provider=provider)
 ```
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Vault, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `token`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `VAULT_TOKEN`, Vault, VAULT_TOKEN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `mount_point`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"transit"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Transit 엔진 mount point |
-| 실무 운영 가이드에서 `cache_ttl`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `300.0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Key 캐시 TTL in seconds |
+| `url` | `str` | 필수 | Vault 서버 URL |
+| `token` | `str \| None` | `None` | Vault 토큰 (또는 `VAULT_TOKEN` env var) |
+| `mount_point` | `str` | `"transit"` | 운송 엔진 마운트 포인트 |
+| `cache_ttl` | `float` | `300.0` | 키 캐시 TTL 초 |
 
 ### AwsKmsProvider
 
-실무 운영 가이드에서 AWS, Key, Management, Service을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+AWS Key Management 서비스입니다.
 
 ```python
 from truthound.infrastructure.encryption import AwsKmsProvider
@@ -116,14 +116,14 @@ provider = AwsKmsProvider(
 configure_encryption(provider=provider)
 ```
 
-실무 운영 가이드에서 AWS을(를) 다루는 항목입니다:
-1. 실무 운영 가이드에서 `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, Environment, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. Shared credential 파일 (`~/.aws/credentials`)
-3. 실무 운영 가이드에서 IAM, EC2/ECS/Lambda을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기본 AWS 자격 증명 체인 사용:
+1. 환경 변수 (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`)
+2. 공유 자격 증명 파일 (`~/.aws/credentials`)
+3. IAM 역할 (EC2/ECS/램다)
 
 ### GcpKmsProvider
 
-실무 운영 가이드에서 Google, Cloud, KMS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+구글 클라우드 KMS.
 
 ```python
 from truthound.infrastructure.encryption import GcpKmsProvider
@@ -138,18 +138,18 @@ provider = GcpKmsProvider(
 configure_encryption(provider=provider)
 ```
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `key_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 KMS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `project_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GCP_PROJECT_ID`, GCP, GCP_PROJECT_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `location`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"global"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 KMS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `key_ring`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"truthound"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Key을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `key_name` | `str` | 필수 | KMS 키 이름 |
+| `project_id` | `str \| None` | `None` | GCP 프로젝트 ID (또는 `GCP_PROJECT_ID` env var) |
+| `location` | `str` | `"global"` | KMS 위치 |
+| `key_ring` | `str` | `"truthound"` | 키 링 이름 |
 
-실무 운영 가이드에서 Application, Default, Credentials을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+응용 프로그램 기본 자격 증명을 사용합니다.
 
 ### AzureKeyVaultProvider
 
-실무 운영 가이드에서 Azure, Key, Vault을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Azure 키 Vault.
 
 ```python
 from truthound.infrastructure.encryption import AzureKeyVaultProvider
@@ -162,9 +162,9 @@ provider = AzureKeyVaultProvider(
 configure_encryption(provider=provider)
 ```
 
-실무 운영 가이드에서 DefaultAzureCredential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+DefaultAzureCredential 인증에 사용됩니다.
 
-## At-Rest Encryption
+## At-Rest 암호화
 
 ```python
 from truthound.infrastructure.encryption import (
@@ -186,7 +186,7 @@ encrypted = get_encryptor().encrypt(b"sensitive data")
 decrypted = get_encryptor().decrypt(encrypted)
 ```
 
-### With Cloud KMS
+### 클라우드 KMS
 
 ```python
 from truthound.infrastructure.encryption import AtRestEncryption, AwsKmsProvider
@@ -197,9 +197,9 @@ encryptor = AtRestEncryption(key_provider=provider)
 configure_encryption(encryptor)
 ```
 
-## Field-Level Encryption
+## 필드 레벨 암호화
 
-실무 운영 가이드에서 Encrypt을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 레코드의 특정 필드를 암호화합니다.
 
 ```python
 from truthound.infrastructure.encryption import (
@@ -237,7 +237,7 @@ encrypted_record = fle.encrypt_record({
 decrypted_record = fle.decrypt_record(encrypted_record)
 ```
 
-### Field Encryption Policies
+### 필드 암호화 정책
 
 ```python
 from truthound.infrastructure.encryption import FieldEncryptionPolicy
@@ -250,28 +250,28 @@ policy = FieldEncryptionPolicy(
 )
 ```
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 설명 |
 |--------|-------------|
-| 실무 운영 가이드에서 `algorithm`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `aes_gcm`, `aes_cbc`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `format_preserving`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Preserve, SSN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `deterministic`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `mask_pattern`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Pattern을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `algorithm` | `aes_gcm` (기본값), `aes_cbc` |
+| `format_preserving` | 필드 형식 보존 (e.g., SSN 형식) |
+| `deterministic` | 암호화된 필드에서 검색 활성화 |
+| `mask_pattern` | 마스크 디스플레이 패턴 |
 
 ## 환경 변수
 
-| 실무 운영 가이드에서 Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 변수 | 설명 |
 |----------|-------------|
-| 실무 운영 가이드에서 `TRUTHOUND_MASTER_KEY`, TRUTHOUND_MASTER_KEY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Local을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `AWS_REGION`, AWS_REGION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 AWS, KMS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `GCP_PROJECT_ID`, GCP_PROJECT_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 GCP을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `VAULT_TOKEN`, VAULT_TOKEN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 HashiCorp, Vault을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `AZURE_TENANT_ID`, AZURE_TENANT_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Azure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 CLI, `AZURE_CLIENT_ID`, AZURE_CLIENT_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Azure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 CLI, `AZURE_CLIENT_SECRET`, AZURE_CLIENT_SECRET을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Azure client 시크릿 |
+| `TRUTHOUND_MASTER_KEY` | 로컬 키 공급자 암호 |
+| `AWS_REGION` | KMS를 위한 AWS 리전 |
+| `GCP_PROJECT_ID` | GCP 프로젝트 ID |
+| `VAULT_TOKEN` | HashiCorp Vault 토큰 |
+| `AZURE_TENANT_ID` | Azure 테넌트 ID |
+| `AZURE_CLIENT_ID` | Azure 클라이언트 ID |
+| `AZURE_CLIENT_SECRET` | Azure 클라이언트 비밀 |
 
-## 권장 방식
+## 권장 사항
 
-### 1. Use Cloud KMS in Production
+### 1. 운영에 클라우드 KMS 사용
 
 ```python
 # Development
@@ -287,15 +287,15 @@ configure_encryption(
 )
 ```
 
-### 2. Rotate Keys Regularly
+### 2. 키를 정기적으로 회전
 
-실무 운영 가이드에서 Cloud, KMS을(를) 다루는 항목입니다:
+클라우드 KMS 공급업체는 자동 키 회전을 지원합니다.
 
-- 실무 운영 가이드에서 AWS, KMS, Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 GCP, KMS, Configure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Azure, Key, Vault, Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- AWS KMS: 자동 회전 활성화(연간)
+- GCP KMS: 회전 일정 설정
+- Azure Key Vault: 회전 정책 설정
 
-### 실무 운영 가이드 개요
+### 3. 환경마다 별도의 키 사용
 
 ```python
 # Development
@@ -308,7 +308,7 @@ key_id = "alias/truthound-staging-key"
 key_id = "alias/truthound-prod-key"
 ```
 
-### 실무 운영 가이드 개요
+### 4. PII에 대한 필드 레벨 암호화 사용
 
 ```python
 fle = FieldLevelEncryption(
@@ -323,7 +323,7 @@ fle = FieldLevelEncryption(
 )
 ```
 
-### 실무 운영 가이드 개요
+### 5. 검색 가능한 필드에 대해 결정론적 암호화 사용
 
 ```python
 # Enable searching on encrypted email
@@ -337,11 +337,11 @@ policies = {
 # SELECT * FROM users WHERE encrypted_email = encrypt('user@example.com')
 ```
 
-## 보안 Considerations
+## 보안 고려 사항
 
-1. 실무 운영 가이드에서 Never을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 Dev을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 Enable, Track을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 Rotate, KMS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 Less을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-6. 실무 운영 가이드에서 Avoid, Enables을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **코드에 키를 저장하지 않음** 환경 변수 또는 비밀 관리자 사용
+2. **환경마다 별도의 키 사용** - 개발, 준비, 운영
+3. **감사 로깅 활성화** - 모든 암호화/복호화 작업을 추적
+4. **키를 정기적으로 회전** - 클라우드 KMS 자동 회전 사용
+5. **형식 보존 암호화를 신중하게 사용** - 표준 암호화보다 덜 안전
+6. **필요한 경우를 제외하고 결정론적 암호화를 피하라** - 주파수 분석 공격 지원

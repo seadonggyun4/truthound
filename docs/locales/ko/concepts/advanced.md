@@ -1,52 +1,52 @@
-# Advanced Features (Phase 10)
+# 고급 기능(Phase 10)
 
-핵심 개념과 경계에서 Truthound, Phase, Module, Lineage, Realtime을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서는 Truthound의 10단계에 도입된 고급 기능(**ML 단위**, **데이터 계보 모듈** 및 **실시간 모듈**)을 설명합니다.
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 테이블 of Contents
+## 목차
 
 1. [개요](#overview)
-2. 핵심 개념과 경계에서 Module을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - [이상치 Detection](#anomaly-detection)
-   - [드리프트 Detection](#drift-detection)
-   - 핵심 개념과 경계에서 Rule, Learning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - 핵심 개념과 경계에서 Model, Registry을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 핵심 개념과 경계에서 Lineage, Module을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - 핵심 개념과 경계에서 Lineage, Graph을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - 핵심 개념과 경계에서 Lineage, Tracker을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - 핵심 개념과 경계에서 Impact, Analysis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 핵심 개념과 경계에서 Realtime, Module을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - 핵심 개념과 경계에서 Streaming, Sources을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - [Incremental 검증](#incremental-validation)
-   - 핵심 개념과 경계에서 State, Management을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-   - [체크포인트ing](#checkpointing)
-5. 핵심 개념과 경계에서 CLI, Commands을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+2. [ML 모듈](#ml-module)
+   - [이상 탐지](#anomaly-detection)
+   - [드리프트 감지](#drift-detection)
+   - [규칙 학습](#rule-learning)
+   - [모델 레지스트리](#model-registry)
+3. [데이터 계보 모듈](#lineage-module)
+   - [데이터 계보 그래프](#lineage-graph)
+   - [데이터 계보 추적기](#lineage-tracker)
+   - [영향 분석](#impact-analysis)
+4. [실시간 모듈](#realtime-module)
+   - [스트리밍 소스](#streaming-sources)
+   - [증분 검증](#incremental-validation)
+   - [상태 관리](#state-management)
+   - [체크포인트](#checkpointing)
+5. [CLI 명령](#cli-commands)
 6. [API 레퍼런스](#api-reference)
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 개요
+## 개요 <span id="overview"></span>
 
-핵심 개념과 경계에서 Truthound, Phase을(를) 다루는 항목입니다:
+Phase 10은 Truthound의 기능을 고급 데이터 품질 시나리오로 확장하는 세 가지 주요 모듈을 소개합니다.
 
-| 핵심 개념과 경계에서 Module을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Purpose을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 주요 기능 |
+| 모듈 | 목적 | 주요 특징 |
 |--------|---------|--------------|
-| 핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Machine learning-based 데이터 품질 | 핵심 개념과 경계에서 Anomaly을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 Lineage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Data 플로우 tracking | 핵심 개념과 경계에서 Graph-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 Realtime을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Streaming 검증 | Incremental 검증, checkpointing |
+| **ML** | 머신 학습 기반 데이터 품질 | 변칙 탐지, 드리프트 감지, 규칙 학습 |
+| **데이터 계보** | 데이터 흐름 추적 | 그래프 기반 계보, 영향 분석 |
+| **실시간** | 스트리밍 검증 | 증분 유효성 검사, 체크포인트 |
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## ML Module
+## ML 모듈 <span id="ml-module"></span>
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+ML 모듈은 데이터 품질 검증을 위한 기계 학습 기능을 제공합니다.
 
-### 이상치 Detection
+### 이상 탐지 <span id="anomaly-detection"></span>
 
-핵심 개념과 경계에서 Detect, ML-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+다양한 통계 및 ML 기반 방법을 사용하여 데이터의 이상 현상을 감지합니다.
 
-> 핵심 개념과 경계에서 `LazyFrame`, Note, LazyFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고**: 모든 ML 검출기는 훈련을 위해 `LazyFrame` 입력과 최소 10개의 샘플이 필요합니다.
 
 ```python
 from truthound.ml import ZScoreAnomalyDetector, IsolationForestDetector, EnsembleAnomalyDetector
@@ -86,21 +86,21 @@ ensemble.fit(df)
 result = ensemble.predict(df)
 ```
 
-#### Available Detectors
+#### 사용 가능한 감지기
 
-| 핵심 개념과 경계에서 Detector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 감지기 | 방법 | 권장 용도 |
 |----------|--------|----------|
-| 핵심 개념과 경계에서 `ZScoreAnomalyDetector`, ZScoreAnomalyDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Z-Score을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Normally을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `IQRAnomalyDetector`, IQRAnomalyDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Interquartile, Range을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Skewed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `MADAnomalyDetector`, MADAnomalyDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Median, Absolute, Deviation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Robust을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `IsolationForestDetector`, IsolationForestDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Isolation, Forest을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 High-dimensional을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `EnsembleAnomalyDetector`, EnsembleAnomalyDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Voting을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Combining을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `ZScoreAnomalyDetector` | Z 점수 | 정상적으로 분산된 데이터 |
+| `IQRAnomalyDetector` | 사분위수 범위 | 치우친 분포 |
+| `MADAnomalyDetector` | 중앙값 절대 편차 | 외부인에 강함 |
+| `IsolationForestDetector` | 고립 숲 | 높은 차원의 데이터 |
+| `EnsembleAnomalyDetector` | 투표 기반 앙상블 | 여러 개의 검출기 결합 |
 
-### 드리프트 Detection
+### 드리프트 감지 <span id="drift-detection"></span>
 
-핵심 개념과 경계에서 Detect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기준선과 현재 데이터 세트 간의 분포 드리프트를 검색합니다.
 
-> 핵심 개념과 경계에서 `LazyFrame`, Note, Drift, LazyFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고**: 드리프트 감지기는 `LazyFrame` 입력과 최소 10개 샘플이 필요합니다.
 
 ```python
 from truthound.ml import DistributionDriftDetector, FeatureDriftDetector
@@ -135,9 +135,9 @@ feature_detector.fit(baseline)
 result = feature_detector.detect(baseline, current)
 ```
 
-### Rule Learning
+### 규칙 학습 <span id="rule-learning"></span>
 
-핵심 개념과 경계에서 Automatically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터에서 유효성 검사 규칙을 자동으로 학습합니다.
 
 ```python
 from truthound.ml import PatternRuleLearner, DataProfileRuleLearner, ConstraintMiner
@@ -176,9 +176,9 @@ miner.fit(df.lazy())
 result = miner.predict(df.lazy())
 ```
 
-### Model Registry
+### 모델 레지스트리 <span id="model-registry"></span>
 
-핵심 개념과 경계에서 Manage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+ML 모델 수명주기 관리.
 
 ```python
 from truthound.ml import ModelRegistry, ZScoreAnomalyDetector, ModelState
@@ -199,15 +199,15 @@ detector.fit(df)  # State changes to TRAINED
 print(f"Model state: {detector.state}")  # ModelState.TRAINED
 ```
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Lineage Module
+## 데이터 계보 모듈 <span id="lineage-module"></span>
 
-핵심 개념과 경계에서 Lineage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+계보 모듈은 데이터 계보 트래킹 및 영향 분석을 제공합니다.
 
-### Lineage Graph
+### 데이터 계보 그래프 <span id="lineage-graph"></span>
 
-핵심 개념과 경계에서 Build을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 흐름 그래프를 빌드하고 쿼리합니다.
 
 ```python
 from truthound.lineage import LineageGraph, LineageNode, LineageEdge, NodeType, EdgeType
@@ -251,37 +251,37 @@ loaded_graph = LineageGraph.load("lineage.json")
 # - Raises LineageError if file is empty or contains invalid JSON
 ```
 
-#### Available NodeTypes
+#### 있음 NodeTypes
 
-| 핵심 개념과 경계에서 NodeType을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| NodeType | 설명 |
 |----------|-------------|
-| 핵심 개념과 경계에서 `SOURCE`, SOURCE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Raw data 소스 |
-| 핵심 개념과 경계에서 `TABLE`, TABLE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 테이블 |
-| 핵심 개념과 경계에서 `FILE`, FILE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 파일-based data |
-| 핵심 개념과 경계에서 `STREAM`, STREAM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Streaming 소스 |
-| 핵심 개념과 경계에서 `TRANSFORMATION`, TRANSFORMATION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `VALIDATION`, VALIDATION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증 체크포인트 |
-| 핵심 개념과 경계에서 `MODEL`, MODEL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `REPORT`, REPORT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 리포트 |
-| 핵심 개념과 경계에서 `EXTERNAL`, EXTERNAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 External을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `VIRTUAL`, VIRTUAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Virtual/computed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `SOURCE` | 원시 데이터 소스 |
+| `TABLE` | 데이터베이스 테이블 |
+| `FILE` | 파일 기반 데이터 |
+| `STREAM` | 스트리밍 소스 |
+| `TRANSFORMATION` | 데이터 변환 |
+| `VALIDATION` | 검증 체크포인트 |
+| `MODEL` | ML 모델 |
+| `REPORT` | 출력 보고서 |
+| `EXTERNAL` | 외부 시스템 |
+| `VIRTUAL` | 가상/계산된 데이터 집합 |
 
-#### Available EdgeTypes
+#### 있음 EdgeTypes
 
-| 핵심 개념과 경계에서 EdgeType을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| EdgeType | 설명 |
 |----------|-------------|
-| 핵심 개념과 경계에서 `DERIVED_FROM`, DERIVED_FROM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `TRANSFORMED_TO`, TRANSFORMED_TO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Transformation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `VALIDATED_BY`, VALIDATED_BY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증 relationship |
-| 핵심 개념과 경계에서 `USED_BY`, USED_BY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Usage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `JOINED_WITH`, JOINED_WITH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Join을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `AGGREGATED_TO`, AGGREGATED_TO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Aggregation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `FILTERED_TO`, FILTERED_TO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `DEPENDS_ON`, DEPENDS_ON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Generic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `DERIVED_FROM` | 데이터 파생 |
+| `TRANSFORMED_TO` | 변환 |
+| `VALIDATED_BY` | 검증 관계 |
+| `USED_BY` | 사용 관계 |
+| `JOINED_WITH` | 작업 참여 |
+| `AGGREGATED_TO` | 집합 |
+| `FILTERED_TO` | 필터 작동 |
+| `DEPENDS_ON` | 일반적인 의존성 |
 
-### Lineage Tracker
+### 데이터 계보 추적기 <span id="lineage-tracker"></span>
 
-핵심 개념과 경계에서 Track을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+각 작업 유형에 대한 전용 방법으로 데이터 작업을 추적합니다.
 
 ```python
 from truthound.lineage import LineageTracker, OperationType
@@ -324,7 +324,7 @@ graph = tracker.graph
 print(f"Nodes: {graph.node_count}, Edges: {graph.edge_count}")
 ```
 
-#### 핵심 개념과 경계 개요
+#### 대안: 복잡한 작업을 위한 Context Manager
 
 ```python
 with tracker.track("my_operation", OperationType.TRANSFORM) as ctx:
@@ -338,9 +338,9 @@ with tracker.track("my_operation", OperationType.TRANSFORM) as ctx:
     print(f"Targets: {ctx.targets}")
 ```
 
-### Impact Analysis
+### 영향 분석 <span id="impact-analysis"></span>
 
-핵심 개념과 경계에서 Analyze을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 파이프라인의 변경 사항 영향을 분석합니다.
 
 ```python
 from truthound.lineage import ImpactAnalyzer, LineageGraph
@@ -364,15 +364,15 @@ for node in downstream_impact.affected_nodes:
     print(f"Node: {node.id}, Severity: {node.impact_level}")
 ```
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Realtime Module
+## 실시간 모듈 <span id="realtime-module"></span>
 
-핵심 개념과 경계에서 Realtime을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Realtime 모듈은 스트리밍 데이터 검증 기능을 제공합니다.
 
-### Streaming Sources
+### 스트리밍 소스 <span id="streaming-sources"></span>
 
-핵심 개념과 경계에서 Connect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+다양한 스트리밍 소스에 연결.
 
 ```python
 from truthound.realtime import MockStreamingSource, StreamingConfig
@@ -386,31 +386,31 @@ with source as s:
     print(f"Read {len(batch)} records")
 ```
 
-#### Available Sources
+#### 사용 가능한 소스
 
-핵심 개념과 경계에서 Truthound을(를) 다루는 항목입니다:
+Truthound은 두 가지 스트리밍 아키텍처를 제공합니다.
 
-핵심 개념과 경계에서 `IStreamAdapter`, Protocol-based, Adapters, IStreamAdapter을(를) 다루는 항목입니다:
+**프로토콜 기반 어댑터** (비동기, `IStreamAdapter`) 구현:
 
-| 어댑터 | 핵심 개념과 경계에서 Library을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 설정 |
+| 어댑터 | 도서관 | 설정 |
 |---------|---------|---------------|
-| 핵심 개념과 경계에서 `KafkaAdapter`, KafkaAdapter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 `bootstrap_servers`, `topic`, `consumer_group`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `KinesisAdapter`, KinesisAdapter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 `stream_name`, `region`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `KafkaAdapter` | aiokafka | `bootstrap_servers`, `topic`, `consumer_group` |
+| `KinesisAdapter` | aiobotocore | `stream_name`, `region` |
 
-핵심 개념과 경계에서 `StreamingSource`, StreamingSource, Pattern을(를) 다루는 항목입니다:
+**StreamingSource 본** (동기화, `StreamingSource` 기본 클래스 확장):
 
-| 소스 | 핵심 개념과 경계에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 설정 |
+| 소스 | 설명 | 설정 |
 |--------|-------------|---------------|
-| 핵심 개념과 경계에서 `MockStreamingSource`, MockStreamingSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Test을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 `n_records`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `ParquetSource`, ParquetSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Parquet 파일 streaming | 핵심 개념과 경계에서 `path`, `batch_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `CSVSource`, CSVSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CSV 파일 streaming | 핵심 개념과 경계에서 `path`, `batch_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 핵심 개념과 경계에서 `PubSubSource`, PubSubSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Google, Cloud, Pub/Sub을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 `project_id`, `subscription_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `MockStreamingSource` | 생성된 데이터를 이용한 테스트 소스 | `n_records` |
+| `ParquetSource` | Parquet 파일 스트리밍 | `path`, `batch_size` |
+| `CSVSource` | CSV 파일 스트리밍 | `path`, `batch_size` |
+| `PubSubSource` | 구글 클라우드 펍/서브 | `project_id`, `subscription_id` |
 
-핵심 개념과 경계에서 Note, Kafka, Kinesis, Pub/Sub, StreamingSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+참고: Kafka와 Kinesis는 비동기 작업에서 프로토콜 기반 어댑터 아키텍처를 사용합니다. Pub/Sub는 동기 작업에서 StreamingSource 패턴을 사용합니다.
 
-### Incremental 검증
+### 증분 검증 <span id="incremental-validation"></span>
 
-핵심 개념과 경계에서 Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+상태 관리를 통해 데이터를 점진적으로 검증합니다.
 
 ```python
 from truthound.realtime import IncrementalValidator, MemoryStateStore, StreamingConfig
@@ -437,9 +437,9 @@ result2 = validator.validate_batch(batch2)
 print(f"Batch 2: {result2.record_count} records, {result2.issue_count} issues")
 ```
 
-### State Management
+### 상태 관리 <span id="state-management"></span>
 
-핵심 개념과 경계에서 Persist을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+일괄 처리에 걸쳐 유효성 검사를 유지합니다.
 
 ```python
 from truthound.realtime import MemoryStateStore
@@ -464,9 +464,9 @@ store.delete("validation_stats")
 store.clear()
 ```
 
-### 체크포인트ing
+### 체크포인트 <span id="checkpointing"></span>
 
-핵심 개념과 경계에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+오류 허용오차를 위한 체크포인트을 만들고 복원합니다.
 
 ```python
 from truthound.realtime import CheckpointManager, MemoryStateStore
@@ -501,9 +501,9 @@ with tempfile.TemporaryDirectory() as tmpdir:
     manager.restore(checkpoint.checkpoint_id, new_state)
 ```
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## CLI Commands
+## CLI 명령 <span id="cli-commands"></span>
 
 ### ML 명령
 
@@ -524,7 +524,7 @@ truthound ml learn-rules data.csv --output rules.json
 truthound ml learn-rules data.csv --strictness strict --min-confidence 0.95
 ```
 
-### Lineage Commands
+### 계보 명령
 
 ```bash
 # Show lineage graph
@@ -543,21 +543,21 @@ truthound lineage visualize lineage.json -o graph.svg --renderer graphviz
 truthound lineage visualize lineage.json -o graph.md --renderer mermaid
 ```
 
-!!! note "참고"
-    - 핵심 개념과 경계에서 HTML, `d3`, Interactive, D3.js을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-    - 핵심 개념과 경계에서 HTML, `cytoscape`, Cytoscape.js을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-    - 핵심 개념과 경계에서 `graphviz`, Static, Graphviz, SVG/PNG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-    - 핵심 개념과 경계에서 `mermaid`, Mermaid, Markdown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! note "지원 렌더러"
+    - `d3`: 대화형 D3.js (HTML)
+    - `cytoscape`: 사이토스케이프.js (HTML)
+    - `graphviz`: 정적 그래프비즈 (SVG/PNG)
+    - `mermaid`: 인어 다이어그램 (Markdown)
 
 ### 실시간 명령
 
-!!! warning "참고"
-핵심 개념과 경계에서 Truthound을(를) 다루는 항목입니다:
+!!! warning "체크포인트 vs 실시간 체크포인트"
+    Truthound에는 두 가지 체크포인트 시스템이 있습니다.
 
-    - **`truthound checkpoint`**: For CI/CD 파이프라인 (YAML 설정 파일 based)
-    - 핵심 개념과 경계에서 `truthound realtime checkpoint`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+    - **`truthound checkpoint`**: CI/CD 파이프라인용(YAML 구성 파일 기반)
+    - **`truthound realtime checkpoint`**: 스트리밍 유효성 검사용(디렉토리 기반 상태 관리)
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+    이 두 명령은 완전히 다른 목적을 가지고 있으며 다른 옵션을 가지고 있습니다.
 
 ```bash
 # Start streaming validation
@@ -577,40 +577,40 @@ truthound realtime checkpoint show <checkpoint-id> --dir ./checkpoints
 truthound realtime checkpoint delete <checkpoint-id> --dir ./checkpoints --force
 ```
 
-!!! note "참고"
-    - 핵심 개념과 경계에서 `mock`, Mock을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-    - 핵심 개념과 경계에서 `kafka:topic_name`, Kafka을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-    - 핵심 개념과 경계에서 `kinesis:stream_name`, Kinesis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! note "스트리밍 소스 형식"
+    - `mock`: 테스트를 위한 모의 데이터 소스
+    - `kafka:topic_name`: Kafka 주제 (아이오카프카 필요)
+    - `kinesis:stream_name`: 운동성 스트림 (아이오보토코어 필요)
 
-### 체크포인트 System Comparison
+### 체크포인트 시스템 비교
 
-| 핵심 개념과 경계에서 Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Purpose을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Key, Options을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 핵심 개념과 경계에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 명령 | 목적 | 키 옵션 | 설명 |
 |---------|---------|-------------|-------------|
-| 핵심 개념과 경계에서 `truthound checkpoint run`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CI/CD 파이프라인 | 핵심 개념과 경계에서 `--config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Run 검증 based on YAML 설정 파일 |
-| 핵심 개념과 경계에서 `truthound checkpoint list`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CI/CD 파이프라인 | 핵심 개념과 경계에서 `--config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | List 체크포인트 from 설정 파일 |
-| 핵심 개념과 경계에서 `truthound checkpoint validate`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CI/CD 파이프라인 | 핵심 개념과 경계에서 `<config-file>`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Validate 설정 파일 |
-| 핵심 개념과 경계에서 `truthound realtime checkpoint list`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Streaming 검증 | 핵심 개념과 경계에서 `--dir`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | List streaming state 체크포인트 |
-| 핵심 개념과 경계에서 `truthound realtime checkpoint show`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Streaming 검증 | 핵심 개념과 경계에서 `--dir`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Show specific 체크포인트 details |
-| 핵심 개념과 경계에서 `truthound realtime checkpoint delete`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Streaming 검증 | 핵심 개념과 경계에서 `--dir`, `--force`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Delete 체크포인트 |
+| `truthound checkpoint run` | CI/CD 파이프라인 | `--config` | YAML 설정 파일을 기반으로 유효성 검사 실행 |
+| `truthound checkpoint list` | CI/CD 파이프라인 | `--config` | 설정 파일에서 체크포인트 목록 |
+| `truthound checkpoint validate` | CI/CD 파이프라인 | `<config-file>` | 설정 파일 검사 |
+| `truthound realtime checkpoint list` | 스트리밍 검증 | `--dir` | 스트리밍 상태 체크포인트 목록 |
+| `truthound realtime checkpoint show` | 스트리밍 검증 | `--dir` | 특정 체크포인트 상세 정보 보기 |
+| `truthound realtime checkpoint delete` | 스트리밍 검증 | `--dir`, `--force` | 체크포인트 삭제 |
 
-핵심 개념과 경계에서 CI/CD, Checkpoint, Example을(를) 다루는 항목입니다:
+**CI/CD 체크포인트 예제** ([문서/가이드/ci-cd.md](../guides/ci-cd.md))을 참조하십시오 :
 ```bash
 # Run checkpoint with YAML config file
 truthound checkpoint run daily_data_validation --config truthound.yaml
 truthound checkpoint list --config truthound.yaml
 ```
 
-**Realtime 체크포인트 Example**:
+**실시간 체크포인트 예제**:
 ```bash
 # Manage streaming validation state
 truthound realtime checkpoint list --dir ./streaming_checkpoints
 ```
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## API 레퍼런스
+## API 레퍼런스 <span id="api-reference"></span>
 
-### ML Module
+### ML 모듈
 
 ```python
 from truthound.ml import (
@@ -640,7 +640,7 @@ from truthound.ml import (
 )
 ```
 
-### Lineage Module
+### 데이터 계보 모듈
 
 ```python
 from truthound.lineage import (
@@ -662,7 +662,7 @@ from truthound.lineage import (
 )
 ```
 
-### Realtime Module
+### 실시간 모듈
 
 ```python
 from truthound.realtime import (
@@ -694,11 +694,11 @@ from truthound.realtime import (
 )
 ```
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 예시
+## 예제
 
-### Complete ML 파이프라인
+### ML 파이프라인 완성
 
 ```python
 import polars as pl
@@ -734,7 +734,7 @@ anomaly_result = detector.predict(prod_df)
 print(f"Found {anomaly_result.anomaly_count} anomalies")
 ```
 
-### Complete Lineage Tracking
+### 전체 계보 추적
 
 ```python
 from truthound.lineage import LineageTracker, ImpactAnalyzer, OperationType
@@ -768,7 +768,7 @@ impact = analyzer.analyze_downstream("raw_sales.csv")
 print(f"Changing raw_sales.csv affects {len(impact.affected_nodes)} downstream nodes")
 ```
 
-### Complete Streaming 검증
+### 완벽한 스트리밍 검증
 
 ```python
 from truthound.realtime import (
@@ -818,27 +818,27 @@ with tempfile.TemporaryDirectory() as tmpdir:
     print(f"Processed {total_records} records with {total_issues} issues")
 ```
 
-핵심 개념과 경계에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 권장 방식
+## 권장 사항
 
-### ML Module
+### ML 모듈
 
-1. 핵심 개념과 경계에서 Always, Fit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 핵심 개념과 경계에서 Combine을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 핵심 개념과 경계에서 Monitor, Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 핵심 개념과 경계에서 Version을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **항상 훈련 데이터에 적합**: 깔끔하고 대표적인 데이터에 대한 맞춤 탐지기
+2. **견고성을 위해 앙상블 사용**: 정확도 향상을 위해 여러 개의 검출기를 결합
+3. **모니터 드리프트를 지속적으로**: 운영에서 정기적인 드리프트 점검 설정
+4. **모델 버전**: 레지스트리를 사용하여 모델 버전 추적
 
-### Lineage Module
+### 데이터 계보 모듈
 
-1. 핵심 개념과 경계에서 Track, Balance을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 핵심 개념과 경계에서 IDs, Make을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 핵심 개념과 경계에서 Regular을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 핵심 개념과 경계에서 Document, Add을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **적절한 입도에서 추적**: 상세 수준과 처리 비용 간 균형
+2. **의미있는 노드 ID 사용**: 계보 그래프를 읽을 수 있게 만들기
+3. **정기적인 영향 분석**: 주요 변경 사항 전에, 영향 확인
+4. **문서 변환**: 작업에 메타데이터 추가
 
-### Realtime Module
+### 실시간 모듈
 
-1. 핵심 개념과 경계에서 Choose, Balance을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 핵심 개념과 경계에서 Checkpoint, Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 핵심 개념과 경계에서 Monitor, Prevent을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 핵심 개념과 경계에서 Handle, Implement을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **적절한 배치 크기 선택**: 지연 시간과 처리량 간 균형
+2. **체크포인트를 자주 저장**: 실패로부터의 복구 활성화
+3. **상태 저장소 크기 모니터링**: 큰 상태의 메모리 문제 방지
+4. **역압을 취급하십시오**: 적절한 흐름 제어 구현

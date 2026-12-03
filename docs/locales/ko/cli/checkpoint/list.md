@@ -1,42 +1,42 @@
-# truthound 체크포인트 list
+# truthound checkpoint list
 
-List all available 체크포인트 in a 설정 파일.
+구성 파일에서 사용 가능한 모든 체크포인트를 나열합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound checkpoint list [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 명령은 필수 인수가 없습니다.
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-c`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트 설정 파일 |
-| CLI 명령 실행에서 `--format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-f`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `console`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--config` | `-c` | None | 체크포인트 설정 파일 |
+| `--format` | `-f` | `console` | 출력 형식(console, json) |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `checkpoint list`을(를) 다루는 항목입니다:
+`checkpoint list` 명령은 구성 파일에 정의된 모든 체크포인트을 표시합니다.
 
-1. **Lists** all 체크포인트 names
-2. CLI 명령 실행에서 Shows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. **Displays** 검증기 counts
-4. **리포트** notification settings
+1. **목록** 모든 체크포인트 이름
+2. **표시 내용** 설명 및 데이터 자산
+3. **표시** 검증기 수
+4. **보고서** 알림 설정
 
-## 예시
+## 예제
 
-### Basic Usage
+### 기본 사용법
 
 ```bash
 truthound checkpoint list --config truthound.yaml
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Checkpoints (2):
   - daily_data_validation
@@ -49,19 +49,19 @@ Checkpoints (2):
       Triggers: 1
 ```
 
-### Custom 설정 파일
+### 사용자 설정 파일
 
 ```bash
 truthound checkpoint list --config production.yaml
 ```
 
-### JSON Output
+### JSON 출력
 
 ```bash
 truthound checkpoint list --config truthound.yaml --format json
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```json
 [
   {
@@ -85,29 +85,29 @@ CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
 ]
 ```
 
-CLI 명령 실행에서 JSON, Note을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+참고: JSON 출력은 체크포인트 객체의 배열을 직접 반환합니다(외부 객체에 래핑되지 않음).
 
-### Detailed View
+### 자세히 보기
 
-CLI 명령 실행에서 JSON, `jq`을(를) 다루는 항목입니다:
+콘솔 출력은 요약을 보여줍니다. 자세한 체크포인트 정보는 JSON 형식을 사용하고 파이프를 `jq`으로 사용하십시오.
 
 ```bash
 truthound checkpoint list --format json | jq '.[] | select(.name == "daily_data_validation")'
 ```
 
-## Use Cases
+## 사용 사례
 
-### 1. Discovery
+### 1. 발견
 
-Find available 체크포인트 in a project:
+프로젝트에서 사용 가능한 체크포인트를 찾습니다.
 
 ```bash
 truthound checkpoint list -c truthound.yaml
 ```
 
-### 2. CI/CD Script
+### 2. CI/CD 스크립트
 
-CLI 명령 실행에서 List을(를) 다루는 항목입니다:
+자동 실행을 위한 목록 체크포인트:
 
 ```bash
 # Run all checkpoints
@@ -116,27 +116,27 @@ for checkpoint in $(truthound checkpoint list --format json | jq -r '.[].name');
 done
 ```
 
-### 3. Documentation
+### 3. 문서
 
-Generate 체크포인트 documentation:
+체크포인트 문서 생성:
 
 ```bash
 truthound checkpoint list --format json > docs/checkpoints.json
 ```
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 오류 (구성 파일을 찾을 수 없습니다, 잘못된, 또는 다른 오류) |
 
-## Related Commands
+## 관련 명령
 
-- [`checkpoint run`](run.md) - Run a 체크포인트
-- [`checkpoint validate`](validate.md) - Validate 설정
-- [`checkpoint init`](init.md) - Initialize 설정
+- [`checkpoint run`](run.md) - 체크포인트 실행
+- [`checkpoint validate`](validate.md) - 구성 확인
+- [`checkpoint init`](init.md) - 구성 초기화
 
-## 함께 보기
+## 관련 문서
 
-- [CI/CD 통합 Guide](../../guides/ci-cd.md)
+- [CI/CD 통합 가이드](../../guides/ci-cd.md)

@@ -1,6 +1,6 @@
 # HTML 리포트
 
-실무 운영 가이드에서 Data Docs, Truthound, HTML, Data, Docs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound Data Docs 모듈은 데이터 프로파일 결과를 독립적인 HTML 보고서로 변환합니다.
 
 ## 빠른 시작
 
@@ -15,7 +15,7 @@ html = generate_html_report(
     output_path="report.html",
 )
 
-# 한국어 공공/연구 보고서 라벨
+# Korean public/research report labels
 html = generate_html_report(
     profile=profile_dict,
     title="데이터 품질 분석 보고서",
@@ -38,9 +38,9 @@ html = generate_report_from_file(
 
 ## HTMLReportBuilder
 
-실무 운영 가이드에서 HTML, `HTMLReportBuilder`, HTMLReportBuilder을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+세부 설정을 직접 제어하려면 `HTMLReportBuilder`을 사용하세요.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.datadocs import HTMLReportBuilder, ReportTheme
@@ -108,18 +108,14 @@ metadata fingerprint 같은 재현성 정보를 사용합니다. fingerprint에�
 escape 처리됩니다. 신뢰할 수 있는 보고서 커스터마이징을 위한 `custom_css`와
 `custom_js` 설정은 기존처럼 사용할 수 있습니다.
 
-보고서 본문은 `[표 1]`, `[그림 2]`, `부록 C`처럼 자동 생성된 보고서 객체를
-참조하여 해석과 근거를 연결합니다. 본문에서 표 또는 그림 번호가 반복되는 것은
-의도된 참조이며, canonical 번호는 각 표·그림 캡션에 유지됩니다.
-보고서 객체 참조는 렌더링 전에 registry에 등록되므로, 자동 생성 문장이 실제
-보고서 구조에 없는 표, 그림, 부록을 가리키지 않도록 검증할 수 있습니다.
+보고서 본문에서 `Table 1`, `Figure 2` 및 `Appendix C`와 같은 상호 참조 생성 된 객체를 독자가 해석에서 증거로 이동할 수 있도록합니다. 서술 텍스트에서 표 또는 그림 번호를 반복하는 것은 의도적입니다. 표준 개체 번호는 테이블 또는 그림 캡션에 첨부되어 있습니다. 보고서 개체 참조는 렌더링 전에 등록되므로 생성 된 내러티브는 보고서 구조에없는 개체를 가리키지 않습니다.
 
 샘플 bundle 계약은 공개 테마인 `light`, `dark`, `minimal` 각각에 대해 한국어
 A4 HTML 보고서를 생성합니다. 샘플 smoke는 binary golden image를 저장하지 않고
 보고서 제목, 표/그림/부록 번호 체계, 진단 기준 부록, 한국어 typography,
 localized alert narrative가 유지되는지 확인합니다.
 
-### Detailed 설정 with ReportConfig
+### ReportConfig을 사용한 세부 구성
 
 ```python
 from truthound.datadocs import (
@@ -173,7 +169,7 @@ html = builder.build(profile_dict)
 
 ## ProfileDataConverter
 
-실무 운영 가이드에서 `ProfileDataConverter`, ProfileDataConverter, TableProfile을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`ProfileDataConverter`은 TableProfile 데이터를 보고서 지원 구조로 변환합니다.
 
 ```python
 from truthound.datadocs.builder import ProfileDataConverter
@@ -212,7 +208,7 @@ alerts = converter.get_alerts()  # list[AlertSpec]
 recommendations = converter.get_recommendations()  # list[str]
 ```
 
-## Convenience Functions
+## 편의 함수
 
 ### generate_html_report
 
@@ -253,7 +249,7 @@ export_report(profile_dict, "report.html", format="html")
 export_report(profile_dict, "report.pdf", format="pdf")
 ```
 
-## Complete 워크플로우 Example
+## 완벽한 워크플로우 예
 
 ```python
 import truthound as th
@@ -279,7 +275,7 @@ html = generate_html_report(
 print(f"Report generated: {len(html):,} bytes")
 ```
 
-## CLI Usage
+## CLI 사용법
 
 ```bash
 # Basic usage
@@ -295,9 +291,9 @@ truthound docs generate profile.json -o report.html \
 truthound docs generate profile.json -o report.pdf --format pdf
 ```
 
-## Customization
+## 사용자 정의
 
-### Custom CSS
+### 사용자 정의 CSS
 
 ```python
 config = ReportConfig(
@@ -312,7 +308,7 @@ config = ReportConfig(
 )
 ```
 
-### Custom JavaScript
+### 사용자 지정 JavaScript
 
 ```python
 config = ReportConfig(
@@ -324,7 +320,7 @@ config = ReportConfig(
 )
 ```
 
-### Adding a Logo
+### 로고 추가
 
 ```python
 # Add logo via URL
@@ -389,9 +385,9 @@ class ReportMetadata:
     version: str = ""
 ```
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 Themes, Theme을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Charts, Chart을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [Sections](sections.md) - Section 설정
-- 실무 운영 가이드에서 PDF, Export을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [테마](themes.md) - 테마 사용자 정의
+- [차트](charts.md) - 차트 렌더링
+- [섹션](sections.md) - 섹션 구성
+- [PDF 내보내기](pdf-export.md) - PDF 내보내기

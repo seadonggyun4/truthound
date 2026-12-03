@@ -1,4 +1,6 @@
-# 리포터 Guide Redirect
+# 리포터 가이드 리디렉션
 
-- 실무 운영 가이드에서 Reporter, SDK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [Plugin 플랫폼](../concepts/plugins.md)
+검증 결과를 원하는 형식으로 출력하려면 리포터 SDK를 참고하세요. 새 리포터를 플러그인으로 등록하는 방법은 플러그인 플랫폼 문서에 있습니다.
+
+- [리포터 SDK](reporter-sdk.md)
+- [플러그인 플랫폼](../concepts/plugins.md)

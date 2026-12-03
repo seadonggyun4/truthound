@@ -1,43 +1,43 @@
 # 플러그인 명령
 
-CLI 명령 실행에서 Truthound, Plugin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound 플러그인을 검색, 로드 및 관리하기 위한 플러그인 관리 명령.
 
 ## 개요
 
-| CLI 명령 실행에서 Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Primary, Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 명령 | 설명 | 주요 사용 사례 |
 |---------|-------------|------------------|
-| CLI 명령 실행에서 `plugins list`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Discovery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `plugins info`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Show을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Inspection을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `plugins load`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Load을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Activation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `plugins unload`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Unload을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Cleanup을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `plugins enable`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Activation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `plugins disable`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Disable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Deactivation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `plugins create`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Development을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| [`plugins list`](list.md) | 발견된 플러그인 목록 | 발견 |
+| [`plugins info`](info.md) | 플러그인 상세 정보 보기 | 검사 |
+| [`plugins load`](load.md) | 플러그인 불러오기 | 활성화 |
+| [`plugins unload`](unload.md) | 플러그인 언로드 | 청소 |
+| [`plugins enable`](enable.md) | 플러그인 활성화 | 활성화 |
+| [`plugins disable`](disable.md) | 플러그인 비활성화 | 비활성화 |
+| [`plugins create`](create.md) | 플러그인 템플릿 생성 | 개발 |
 
-## Plugin Types
+## 플러그인 종류
 
-| CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 유형 | 설명 |
 |------|-------------|
-| CLI 명령 실행에서 `validator`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Custom 검증기 plugins |
-| CLI 명령 실행에서 `reporter`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `hook`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Event을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `datasource`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Data 소스 connection plugins |
-| CLI 명령 실행에서 `action`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Notification/action을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `custom`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 General-purpose을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `validator` | 사용자 정의 검증기 플러그인 |
+| `reporter` | 사용자 지정 리포터 플러그인 |
+| `hook` | 이벤트 훅 플러그인 (인증 전후) |
+| `datasource` | 데이터 소스 연결 플러그인 |
+| `action` | 알림/액션 플러그인 |
+| `custom` | 범용 커스텀 플러그인 |
 
-## Plugin States
+## 플러그인 상태
 
-| CLI 명령 실행에서 State을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Color을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 상태 | 설명 | 색상 |
 |-------|-------------|-------|
-| CLI 명령 실행에서 `discovered`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Found을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yellow을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `loading`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Loading을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Cyan을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `loaded`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Load을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Blue을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `active`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Activated을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Green을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `inactive`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Deactivated을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Gray을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `error`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Red을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `unloading`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Unloading을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yellow을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `discovered` | 발견 (로드되지 않음) | 노란색 |
+| `loading` | 로드 중 | 청록색 |
+| `loaded` | 로드 완료 | 파란색 |
+| `active` | 활성화됨 | 녹색 |
+| `inactive` | 비활성화됨 | 회색 |
+| `error` | 오류 발생 | 빨간색 |
+| `unloading` | 불러오는 중 | 노란색 |
 
-## Plugin Lifecycle
+## 플러그인 수명 주기
 
 ```mermaid
 graph LR
@@ -52,9 +52,9 @@ graph LR
     C --> G
 ```
 
-## Quick 예시
+## 간단한 예제
 
-### List Plugins
+### 목록 플러그인
 
 ```bash
 # List all plugins
@@ -73,7 +73,7 @@ truthound plugins list --verbose
 truthound plugins list --json
 ```
 
-### Manage Plugins
+### 플러그인 관리
 
 ```bash
 # Load and activate plugin
@@ -90,7 +90,7 @@ truthound plugins disable my-validator
 truthound plugins unload my-validator
 ```
 
-### Create Plugins
+### 플러그인 만들기
 
 ```bash
 # Create validator plugin
@@ -103,7 +103,7 @@ truthound plugins create my-reporter --type reporter --author "John Doe"
 truthound plugins create my-hook --type hook --output ./plugins
 ```
 
-## Plugin Development 워크플로우
+## 플러그인 개발 워크플로
 
 ```bash
 # 1. Create plugin template
@@ -125,7 +125,7 @@ truthound plugins disable my-custom-validator
 truthound plugins unload my-custom-validator
 ```
 
-## Generated Plugin Structure
+## 생성된 플러그인 구조
 
 ```
 truthound-plugin-my-validator/
@@ -136,9 +136,9 @@ truthound-plugin-my-validator/
 └── README.md          # Documentation
 ```
 
-## Use Cases
+## 사용 사례
 
-### 1. Discover Available Plugins
+### 1. 사용 가능한 플러그인 찾기
 
 ```bash
 # See all plugins with their states
@@ -148,7 +148,7 @@ truthound plugins list --verbose
 truthound plugins list --type validator
 ```
 
-### 2. Manage Plugin Lifecycle
+### 2. 플러그인 수명 관리
 
 ```bash
 # Load plugin for use
@@ -164,7 +164,7 @@ truthound plugins enable my-validator
 truthound plugins unload my-validator
 ```
 
-### 3. Create Custom Plugins
+### 3. 사용자 지정 플러그인 만들기
 
 ```bash
 # Create a custom validator
@@ -174,18 +174,18 @@ truthound plugins create company-validators \
   --output ./plugins
 ```
 
-## Command 레퍼런스
+## 명령 참조
 
-- CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Show을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Load을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Unload을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Disable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [플러그인 목록](list.md) - 발견된 플러그인 목록
+- [플러그인 정보](info.md) - 플러그인 세부 정보 표시
+- [플러그인 로드](load.md) - 플러그인 불러오기
+- [플러그인 언로드](unload.md) - 플러그인 언로드
+- [플러그인 활성화](enable.md) - 플러그인 활성화
+- [플러그인 비활성화](disable.md) - 플러그인 사용안함
+- [플러그인 만들기](create.md) - 플러그인 템플릿 만들기
 
-## 함께 보기
+## 관련 문서
 
-- CLI 명령 실행에서 Plugin, System을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [사용자 정의 검증기 Tutorial](../../tutorials/custom-validator.md)
-- [스캐폴딩 명령](../scaffolding/index.md)
+- [플러그인 시스템](../../concepts/plugins.md)
+- [사용자 정의 검증기 튜토리얼](../../tutorials/custom-validator.md)
+- [기본 파일 생성 명령](../scaffolding/index.md)

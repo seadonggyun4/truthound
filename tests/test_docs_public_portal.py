@@ -36,12 +36,18 @@ def test_full_korean_gate_accepts_only_actual_core_ui_links(tmp_path, monkeypatc
     <link rel="alternate" href="../en/dashboard/" hreflang="en">
     <a href="../cli/dashboard/">명령어</a>
     <a href="../guides/datadocs/dashboard/">사용법</a>
-    <a href="https://github.com/seadonggyun4/Truthound/edit/main/docs/ko/dashboard/index.md">편집</a>'''
+    <a href="https://github.com/seadonggyun4/Truthound/edit/main/docs/locales/ko/dashboard/index.md">편집</a>'''
     assert _check_korean_site(tmp_path, monkeypatch, body, "full") == 0
 
 
 @pytest.mark.parametrize("surface,body", [
     ("public", '<a href="https://www.truthound-docs.tech/dashboard/">UI</a>'),
+    ("public", '<article class="md-content">This page has English content only.</article>'),
+    ("public", '<p>검증에서 CLI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.</p>'),
+    ("public", '<p>설정에서 초기화을(를) 다루는 항목입니다:</p>'),
+    ("public", '<p>검증 단계 @@CODE12@@</p>'),
+    ("public", '<p>검증 단계 ⟦2⟧</p>'),
+    ("public", '<p>사용할 파이\ufffd입니다.</p>'),
     ("full", '<a href="https://evil.example/dashboard/">외부</a>'),
     ("full", '<a href="https://[invalid/dashboard/">잘못된 URL</a>'),
     ("full", '<a href="https://www.truthound-docs.tech/other/dashboard/">미등록</a>'),
@@ -198,10 +204,37 @@ def test_language_redirect_matches_static_i18n_output_layout() -> None:
     redirects = json.loads((REPO_ROOT / "vercel.json").read_text())["redirects"]
 
     assert 'if (lang === "ko")' in redirect_js
-    assert 'var nextPath = "/en" + (path === "/" ? "/" : path);' in redirect_js
+    assert 'window.location.replace("/en/" + window.location.search + window.location.hash)' in redirect_js
     assert '"/" + lang + "/"' not in redirect_js
     assert {"source": "/ko/:path*/", "destination": "/:path*/", "permanent": True} in redirects
     assert {"source": "/ko/", "destination": "/", "permanent": True} in redirects
+
+
+def test_switching_back_to_korean_survives_english_browser_preference():
+    script = REPO_ROOT / "docs/javascripts/language-redirect.js"
+    harness = r"""
+        const assert = require("node:assert/strict");
+        const vm = require("node:vm");
+        const source = require("node:fs").readFileSync(process.argv[1], "utf8");
+        const storage = new Map();
+        function visit(pathname, referrer = "") {
+          const result = {};
+          const location = { pathname, origin: "https://docs.example", search: "?q=q", hash: "#install",
+                             replace(url) { result.redirect = url } };
+          const localStorage = { getItem(key) { return storage.get(key) },
+                                 setItem(key, val) { storage.set(key, val) } };
+          const document = { referrer, addEventListener(event, listener) { result[event] = listener } };
+          vm.runInNewContext(source, { window: { location, localStorage }, navigator: { languages: ["en-US", "ko"] }, document });
+          return result;
+        }
+        assert.equal(visit("/").redirect, "/en/?q=q#install");
+        const en = visit("/en/guides/mcp/");
+        en.click({ target: { closest() { return { hreflang: "ko" } } } });
+        assert.equal(visit("/").redirect, undefined);
+        assert.equal(visit("/guides/mcp/").redirect, undefined);
+        assert.equal(visit("/", "https://docs.example/guides/").redirect, undefined);
+    """
+    subprocess.run(["node", "-e", harness, str(script)], check=True)
 
 
 def test_public_docs_have_real_korean_locale_overlays() -> None:
@@ -459,3 +492,17 @@ def test_fetch_external_docs_clones_missing_sources_into_dot_external(tmp_path: 
 
     fetched_again = fetch_module.ensure_external_sources(repo_root=repo_root, manifest=manifest)
     assert fetched_again == 0
+
+
+def test_rendered_fragment_check_follows_translated_links(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(REPO_ROOT / "docs/scripts"))
+    from check_rendered_fragments import broken_fragments
+
+    translated = tmp_path / "guides" / "index.html"
+    translated.parent.mkdir()
+    translated.write_text('<article class="md-content"><h2 id="설치">설치</h2></article>', encoding="utf-8")
+    (tmp_path / "index.html").write_text(
+        '<article class="md-content"><a href="guides/#%EC%84%A4%EC%B9%98">설치</a>'
+        '<a href="guides/#missing">권한</a></article>', encoding="utf-8"
+    )
+    assert broken_fragments(tmp_path, "https://docs.example/") == ["/ links to missing section guides/#missing"]

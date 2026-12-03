@@ -1,38 +1,38 @@
 ---
-title: Prefect Install And 호환성
+title: "Prefect는 겸용성을 설치합니다"
 ---
 
-# Prefect Install And 호환성
+# Prefect는 겸용성을 설치합니다
 
-## Supported Prefect Line
+## 지원된 Prefect 선
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+현재 지원 앵커는 다음과 같습니다.
 
-- 오케스트레이션 실행에서 Prefect, `2.14.0`, `3.11`, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Prefect, `3.6.22`, `3.12`, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 최소 지원: Prefect `2.14.0` on Python `3.11`
+- 기본 지원: Prefect `3.6.22` on Python `3.12`
 
-오케스트레이션 실행에서 See, Compatibility을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+[호환성](../compatibility.md) 릴리스 차단 매트릭스를 참조하십시오.
 
-## Install
+## 설치
 
 ```bash
 pip install truthound-orchestration[prefect] "truthound>=3.0,<4.0"
 ```
 
-## What To Verify After Install
+## 설치 후 무엇을 확인
 
-- 오케스트레이션 실행에서 `truthound_prefect`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- a 플로우 can call `data_quality_check_task`
-- 오케스트레이션 실행에서 `DataQualityBlock`, DataQualityBlock을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Prefect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `truthound_prefect` 수입 깔끔하게
+- 흐름은 `data_quality_check_task`을 호출 할 수 있습니다.
+- `DataQualityBlock`을 만들고 필요한 경우 저장할 수 있습니다.
+- 원하는 Prefect 버전은 테스트 된 지원 튜플과 일치합니다.
 
-## Operational Advice
+## 운영 조언
 
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Prefect, Prefect-specific을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 로컬 또는 애드혹 실행에 임시 기본값 사용
+- 배포에 안정적인 공유 구성이 필요한 경우 저장된 블록으로 이동
+- 블록, 태스크 또는 흐름 경계에서 Prefect 특정 오류 먼저 디버그
 
-## Related Reading
+## 함께 읽을 문서
 
-- 오케스트레이션 실행에서 Blocks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Deployment, Patterns을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [블록](blocks.md)
+- [배포 패턴](deployment-patterns.md)

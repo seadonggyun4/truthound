@@ -1,4 +1,4 @@
-# PDF Export
+# PDF 내보내기
 
 Truthound Data Docs는 WeasyPrint를 사용하여 HTML 보고서를 PDF로 내보냅니다.
 
@@ -14,52 +14,52 @@ Truthound Data Docs는 WeasyPrint를 사용하여 HTML 보고서를 PDF로 내�
 
 PDF 내보내기에는 시스템 라이브러리와 Python 패키지가 모두 필요합니다.
 
-### 1. System Library 설치
+### 1. 시스템 라이브러리 설치 <span id="1-system-library-installation"></span>
 
-#### macOS (Homebrew)
+#### 맥 OS (홈브루)
 
 ```bash
 brew install pango cairo gdk-pixbuf libffi
 ```
 
-#### Ubuntu/Debian
+#### 우분투/데비안
 
 ```bash
 sudo apt-get install libpango-1.0-0 libpangocairo-1.0-0 \
   libgdk-pixbuf2.0-0 libffi-dev shared-mime-info
 ```
 
-#### Fedora/RHEL
+#### 페도라/RHEL
 
 ```bash
 sudo dnf install pango gdk-pixbuf2 libffi-devel
 ```
 
-#### Alpine Linux
+#### 알파인 리눅스
 
 ```bash
 apk add pango gdk-pixbuf libffi-dev
 ```
 
-#### Windows
+#### 윈도우
 
-GTK3 런타임 is required:
+GTK3 런타임이 필요합니다:
 
-1. 실무 운영 가이드에서 Download, GTK3, Windows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 Extract, PATH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. 다운로드 [GTK3 윈도우](https://github.com/nickvidal/weasyprint/releases)
+2. PATH 추출 및 추가
 
-실무 운영 가이드에서 Alternatively을(를) 다루는 항목입니다:
+번들 버전을 사용하는 경우:
 ```bash
 pip install weasyprint[gtk3]
 ```
 
-### 2. Python Package 설치
+### 2. Python 패키지 설치
 
 ```bash
 pip install truthound[pdf]
 ```
 
-### Docker
+### 도커
 
 ```dockerfile
 # Debian/Ubuntu based
@@ -81,7 +81,7 @@ RUN apk add --no-cache pango gdk-pixbuf libffi-dev
 RUN pip install truthound[pdf]
 ```
 
-## Basic Usage
+## 기본 사용법
 
 ### CLI
 
@@ -104,7 +104,7 @@ path = export_to_pdf(
 print(f"PDF saved to: {path}")
 ```
 
-### export_report Function
+### export_report 기능
 
 ```python
 from truthound.datadocs import export_report
@@ -116,11 +116,11 @@ export_report(profile_dict, "report.html", format="html")
 export_report(profile_dict, "report.pdf", format="pdf")
 ```
 
-## PDF Exporter
+## PDF 내보내기
 
 ### PdfExporter
 
-실무 운영 가이드에서 PDF을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기본 PDF 내보내기.
 
 ```python
 from truthound.datadocs.exporters.pdf import PdfExporter, PdfOptions
@@ -146,7 +146,7 @@ pdf_bytes = result.content
 
 ### OptimizedPdfExporter
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+대규모 보고서를 위한 최적화된 수출업체.
 
 ```python
 from truthound.datadocs.exporters.pdf import OptimizedPdfExporter, PdfOptions
@@ -164,15 +164,15 @@ exporter = OptimizedPdfExporter(
 result = exporter.export(html_content, report_context)
 ```
 
-실무 운영 가이드에서 Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Chunk, Processes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 PDF, Parallel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Memory, Streaming-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 PDF, Chunk, PyPDF2을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**주요 기능:**
+- Chunk rendering: 세그먼트에서 대규모 데이터 집합 처리
+- 병렬 처리: 청크당 병렬 PDF 생성
+- 메모리 효율성: 스트리밍 기반 처리
+- PDF 병합: pypdf/PyPDF2을 사용하여 청크 병합
 
-## SVG Chart Rendering
+## SVG 차트 렌더링
 
-실무 운영 가이드에서 PDF, Charts, SVG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+차트는 PDF 내보내기 중에 SVG로 자동 렌더링됩니다.
 
 ```python
 from truthound.datadocs import HTMLReportBuilder
@@ -186,14 +186,14 @@ from truthound.datadocs import export_to_pdf
 export_to_pdf(profile_dict, "report.pdf")  # Uses SVG charts
 ```
 
-실무 운영 가이드에서 SVG, Supported, Charts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Bar, Horizontal, Line을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Pie, Donut을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**SVG 지원 차트:**
+- 바, 수평 바, 라인
+- 파이, 도넛
 
-실무 운영 가이드에서 Unsupported, Charts, Bar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Heatmap, Scatter, Box, Gauge, Radar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**지원되지 않는 차트(Bar로 대체):**
+- 히트맵, 분산형, 박스, 게이지, 레이더
 
-## Visual Smoke Testing
+## 시각적 연기 테스트
 
 Truthound의 A4 보고서 테마는 visual smoke test로 보호됩니다. 보고서 변경 중 핵심 레이아웃 규칙이 조용히 사라지지 않도록 deterministic sample report를 `light`, `dark`, `minimal` 테마별로 생성하고 HTML/PDF-ready 산출물에 다음 항목이 포함되는지 검증합니다.
 
@@ -233,9 +233,9 @@ mode로 실행해야 합니다. macOS runner에서 Homebrew로 Pango, Cairo, GLi
 한국어 localization marker가 source HTML뿐 아니라 PDF artifact에도 남아 있는지
 확인할 수 있습니다.
 
-## Print CSS
+## CSS 인쇄
 
-실무 운영 가이드에서 PDF, CSS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+PDF 출력에 최적화된 CSS가 자동으로 적용됩니다.
 
 ```css
 @page {
@@ -271,11 +271,11 @@ mode로 실행해야 합니다. macOS runner에서 Homebrew로 Pango, Cairo, GLi
 }
 ```
 
-## Error Handling
+## 오류 처리
 
 ### WeasyPrintDependencyError
 
-실무 운영 가이드에서 Raised을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+시스템 라이브러리가 설치되지 않았을 때 발생합니다.
 
 ```python
 from truthound.datadocs import export_to_pdf
@@ -288,19 +288,19 @@ except WeasyPrintDependencyError as e:
     print(e)  # Outputs installation guide
 ```
 
-실무 운영 가이드에서 Common, Errors을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**일반적인 오류:**
 
 ```
 cannot load library 'libpango-1.0-0'
 ```
 
-실무 운영 가이드에서 System, Refer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+→ 시스템 라이브러리가 설치되지 않았습니다. 위의 설치 가이드를 참조하십시오.
 
 ```
 ModuleNotFoundError: No module named 'weasyprint'
 ```
 
-실무 운영 가이드에서 `pip install truthound[pdf]`, Python, Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+→ Python 패키지가 설치되지 않았습니다. `pip install truthound[pdf]`을 실행하십시오.
 
 ## API 레퍼런스
 
@@ -318,7 +318,7 @@ class PdfOptions(ExportOptions):
     parallel: bool = True             # Parallel processing
 ```
 
-### ExportOptions (Base)
+### ExportOptions (기본)
 
 ```python
 @dataclass
@@ -367,7 +367,7 @@ def export_to_pdf(
         title: Report title
         subtitle: Subtitle
         theme: Theme
-        language: 보고서 locale. 한국어 라벨은 "ko"를 사용합니다.
+        language: Report locale, such as "ko" for Korean report labels
 
     Returns:
         PDF file path
@@ -377,8 +377,8 @@ def export_to_pdf(
     """
 ```
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 HTML, Reports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Charts, Chart을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Themes, Theme을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [HTML 리포트](html-reports.md) - HTML 보고서 생성
+- [차트](charts.md) - 차트 렌더링
+- [테마](themes.md) - 테마 사용자 정의

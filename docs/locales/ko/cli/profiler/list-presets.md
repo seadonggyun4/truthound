@@ -1,33 +1,33 @@
-# list-presets
+# 목록- 사전
 
-CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+스위트 생성에 사용할 수 있는 구성 사전 설정을 나열합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound list-presets
 ```
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `generate-suite`, `quick-suite`, Displays, Presets을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`generate-suite` 및 `quick-suite` 명령에 대한 설명과 함께 지원되는 모든 사전 설정을 표시합니다. 사전 설정은 다양한 사용 사례에 대해 사전 구성된 설정을 제공합니다.
 
-## Available Presets
+## 사용 가능한 사전 설정
 
-| CLI 명령 실행에서 Preset을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 프리셋 | 설명 |
 |--------|-------------|
-| CLI 명령 실행에서 `default`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Balanced을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Strict을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `loose`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Relaxed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `minimal`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Only high-confidence 스키마 rules |
-| CLI 명령 실행에서 `comprehensive`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `schema_only`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Schema을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `format_only`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `ci_cd`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Optimized for CI/CD 파이프라인 (체크포인트 format) |
-| CLI 명령 실행에서 `development`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Development-friendly, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `production`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Production-ready을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `default` | 균형 설정(중간 엄격함, 모든 범주) |
+| `strict` | 높은 신뢰도를 가진 엄격한 검증 규칙 |
+| `loose` | 유연한 데이터를 위한 간편한 검증 |
+| `minimal` | 높은 신뢰도 스키마 규칙 |
+| `comprehensive` | 상세 출력을 갖춘 모든 발전기 |
+| `schema_only` | 스키마 및 완전성 규칙만 |
+| `format_only` | 형식 및 패턴 규칙만 |
+| `ci_cd` | CI/CD 파이프라인에 최적화(체크포인트 형식) |
+| `development` | 개발 친화적 (파이썬 코드 출력) |
+| `production` | 운영 준비 (엄격한, 높은 신뢰도) |
 
-## Example
+## 예제
 
 ```bash
 $ truthound list-presets
@@ -45,7 +45,7 @@ Available configuration presets:
   production       - Production-ready (strict, high confidence)
 ```
 
-## Usage with generate-suite
+## 생성 스위트와 함께 사용
 
 ```bash
 # Use the strict preset
@@ -55,9 +55,9 @@ truthound generate-suite profile.json --preset strict
 truthound generate-suite profile.json --preset ci_cd
 ```
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `generate-suite`, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `quick-suite`, Profile을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `list-formats`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `list-categories`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`generate-suite`](generate-suite.md) - 프로필에서 유효성 검사 규칙 생성
+- [`quick-suite`](quick-suite.md) - 한 단계의 규칙을 프로파일링하고 생성
+- [`list-formats`](list-formats.md) - 사용 가능한 출력 형식 목록
+- [`list-categories`](list-categories.md) - 사용 가능한 규칙 범주 목록

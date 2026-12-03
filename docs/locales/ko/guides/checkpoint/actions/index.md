@@ -1,8 +1,8 @@
-# Actions 개요
+# 동작 개요
 
-실무 운영 가이드에서 Actions, They을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+작업은 체크포인트 유효성 검사가 완료된 후에 실행됩니다. 결과 저장소, 알림 전달 및 외부 시스템 통합을 포함한 다양한 목적을 수행합니다.
 
-## Action System 아키텍처
+## 액션 시스템 아키텍처
 
 ```
 CheckpointResult
@@ -27,26 +27,26 @@ CheckpointResult
 └──────────┴──────────┴──────────┴────────────────┘
 ```
 
-## Action Type Comparison
+## 작업 유형 비교
 
-| 실무 운영 가이드에서 Action을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Purpose을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Key, Settings을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 작업 | 목적 | 키 설정 | 기본값 notify_on |
 |--------|---------|--------------|-------------------|
-| **Store검증Result** | Store 결과 | 실무 운영 가이드에서 `store_path`, `partition_by`, `format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `always`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 UpdateDataDocs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Generate HTML 리포트 | 실무 운영 가이드에서 `site_path`, `format`, `include_history`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `always`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 SlackNotification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Slack을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `webhook_url`, `channel`, `mention_on_failure`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `failure`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 EmailNotification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Email을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `smtp_host`, `to_addresses`, `provider`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `failure`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 TeamsNotification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Teams을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `webhook_url`, `card_builder`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `failure`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 DiscordNotification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Discord을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `webhook_url`, `embed_format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `failure`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 TelegramNotification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Telegram을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bot_token`, `chat_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `failure`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 PagerDutyAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Incident을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `routing_key`, `auto_severity`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `failure_or_error`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 OpsGenieAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | OpsGenie 알림 | 실무 운영 가이드에서 `api_key`, `responders`, `priority`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `failure`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 WebhookAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 HTTP을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `url`, `method`, `auth_type`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `always`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 GitHubAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | GitHub 통합 | 실무 운영 가이드에서 `token`, `repo`, `check_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `always`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 CustomAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 User-defined을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `callback`, `shell_command`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `always`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **StoreValidationResult** | 결과 저장 | `store_path`, `partition_by`, `format` | `always` |
+| **UpdateDataDocs** | HTML 보고서 생성 | `site_path`, `format`, `include_history` | `always` |
+| **SlackNotification** | 슬랙 알림 | `webhook_url`, `channel`, `mention_on_failure` | `failure` |
+| **EmailNotification** | 이메일 전송 | `smtp_host`, `to_addresses`, `provider` | `failure` |
+| **TeamsNotification** | MS 팀 알림 | `webhook_url`, `card_builder` | `failure` |
+| **DiscordNotification** | 알림 표시 | `webhook_url`, `embed_format` | `failure` |
+| **TelegramNotification** | 텔레그램 알림 | `bot_token`, `chat_id` | `failure` |
+| **PagerDutyAction** | 사건의 생성 | `routing_key`, `auto_severity` | `failure_or_error` |
+| **OpsGenieAction** | OpsGenie 경고 | `api_key`, `responders`, `priority` | `failure` |
+| **WebhookAction** | HTTP 웹훅 | `url`, `method`, `auth_type` | `always` |
+| **GitHubAction** | GitHub 통합 | `token`, `repo`, `check_name` | `always` |
+| **CustomAction** | 사용자 정의 | `callback`, `shell_command` | `always` |
 
-## Base Action Class
+## 기본 액션 클래스
 
-실무 운영 가이드에서 `BaseAction[ConfigT]`, BaseAction, ConfigT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 행동은 `BaseAction[ConfigT]`에서 상속됩니다.
 
 ```python
 # src/truthound/checkpoint/actions/base.py
@@ -97,17 +97,17 @@ class ActionResult:
     duration_ms: float = 0.0
 ```
 
-## notify_on Conditions
+## notify_on 조건
 
-| 실무 운영 가이드에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Execution, Scenario을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 조건 | 실행 시나리오 |
 |-----------|-------------------|
-| 실무 운영 가이드에서 `always`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `success`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트Status.SUCCESS |
-| 실무 운영 가이드에서 `failure`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트Status.실패 |
-| 실무 운영 가이드에서 `error`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트Status.ERROR |
-| 실무 운영 가이드에서 `warning`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트Status.WARNING |
-| 실무 운영 가이드에서 `failure_or_error`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실패 or ERROR |
-| 실무 운영 가이드에서 `not_success`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SUCCESS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `always` | 모든 실행 |
+| `success` | CheckpointStatus.성공 |
+| `failure` | CheckpointStatus.실패 |
+| `error` | CheckpointStatus.오류 |
+| `warning` | CheckpointStatus.경고 |
+| `failure_or_error` | 실패 또는 오류 |
+| `not_success` | 성공사례를 제외한 모든 사례 |
 
 ```python
 # Example: Condition-based action configuration
@@ -135,9 +135,9 @@ actions = [
 ]
 ```
 
-## Writing Custom Actions
+## 사용자 지정 동작 기록
 
-실무 운영 가이드에서 `BaseAction`, Create, BaseAction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`BaseAction`에서 상속하여 사용자 지정 작업을 만듭니다.
 
 ```python
 from dataclasses import dataclass
@@ -192,10 +192,10 @@ class MyCustomAction(BaseAction[MyActionConfig]):
         return errors
 ```
 
-## Sub-documents
+## 하위 문서
 
-- 실무 운영 가이드에서 Storage, Actions, Result, StoreValidationResult, UpdateDataDocs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Notification, Actions, Notifications, Slack, Email, Teams, Discord, Telegram을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Incident, Actions, PagerDuty, OpsGenie을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Webhook, Actions, HTTP을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Custom, Actions, User-defined을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [저장소 작업](./storage.md) - 결과 저장 (StoreValidationResult, UpdateDataDocs)
+- [알림 동작](./notifications.md) - 알림 (슬랙, 이메일, 팀, 불화, 전보)
+- [사건 행동](./incident.md) - 사고 관리 (PagerDuty, OpsGenie)
+- [웹훅 동작](./webhook.md) - HTTP 웹훅
+- [사용자 지정 동작](./custom.md) - 사용자 정의 작업

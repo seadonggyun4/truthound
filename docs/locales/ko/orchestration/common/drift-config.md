@@ -1,17 +1,16 @@
-# 드리프트 and 이상치 설정
+# 드리프트 및 이상 탐지 설정
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 페이지에서는 고급 드리프트, 변칙 및 스트리밍 워크플로에서 사용하는 구성 개체에 대해 설명합니다.
 
-## Who This Is For
+## 대상 독자
 
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- maintainers wiring platform-specific 드리프트 or 이상치 태스크
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 운영자는 결정론적 점검을 넘어 고급 품질 모니터링을 가능하게 합니다.
+- 플랫폼별 드리프트 또는 변칙적 작업을 배선하는 관리자
+- 오케스트레이션 호스트에 걸쳐 재사용 가능한 구성 객체 표준화
 
 ## `DriftConfig`
 
-오케스트레이션 실행에서 `DriftConfig`, DriftConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`DriftConfig`은 기준선이 현재 데이터 집합과 비교되는 방식을 제어합니다.
 
 ```python
 from common.base import DriftConfig
@@ -26,7 +25,7 @@ config = DriftConfig(
 )
 ```
 
-### Builder Pattern
+### 빌더 패턴
 
 ```python
 config = DriftConfig()
@@ -37,7 +36,7 @@ config = config.with_threshold(0.1)
 
 ## `AnomalyConfig`
 
-오케스트레이션 실행에서 `AnomalyConfig`, AnomalyConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`AnomalyConfig`은 이상 지향적 워크플로우를 위한 검출기 선택 및 민감도를 제어합니다.
 
 ```python
 from common.base import AnomalyConfig
@@ -52,7 +51,7 @@ config = AnomalyConfig(
 )
 ```
 
-### Builder Pattern
+### 빌더 패턴
 
 ```python
 config = AnomalyConfig()
@@ -63,7 +62,7 @@ config = config.with_contamination(0.03)
 
 ## `StreamConfig`
 
-오케스트레이션 실행에서 `StreamConfig`, StreamConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`StreamConfig`은 유효성 검사가 점진적으로 또는 청크로 발생할 때 사용됩니다.
 
 ```python
 from common.base import StreamConfig
@@ -76,7 +75,7 @@ config = StreamConfig(
 )
 ```
 
-### Builder Pattern
+### 빌더 패턴
 
 ```python
 config = StreamConfig()
@@ -84,24 +83,24 @@ config = config.with_batch_size(10000)
 config = config.with_fail_fast(True)
 ```
 
-## 플랫폼-Specific 설정 Surfaces
+## 플랫폼별 구성 표면
 
-오케스트레이션 실행에서 Individual을(를) 다루는 항목입니다:
+개별 어댑터는 플랫폼 네이티브 구성 유형을 공유 개념 위에 노출합니다.
 
-| 플랫폼 | 드리프트 설정 | 이상치 설정 |
+| 플랫폼 | 드리프트 설정 | 이상 설정 |
 |----------|--------------|----------------|
-| 오케스트레이션 실행에서 Dagster을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 `DriftOpConfig`, DriftOpConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 `AnomalyOpConfig`, AnomalyOpConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 Prefect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 `DriftTaskConfig`, DriftTaskConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 `AnomalyTaskConfig`, AnomalyTaskConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 Mage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 `DriftBlockConfig`, DriftBlockConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 `AnomalyBlockConfig`, AnomalyBlockConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 Kestra을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 `DriftScriptConfig`, DriftScriptConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 `AnomalyScriptConfig`, AnomalyScriptConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| Dagster | `DriftOpConfig` | `AnomalyOpConfig` |
+| Prefect | `DriftTaskConfig` | `AnomalyTaskConfig` |
+| Mage | `DriftBlockConfig` | `AnomalyBlockConfig` |
+| Kestra | `DriftScriptConfig` | `AnomalyScriptConfig` |
 
-## Operational Guidance
+## 운영 지침
 
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 한계점을 명시하고 문서화하십시오.
+- 모델 설정뿐만 아니라, 모니터링 정책으로 변칙 설정을 취급
+- 여러 파이프라인이 일관되게 동작해야 할 때 공유된 구성 빌더 선호
 
-## Related Pages
+## 관련 페이지
 
-- [드리프트 Detection](../engines/drift-detection.md)
-- [이상치 Detection](../engines/anomaly-detection.md)
+- [드리프트 감지](../engines/drift-detection.md)
+- [이상 탐지](../engines/anomaly-detection.md)

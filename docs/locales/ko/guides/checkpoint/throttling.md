@@ -1,6 +1,6 @@
-# Throttling (Rate Limiting)
+# 속도 제한(Rate Limiting)
 
-실무 운영 가이드에서 Token, Bucket을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+알림 전달 빈도를 제어하는 속도 제한 시스템. Token Bucket 알고리즘을 기반으로 다단계 한도 (분 / 시간 / 일)를 지원합니다.
 
 ## 개요
 
@@ -24,11 +24,11 @@ Notification Request
            retry_after: N seconds
 ```
 
-## Core Types
+## 핵심 유형
 
 ### TimeUnit
 
-실무 운영 가이드에서 Time을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+시간 단위 열거.
 
 ```python
 from truthound.checkpoint.throttling import TimeUnit
@@ -42,7 +42,7 @@ class TimeUnit(str, Enum):
 
 ### RateLimitScope
 
-실무 운영 가이드에서 Scope을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+호출 빈도 제한을 적용할 범위입니다.
 
 ```python
 from truthound.checkpoint.throttling import RateLimitScope
@@ -59,7 +59,7 @@ class RateLimitScope(str, Enum):
 
 ### ThrottleStatus
 
-Throttle 결과 status.
+스로틀 결과 상태.
 
 ```python
 from truthound.checkpoint.throttling import ThrottleStatus
@@ -74,7 +74,7 @@ class ThrottleStatus(str, Enum):
 
 ### RateLimit
 
-Rate limit 설정.
+속도 제한 구성.
 
 ```python
 from truthound.checkpoint.throttling import RateLimit, TimeUnit
@@ -98,7 +98,7 @@ limit.tokens_per_second   # Token replenishment rate per second
 
 ### ThrottleResult
 
-Throttle check 결과.
+스로틀 체크 결과.
 
 ```python
 @dataclass
@@ -113,13 +113,13 @@ class ThrottleResult:
     metadata: dict = field(default_factory=dict)  # Additional metadata
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Throttler Types (5 Types)
+## 스로틀러 타입 (5종)
 
 ### TokenBucketThrottler
 
-실무 운영 가이드에서 Token, Bucket, Allows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+토큰 버킷 알고리즘. 버스트를 허용 한 다음 토큰을 일정한 속도로 보충합니다.
 
 ```python
 from truthound.checkpoint.throttling import (
@@ -150,14 +150,14 @@ else:
     print(f"Retry after {result.retry_after:.1f}s")
 ```
 
-실무 운영 가이드에서 Characteristics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Allows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Replenishes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Smooth을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**특성:**
+- 즉석 버스트 트래픽 허용
+- 토큰을 일정한 비율로 보충
+- 품질 관리
 
 ### SlidingWindowThrottler
 
-실무 운영 가이드에서 Sliding, Provides을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+슬라이딩 윈도우 알고리즘. 더 정확한 속도 제한 제공.
 
 ```python
 from truthound.checkpoint.throttling import SlidingWindowThrottler
@@ -169,14 +169,14 @@ key = ThrottlingKey.for_action("slack", TimeUnit.HOUR)
 result = throttler.acquire(key, limit)
 ```
 
-실무 운영 가이드에서 Characteristics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 More을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Slightly을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**특성:**
+- 창 경계에서 갑작스러운 변경 없음
+- 더 일관된 속도 제한
+- 메모리 사용량이 약간 더 높음
 
 ### FixedWindowThrottler
 
-실무 운영 가이드에서 Fixed, Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+고정 창 알고리즘. 간단하지만 창 경계에서 최대 2x 트래픽을 허용합니다.
 
 ```python
 from truthound.checkpoint.throttling import FixedWindowThrottler
@@ -188,14 +188,14 @@ key = ThrottlingKey.for_global(TimeUnit.MINUTE)
 result = throttler.acquire(key, limit)
 ```
 
-실무 운영 가이드에서 Characteristics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Can을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**특성:**
+- 간단한 구현
+- 메모리 효율
+- 창 경계에서 최대 2배 트래픽 허용(엣지 효과)
 
 ### CompositeThrottler
 
-실무 운영 가이드에서 Combines, Request을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+여러 속도 제한을 결합합니다. 요청은 허용된 모든 제한을 통과해야 합니다.
 
 ```python
 from truthound.checkpoint.throttling import CompositeThrottler, RateLimit
@@ -218,14 +218,14 @@ key = ThrottlingKey.for_global(TimeUnit.MINUTE)
 result = throttler.acquire(key)  # Checks all limits
 ```
 
-실무 운영 가이드에서 Characteristics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Multi-level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Must을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Most을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**특성:**
+- 다단계 제한(분/시간/일)
+- 모든 제한을 통과해야 함
+- 제한적인 한계가 최종 결정을 결정합니다.
 
 ### NoOpThrottler
 
-실무 운영 가이드에서 Pass-through을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+항상 허용하는 통과 스로틀러. 테스트 또는 비활성화를 위해.
 
 ```python
 from truthound.checkpoint.throttling import NoOpThrottler
@@ -235,11 +235,11 @@ result = throttler.acquire(key, limit)
 assert result.allowed  # Always True
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## NotificationThrottler
 
-실무 운영 가이드에서 High-level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+높은 수준의 스로틀 서비스.
 
 ```python
 from truthound.checkpoint.throttling import (
@@ -311,11 +311,11 @@ class ThrottlingConfig:
     max_queue_size: int = 1000           # Maximum queue size
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## ThrottlerBuilder
 
-실무 운영 가이드에서 API, Configure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+유창한 API를 가진 throttler를 형성하십시오.
 
 ```python
 from truthound.checkpoint.throttling import ThrottlerBuilder, RateLimitScope
@@ -345,11 +345,11 @@ throttler = (
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Middleware
+## 미들웨어
 
-실무 운영 가이드에서 Automatically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+자동으로 동작을 래핑하여 조절을 적용합니다.
 
 ### ThrottlingMiddleware
 
@@ -379,7 +379,7 @@ throttled_action = middleware.wrap(slack_action)
 await throttled_action.execute(checkpoint_result)
 ```
 
-### @throttled Decorator
+### @throttled 장식자
 
 ```python
 from truthound.checkpoint.throttling import throttled, RateLimit
@@ -395,7 +395,7 @@ async def send_notification(result):
     pass
 ```
 
-### Global Throttling
+### 글로벌 스로틀링
 
 ```python
 from truthound.checkpoint.throttling import (
@@ -415,13 +415,13 @@ middleware = get_global_middleware()
 throttled_action = middleware.wrap(slack_action)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Storage Backend
+## 스토리지 백엔드
 
 ### InMemoryThrottlingStore
 
-실무 운영 가이드에서 In-memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+단일 프로세스 사용을 위한 인메모리 저장소.
 
 ```python
 from truthound.checkpoint.throttling import InMemoryThrottlingStore
@@ -431,9 +431,9 @@ store = InMemoryThrottlingStore()
 # Used internally by NotificationThrottler
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Statistics Retrieval
+## 통계 검색
 
 ```python
 stats = throttler.get_stats()
@@ -447,9 +447,9 @@ print(f"Allow rate: {stats.allow_rate:.2%}")
 print(f"Active buckets: {stats.buckets_active}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Complete Example
+## 전체 예제
 
 ```python
 from truthound.checkpoint import Checkpoint
@@ -493,7 +493,7 @@ checkpoint = Checkpoint(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## YAML 설정
 
@@ -522,14 +522,14 @@ throttling:
       per_minute: null  # No limit
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Throttler Comparison
+## 스로틀러 비교
 
-| 실무 운영 가이드에서 Throttler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Burst을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Accuracy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 스로틀러는 | 사용 사례 | 버스트 | 정확도 | 메모리 |
 |-----------|----------|-------|----------|--------|
-| 실무 운영 가이드에서 TokenBucket을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 General을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Allowed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Low을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 SlidingWindow을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Precise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 FixedWindow을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Low을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Low을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Composite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Multi-level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Per 설정 | 실무 운영 가이드에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 NoOp을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Testing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 N/A을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 N/A을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **TokenBucket** | 일반 | 허용됨 | 중간 | 낮음 |
+| **SlidingWindow** | 정확한 제한 | None | 높음 | 중간 |
+| **FixedWindow** | 간단한 제한 | 2x 가능 | 낮음 | 낮음 |
+| **합성** | 다단계 제한 | 설정당 | 높음 | 중간 |
+| **NoOp** | 테스트 | N/A | N/A | None |

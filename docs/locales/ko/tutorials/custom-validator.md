@@ -1,24 +1,24 @@
-# Creating 사용자 정의 검증기s
+# 사용자 정의 검증기 만들기
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+프로젝트의 데이터 품질 규칙을 Truthound에서 실행할 수 있는 검증기로 작성합니다.
 
 ## 개요
 
-튜토리얼에서 Truthound, SDK을(를) 다루는 항목입니다:
+검증기 SDK는 다음 세 가지 작성 방식을 제공합니다.
 
-1. 튜토리얼에서 Decorator-Based, Quick을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 튜토리얼에서 Class-Based, Full을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 튜토리얼에서 API, Fluent, Builder, Chainable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **데코레이터**. 간단한 조건을 함수 하나로 작성할 때 적합합니다.
+2. **클래스**. 상속을 통해 상태를 관리하거나 여러 조건을 함께 검사합니다.
+3. **빌더**. 메서드를 연결해 일회성 검증기를 구성합니다.
 
-## Prerequisites
+## 준비 사항
 
-- 튜토리얼에서 Basic, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 Truthound, `pip install truthound`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 Polars, Familiarity, DataFrames을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- Python 기초 지식
+- Truthound 설치(`pip install truthound`)
+- Polars DataFrame 사용 경험
 
-## Method 1: Decorator-Based 검증기
+## 방법 1. 데코레이터로 검증기 작성
 
-튜토리얼에서 `@custom_validator`을(를) 다루는 항목입니다:
+검사 함수에 `@custom_validator`를 붙여 검증기를 정의할 수 있습니다.
 
 ```python
 from truthound.validators.sdk import (
@@ -82,21 +82,21 @@ class PositiveValuesValidator(Validator):
         return issues
 ```
 
-### Decorator Parameters
+### 데코레이터 매개변수
 
-| 튜토리얼에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 형식 | 설명 |
 |-----------|------|-------------|
-| 튜토리얼에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Unique 검증기 name (required) |
-| 튜토리얼에서 `category`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `description`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Human-readable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `version`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Semantic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `author`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Author을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `tags`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `list[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Tags을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `auto_register`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Auto-register, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `name` | `str` | 레지스트리에서 구분할 고유 이름(필수) |
+| `category` | `str` | 그룹을 구분할 범주. 기본값은 `"custom"`입니다. |
+| `description` | `str` | 검사 내용 설명 |
+| `version` | `str` | 시맨틱 버전. 기본값은 `"1.0.0"`입니다. |
+| `author` | `str` | 작성자 이름 또는 이메일 |
+| `tags` | `list[str]` | 검색·필터링용 태그 |
+| `auto_register` | `bool` | 전역 레지스트리에 자동 등록할지 선택. 기본값은 `True`입니다. |
 
-## Method 2: Class-Based 검증기
+## 방법 2. 클래스로 검증기 작성
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+상태를 유지하거나 여러 검사를 조합해야 할 때는 클래스로 정의합니다.
 
 ```python
 from truthound.validators.sdk import (
@@ -186,22 +186,22 @@ class RangeValidator(Validator, NumericValidatorMixin):
         return f"{column}: {invalid}/{total} values outside range {range_str}"
 ```
 
-### Available Mixins
+### 사용할 수 있는 믹스인
 
-튜토리얼에서 SDK을(를) 다루는 항목입니다:
+SDK는 자주 쓰이는 검사 로직을 재사용할 수 있도록 다음 믹스인을 제공합니다.
 
-| 튜토리얼에서 Mixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 믹스인 | 역할 |
 |-------|-------------|
-| 튜토리얼에서 `NumericValidatorMixin`, NumericValidatorMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `_get_numeric_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `StringValidatorMixin`, StringValidatorMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `_get_string_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `DatetimeValidatorMixin`, DatetimeValidatorMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `_get_datetime_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `FloatValidatorMixin`, FloatValidatorMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `_get_float_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `RegexValidatorMixin`, RegexValidatorMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Safe, ReDoS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `StreamingValidatorMixin`, StreamingValidatorMixin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Support을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `NumericValidatorMixin` | `_get_numeric_columns()`로 수치형 열 선택 |
+| `StringValidatorMixin` | `_get_string_columns()`로 문자열 열 선택 |
+| `DatetimeValidatorMixin` | `_get_datetime_columns()`로 날짜·시간 열 선택 |
+| `FloatValidatorMixin` | `_get_float_columns()`로 부동소수점 열 선택 |
+| `RegexValidatorMixin` | 정규식의 과도한 실행 시간을 제한해 ReDoS 위험 완화 |
+| `StreamingValidatorMixin` | 대용량 데이터의 스트리밍 검증 지원 |
 
-## Method 3: Fluent Builder
+## 방법 3. 빌더 사용
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+클래스를 작성하지 않고 필요한 메서드를 연결해 검증기를 만들 수 있습니다.
 
 ```python
 from truthound.validators.sdk import ValidatorBuilder
@@ -229,26 +229,26 @@ email_domain_validator = (
 issues = email_domain_validator.validate(df.lazy())
 ```
 
-### Builder Methods
+### 빌더 메서드
 
-| 튜토리얼에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 메서드 | 역할 |
 |--------|-------------|
-| 튜토리얼에서 `.category(str)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Set 검증기 category |
-| 튜토리얼에서 `.description(str)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `.for_numeric_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Filter to numeric 컬럼 |
-| 튜토리얼에서 `.for_string_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Filter to string 컬럼 |
-| 튜토리얼에서 `.for_datetime_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Filter to datetime 컬럼 |
-| 튜토리얼에서 `.check_column(fn)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 `(col, lf) -> count`, Add을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `.with_issue_type(str)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `.with_severity(Severity)`, Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `.with_message(str)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 튜토리얼에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 튜토리얼에서 `.build()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Build and return 검증기 |
+| `.category(str)` | 검증기 범주 지정 |
+| `.description(str)` | 설명 지정 |
+| `.for_numeric_columns()` | 수치형 열만 선택 |
+| `.for_string_columns()` | 문자열 열만 선택 |
+| `.for_datetime_columns()` | 날짜·시간 열만 선택 |
+| `.check_column(fn)` | 검사 함수 `(col, lf) -> count` 추가 |
+| `.with_issue_type(str)` | 문제 유형 지정 |
+| `.with_severity(Severity)` | 심각도 지정 |
+| `.with_message(str)` | 메시지 서식 지정 |
+| `.build()` | 설정한 검증기를 생성해 반환 |
 
-## Registering 검증기
+## 검증기 등록
 
-### Automatic Registration
+### 자동 등록
 
-튜토리얼에서 `@custom_validator`, `auto_register=True`, True을(를) 다루는 항목입니다:
+`@custom_validator`의 `auto_register=True`(기본값)를 사용하면 검증기가 자동 등록됩니다.
 
 ```python
 @custom_validator(name="my_validator", category="custom")
@@ -260,9 +260,9 @@ import truthound as th
 report = th.check(df, validators=["my_validator"])
 ```
 
-### Manual Registration
+### 수동 등록
 
-튜토리얼에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+데코레이터를 사용하지 않는 검증기는 다음과 같이 등록합니다.
 
 ```python
 from truthound.validators.sdk import register_validator
@@ -276,9 +276,9 @@ class MyValidator(Validator):
         ...
 ```
 
-### Using 검증기 Instances
+### 검증기 인스턴스 사용
 
-튜토리얼에서 You을(를) 다루는 항목입니다:
+등록하지 않고 검증기 인스턴스를 직접 전달할 수도 있습니다.
 
 ```python
 import truthound as th
@@ -293,9 +293,9 @@ report = th.check(df, validators=[validator])
 issues = validator.validate(df.lazy())
 ```
 
-## Testing Your 검증기
+## 검증기 테스트
 
-튜토리얼에서 SDK을(를) 다루는 항목입니다:
+SDK의 테스트 도구로 예상한 문제를 찾는지 확인할 수 있습니다.
 
 ```python
 import pytest
@@ -352,11 +352,11 @@ class TestPositiveValuesValidator(ValidatorTestCase):
         assert_no_issues(issues)
 ```
 
-## 권장 방식
+## 작성 지침
 
-### 1. Use Lazy Evaluation
+### 1. 지연 평가 사용
 
-튜토리얼에서 Work, LazyFrames을(를) 다루는 항목입니다:
+가능하면 LazyFrame을 사용해 연산을 최적화하세요.
 
 ```python
 # Good - uses LazyFrame operations
@@ -375,9 +375,9 @@ def validate(self, lf: pl.LazyFrame) -> list[ValidationIssue]:
     ...
 ```
 
-### 2. Provide Clear Messages
+### 2. 해결 방법이 드러나는 메시지 작성
 
-Make 검증 messages actionable:
+어떤 조건을 만족해야 하는지 알 수 있는 메시지를 반환하세요.
 
 ```python
 # Good
@@ -387,9 +387,9 @@ details = f"Column '{column}' has {count} values below minimum threshold {min_va
 details = "Validation failed"
 ```
 
-### 3. Include Relevant Details
+### 3. 진단 정보 포함
 
-튜토리얼에서 Always을(를) 다루는 항목입니다:
+문제를 재현하는 데 필요한 세부 정보를 결과에 담으세요.
 
 ```python
 ValidationIssue(
@@ -402,9 +402,9 @@ ValidationIssue(
 )
 ```
 
-### 4. Handle Edge Cases
+### 4. 예외 입력 처리
 
-튜토리얼에서 Account을(를) 다루는 항목입니다:
+데이터가 없거나 필요한 열이 누락된 경우도 처리하세요.
 
 ```python
 def validate(self, lf: pl.LazyFrame) -> list[ValidationIssue]:
@@ -427,9 +427,9 @@ def validate(self, lf: pl.LazyFrame) -> list[ValidationIssue]:
     return issues
 ```
 
-### 5. Use Type Filters
+### 5. 자료형 필터 사용
 
-튜토리얼에서 Leverage, SDK을(를) 다루는 항목입니다:
+SDK의 자료형 필터로 규칙을 적용할 열을 제한하세요.
 
 ```python
 from truthound.validators.sdk import NUMERIC_TYPES, STRING_TYPES
@@ -441,9 +441,9 @@ class MyValidator(Validator, NumericValidatorMixin):
             ...
 ```
 
-## Enterprise Features
+## 엔터프라이즈 기능
 
-튜토리얼에서 SDK을(를) 다루는 항목입니다:
+SDK는 운영용 검증기를 위한 추가 기능도 제공합니다.
 
 ```python
 from truthound.validators.sdk import (
@@ -470,10 +470,10 @@ manager = EnterpriseSDKManager(config)
 result = manager.execute_validator(my_validator, df.lazy())
 ```
 
-튜토리얼에서 API, See, Reference, SDK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+자세한 내용은 [검증기 API 레퍼런스](../python-api/validators.md)에서 확인하세요.
 
 ## 다음 단계
 
-- 튜토리얼에서 Validators, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 API, Python, Reference, Complete, SDK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 튜토리얼에서 Data, Profiling, Guide, Auto-generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [검증기 가이드](../guides/validators.md)에서 내장 검증기를 살펴보세요.
+- [Python API 레퍼런스](../python-api/validators.md)에서 SDK 전체 인터페이스를 확인하세요.
+- [데이터 프로파일링 가이드](../guides/profiler.md)에서 검증 규칙을 자동 생성하세요.

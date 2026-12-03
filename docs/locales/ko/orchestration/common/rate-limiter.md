@@ -1,12 +1,12 @@
 ---
-title: Rate Limiting
+title: "요청 빈도 제한"
 ---
 
-# Rate Limiting
+# 요청 빈도 제한
 
-오케스트레이션 실행에서 API, Controls을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+시스템 과부하를 방지하고 API 사용을 관리하기 위해 요청률을 제어합니다.
 
-## Basic Usage
+## 기본 사용법
 
 ```python
 from common.rate_limiter import rate_limit, RateLimitConfig, RateLimitAlgorithm
@@ -29,7 +29,7 @@ async def async_call():
     return await api.async_get("/data")
 ```
 
-## Preset 설정s
+## 프리셋 설정
 
 ```python
 from common.rate_limiter import (
@@ -45,14 +45,14 @@ def critical_operation():
     return payment_service.process()
 ```
 
-## Rate Limiting Algorithms
+## 속도 제한 알고리즘
 
-| 오케스트레이션 실행에서 Algorithm을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 알고리즘 | 설명 | 사용 사례 |
 |-----------|-------------|----------|
-| 오케스트레이션 실행에서 `TOKEN_BUCKET`, TOKEN_BUCKET을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Allows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 API, General을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `SLIDING_WINDOW`, SLIDING_WINDOW을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Precise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Strict을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `FIXED_WINDOW`, FIXED_WINDOW을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Fixed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `LEAKY_BUCKET`, LEAKY_BUCKET을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Constant을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Traffic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `TOKEN_BUCKET` | 버스트, 토큰 리필 허용 | 일반 API 제한 |
+| `SLIDING_WINDOW` | 정확한 시간 창 추적 | 엄격한 속도 제한 |
+| `FIXED_WINDOW` | 고정 시간 창 | 간단한 구현 |
+| `LEAKY_BUCKET` | 일정한 출력 속도 | 교통 스무딩 |
 
 ```python
 from common.rate_limiter import (
@@ -63,7 +63,7 @@ from common.rate_limiter import (
 )
 ```
 
-## Builder Pattern
+## 빌더 패턴
 
 ```python
 from common.rate_limiter import RateLimitConfig, RateLimitAction
@@ -77,15 +77,15 @@ config = config.with_on_limit(RateLimitAction.WAIT)
 config = config.with_name("external_api")
 ```
 
-## Rate Limit Actions
+## 속도 제한 동작
 
-| 오케스트레이션 실행에서 Action을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 작업 | 설명 |
 |--------|-------------|
-| 오케스트레이션 실행에서 `REJECT`, REJECT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Raise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `WAIT`, WAIT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Wait을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `WARN`, WARN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Log을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `REJECT` | 예외를 즉시 발생 (기본값) |
+| `WAIT` | 토큰이 제공될 때까지 기다립니다 |
+| `WARN` | 경고 로그 및 요청 허용 |
 
-## Key Extractor (Multi-tenant)
+## 키 추출기 (멀티 테넌트)
 
 ```python
 from common.rate_limiter import (
@@ -116,7 +116,7 @@ def tenant_action(tenant_id: str):
     return process(tenant_id)
 ```
 
-## Hooks
+## 훅
 
 ```python
 from common.rate_limiter import (
@@ -142,7 +142,7 @@ print(metrics_hook.waited_count)       # Waited request count
 print(metrics_hook.average_wait_time)  # Average wait time
 ```
 
-## Registry Usage
+## 레지스트리 사용
 
 ```python
 from common.rate_limiter import get_rate_limiter, RateLimiterRegistry
@@ -158,7 +158,7 @@ registry.reset_all()
 stats = registry.get_all_stats()
 ```
 
-## Exception Handling
+## 예외 처리
 
 ```python
 from common.rate_limiter import rate_limit, RateLimitExceededError

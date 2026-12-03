@@ -1,36 +1,36 @@
 # truthound new templates
 
-CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+지정한 유형에서 사용할 수 있는 템플릿을 나열합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound new templates <SCAFFOLD_TYPE>
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `SCAFFOLD_TYPE`, SCAFFOLD_TYPE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Scaffold을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `SCAFFOLD_TYPE` | 예 | 템플릿 유형(검증기, 리포터, 플러그인) |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `new templates`을(를) 다루는 항목입니다:
+`new templates` 명령은 지정한 유형에서 사용할 수 있는 템플릿을 보여줍니다:
 
-1. CLI 명령 실행에서 Lists을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Shows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. CLI 명령 실행에서 Helps을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **목록** 템플릿 이름과 설명
+2. **표시 내용** 템플릿별 기능
+3. **도움말** 올바른 템플릿 선택
 
-## 예시
+## 예제
 
-### 검증기 Templates
+### 검증기 템플릿
 
 ```bash
 truthound new templates validator
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Available Templates for 'validator':
 
@@ -43,13 +43,13 @@ Available Templates for 'validator':
   full        All features included (production-ready)
 ```
 
-### Reporter Templates
+### 보고서 템플릿
 
 ```bash
 truthound new templates reporter
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Available Templates for 'reporter':
 
@@ -57,13 +57,13 @@ Available Templates for 'reporter':
   full   All features (filtering, sorting, configuration)
 ```
 
-### Plugin Templates
+### 플러그인 템플릿
 
 ```bash
 truthound new templates plugin
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Available Plugin Types:
 
@@ -75,37 +75,37 @@ Available Plugin Types:
   full        Plugin with all components
 ```
 
-## Template Details
+## 템플릿 정보
 
-### 검증기 Templates
+### 검증기 템플릿
 
-| CLI 명령 실행에서 Template을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 템플릿 | 설명 | 권장 용도 |
 |----------|-------------|----------|
-| CLI 명령 실행에서 `basic`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Minimal을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `column`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼-level 검증 | Target 컬럼 검증 |
-| CLI 명령 실행에서 `pattern`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Regex을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Format 검증 |
-| CLI 명령 실행에서 `range`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Bounds 검증 |
-| CLI 명령 실행에서 `comparison`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Cross-컬럼 comparison | 컬럼 relationships |
-| CLI 명령 실행에서 `composite`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Multiple 검증기 | CLI 명령 실행에서 Complex을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `full`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Production 검증기 |
+| `basic` | 최소 구조 | 간단한 검사 |
+| `column` | 열 수준 유효성 검사 | 대상 열 유효성 검사 |
+| `pattern` | Regex 패턴 매칭 | 형식 유효성 검사 |
+| `range` | 숫자 범위 검사 | 범위 검증 |
+| `comparison` | 교차 열 비교 | 열 관계 |
+| `composite` | 다중 검증기 | 복잡한 규칙 |
+| `full` | 모든 기능 | 운영 검증자 |
 
-### Reporter Templates
+### 보고서 템플릿
 
-| CLI 명령 실행에서 Template을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 템플릿 | 설명 | 권장 용도 |
 |----------|-------------|----------|
-| CLI 명령 실행에서 `basic`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Minimal을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `full`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Production을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `basic` | 최소 구조 | 간단한 출력 |
+| `full` | 모든 기능 | 운영용 리포터 |
 
-### Plugin Types
+### 플러그인 종류
 
-| CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Components을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 유형 | 설명 | 구성 요소 |
 |------|-------------|------------|
-| CLI 명령 실행에서 `validator`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기 plugin | 검증기 classes |
-| CLI 명령 실행에서 `reporter`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Reporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Reporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `hook`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Hook을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Hook을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `datasource`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `action`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Action을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Action을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `full`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Full을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `validator` | 검증기 플러그인 | 검증기 클래스 |
+| `reporter` | 리포터 플러그인 | 리포터 수업 |
+| `hook` | 훅 플러그인 | 훅 핸들러 |
+| `datasource` | DataSource 플러그인 | DataSource 클래스 |
+| `action` | 동작 플러그인 | 액션 클래스 |
+| `full` | 전체 플러그인 | 모든 구성 요소 |
 
 ## 워크플로우
 
@@ -120,9 +120,9 @@ truthound new templates validator
 truthound new validator email_check --template pattern
 ```
 
-## Use Cases
+## 사용 사례
 
-### 1. Choose 검증기 Template
+### 1. 검증기 템플릿 선택
 
 ```bash
 # See what validator templates are available
@@ -132,7 +132,7 @@ truthound new templates validator
 truthound new validator email_format --template pattern --pattern "^[a-z@.]+$"
 ```
 
-### 2. Choose Reporter Template
+### 2. Reporter 템플릿 선택
 
 ```bash
 # See reporter templates
@@ -142,7 +142,7 @@ truthound new templates reporter
 truthound new reporter detailed_report --template full
 ```
 
-### 3. Choose Plugin Type
+### 3. 플러그인 종류 선택
 
 ```bash
 # See plugin types
@@ -152,22 +152,22 @@ truthound new templates plugin
 truthound new plugin my_validators --type validator
 ```
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Invalid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 오류 |
+| 2 | 잘못된 발판 형식 |
 
-## Related Commands
+## 관련 명령
 
-- [`new validator`](new-validator.md) - Create custom 검증기
-- CLI 명령 실행에서 `new reporter`, Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `new plugin`, Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `new list`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`new validator`](new-validator.md) - 사용자 정의 검증기 만들기
+- [`new reporter`](new-reporter.md) - 사용자 지정 리포터 만들기
+- [`new plugin`](new-plugin.md) - 플러그인 패키지 만들기
+- [`new list`](new-list.md) - 템플릿 유형 나열
 
-## 함께 보기
+## 관련 문서
 
-- [Scaffolding 개요](index.md)
-- [사용자 정의 검증기 Tutorial](../../tutorials/custom-validator.md)
+- [스캐폴딩 개요](index.md)
+- [사용자 정의 검증기 튜토리얼](../../tutorials/custom-validator.md)

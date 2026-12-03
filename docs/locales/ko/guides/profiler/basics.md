@@ -1,12 +1,12 @@
-# Basic 프로파일링
+# 기본 프로파일링
 
-실무 운영 가이드에서 Truthound, Profiler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서에서는 Truthound 프로파일러의 기본 사용법을 설명합니다.
 
-## Data프로파일러
+## DataProfiler
 
-실무 운영 가이드에서 `DataProfiler`, DataProfiler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`DataProfiler`은 전체 데이터 세트를 프로파일링하는 핵심 클래스입니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.profiler import DataProfiler, ProfilerConfig
@@ -32,7 +32,7 @@ print(f"Rows: {profile.row_count}")
 print(f"Columns: {profile.column_count}")
 ```
 
-### TableProfile Structure
+### TableProfile 구조
 
 ```python
 @dataclass(frozen=True)
@@ -63,7 +63,7 @@ class TableProfile:
     profile_duration_ms: float = 0.0
 ```
 
-### Key Methods
+### 키 메서드
 
 ```python
 # Convert to dictionary
@@ -76,11 +76,11 @@ col_profile = profile.get("email")
 names = profile.column_names
 ```
 
-## Column프로파일러
+## ColumnProfiler
 
-`ColumnProfiler` analyzes individual 컬럼.
+`ColumnProfiler`은 개별 열을 분석합니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.profiler import ColumnProfiler
@@ -93,7 +93,7 @@ print(f"Null ratio: {col_profile.null_ratio:.2%}")
 print(f"Unique ratio: {col_profile.unique_ratio:.2%}")
 ```
 
-### ColumnProfile Structure
+### ColumnProfile 구조
 
 ```python
 @dataclass(frozen=True)
@@ -148,7 +148,7 @@ class ColumnProfile:
     profile_duration_ms: float = 0.0
 ```
 
-## DataType (Inferred Types)
+## DataType (추정 유형)
 
 ```python
 class DataType(str, Enum):
@@ -189,7 +189,7 @@ class DataType(str, Enum):
     UNKNOWN = "unknown"
 ```
 
-## 프로파일러Config Options
+## ProfilerConfig의 선택권
 
 ```python
 @dataclass
@@ -217,7 +217,7 @@ class ProfilerConfig:
     n_jobs: int = 1
 ```
 
-## CLI Usage
+## CLI 사용법
 
 ```bash
 # Basic profiling
@@ -236,15 +236,15 @@ th profile data.csv --no-patterns
 th profile large_file.csv --streaming --chunk-size 100000
 ```
 
-## Supported 파일 Formats
+## 지원되는 파일 형식
 
-| 실무 운영 가이드에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Extension을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Support을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 형식 | 확장 기능 | 지원 |
 |--------|-----------|---------|
-| 실무 운영 가이드에서 CSV을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.csv`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Parquet을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.parquet`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.json`, `.jsonl`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Excel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.xlsx`, `.xls`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Arrow을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.arrow`, `.feather`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| CSV | `.csv` | ✅ |
+| Parquet | `.parquet` | ✅ |
+| JSON | `.json`, `.jsonl` | ✅ |
+| 엑셀 | `.xlsx`, `.xls` | ✅ |
+| 화살표 | `.arrow`, `.feather` | ✅ |
 
 ```python
 # Profile various formats
@@ -253,7 +253,7 @@ profile = profiler.profile_file("data.json")
 profile = profiler.profile_file("data.xlsx")
 ```
 
-## 결과 Serialization
+## 결과 직렬화
 
 ```python
 import json
@@ -270,6 +270,6 @@ with open("profile.json") as f:
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 Sampling, Strategies, Processing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Pattern, Matching, Automatic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Rule, Generation, Automatic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [샘플링 전략](sampling.md) - 대용량 데이터 세트 처리
+- [패턴 매칭](patterns.md) - 이메일, 전화 번호 등의 자동 감지
+- [규칙 생성](rule-generation.md) - 자동 검증 규칙 생성

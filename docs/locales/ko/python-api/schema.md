@@ -1,12 +1,12 @@
 # 스키마
 
-Python API 사용에서 Schema을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 유효성 검사를 위한 스키마 정의 클래스입니다.
 
-## 스키마 Class
+## 스키마 클래스
 
-Python API 사용에서 Container을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터에서 배운 열 스키마용 컨테이너입니다.
 
-### Definition
+### 정의
 
 ```python
 from truthound.schema import Schema
@@ -20,11 +20,11 @@ class Schema:
     version: str = "1.0"
 ```
 
-### Class Methods
+### 클래스 메서드
 
 #### `Schema.load()`
 
-Load 스키마 from a YAML 파일.
+YAML 파일에서 스키마를 불러옵니다.
 
 ```python
 @classmethod
@@ -32,7 +32,7 @@ def load(cls, path: str | Path) -> Schema:
     """Load schema from YAML file."""
 ```
 
-Python API 사용에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**예:**
 
 ```python
 schema = Schema.load("schema.yaml")
@@ -40,7 +40,7 @@ schema = Schema.load("schema.yaml")
 
 #### `Schema.from_dict()`
 
-Create 스키마 from a dictionary.
+사전에서 스키마를 만듭니다.
 
 ```python
 @classmethod
@@ -48,7 +48,7 @@ def from_dict(cls, data: dict) -> Schema:
     """Create schema from dictionary."""
 ```
 
-Python API 사용에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**예:**
 
 ```python
 schema = Schema.from_dict({
@@ -61,18 +61,18 @@ schema = Schema.from_dict({
 })
 ```
 
-### Instance Methods
+### 인스턴스 메서드
 
 #### `Schema.save()`
 
-Save 스키마 to a YAML 파일.
+스키마를 YAML 파일에 저장합니다.
 
 ```python
 def save(self, path: str | Path) -> None:
     """Save schema to YAML file."""
 ```
 
-Python API 사용에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**예:**
 
 ```python
 schema.save("schema.yaml")
@@ -80,7 +80,7 @@ schema.save("schema.yaml")
 
 #### `Schema.to_dict()`
 
-Convert 스키마 to a dictionary.
+스키마를 사전으로 변환합니다.
 
 ```python
 def to_dict(self) -> dict:
@@ -89,14 +89,14 @@ def to_dict(self) -> dict:
 
 #### `Schema.get_column_names()`
 
-Get list of 컬럼 names.
+열 이름 목록을 가져옵니다.Gets list of column names.
 
 ```python
 def get_column_names(self) -> list[str]:
     """Get list of column names."""
 ```
 
-### Subscript Access
+### 하위 스크립트 접근
 
 ```python
 # Access column schema by name
@@ -111,13 +111,13 @@ for col_name in schema:
     print(col_name)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## ColumnSchema Class
+## ColumnSchema 클래스
 
-Definition for a single 컬럼.
+단일 열에 대한 정의.
 
-### Definition
+### 정의
 
 ```python
 from truthound.schema import ColumnSchema
@@ -147,41 +147,41 @@ class ColumnSchema:
     quantiles: dict[str, float] | None = None
 ```
 
-### Fields
+### 필드
 
-| Python API 사용에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 유형 | 기본값 | 설명 |
 |-------|------|---------|-------------|
-| Python API 사용에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 name |
-| Python API 사용에서 `dtype`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Data, Int64, String을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `nullable`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Allow을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `unique`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Values을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `min_value`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Minimum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `max_value`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `allowed_values`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `list`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Valid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `pattern`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Regex을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `min_length`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Minimum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `max_length`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `null_ratio`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Ratio을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `unique_ratio`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Ratio을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `mean`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Mean을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `std`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Standard을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `quantiles`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `dict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Quantiles을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `name` | `str` | 필수 | 열 이름 |
+| `dtype` | `str` | 필수 | 데이터 형식 (e.g., "Int64", "String") |
+| `nullable` | `bool` | `True` | 결측값 허용 |
+| `unique` | `bool` | `False` | 값은 고유해야 합니다. |
+| `min_value` | `float` | `None` | 최소값 (숫자) |
+| `max_value` | `float` | `None` | 최대값 (숫자) |
+| `allowed_values` | `list` | `None` | 유효한 값 (카테고리) |
+| `pattern` | `str` | `None` | 일치할 정규식 패턴 |
+| `min_length` | `int` | `None` | 최소 문자열 길이 |
+| `max_length` | `int` | `None` | 최대 문자열 길이 |
+| `null_ratio` | `float` | `None` | null 값의 비율 (배움) |
+| `unique_ratio` | `float` | `None` | 고유 값의 비율 (학습) |
+| `mean` | `float` | `None` | 평균값 (숫자, 학습) |
+| `std` | `float` | `None` | 표준 편차(숫자, 학습) |
+| `quantiles` | `dict` | `None` | Quantiles {"25%", "50%", "75%"} (학습됨) |
 
-### Supported Data Types
+### 지원되는 데이터 유형
 
-| Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 유형 | 설명 |
 |------|-------------|
-| Python API 사용에서 `Int8`, `Int16`, `Int32`, `Int64`, Int8, Int16, Int32, Int64을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Signed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `UInt8`, `UInt16`, `UInt32`, `UInt64`, UInt8, UInt16, UInt32, UInt64을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Unsigned을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `Float32`, `Float64`, Float32, Float64을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Floating을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `String`, `Utf8`, String, Utf8을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 UTF-8을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `Boolean`, Boolean을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 True/False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `Date`, Date을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Date을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `Datetime`, Datetime을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Date을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `Time`, Time을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Time을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `Duration`, Duration을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Time을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `Int8`, `Int16`, `Int32`, `Int64` | 부호있는 정수 |
+| `UInt8`, `UInt16`, `UInt32`, `UInt64` | 부호 없는 정수 |
+| `Float32`, `Float64` | 부동 소수점 |
+| `String`, `Utf8` | UTF-8 문자열 |
+| `Boolean` | 참/거짓 |
+| `Date` | 시간 없는 날짜 |
+| `Datetime` | 시간으로 날짜 |
+| `Time` | 날짜 없는 시간 |
+| `Duration` | 시간 지속 |
 
-### Methods
+### 메서드
 
 #### `ColumnSchema.to_dict()`
 
@@ -198,11 +198,11 @@ def from_dict(cls, data: dict) -> ColumnSchema:
     """Create ColumnSchema from dictionary."""
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## YAML Format
+## YAML 형식
 
-### Basic 스키마
+### 기본 스키마
 
 ```yaml
 version: "1.0"
@@ -242,7 +242,7 @@ columns:
     nullable: false
 ```
 
-### With Statistics (Learned 스키마)
+### 학습된 스키마(Learned Schema)
 
 ```yaml
 version: "1.0"
@@ -286,11 +286,11 @@ columns:
     unique_ratio: 0.00008
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 사용 예시
 
-### Learning and Saving 스키마
+### 학습 및 저장 스키마
 
 ```python
 import truthound as th
@@ -315,7 +315,7 @@ for col_name, col_schema in schema.columns.items():
 schema.save("schema.yaml")
 ```
 
-### Learning 스키마 from 데이터베이스
+### 데이터베이스에서 스키마 배우기
 
 ```python
 import truthound as th
@@ -337,7 +337,7 @@ schema = th.learn(source=source)
 print(f"Learned schema with {len(schema.columns)} columns")
 ```
 
-### Validating with 스키마
+### Schema로 검증하기
 
 ```python
 import truthound as th
@@ -354,7 +354,7 @@ if report.issues:
         print(f"  [{issue.severity.value}] {issue.column}: {issue.issue_type}")
 ```
 
-### Programmatic 스키마 Creation
+### 프로그램 스키마 생성
 
 ```python
 from truthound.schema import Schema, ColumnSchema
@@ -393,7 +393,7 @@ schema = Schema(
 schema.save("orders_schema.yaml")
 ```
 
-### 스키마 with Constraints Only (No Statistics)
+### 제한없는 스키마(Schema with Constraints Only)
 
 ```python
 import truthound as th
@@ -406,8 +406,8 @@ for col_name, col_schema in schema.columns.items():
     print(f"{col_name}: {col_schema.dtype}")
 ```
 
-## 함께 보기
+## 관련 문서
 
-- Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 CLI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [th.learn()](core-functions.md#thlearn) - 데이터에서 스키마 알아보기
+- [th.check()](core-functions.md#thcheck) - 스키마로 검증
+- [CLI: 배우기](../cli/core/learn.md) - CLI 동급

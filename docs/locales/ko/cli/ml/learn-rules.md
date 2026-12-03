@@ -1,58 +1,58 @@
 # truthound ml learn-rules
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기계 학습 분석을 사용하여 데이터에서 검증 규칙을 학습합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound ml learn-rules <file> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `file`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, Path, CSV, Parquet, NDJSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `file` | 예 | 데이터 파일 경로(CSV, JSON, Parquet, NDJSON, JSONL) |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `learned_rules.json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 파일 path |
-| CLI 명령 실행에서 `--strictness`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-s`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `medium`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Rule을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--min-confidence`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `0.9`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Minimum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--max-rules`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `100`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--output` | `-o` | `learned_rules.json` | 출력 파일 경로 |
+| `--strictness` | `-s` | `medium` | 규칙 엄격성 (느슨한, 중간, 엄격한) |
+| `--min-confidence` | | `0.9` | 최소 신뢰 임계값 (0.0-1.0) |
+| `--max-rules` | | `100` | 생성할 규칙의 최대 수 |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `ml learn-rules`을(를) 다루는 항목입니다:
+`ml learn-rules` 명령은 데이터에서 유효성 검사 규칙을 자동으로 생성합니다.
 
-1. CLI 명령 실행에서 Analyzes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Infers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. CLI 명령 실행에서 Generates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. CLI 명령 실행에서 Outputs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **분석** 데이터 패턴 및 분포
+2. **인페르스** 조건과 관계
+3. **생성** 신뢰 점수 검증 규칙
+4. **출력** 사용 가능한 형식 규칙
 
-## Learned Rule Types
+## 배운 규칙 유형
 
-| CLI 명령 실행에서 Rule, Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 규칙 유형 | 설명 | 예제 |
 |-----------|-------------|---------|
-| CLI 명령 실행에서 `not_null`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Column을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `email`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `unique`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 should be unique | CLI 명령 실행에서 `id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `range`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `age`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `pattern`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 String을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `email`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `allowed_values`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Categorical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `status`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `dtype`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `price`, Float64을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `correlation`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 relationships | CLI 명령 실행에서 `total = quantity * price`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `not_null` | 열에 null이 없어야 함 | `email` 0 %의 null을 가지고 있습니다. |
+| `unique` | 열이 고유해야 함 | `id`에는 100% 유일한 가치가 있습니다 |
+| `range` | 숫자 경계 | `age` 0에서 120 사이 |
+| `pattern` | 문자열 형식 | `email` 일치 이메일 패턴 |
+| `allowed_values` | 범주형 값 | `status` 값이 [active, inactive]에 속하는 경우 |
+| `dtype` | 데이터 형식 | `price` 플로트64 |
+| `correlation` | 열 관계 | `total = quantity * price` |
 
-## 예시
+## 예제
 
-### Basic Rule Learning
+### 기본 규칙 학습
 
 ```bash
 truthound ml learn-rules data.csv
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Learning Validation Rules
 =========================
@@ -86,13 +86,13 @@ Top Rules (by confidence):
 Output: learned_rules.json
 ```
 
-### Custom Output Path
+### 사용자 지정 출력 경로
 
 ```bash
 truthound ml learn-rules data.csv -o validation_rules.json
 ```
 
-### Strictness Levels
+### 엄격함 수준
 
 ```bash
 # Loose: Fewer rules, higher tolerance
@@ -105,7 +105,7 @@ truthound ml learn-rules data.csv --strictness medium
 truthound ml learn-rules data.csv --strictness strict
 ```
 
-### Confidence Threshold
+### 신뢰의 한계점
 
 ```bash
 # Only high-confidence rules (>= 95%)
@@ -115,7 +115,7 @@ truthound ml learn-rules data.csv --min-confidence 0.95
 truthound ml learn-rules data.csv --min-confidence 0.8
 ```
 
-### Limit Number of Rules
+### 규칙의 수
 
 ```bash
 # Generate at most 50 rules
@@ -125,9 +125,9 @@ truthound ml learn-rules data.csv --max-rules 50
 truthound ml learn-rules data.csv --max-rules 200
 ```
 
-## Output Format
+## 출력 형식
 
-### JSON Output (default)
+### JSON 출력 (기본값)
 
 ```json
 {
@@ -214,27 +214,27 @@ truthound ml learn-rules data.csv --max-rules 200
 }
 ```
 
-## Strictness Levels
+## 엄격함 수준
 
-| CLI 명령 실행에서 Level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Rule, Generation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수준 | 설명 | 규칙 생성 |
 |-------|-------------|-----------------|
-| CLI 명령 실행에서 `loose`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Permissive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Wider을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `medium`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Balanced을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Reasonable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Tight을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Close을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `loose` | 허용 규칙 | 더 넓은 범위, 더 적은 제약 조건 |
+| `medium` | 균형 잡힌 규칙 | 합리적인 버퍼 적용 |
+| `strict` | 단단한 규칙 | 관찰된 데이터 가까이 |
 
-### Example: Range Rule by Strictness
+### 범위 규칙(Range Rule)
 
-CLI 명령 실행에서 `age`을(를) 다루는 항목입니다:
+`age` 값 18-85 데이터:
 
-| CLI 명령 실행에서 Strictness을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Generated, Range을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Buffer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 엄격함 | 생성 된 범위 | 버퍼 |
 |------------|-----------------|--------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| loose | 0-150 | ±100% |
+| medium | 0-120 | ±40% |
+| strict | 15-90 | ±10% |
 
-## Use Cases
+## 사용 사례
 
-### 1. Bootstrap 검증
+### 1. 부트 스트랩 검증
 
 ```bash
 # Generate rules from reference data
@@ -244,14 +244,14 @@ truthound ml learn-rules reference_data.csv -o rules.json --strictness medium
 truthound check new_data.csv --rules rules.json
 ```
 
-### 2. 스키마 Discovery
+### 2. 스키마 발견
 
 ```bash
 # Discover schema from unknown data
 truthound ml learn-rules unknown_data.csv -o schema_rules.json --strictness loose
 ```
 
-### 3. Continuous Rule Refinement
+### 3. 연속 규칙 정제
 
 ```bash
 # Learn rules from production data periodically
@@ -271,38 +271,38 @@ truthound ml learn-rules weekly_data.csv -o rules_$(date +%Y%m%d).json --min-con
     truthound check new_data.csv --rules rules.json --strict
 ```
 
-### 5. Documentation Generation
+### 5. 문서 생성
 
 ```bash
 # Generate rules with high confidence for documentation
 truthound ml learn-rules production_data.csv -o data_contract.json --strictness strict --min-confidence 0.98
 ```
 
-## Comparison: `ml learn-rules` vs `generate-suite`
+## 비교: `ml learn-rules` 대 `generate-suite`
 
-| CLI 명령 실행에서 Feature을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `ml learn-rules`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `generate-suite`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 기능 | `ml learn-rules` | `generate-suite` |
 |---------|------------------|------------------|
-| CLI 명령 실행에서 Input을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Data 파일 | 프로파일 파일 |
-| CLI 명령 실행에서 Approach을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 ML-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 프로파일-based generation |
-| CLI 명령 실행에서 Speed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Slower을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Faster (uses 프로파일) |
-| CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, YAML, Python, TOML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Customization을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Many을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 입력 | 데이터 파일 | 프로필 파일 |
+| 접근 | ML 기반 학습 | 프로필 기반 생성 |
+| 속도 | 느린 (데이터 분석) | 더 빠른 (사용 프로필) |
+| 출력 | JSON | YAML, JSON, 파이썬, TOML, YAML, JSON, 파이썬 |
+| 사용자 정의 | 엄격함, 신뢰 | 많은 사전 설정, 범주 |
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 오류 (잘못된 인수, 파일을 찾을 수 없음, 또는 다른 오류) |
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `generate-suite`, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `quick-suite`, Profile을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `check`, Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`generate-suite`](../profiler/generate-suite.md) - 프로필에서 규칙 생성
+- [`quick-suite`](../profiler/quick-suite.md) - 프로필 + 한 단계에서 생성
+- [`check`](../core/check.md) - 규칙 검증
 
-## 함께 보기
+## 관련 문서
 
-- [프로파일러 Guide](../../guides/profiler.md)
-- [사용자 정의 검증기s](../../tutorials/custom-validator.md)
-- CLI 명령 실행에서 Advanced, Features을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [프로파일러 가이드](../../guides/profiler.md)
+- [사용자 정의 검증기](../../tutorials/custom-validator.md)
+- [고급 기능](../../concepts/advanced.md)

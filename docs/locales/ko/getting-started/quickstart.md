@@ -1,16 +1,16 @@
 # 빠른 시작
 
-초기 설정과 첫 실행에서 CLI, API, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Python API나 명령줄에서 작은 데이터셋을 검사해 봅니다. 검증 결과와 로컬에 저장된 파일을 확인한 뒤, 규칙이나 실행 계획을 직접 지정하는 방법을 살펴봅니다.
 
-## What You Will Build
+## 실습 결과
 
-- a zero-설정 검증 run
-- 초기 설정과 첫 실행에서 `.truthound/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 초기 설정과 첫 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 설정 파일 없이 첫 검증을 실행합니다.
+- 기준 데이터와 실행 결과를 다시 사용할 수 있는 로컬 작업 공간 `.truthound/`를 확인합니다.
+- 기본 설정으로 충분한 경우와 검증 규칙을 직접 구성해야 하는 경우를 구분합니다.
 
-## Python 워크플로우
+## Python으로 실행
 
-### Step 1: Validate data with zero 설정
+### 1단계. 기본 설정으로 검증
 
 ```python
 import truthound as th
@@ -25,9 +25,9 @@ print([issue.issue_type for issue in run.issues])
 print(run.metadata["context_root"])
 ```
 
-초기 설정과 첫 실행에서 ValidationRunResult, Truthound, `th.check()`, `.truthound/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`th.check()`는 `ValidationRunResult`를 반환합니다. 첫 실행에서는 기준 데이터를 학습하거나 기존 기준을 읽고, 데이터에 맞는 검사 모음을 구성해 실행합니다. 현재 컨텍스트가 로컬 저장을 허용하면 `.truthound/`를 만들고 실행 결과와 문서를 저장합니다.
 
-### Step 2: Inspect the canonical 결과
+### 2단계. 결과 확인
 
 ```python
 print(run.source)
@@ -38,9 +38,9 @@ print([issue.issue_type for issue in run.issues])
 print(run.metadata.get("context_run_artifact"))
 ```
 
-초기 설정과 첫 실행에서 ValidationRunResult, `execution_mode`, `planned_execution_mode`, `planned_execution_mode="sequential"`, `execution_mode="threadpool"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+체크포인트, 리포터, 검증 문서, 플러그인은 모두 `ValidationRunResult`를 사용합니다. `planned_execution_mode`는 계획한 전략을, `execution_mode`는 실제 실행 방식을 나타냅니다. 큰 순차 계획의 경우 계획은 `"sequential"`이고 실제 실행은 `"threadpool"`일 수 있습니다.
 
-### 초기 설정과 첫 실행 개요
+### 3단계. 프로젝트 컨텍스트 확인
 
 ```python
 import truthound as th
@@ -52,15 +52,15 @@ print(context.baselines_dir)
 print(context.docs_dir)
 ```
 
-초기 설정과 첫 실행에서 TruthoundContext, Truthound을(를) 다루는 항목입니다:
+다음과 같은 경우에 `TruthoundContext`를 사용합니다.
 
-- 초기 설정과 첫 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 초기 설정과 첫 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 초기 설정과 첫 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 프로젝트의 루트 디렉터리를 직접 지정할 때
+- 기준 데이터와 실행 결과 파일을 직접 읽을 때
+- 로컬 저장 위치와 동작을 실행마다 일관되게 관리할 때
 
-## CLI 워크플로우
+## 명령줄에서 실행 { #cli-workflow }
 
-초기 설정과 첫 실행에서 Truthound, CLI, Python을(를) 다루는 항목입니다:
+터미널에서는 `check`, `profile`, `scan`으로 검증, 프로파일링, 개인정보 탐지를 실행합니다.
 
 ```bash
 truthound check customers.csv
@@ -68,17 +68,17 @@ truthound profile customers.csv
 truthound scan customers.csv
 ```
 
-초기 설정과 첫 실행에서 CLI을(를) 다루는 항목입니다:
+CLI가 적합한 작업은 다음과 같습니다.
 
-- 초기 설정과 첫 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CI-friendly 검증 entry points
-- 초기 설정과 첫 실행에서 Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 셸에서 같은 검사를 반복 실행
+- CI 작업에서 데이터 검증
+- Python 코드를 작성하지 않고 프로파일링, 보고서 생성, 벤치마크 실행
 
-초기 설정과 첫 실행에서 CLI, Continue, Reference을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+명령 그룹과 전체 옵션은 [CLI 레퍼런스](../cli/index.md)를 참고하세요.
 
-## Move Beyond Zero-설정
+## 기본 설정 확장
 
-### 초기 설정과 첫 실행 개요
+### 검증 규칙과 실행 계획 직접 구성
 
 ```python
 from truthound.core import ScanPlanner, ValidationRuntime, ValidationSuite, build_validation_asset
@@ -92,9 +92,9 @@ plan = ScanPlanner().plan(suite=suite, asset=asset, parallel=True)
 run = ValidationRuntime().execute(asset=asset, plan=plan)
 ```
 
-초기 설정과 첫 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+검사 모음이나 백엔드별 실행 계획을 명시하거나 엔진을 확장할 때는 커널을 직접 사용할 수 있습니다.
 
-### Build docs and 리포트
+### 문서와 보고서 생성
 
 ```python
 from truthound.datadocs import generate_validation_report
@@ -106,46 +106,46 @@ run.write("quality-report.json")
 run.write("quality-report.html")
 ```
 
-### Manage plugins
+### 플러그인 관리
 
 ```bash
 truthound plugins list
 truthound plugins list --json
 ```
 
-초기 설정과 첫 실행에서 `PluginManager`, `EnterprisePluginManager`, PluginManager, EnterprisePluginManager을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+플러그인의 수명주기는 `PluginManager`가 관리합니다. `EnterprisePluginManager`는 이 관리자의 기능을 비동기 인터페이스로 제공합니다.
 
-## Common 문제 해결
+## 문제 해결
 
-### I do not see `.truthound/`
+### `.truthound/`가 보이지 않을 때
 
-초기 설정과 첫 실행에서 `run.metadata`, Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+현재 컨텍스트가 로컬 저장을 허용하면 작업 공간이 생성됩니다. 반환된 `run.metadata`와 컨텍스트가 가리키는 실제 경로를 확인하세요.
 
-### I want stricter or more explicit 검증
+### 더 엄격한 검사가 필요할 때
 
-초기 설정과 첫 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+기본 검사 결과를 확인한 뒤 필요한 규칙과 데이터 소스, 반복 실행 정책을 선택하세요.
 
-- [첫 검증](first-validation.md)
-- 초기 설정과 첫 실행에서 Validators, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 초기 설정과 첫 실행에서 Datasources, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [체크포인트 Guide](../guides/checkpoints.md)
+- [첫 데이터 검증](first-validation.md)
+- [검증기 가이드](../guides/validators/index.md)
+- [데이터 소스 가이드](../guides/datasources/index.md)
+- [체크포인트 가이드](../guides/checkpoints.md)
 
-### I am upgrading older 2.x code
+### 2.x 코드에서 업그레이드할 때
 
-초기 설정과 첫 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+마이그레이션 가이드와 함께 다음 진단 명령을 실행하세요.
 
 ```bash
 truthound doctor . --migrate-2to3
 truthound doctor . --workspace
 ```
 
-초기 설정과 첫 실행에서 `truthound.compare`, `Report`, `report.validation_run`, `CheckpointResult.validation_result`, `.truthound/`, Report, CheckpointResult.validation_result을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`doctor`는 `truthound.compare`, `Report`, `report.validation_run`, `CheckpointResult.validation_result` 등 2.x 동작에 의존하는 코드를 찾습니다. 로컬 `.truthound/` 작업 공간의 구조도 확인할 수 있습니다.
 
-## Where To Go Next
+## 다음 단계
 
-- [첫 검증](first-validation.md)
+- [첫 데이터 검증](first-validation.md)
 - [튜토리얼](../tutorials/index.md)
 - [아키텍처](../concepts/architecture.md)
-- 초기 설정과 첫 실행에서 Zero-Config, Context을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [기본 설정과 컨텍스트](../concepts/zero-config.md)
 - [레퍼런스](../reference/index.md)
-- [마이그레이션 to 3.0](../guides/migration-3.0.md)
+- [3.0으로 마이그레이션](../guides/migration-3.0.md)

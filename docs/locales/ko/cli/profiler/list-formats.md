@@ -1,28 +1,28 @@
-# list-formats
+# 목록 형식
 
-CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+스위트 생성에 사용할 수 있는 출력 형식을 나열합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound list-formats
 ```
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `generate-suite`, `quick-suite`, Displays을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`generate-suite` 및 `quick-suite` 명령에 대한 설명과 함께 지원되는 모든 출력 형식을 표시합니다.
 
-## Available Formats
+## 사용 가능한 형식
 
-| CLI 명령 실행에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 형식 | 설명 |
 |--------|-------------|
-| CLI 명령 실행에서 `yaml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 YAML, Human-readable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, Machine-readable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `python`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Executable, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `toml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | TOML 설정 format |
-| CLI 명령 실행에서 `checkpoint`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Truthound 체크포인트 format for CI/CD |
+| `yaml` | 사람이 읽을 수 있는 YAML 형식(기본값) |
+| `json` | 기계 판독 가능한 JSON 형식 |
+| `python` | 검증자를 사용한 실행 가능한 파이썬 코드 |
+| `toml` | TOML 설정 형식 |
+| `checkpoint` | CI/CD를 위한 Truthound의 체크포인트 체재 |
 
-## Example
+## 예제
 
 ```bash
 $ truthound list-formats
@@ -35,9 +35,9 @@ Available output formats:
   checkpoint   - Truthound checkpoint format for CI/CD
 ```
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `generate-suite`, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `quick-suite`, Profile을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `list-presets`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `list-categories`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`generate-suite`](generate-suite.md) - 프로필에서 유효성 검사 규칙 생성
+- [`quick-suite`](quick-suite.md) - 한 단계의 규칙을 프로파일링하고 생성
+- [`list-presets`](list-presets.md) - 사용 가능한 구성 사전 설정 목록
+- [`list-categories`](list-categories.md) - 사용 가능한 규칙 범주 목록

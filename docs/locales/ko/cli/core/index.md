@@ -1,20 +1,20 @@
 # Core 명령
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+핵심 명령은 검증, 프로파일링 및 데이터 보호를 위해 필수 데이터 품질 작업을 제공합니다.
 
 ## 개요
 
-| CLI 명령 실행에서 Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Primary, Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 명령 | 설명 | 주요 사용 사례 |
 |---------|-------------|------------------|
-| CLI 명령 실행에서 `learn`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Learn 스키마 from data | 스키마 inference |
-| CLI 명령 실행에서 `check`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Validate 데이터 품질 | Data 검증 |
-| CLI 명령 실행에서 `scan`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Scan, PII을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 개인정보 compliance |
-| CLI 명령 실행에서 `mask`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Mask을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `profile`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Generate data 프로파일 | CLI 명령 실행에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `read`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `compare`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Detect data 드리프트 | Model 모니터링 |
+| [`learn`](learn.md) | 데이터에서 스키마 배우기 | 스키마 추론 |
+| [`check`](check.md) | 데이터 품질 검증 | 데이터 유효성 검사 |
+| [`scan`](scan.md) | PII 스캔 | 개인정보 보호 준수 |
+| [`mask`](mask.md) | 민감한 데이터 마스크 | 데이터 익명화 |
+| [`profile`](profile.md) | 데이터 프로필 생성 | 데이터 탐색 |
+| [`read`](read.md) | 데이터 읽기 및 미리보기 | 데이터 검사 |
+| [`compare`](compare.md) | 데이터 표류 감지 | 모델 모니터링 |
 
-## Typical 워크플로우
+## 일반적인 작업 흐름
 
 ```mermaid
 graph LR
@@ -31,59 +31,59 @@ graph LR
     I --> J
 ```
 
-### 1. 스키마 Learning
+### 1. 스키마 학습
 
-CLI 명령 실행에서 First을(를) 다루는 항목입니다:
+먼저, 참조 데이터에서 스키마를 학습합니다.
 
 ```bash
 truthound learn reference_data.csv -o schema.yaml
 ```
 
-### 2. Data 검증
+### 2. 데이터 검증
 
-CLI 명령 실행에서 Validate을(를) 다루는 항목입니다:
+스키마에 대해 새 데이터 검증:
 
 ```bash
 truthound check new_data.csv --schema schema.yaml --strict
 ```
 
-### 3. PII Detection
+### 3. PII 탐지
 
-CLI 명령 실행에서 Scan을(를) 다루는 항목입니다:
+개인 식별 정보를 스캔:
 
 ```bash
 truthound scan customer_data.csv
 ```
 
-### 4. Data Masking
+### 4. 자료 복면
 
-CLI 명령 실행에서 Mask을(를) 다루는 항목입니다:
+공유하기 전에 민감한 열 마스크 :
 
 ```bash
 truthound mask customer_data.csv -o safe_data.csv --strategy hash
 ```
 
-### 5. 데이터 프로파일링
+### 5. 자료 윤곽
 
-CLI 명령 실행에서 Generate을(를) 다루는 항목입니다:
+분석을 위한 통계 프로파일 생성:
 
 ```bash
 truthound profile data.csv --format json -o profile.json
 ```
 
-### 6. 드리프트 Detection
+### 6. 드리프트 감지
 
-CLI 명령 실행에서 Compare을(를) 다루는 항목입니다:
+데이터 세트를 비교하여 분포 변경 사항을 검색합니다.
 
 ```bash
 truthound compare baseline.csv production.csv --method psi
 ```
 
-## Common Options
+## 일반적인 옵션
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+모든 핵심 명령은 이러한 공통 패턴을 공유합니다.
 
-### Output Format (`-f, --format`)
+### 출력 형식 (`-f, --format`)
 
 ```bash
 # Console output (default)
@@ -96,32 +96,32 @@ truthound check data.csv --format json
 truthound check data.csv --format html -o report.html
 ```
 
-### Output 파일 (`-o, --output`)
+### 출력 파일 (`-o, --output`)
 
 ```bash
 truthound check data.csv -o results.json --format json
 ```
 
-### Strict Mode (`--strict`)
+### 엄격한 모드 (`--strict`)
 
-CLI 명령 실행에서 Exit, CI/CD을(를) 다루는 항목입니다:
+문제가 발견되면 코드 1로 종료하십시오 (CI / CD에 유용합니다).
 
 ```bash
 truthound check data.csv --strict
 truthound compare baseline.csv current.csv --strict
 ```
 
-## Data 소스 Options
+## 데이터 소스 옵션
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 핵심 명령어는 파일 대신 데이터베이스에서 직접 읽어들이는 데이터 소스 옵션을 허용합니다. 이러한 옵션을 사용할 때, file 인수는 선택사항이 됩니다.
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 설명 |
 |--------|-------|-------------|
-| CLI 명령 실행에서 `--connection`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--conn`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 데이터베이스 connection string (e.g., `postgresql://user:pass@host/db`) |
-| CLI 명령 실행에서 `--table`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | 데이터베이스 테이블 name |
-| CLI 명령 실행에서 `--query`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 SQL, `--table`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--source-config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--sc`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 JSON, YAML, Path, JSON/YAML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--source-name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--connection` | `--conn` | 데이터베이스 연결 문자열 (e.g., `postgresql://user:pass@host/db`) |
+| `--table` | | 데이터베이스 테이블 이름 |
+| `--query` | | SQL 쿼리(`--table` 대신 사용) |
+| `--source-config` | `--sc` | 데이터 원본 설정 파일의 경로 (JSON/YAML) |
+| `--source-name` | | 데이터 소스에 사용할 레이블 |
 
 ```bash
 # Validate a database table directly
@@ -134,11 +134,11 @@ truthound profile --source-config prod_db.yaml
 truthound read --connection "sqlite:///data.db" --table orders --head 20
 ```
 
-CLI 명령 실행에서 CLI, Data, Source, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+연결 문자열 형식, 설정 파일 및 보안 모범 사례에 대한 자세한 내용은 [CLI 데이터 원본 가이드](../../guides/datasources/cli-datasource-guide.md)을 참조하십시오.
 
-## CI/CD 통합
+## CI/CD 연동
 
-CLI 명령 실행에서 CI/CD을(를) 다루는 항목입니다:
+CI/CD 파이프라인에서 핵심 명령을 사용하십시오.
 
 ```yaml
 # GitHub Actions example
@@ -151,10 +151,10 @@ CLI 명령 실행에서 CI/CD을(를) 다루는 항목입니다:
 
 ## 다음 단계
 
-- CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [check](check.md) - Validate 데이터 품질
-- CLI 명령 실행에서 Scan, PII을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Mask을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [프로파일](profile.md) - Generate data 프로파일
-- CLI 명령 실행에서 Detect을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [read](read.md) - 데이터 읽기 및 미리보기
+- [learn](learn.md) - 데이터에서 스키마 알아보기
+- [check](check.md) - 데이터 품질 검증
+- [scan](scan.md) - PII 스캔
+- [mask](mask.md) - 마스크에 민감한 데이터
+- [profile](profile.md) - 데이터 프로필 생성
+- [compare](compare.md) - 데이터 드리프트 감지

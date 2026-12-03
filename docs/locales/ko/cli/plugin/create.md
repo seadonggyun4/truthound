@@ -1,54 +1,54 @@
 # truthound plugins create
 
-CLI 명령 실행에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+새 플러그인 템플릿을 만듭니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound plugins create <NAME> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `NAME`, NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Plugin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `NAME` | 예 | 플러그인 이름 (문자, 숫자, 하이픈, 밑줄 소문자부터 시작해야 함) |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `.`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--type`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-t`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `validator`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Plugin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--author`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Author을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--output` | `-o` | `.` | 출력 디렉터리 |
+| `--type` | `-t` | `validator` | 플러그인 유형 (검증자, 리포터, 훅, 또는 사용자 정의에 대한 다른 값) |
+| `--author` | | None | 작성자 이름 |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `plugins create`을(를) 다루는 항목입니다:
+`plugins create` 명령은 새로운 플러그인 템플릿을 생성합니다:
 
-1. CLI 명령 실행에서 `pyproject.toml`, Creates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. **Generates** plugin implementation 파일
-3. CLI 명령 실행에서 Sets을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. CLI 명령 실행에서 Creates, README을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **생성** 패키지 구조, `pyproject.toml`
+2. **생성** 플러그인 구현 파일
+3. **설정** 자동 발견을위한 진입 점
+4. **생성** README 설명서
 
-## Plugin Types
+## 플러그인 종류
 
-| CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Generated, Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 유형 | 설명 | 생성된 코드 |
 |------|-------------|----------------|
-| CLI 명령 실행에서 `validator`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Custom 검증기 plugin | 검증기 class |
-| CLI 명령 실행에서 `reporter`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Reporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `hook`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Event을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Hook을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `custom`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 General-purpose을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Base을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `validator` | 사용자 정의 검증기 플러그인 | 검증자 클래스 |
+| `reporter` | 사용자 지정 리포터 플러그인 | 리포터 클래스 |
+| `hook` | 이벤트 훅 플러그인 | 훅 기능 |
+| `custom` | 일반 목적 플러그인 | 기본 플러그인 클래스 |
 
-## 예시
+## 예제
 
-### Create 검증기 Plugin
+### 검증기 플러그인 생성
 
 ```bash
 truthound plugins create my-validator
 ```
 
-CLI 명령 실행에서 Generated을(를) 다루는 항목입니다:
+생성 된 구조:
 ```
 truthound-plugin-my-validator/
 ├── my_validator/
@@ -58,33 +58,33 @@ truthound-plugin-my-validator/
 └── README.md
 ```
 
-### Create Reporter Plugin
+### 리포터 플러그인 만들기
 
 ```bash
 truthound plugins create my-reporter --type reporter
 ```
 
-### Create Hook Plugin
+### Hook 플러그인 생성
 
 ```bash
 truthound plugins create audit-hook --type hook
 ```
 
-### With Author Info
+### 작성자 정보
 
 ```bash
 truthound plugins create my-validator --author "John Doe"
 ```
 
-### Custom Output Directory
+### 사용자 정의 출력 디렉터리
 
 ```bash
 truthound plugins create my-validator --output ./plugins
 ```
 
-CLI 명령 실행에서 `./plugins/truthound-plugin-my-validator/`, Creates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`./plugins/truthound-plugin-my-validator/`에서 생성됩니다.
 
-## Generated 파일
+## 생성된 파일
 
 ### pyproject.toml
 
@@ -109,7 +109,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 ```
 
-### 검증기 Plugin (plugin.py)
+### 검증기 플러그인 (plugin.py)
 
 ```python
 from truthound.plugins import Plugin, PluginType
@@ -138,7 +138,7 @@ class MyValidator(Validator):
         return issues
 ```
 
-### Reporter Plugin (plugin.py)
+### 리포터 플러그인 (plugin.py)
 
 ```python
 from truthound.plugins import Plugin, PluginType
@@ -166,7 +166,7 @@ class MyReporter(Reporter):
         return str(report)
 ```
 
-### Hook Plugin (plugin.py)
+### 훅 플러그인 (plugin.py)
 
 ```python
 from truthound.plugins import Plugin, PluginType
@@ -194,7 +194,7 @@ class AuditHookPlugin(Plugin):
         print(f"Validation complete: {len(report.issues)} issues found")
 ```
 
-## Development 워크플로우
+## 개발 워크플로우
 
 ```bash
 # 1. Create plugin template
@@ -225,9 +225,9 @@ pip install twine
 twine upload dist/*
 ```
 
-## Use Cases
+## 사용 사례
 
-### 1. Company-Specific 검증기
+### 1. 회사별 검증자
 
 ```bash
 truthound plugins create company-validators \
@@ -235,7 +235,7 @@ truthound plugins create company-validators \
   --author "Data Team"
 ```
 
-### 2. Custom 리포트 Format
+### 2. 사용자 지정 보고서 형식
 
 ```bash
 truthound plugins create slack-reporter \
@@ -243,7 +243,7 @@ truthound plugins create slack-reporter \
   --author "DevOps Team"
 ```
 
-### 3. 감사 로깅 Hook
+### 3. 감사 로깅 후크
 
 ```bash
 truthound plugins create compliance-audit \
@@ -251,7 +251,7 @@ truthound plugins create compliance-audit \
   --author "Compliance Team"
 ```
 
-### 4. Multi-Purpose Plugin
+### 4. 다목적 플러그인
 
 ```bash
 truthound plugins create enterprise-suite \
@@ -259,23 +259,23 @@ truthound plugins create enterprise-suite \
   --author "Enterprise Team"
 ```
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Invalid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 잘못된 플러그인 이름 (소문자로 시작해야합니다, 소문자 포함, 숫자, 하이픈, 밑줄) |
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `plugins list`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `plugins load`, Load을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `new plugin`, Alternative을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`plugins list`](list.md) - 플러그인 목록
+- [`plugins load`](load.md) - 플러그인 불러오기
+- [`new plugin`](../scaffolding/new-plugin.md) - 기본 파일을 생성하는 대체 명령
 
-## 함께 보기
+## 관련 문서
 
 - [플러그인 명령 개요](index.md)
-- CLI 명령 실행에서 Plugin, System을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [스캐폴딩 명령](../scaffolding/index.md)
+- [플러그인 시스템](../../concepts/plugins.md)
+- [기본 파일 생성 명령](../scaffolding/index.md)
 
 생성된 reporter 플러그인은 표준 `ValidationRunResult`와 공유 Core 표시 포트를 사용하며 통과한 검사도 선택적으로 표시합니다. 작성자 이름은 Python·TOML 문자열로 안전하게 인코딩합니다. 패키지는 Python 3.11 이상이 필요합니다. 생성 대상 파일이나 심볼릭 링크가 이미 있으면 쓰기 전에 거부하여 기존 사용자 코드를 보존합니다. 개별 파일 쓰기는 원자적이며 전체 파일 묶음의 단일 트랜잭션은 아닙니다.

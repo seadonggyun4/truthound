@@ -1,6 +1,6 @@
-# Escalation Policies
+# 에스컬레이션 정책
 
-실무 운영 가이드에서 Manages, APScheduler-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+다중 레벨 알림 에스컬레이션 정책 시스템. APScheduler 기반 스케줄링 및 상태 머신을 사용하여 알림 수명 주기를 관리합니다.
 
 ## 개요
 
@@ -27,11 +27,11 @@
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## Core Types
+## 핵심 유형
 
 ### TargetType
 
-실무 운영 가이드에서 Escalation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+목표물 유형.
 
 ```python
 from truthound.checkpoint.escalation import TargetType
@@ -49,7 +49,7 @@ class TargetType(str, Enum):
 
 ### EscalationTrigger
 
-실무 운영 가이드에서 Escalation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+에스컬레이션 트리거 조건.
 
 ```python
 from truthound.checkpoint.escalation import EscalationTrigger
@@ -67,7 +67,7 @@ class EscalationTrigger(str, Enum):
 
 ### EscalationState
 
-실무 운영 가이드에서 Escalation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+에스컬레이션 상태.
 
 ```python
 from truthound.checkpoint.escalation import EscalationState
@@ -83,11 +83,11 @@ class EscalationState(str, Enum):
     FAILED = "failed"           # System error during escalation
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## EscalationTarget
 
-실무 운영 가이드에서 Notification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+알림 대상 정의.
 
 ```python
 from truthound.checkpoint.escalation import EscalationTarget, TargetType
@@ -110,11 +110,11 @@ webhook_target = EscalationTarget.webhook("https://api.example.com/alert")
 email_target = EscalationTarget.email("team@company.com", "Team Email")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## EscalationLevel
 
-실무 운영 가이드에서 Escalation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+에스컬레이션 레벨 정의.
 
 ```python
 from truthound.checkpoint.escalation import EscalationLevel, EscalationTarget
@@ -151,11 +151,11 @@ level3 = EscalationLevel(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## EscalationPolicy
 
-실무 운영 가이드에서 Complete을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+완전한 에스컬레이션 정책 정의.
 
 ```python
 from truthound.checkpoint.escalation import (
@@ -203,7 +203,7 @@ policy.get_level(1)              # Get level 1
 policy.get_next_level(1)         # Get next level (level 2)
 ```
 
-### Business Hours 설정
+### 업무 시간 구성
 
 ```python
 policy = EscalationPolicy(
@@ -217,11 +217,11 @@ policy = EscalationPolicy(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## EscalationEngine
 
-실무 운영 가이드에서 Manages을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+에스컬레이션 엔진. 전체 수명주기를 관리합니다.
 
 ```python
 from truthound.checkpoint.escalation import (
@@ -307,11 +307,11 @@ active_records = engine.get_active_escalations(policy_name="critical_alerts")
 await engine.stop()
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## EscalationRecord
 
-실무 운영 가이드에서 Tracks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+에스컬레이션 레코드. 진행 상태를 추적합니다.
 
 ```python
 @dataclass
@@ -341,13 +341,13 @@ record.is_resolved       # Is resolved
 record.duration          # Duration (timedelta)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Storage Backends (3 Types)
+## 스토리지 백엔드 (3 종류)
 
 ### InMemoryEscalationStore
 
-실무 운영 가이드에서 In-memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+단일 프로세스 사용을 위한 인메모리 저장소.
 
 ```python
 from truthound.checkpoint.escalation import InMemoryEscalationStore
@@ -357,7 +357,7 @@ store = InMemoryEscalationStore()
 
 ### RedisEscalationStore
 
-실무 운영 가이드에서 Redis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+분산 환경을 위한 Redis 스토어.
 
 ```python
 from truthound.checkpoint.escalation import RedisEscalationStore
@@ -370,7 +370,7 @@ store = RedisEscalationStore(
 
 ### SQLiteEscalationStore
 
-실무 운영 가이드에서 SQLite, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+영구 저장소를 위한 SQLite 저장소.
 
 ```python
 from truthound.checkpoint.escalation import SQLiteEscalationStore
@@ -380,7 +380,7 @@ store = SQLiteEscalationStore(
 )
 ```
 
-### create_store Factory
+### create_store 팩토리
 
 ```python
 from truthound.checkpoint.escalation import create_store
@@ -391,11 +391,11 @@ store = create_store("redis", redis_url="redis://localhost:6379")
 store = create_store("sqlite", db_path="./escalations.db")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Scheduler
+## 스케줄러
 
-### Scheduler Types
+### 스케줄러 종류
 
 ```python
 from truthound.checkpoint.escalation import (
@@ -419,11 +419,11 @@ config = SchedulerConfig(
 scheduler = create_scheduler(config, callback)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Routing 통합
+## 라우팅 통합
 
-실무 운영 가이드에서 Integrates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+라우팅 시스템과 통합됩니다.
 
 ```python
 from truthound.checkpoint.escalation import (
@@ -459,7 +459,7 @@ route = create_escalation_route(
 router.add_route(route)
 ```
 
-### 통합 with Existing Actions
+### 기존 작업과의 통합
 
 ```python
 from truthound.checkpoint.escalation import setup_escalation_with_existing_actions
@@ -479,11 +479,11 @@ setup_escalation_with_existing_actions(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## EscalationPolicyManager
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+여러 정책을 관리하기위한 고급 관리자.
 
 ```python
 from truthound.checkpoint.escalation import (
@@ -528,7 +528,7 @@ stats = manager.get_stats()
 await manager.stop()
 ```
 
-### Create from Dictionary
+### 사전에서 만들기
 
 ```python
 config = {
@@ -548,9 +548,9 @@ config = {
 manager = EscalationPolicyManager.from_dict(config)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Statistics Retrieval
+## 통계 검색
 
 ```python
 stats = engine.get_stats()
@@ -567,9 +567,9 @@ print(f"Avg time to resolve: {stats.avg_time_to_resolve_seconds}s")
 print(f"Notifications sent: {stats.notifications_sent}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Complete Example
+## 전체 예제
 
 ```python
 import asyncio
@@ -671,7 +671,7 @@ async def main():
 asyncio.run(main())
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## YAML 설정
 
@@ -723,9 +723,9 @@ escalation:
               identifier: leadership@company.com
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## State Transition Diagram
+## 상태 전환 다이어그램
 
 ```
                     ┌─────────────────────────┐

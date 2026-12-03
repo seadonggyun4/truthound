@@ -1,21 +1,21 @@
-# 설정 Sources
+# 설정 소스
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 우선순위 기반 병합과 결합할 수 있는 여러 구성 소스를 지원합니다.
 
 ## 개요
 
-| 소스 Class | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default, Priority을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 원본 클래스 | 설명 | 기본 우선 순위 |
 |--------------|-------------|------------------|
-| 실무 운영 가이드에서 `FileConfigSource`, FileConfigSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | YAML, JSON, TOML 파일 | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `EnvConfigSource`, EnvConfigSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `VaultConfigSource`, VaultConfigSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 HashiCorp, Vault을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `AwsSecretsSource`, AwsSecretsSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | AWS 시크릿 Manager | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `FileConfigSource` | YAML, JSON, TOML 파일들, 그리고 다른 파일들 | 10-30 |
+| `EnvConfigSource` | 환경 변수 | 100 |
+| `VaultConfigSource` | HashiCorp Vault KV v2 | 200 |
+| `AwsSecretsSource` | AWS Secrets Manager | 200 |
 
 ## FileConfigSource
 
-실무 운영 가이드에서 JSON, YAML, Load, TOML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+YAML, JSON 또는 TOML 파일에서 구성을 로드합니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.infrastructure.config import ConfigManager, FileConfigSource
@@ -33,31 +33,31 @@ manager.add_source(FileConfigSource(
 config = manager.load()
 ```
 
-### Constructor Parameters
+### 생성자 파라미터
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `path`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Path을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Path to 설정 파일 |
-| 실무 운영 가이드에서 `required`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Raise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `priority`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `50`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Source을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `watch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `path` | `str \| Path` | required | 설정 파일 경로 |
+| `required` | `bool` | `False` | 파일을 찾을 수 없을 때 오류 발생 |
+| `priority` | `int` | `50` | 원본 우선 순위 (높은 값보다 낮음) |
+| `watch` | `bool` | `False` | 핫 재장전 시 파일 감시 활성화 |
 
-### Supported Formats
+### 지원되는 형식
 
-| 실무 운영 가이드에서 Extension을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Dependency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 확장 기능 | 형식 | 의존성 |
 |-----------|--------|------------|
-| 실무 운영 가이드에서 `.yaml`, `.yml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 YAML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pyyaml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `.json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Built-in을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `.toml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 TOML을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `tomllib`, `tomli`, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `.yaml`, `.yml` | YAML | `pyyaml` |
+| `.json` | JSON | 내장 |
+| `.toml` | TOML | `tomllib` (파이썬 3.11+) 또는 `tomli` |
 
-### 파일 Loading Behavior
+### 파일 로드 동작
 
-- 실무 운영 가이드에서 File을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `{}`, Missing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Missing required 파일 raise `ConfigSourceError`
-- 실무 운영 가이드에서 File을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 파일 형식이 확장자에서 자동 감지됩니다.
+- 누락 된 옵션 파일은 빈 dict `{}`을 반환합니다.
+- 누락 된 필수 파일 `ConfigSourceError` 인상
+- 핫 재장전의 파일 수정 시간을 추적합니다
 
-### Hot Reload Support
+### 핫 리로드 지원
 
 ```python
 source = FileConfigSource(
@@ -71,9 +71,9 @@ new_config = source.reload()  # Only reloads if file changed
 
 ## EnvConfigSource
 
-실무 운영 가이드에서 Load을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+자동 타입 추론을 가진 환경 변수로부터 설정을 불러옵니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.infrastructure.config import EnvConfigSource
@@ -85,17 +85,17 @@ manager.add_source(EnvConfigSource(
 ))
 ```
 
-### Constructor Parameters
+### 생성자 파라미터
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `prefix`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"TRUTHOUND"`, TRUTHOUND을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `separator`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"_"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Separator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `priority`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `100`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 소스 priority |
+| `prefix` | `str` | `"TRUTHOUND"` | 환경 변수 접두사 |
+| `separator` | `str` | `"_"` | 중첩 키 구분자 |
+| `priority` | `int` | `100` | 원본 우선 순위 |
 
-### Environment Variable Mapping
+### 환경 변수 매핑
 
-실무 운영 가이드에서 Environment을(를) 다루는 항목입니다:
+환경 변수는 중첩된 사전으로 변환됩니다.
 
 ```bash
 # Environment variables
@@ -104,7 +104,7 @@ TRUTHOUND_DATABASE_PORT=5432
 TRUTHOUND_LOGGING_LEVEL=DEBUG
 ```
 
-실무 운영 가이드에서 Becomes을(를) 다루는 항목입니다:
+이음:
 
 ```python
 {
@@ -118,25 +118,25 @@ TRUTHOUND_LOGGING_LEVEL=DEBUG
 }
 ```
 
-### Automatic Type Inference
+### 자동 형식 추론
 
-실무 운영 가이드에서 Values을(를) 다루는 항목입니다:
+값은 자동으로 적절한 유형으로 변환됩니다.
 
-| 실무 운영 가이드에서 Value을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Converted, Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 값 | 변환된 형식 | 예제 |
 |-------|----------------|---------|
-| 실무 운영 가이드에서 `true`, `yes`, `1`, `on`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRUTHOUND_DEBUG=true`, `True`, TRUTHOUND_DEBUG, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `false`, `no`, `0`, `off`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRUTHOUND_DEBUG=false`, `False`, TRUTHOUND_DEBUG, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `null`, `none`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRUTHOUND_VALUE=null`, `None`, TRUTHOUND_VALUE, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Integer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRUTHOUND_PORT=5432`, `5432`, TRUTHOUND_PORT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Float을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRUTHOUND_TIMEOUT=30.5`, `30.5`, TRUTHOUND_TIMEOUT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `list`, `dict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRUTHOUND_HOSTS=["a","b"]`, `["a", "b"]`, TRUTHOUND_HOSTS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Other을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRUTHOUND_NAME=app`, `"app"`, TRUTHOUND_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `true`, `yes`, `1`, `on` | `bool` (참) | `TRUTHOUND_DEBUG=true` → `True` |
+| `false`, `no`, `0`, `off` | `bool` (거짓) | `TRUTHOUND_DEBUG=false` → `False` |
+| `null`, `none`, `` | `None` | `TRUTHOUND_VALUE=null` → `None` |
+| 정수 문자열 | `int` | `TRUTHOUND_PORT=5432` → `5432` |
+| 부동소수점 수를 나타내는 문자열 | `float` | `TRUTHOUND_TIMEOUT=30.5` → `30.5` |
+| JSON 배열/객체 | `list`/`dict` | `TRUTHOUND_HOSTS=["a","b"]` → `["a", "b"]` |
+| 기타 | `str` | `TRUTHOUND_NAME=app` → `"app"` |
 
 ## VaultConfigSource
 
-실무 운영 가이드에서 Load, HashiCorp, Vault을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+HashiCorp Vault KV v2 엔진에서 비밀 값을 불러옵니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.infrastructure.config import VaultConfigSource
@@ -150,32 +150,32 @@ manager.add_source(VaultConfigSource(
 ))
 ```
 
-### Constructor Parameters
+### 생성자 파라미터
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Vault, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `path`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 시크릿 path |
-| 실무 운영 가이드에서 `token`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `VAULT_TOKEN`, Vault, VAULT_TOKEN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `role`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 AppRole을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `mount_point`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"secret"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `priority`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `200`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 소스 priority |
+| `url` | `str` | required | Vault 서버 URL |
+| `path` | `str` | required | 비밀 경로 |
+| `token` | `str \| None` | `None` | Vault 토큰 (`VAULT_TOKEN` env var로 떨어짐) |
+| `role` | `str \| None` | `None` | AppRole 인증 |
+| `mount_point` | `str` | `"secret"` | KV 산 점 |
+| `priority` | `int` | `200` | 원본 우선 순위 |
 
-### Vault Path Structure
+### Vault 경로 구조
 
-실무 운영 가이드에서 URL을(를) 다루는 항목입니다:
+KV v2 엔진의 경우 URL은 다음과 같이 구성됩니다.
 
 ```
 {url}/v1/{mount_point}/data/{path}
 ```
 
-실무 운영 가이드에서 Example을(를) 다루는 항목입니다:
-- 실무 운영 가이드에서 `https://vault.example.com`, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `secret`, Mount, Point을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `truthound/production`, Path을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `https://vault.example.com/v1/secret/data/truthound/production`, Full, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+예:
+- URL: `https://vault.example.com` 다운로드
+- 마운트 포인트 : `secret`
+- 경로: `truthound/production`
+- 전체 URL: `https://vault.example.com/v1/secret/data/truthound/production`
 
-### Writing 시크릿 to Vault
+### Vault에 비밀 기록하기
 
 ```bash
 # Write secrets to Vault
@@ -185,9 +185,9 @@ vault kv put secret/truthound/production \
     api_keys='{"slack":"xoxb-...","pagerduty":"..."}'
 ```
 
-### Authentication
+### 인증
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+이 소스는 토큰 기반 인증을 지원합니다.
 
 ```python
 # Explicit token
@@ -205,7 +205,7 @@ VaultConfigSource(
 )
 ```
 
-### Hot Reload Support
+### 핫 리로드 지원
 
 ```python
 source = VaultConfigSource(...)
@@ -215,11 +215,11 @@ source.supports_reload  # True
 new_secrets = source.reload()
 ```
 
-## Aws시크릿Source
+## AwsSecretsSource
 
-실무 운영 가이드에서 Load, AWS, Secrets, Manager을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+AWS Secrets Manager에서 비밀을 로드합니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.infrastructure.config import AwsSecretsSource
@@ -231,17 +231,17 @@ manager.add_source(AwsSecretsSource(
 ))
 ```
 
-### Constructor Parameters
+### 생성자 파라미터
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `secret_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 시크릿 name or ARN |
-| 실무 운영 가이드에서 `region`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `AWS_REGION`, `us-east-1`, AWS, AWS_REGION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `priority`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `200`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 소스 priority |
+| `secret_name` | `str` | required | 비밀 이름 또는 ARN |
+| `region` | `str \| None` | `None` | AWS 리전 (`AWS_REGION` env var 또는 `us-east-1`)으로 다시 떨어짐 |
+| `priority` | `int` | `200` | 원본 우선 순위 |
 
-### 시크릿 Format
+### 비밀 형식
 
-시크릿 should be stored as JSON:
+비밀은 JSON으로 저장되어야합니다 :
 
 ```json
 {
@@ -254,7 +254,7 @@ manager.add_source(AwsSecretsSource(
 }
 ```
 
-### Creating 시크릿 in AWS
+### AWS에서 비밀 만들기
 
 ```bash
 # Using AWS CLI
@@ -268,15 +268,15 @@ aws secretsmanager put-secret-value \
     --secret-string '{"database_host":"prod-db.example.com","database_password":"secret123"}'
 ```
 
-### Authentication
+### 인증
 
-실무 운영 가이드에서 AWS을(를) 다루는 항목입니다:
+기본 AWS 자격 증명 체인을 사용합니다.
 
-1. 실무 운영 가이드에서 `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, Environment, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. Shared credential 파일 (`~/.aws/credentials`)
-3. 실무 운영 가이드에서 IAM, EC2/ECS/Lambda을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. 환경 변수 (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`)
+2. 공유 자격 증명 파일 (`~/.aws/credentials`)
+3. IAM 역할 (EC2/ECS/Lambda를 위해)
 
-### Hot Reload Support
+### 핫 리로드 지원
 
 ```python
 source = AwsSecretsSource(...)
@@ -286,11 +286,11 @@ source.supports_reload  # True
 new_secrets = source.reload()
 ```
 
-## Combining Multiple Sources
+## 여러 소스 결합
 
-실무 운영 가이드에서 Sources을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+소스는 우선순위가 낮은 소스로부터 값을 우선 순위가 높은 소스와 함께 우선순위순서(최저 우선)로 처리됩니다.
 
-### Example: Production Setup
+### 예: 운영 설정
 
 ```python
 from truthound.infrastructure.config import (
@@ -322,16 +322,16 @@ manager.add_source(VaultConfigSource(
 config = manager.load()
 ```
 
-### Merge Order
+### 주문 합치기
 
-1. 실무 운영 가이드에서 `config/base.yaml`, Load을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 `config/production.yaml`, Merge을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 Merge을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 Merge, Vault을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. 짐 `config/base.yaml` (우선권 10)
+2. 맨 위에 `config/production.yaml` 병합 (우선 순위 20)
+3. 상위 환경 변수 병합(우선 순위 100)
+4. 우선순위 200인 Vault 비밀 값을 마지막으로 병합
 
-### Using load_config Helper
+### load_config 도우미 사용
 
-실무 운영 가이드에서 `load_config`을(를) 다루는 항목입니다:
+`load_config` 함수는 일반적인 설정을 단순화합니다.
 
 ```python
 from truthound.infrastructure.config import load_config
@@ -349,17 +349,17 @@ config = load_config(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+이것은 자동으로 설정:
 
-- 실무 운영 가이드에서 `base.{yaml|yml|json|toml}`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `{environment}.{yaml|yml|json|toml}`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `local.{yaml|yml|json|toml}`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Environment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Vault/AWS 시크릿 (priority 200)
+- `base.{yaml|yml|json|toml}` (우선 순위 10)
+- `{environment}.{yaml|yml|json|toml}` (우선 순위 20)
+- `local.{yaml|yml|json|toml}` (우선권 30)
+- 환경변수 (우선순위 100)
+- Vault 또는 AWS의 비밀 값(우선순위 200)
 
-## Creating Custom Sources
+## 사용자 정의 소스 만들기
 
-실무 운영 가이드에서 `ConfigSource`, Implement, ConfigSource을(를) 다루는 항목입니다:
+`ConfigSource` 추상 기본 클래스 구현:
 
 ```python
 from truthound.infrastructure.config import ConfigSource
@@ -387,7 +387,7 @@ class CustomConfigSource(ConfigSource):
 manager.add_source(CustomConfigSource(priority=150))
 ```
 
-## 파일 Format 예시
+## 파일 형식 예
 
 ### YAML 설정
 

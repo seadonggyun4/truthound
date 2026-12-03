@@ -1,42 +1,42 @@
-# truthound 체크포인트 init
+# truthound checkpoint init
 
-CLI 명령 실행에서 Initialize을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+샘플 체크포인트 구성 파일을 초기화합니다. 이 명령은 빠른 설정을 위한 시작 설정을 생성합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound checkpoint init [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 명령은 필수 인수가 없습니다.
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `truthound.yaml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 파일 path |
-| CLI 명령 실행에서 `--format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-f`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `yaml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 설정 format (yaml, json) |
+| `--output` | `-o` | `truthound.yaml` | 출력 파일 경로 |
+| `--format` | `-f` | `yaml` | 설정 형식 (yaml, json) |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `checkpoint init`을(를) 다루는 항목입니다:
+`checkpoint init` 명령은 샘플 구성 파일을 생성합니다.
 
-1. **Creates** a well-documented 설정 template
-2. CLI 명령 실행에서 Includes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. CLI 명령 실행에서 Shows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. CLI 명령 실행에서 Provides을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **생성** 잘 문서화 된 구성 템플릿
+2. **포함** 공통 검증기 구성 예제
+3. **표시 내용** 작업 구성 패턴 (저장, 문서, 여유)
+4. **제공** 트리거 구성 예제 (일정, cron)
 
-## 예시
+## 예제
 
-### Basic Initialization
+### 기본 초기화
 
 ```bash
 truthound checkpoint init
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Sample checkpoint config created: truthound.yaml
 
@@ -44,21 +44,21 @@ Edit the file to configure your checkpoints, then run:
   truthound checkpoint run <checkpoint_name> --config truthound.yaml
 ```
 
-### Custom Output Path
+### 사용자 지정 출력 경로
 
 ```bash
 truthound checkpoint init -o config/data-quality.yaml
 ```
 
-### JSON Format
+### JSON 형식
 
 ```bash
 truthound checkpoint init --format json -o truthound.json
 ```
 
-## Generated 설정
+## 생성된 설정
 
-### YAML Output (default)
+### YAML 출력 (기본값)
 
 ```yaml
 checkpoints:
@@ -129,7 +129,7 @@ checkpoints:
     expression: 0 * * * *
 ```
 
-### JSON Output
+### JSON 출력
 
 ```json
 {
@@ -209,9 +209,9 @@ checkpoints:
 }
 ```
 
-## 설정 Sections
+## 설정 섹션
 
-### 체크포인트 Definition
+### 체크포인트 정의
 
 ```yaml
 checkpoints:
@@ -231,9 +231,9 @@ validators:
 - range         # Check numeric ranges
 ```
 
-!!! note "참고"
-CLI 명령 실행에서 YAML, `pattern`, RegexValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-CLI 명령 실행에서 API, Python을(를) 다루는 항목입니다:
+!!! note "정규식 검증"
+    RegexValidator은 단일 `pattern` 매개 변수를 필요로 하며 YAML 체크포인트 구성을 통해 구성 할 수 없습니다.
+    Python API를 직접 사용:
     ```python
     from truthound.validators import RegexValidator
     th.check(data, validators=[RegexValidator(pattern=r"^[\w.+-]+@[\w-]+\.[\w.-]+$", columns=["email"])])
@@ -250,7 +250,7 @@ validator_config:
         max_value: 150
 ```
 
-### Actions
+### 동작
 
 ```yaml
 actions:
@@ -274,7 +274,7 @@ actions:
     token: ${API_TOKEN}
 ```
 
-### Triggers
+### 트리거
 
 ```yaml
 triggers:
@@ -286,9 +286,9 @@ triggers:
   expression: "0 * * * *"     # Every hour
 ```
 
-## Use Cases
+## 사용 사례
 
-### 1. New Project Setup
+### 1. 새 프로젝트 설정
 
 ```bash
 # Initialize new project
@@ -308,28 +308,28 @@ truthound checkpoint init
 truthound checkpoint run daily_data_validation --config truthound.yaml
 ```
 
-### 3. CI/CD Template
+### 3. CI/CD 템플렛
 
 ```bash
 # Generate CI/CD-ready configuration
 truthound checkpoint init -o .github/truthound.yaml
 ```
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 오류 (파일 쓰기 오류, 권한이 거부되거나 다른 오류가 있음) |
 
-## Related Commands
+## 관련 명령
 
-- [`checkpoint validate`](validate.md) - Validate 설정
-- [`checkpoint run`](run.md) - Run a 체크포인트
-- [`checkpoint list`](list.md) - List 체크포인트
+- [`checkpoint validate`](validate.md) - 구성 확인
+- [`checkpoint run`](run.md) - 체크포인트 실행
+- [`checkpoint list`](list.md) - 목록 체크포인트
 
-## 함께 보기
+## 관련 문서
 
-- [시작하기 Guide](../../getting-started/quickstart.md)
-- [CI/CD 통합](../../guides/ci-cd.md)
+- [시작 가이드](../../getting-started/quickstart.md)
+- [CI/CD 연동](../../guides/ci-cd.md)
 - [설정 레퍼런스](../../guides/configuration.md)

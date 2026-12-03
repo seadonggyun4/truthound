@@ -1,49 +1,49 @@
 # truthound plugins enable
 
-CLI 명령 실행에서 Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+로드된 플러그인을 활성화(활성화)합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound plugins enable <NAME>
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `NAME`, NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Plugin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `NAME` | 예 | 활성화할 플러그인 이름 |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `plugins enable`을(를) 다루는 항목입니다:
+`plugins enable` 명령은 로드된 플러그인을 활성화합니다.
 
-1. CLI 명령 실행에서 Loads을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Activates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. **Makes** it available for 검증
-4. CLI 명령 실행에서 Changes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. 이미로드되지 않은 경우 플러그인이 자동으로 **로드**
+2. **활성화** 플러그인 사용
+3. **만들기** 그것은 유효성 검사에 사용할 수
+4. **변경** 로드/비활성 상태부터 활성 상태까지
 
-## State Transitions
+## 상태 전환
 
 ```
 loaded → active
 inactive → active
 ```
 
-## 예시
+## 예제
 
-### Enable Plugin
+### 플러그인 활성화
 
 ```bash
 truthound plugins enable my-validator
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Enabled plugin: my-validator
 ```
 
-### CLI 명령 실행 개요
+### 활성화하지 않고 후로드 사용
 
 ```bash
 # Load without activating
@@ -53,19 +53,19 @@ truthound plugins load my-validator --no-activate
 truthound plugins enable my-validator
 ```
 
-### Re-enable Disabled Plugin
+### 비활성화된 플러그인 다시 활성화
 
 ```bash
 # Plugin was disabled
 truthound plugins enable my-validator
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Enabled plugin: my-validator
 ```
 
-### Verify After Enable
+### 활성화 후 확인
 
 ```bash
 # Enable the plugin
@@ -75,9 +75,9 @@ truthound plugins enable my-validator
 truthound plugins list --state active
 ```
 
-## Use Cases
+## 사용 사례
 
-### 1. Activate After Inspection
+### 1. 검사 후에 활성화하십시오
 
 ```bash
 # Load without activating
@@ -90,7 +90,7 @@ truthound plugins info my-validator
 truthound plugins enable my-validator
 ```
 
-### 2. Re-enable Temporarily Disabled Plugin
+### 2. 일시적으로 비활성화된 플러그인 다시 활성화
 
 ```bash
 # Previously disabled for testing
@@ -100,7 +100,7 @@ truthound plugins enable my-validator
 truthound check data.csv --validators my-validator
 ```
 
-### 3. Selective Plugin Activation
+### 3. 선택적 플러그인 활성화
 
 ```bash
 # Load multiple plugins
@@ -113,35 +113,35 @@ truthound plugins enable validator-a
 truthound plugins enable validator-c
 ```
 
-## Error Handling
+## 오류 처리
 
-### Plugin Not Found
+### 플러그인을 찾을 수 없음
 
 ```bash
 truthound plugins enable unknown-plugin
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Error enabling plugin: Plugin 'unknown-plugin' not found.
 ```
 
-> CLI 명령 실행에서 `enable`, Note을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고**: 플러그인을 찾았지만 로드되지 않은 경우, `enable` 명령은 활성화하기 전에 자동으로 로드합니다.
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 오류 (플러그인을 찾을 수 없습니다, 사용 실패) |
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `plugins disable`, Disable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `plugins load`, Load을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `plugins list`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`plugins disable`](disable.md) - 플러그인 사용안함
+- [`plugins load`](load.md) - 플러그인 불러오기
+- [`plugins list`](list.md) - 모든 플러그인 목록
 
-## 함께 보기
+## 관련 문서
 
 - [플러그인 명령 개요](index.md)
-- CLI 명령 실행에서 Plugin, System을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [플러그인 시스템](../../concepts/plugins.md)

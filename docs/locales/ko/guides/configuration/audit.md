@@ -1,6 +1,6 @@
 # 감사 로깅 설정
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 규정 준수 및 운영 추적을 위한 엔터프라이즈 감사 로깅을 제공합니다.
 
 ## 빠른 시작
 
@@ -26,7 +26,7 @@ audit = get_audit_logger()
 audit.log_validation_start(checkpoint_name="daily_check", user="system")
 ```
 
-## Enterprise감사Config
+## EnterpriseAuditConfig
 
 ```python
 from truthound.infrastructure.audit import EnterpriseAuditConfig, RetentionPolicy
@@ -77,7 +77,7 @@ config = EnterpriseAuditConfig(
 )
 ```
 
-### Presets
+### 미리 설정
 
 ```python
 # Production configuration
@@ -87,7 +87,7 @@ config = EnterpriseAuditConfig.production("truthound")
 config = EnterpriseAuditConfig.compliance("truthound", ["SOC2"])
 ```
 
-## 보존 Policies
+## 보존 정책
 
 ```python
 from truthound.infrastructure.audit import RetentionPolicy
@@ -105,9 +105,9 @@ policy = RetentionPolicy.compliance_gdpr()
 policy = RetentionPolicy.compliance_hipaa()
 ```
 
-## Storage Backends
+## 저장소 백엔드
 
-### Elasticsearch
+### Elasticsearch에서 검색
 
 ```python
 # Configure Elasticsearch storage via configure_audit()
@@ -118,7 +118,7 @@ configure_audit(
 )
 ```
 
-### S3 (Long-term Archival)
+### S3 (장기 보관)
 
 ```python
 # Configure S3 storage via configure_audit()
@@ -129,7 +129,7 @@ configure_audit(
 )
 ```
 
-### Kafka (Real-time Streaming)
+### Kafka (실시간 스트리밍)
 
 ```python
 # Configure Kafka storage via configure_audit()
@@ -140,9 +140,9 @@ configure_audit(
 )
 ```
 
-## 감사 Events
+## 감사 이벤트
 
-### 검증 Events
+### 검증 이벤트
 
 ```python
 audit = get_audit_logger()
@@ -168,7 +168,7 @@ audit.log_validation_failed(
 )
 ```
 
-### Action Events
+### 액션 이벤트
 
 ```python
 # Action executed
@@ -185,7 +185,7 @@ audit.log_action_failed(
 )
 ```
 
-### Data Access Events
+### 데이터 액세스 이벤트
 
 ```python
 # Data read
@@ -204,7 +204,7 @@ audit.log_data_export(
 )
 ```
 
-## Compliance Reporting
+## 규정 준수 보고
 
 ```python
 from truthound.infrastructure.audit import ComplianceReporter
@@ -227,9 +227,9 @@ hipaa_report = reporter.generate_hipaa_report(
 )
 ```
 
-## Store 관측성 감사
+## 스토어 옵저버 가능성 감사
 
-실무 운영 가이드에서 Additional을(를) 다루는 항목입니다:
+스토리지 운영을 위한 추가 감사 구성:
 
 ```python
 from truthound.stores.observability import AuditConfig, AuditLogLevel
@@ -252,18 +252,18 @@ config = AuditConfig(
 )
 ```
 
-### 감사 Log Levels
+### 감사 로그 수준
 
-| 실무 운영 가이드에서 Level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수준 | 설명 |
 |-------|-------------|
-| 실무 운영 가이드에서 `MINIMAL`, MINIMAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Only을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `STANDARD`, STANDARD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Normal을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `VERBOSE`, VERBOSE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Detailed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `DEBUG`, DEBUG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Full을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `MINIMAL` | 오류 및 중요한 이벤트만 |
+| `STANDARD` | 정상적인 작업 및 오류 |
+| `VERBOSE` | 자세한 작업 로깅 |
+| `DEBUG` | 전체 디버그 정보 |
 
-## 권장 방식
+## 권장 사항
 
-### 1. Configure Appropriate 보존
+### 1. 적절한 보존 구성
 
 ```python
 # Production: SOC 2 compliance
@@ -274,7 +274,7 @@ config = EnterpriseAuditConfig(
 )
 ```
 
-### 2. Redact Sensitive Data
+### 2. 민감한 데이터 편집
 
 ```python
 config = EnterpriseAuditConfig(
@@ -287,7 +287,7 @@ config = EnterpriseAuditConfig(
 )
 ```
 
-### 3. Use Multiple Storage Backends
+### 3. 다중 저장소 백엔드 사용
 
 ```python
 # Real-time to Elasticsearch + archival to S3
@@ -300,7 +300,7 @@ configure_audit(
 )
 ```
 
-### 4. Enable Checksums for Compliance
+### 4. 준수를 위해 체크섬 활성화
 
 ```python
 config = EnterpriseAuditConfig(

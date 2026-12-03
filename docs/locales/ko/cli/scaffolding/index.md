@@ -1,28 +1,28 @@
-# 스캐폴딩 명령
+# 기본 파일 생성 명령
 
-CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+사용자 지정 검증자, 리포터 및 플러그인을 만드는 코드 생성 명령입니다.
 
 ## 개요
 
-| CLI 명령 실행에서 Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Primary, Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 명령 | 설명 | 주요 사용 사례 |
 |---------|-------------|------------------|
-| CLI 명령 실행에서 `new validator`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Create custom 검증기 | 검증 logic |
-| CLI 명령 실행에서 `new reporter`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `new plugin`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Extension을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `new list`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Discovery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `new templates`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Template을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| [`new validator`](new-validator.md) | 사용자 정의 검증기 만들기 | 검증 논리 |
+| [`new reporter`](new-reporter.md) | 사용자 지정 리포터 만들기 | 출력 포맷 |
+| [`new plugin`](new-plugin.md) | 플러그인 패키지 만들기 | 확장 기능 개발 |
+| [`new list`](new-list.md) | 생성할 수 있는 템플릿 유형 나열 | 발견 |
+| [`new templates`](new-templates.md) | 목록 템플릿 | 템플릿 선택 |
 
-## What is Scaffolding?
+## Scaffolding이란 무엇입니까?
 
-CLI 명령 실행에서 Truthound, Scaffolding을(를) 다루는 항목입니다:
+템플릿을 사용해 Truthound 확장에 필요한 기본 코드를 생성합니다:
 
-- **검증기** - Custom 데이터 품질 checks
-- **리포터** - Custom output formats
-- CLI 명령 실행에서 Plugins, Packaged을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **검증기** - 사용자 정의 데이터 품질 검사
+- **리포터** - 사용자 정의 출력 형식
+- **플러그인** - 여러 구성 요소가 있는 패키지형 확장 기능
 
-## Quick 예시
+## 간단한 예제
 
-### Create a 검증기
+### 검증기 만들기
 
 ```bash
 # Basic validator
@@ -35,7 +35,7 @@ truthound new validator email_format --template pattern --pattern "^[a-z@.]+$"
 truthound new validator percentage --template range --min 0 --max 100
 ```
 
-### Create a Reporter
+### 보고서 만들기
 
 ```bash
 # Basic reporter
@@ -45,7 +45,7 @@ truthound new reporter my_reporter
 truthound new reporter json_export --extension .json --content-type application/json
 ```
 
-### Create a Plugin
+### 플러그인 만들기
 
 ```bash
 # Validator plugin
@@ -55,7 +55,7 @@ truthound new plugin my_validators --type validator
 truthound new plugin enterprise --type full
 ```
 
-### Discover Options
+### 옵션 발견
 
 ```bash
 # List available scaffolds
@@ -78,7 +78,7 @@ graph LR
     G --> H[Test & Use]
 ```
 
-## Generated Structure
+## 생성 된 구조
 
 ### 검증기
 
@@ -90,7 +90,7 @@ my_validator/
     └── test_my_validator.py
 ```
 
-### Reporter
+### 리포터
 
 ```
 my_reporter/
@@ -100,7 +100,7 @@ my_reporter/
     └── test_my_reporter.py
 ```
 
-### Plugin
+### 플러그인
 
 ```
 my_plugin/
@@ -115,19 +115,19 @@ my_plugin/
 └── tests/
 ```
 
-## Common Options
+## 일반적인 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Available을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 설명 | 사용 가능 |
 |--------|-------------|--------------|
-| CLI 명령 실행에서 `--output, -o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--author, -a`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Author을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--description, -d`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--tests/--no-tests`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--docs/--no-docs`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기, reporter |
+| `--output, -o` | 출력 디렉터리 | 전체 |
+| `--author, -a` | 작성자 이름 | 전체 |
+| `--description, -d` | 설명 | 전체 |
+| `--tests/--no-tests` | 테스트 생성 | 전체 |
+| `--docs/--no-docs` | 문서 생성 | 검증기, 리포터 |
 
-## Use Cases
+## 사용 사례
 
-### 1. Custom 검증 Logic
+### 1. 사용자 정의 검증 논리
 
 ```bash
 # Create validator for business rules
@@ -138,7 +138,7 @@ truthound new validator customer_age \
   --description "Validate customer age range"
 ```
 
-### 2. Custom Output Format
+### 2. 주문 산출 체재
 
 ```bash
 # Create XML reporter
@@ -148,7 +148,7 @@ truthound new reporter xml_export \
   --content-type application/xml
 ```
 
-### 3. Reusable Plugin Package
+### 3. 재사용 가능한 플러그인 패키지
 
 ```bash
 # Create distributable plugin
@@ -158,7 +158,7 @@ truthound new plugin company_validators \
   --min-version 1.0.0
 ```
 
-### 4. 통합 Development
+### 4. 통합 개발
 
 ```bash
 # Create datasource connector
@@ -167,19 +167,19 @@ truthound new plugin custom_db \
   --description "Custom database connector"
 ```
 
-## Command 레퍼런스
+## 명령 참조
 
-- CLI 명령 실행에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [new validator](new-validator.md) - 사용자 정의 검증기 만들기
+- [new reporter](new-reporter.md) - 사용자 지정 리포터 만들기
+- [새 플러그인](new-plugin.md) - 플러그인 패키지 만들기
+- [새 목록](new-list.md) - 템플릿 유형 나열
+- [새 템플릿](new-templates.md) - 사용 가능한 템플릿 목록
 
-## 함께 보기
+## 관련 문서
 
-- [사용자 정의 검증기 Tutorial](../../tutorials/custom-validator.md)
-- CLI 명령 실행에서 Plugin, System을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [검증기 Guide](../../guides/validators.md)
+- [사용자 정의 검증기 튜토리얼](../../tutorials/custom-validator.md)
+- [플러그인 시스템](../../concepts/plugins.md)
+- [검증기 가이드](../../guides/validators.md)
 
 생성된 Python 코드와 패키지 메타데이터는 설명·작성자의 따옴표, 역슬래시, 줄바꿈을 보존합니다. 컴포넌트 이름은 import 가능한 식별자여야 하며 Python 예약어를 사용할 수 없습니다. 플러그인 패키지는 Python 3.11 이상이 필요하며 더 낮거나 잘못된 `--python` 버전은 파일 생성 전에 거부합니다. 생성된 테스트와 예제는 현재 Core 계약을 사용합니다.
 

@@ -1,14 +1,14 @@
 ---
-title: 메트릭 & Tracing
+title: "메트릭 및 추적"
 ---
 
-# 메트릭 & Tracing
+# 메트릭 및 추적
 
-오케스트레이션 실행에서 Provides을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+애플리케이션 성능 측정 및 분산 추적을 위한 메트릭 시스템을 제공합니다.
 
-## 메트릭
+## 지표
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from common.metrics import Counter, Gauge, Histogram, Summary
@@ -45,7 +45,7 @@ response_size = Summary(
 response_size.observe(1024)
 ```
 
-### Preset 설정s
+### 프리셋 설정
 
 ```python
 from common.metrics import (
@@ -55,7 +55,7 @@ from common.metrics import (
 )
 ```
 
-### Decorators
+### 데코레이터
 
 ```python
 from common.metrics import timed, counted, instrumented
@@ -76,7 +76,7 @@ def validate(data):
     return truthound.check(data)
 ```
 
-### Registry Usage
+### 레지스트리 사용
 
 ```python
 from common.metrics import (
@@ -104,7 +104,7 @@ all_metrics = registry.collect()
 registry.export()
 ```
 
-### Exporters
+### 수출업체
 
 ```python
 from common.metrics import (
@@ -122,9 +122,9 @@ registry.export()
 assert len(exporter.metrics) > 0
 ```
 
-## Tracing
+## 추적
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from common.metrics import Span, SpanKind
@@ -143,7 +143,7 @@ with Span("parent_operation") as parent:
         do_work()
 ```
 
-### Decorators
+### 데코레이터
 
 ```python
 from common.metrics import trace
@@ -164,7 +164,7 @@ def process(data):
     return transform(data)
 ```
 
-### Context Propagation (W3C Trace Context)
+### 컨텍스트 전파 (W3C 추적 컨텍스트)
 
 ```python
 from common.metrics import inject_context, extract_context, TraceContext
@@ -189,7 +189,7 @@ ctx = TraceContext(
 headers = ctx.to_headers()
 ```
 
-### Span Exporters
+### 수출업체
 
 ```python
 from common.metrics import (
@@ -199,7 +199,7 @@ from common.metrics import (
 )
 ```
 
-### Exception Recording
+### 예외 기록
 
 ```python
 from common.metrics import Span, SpanStatus
@@ -213,9 +213,9 @@ with Span("risky_operation") as span:
         raise
 ```
 
-## Prometheus Export
+## 프로메테우스 수출
 
-메트릭 export for Prometheus 통합:
+Prometheus 통합을 위한 메트릭 내보내기:
 
 ```python
 from common.exporters.prometheus import (

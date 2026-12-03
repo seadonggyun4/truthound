@@ -58,7 +58,7 @@ JSON observation에는 설정한 thread budget, 실제 Polars pool 크기, 전�
 
 변경하지 않은 공개 wheel을 수정된 harness로 검증하는 작업은 별도 릴리스 workflow lane이며 이 명령의 새 옵션이 아닙니다. Wheel 버전·digest와 harness revision을 구분해서 기록합니다. [공개 wheel 검증](../../guides/benchmark-methodology.md#published-wheel-verification)을 참고하세요.
 
-## Related Reading
+## 함께 읽을 문서 { #related-reading }
 
 - [성능과 벤치마크](../../guides/performance.md)
 - [벤치마크 측정 방법](../../guides/benchmark-methodology.md)

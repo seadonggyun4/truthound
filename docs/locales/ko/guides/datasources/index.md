@@ -1,8 +1,8 @@
-# Data Sources Guide
+# 데이터 원본 가이드
 
-실무 운영 가이드에서 Truthound, API, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 가이드는 Truthound을 Python API를 통해 다양한 데이터 백엔드에 연결하는 방법을 다룹니다. 연결 패턴, 인증 방법 및 데이터베이스 유효성 검사를위한 실제 워크 플로가 포함됩니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 빠른 시작
 
@@ -29,11 +29,11 @@ source = PostgreSQLDataSource(table="users", host="localhost", database="mydb")
 report = th.check(source=source, pushdown=True)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Common 워크플로우s
+## 주요 워크플로우
 
-### 워크플로우 1: Multi-소스 검증 파이프라인
+### 워크플로우 1: 멀티 소스 검증 파이프라인
 
 ```python
 import truthound as th
@@ -57,7 +57,7 @@ for name, source in sources.items():
     print(f"{name}: {len(report.issues)} issues found")
 ```
 
-### 워크플로우 2: Cross-데이터베이스 Comparison
+### 워크플로우 2: 교차 데이터베이스 비교
 
 ```python
 import truthound as th
@@ -81,7 +81,7 @@ validator = CrossTableRowCountValidator(
 issues = validator.validate(target_data.lazy())
 ```
 
-### 워크플로우 3: Query Mode 검증
+### 워크플로 3: 쿼리 모드 유효성 검사
 
 ```python
 from truthound.datasources.sql import PostgreSQLDataSource
@@ -102,7 +102,7 @@ source = PostgreSQLDataSource(
 report = th.check(source=source, validators=["null", "email"])
 ```
 
-### 워크플로우 4: Environment-Based Connection
+### 워크플로우 4: 환경 기반 연결
 
 ```python
 import os
@@ -131,26 +131,26 @@ source = SnowflakeDataSource.from_env(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 개요
 
-실무 운영 가이드에서 Truthound을(를) 다루는 항목입니다:
+Truthound은 통합 추상화 계층을 통해 여러 데이터 백엔드를 지원합니다.
 
-- 실무 운영 가이드에서 DataSource, Abstraction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 ExecutionEngine, Abstraction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **DataSource**: 데이터 저장 및 액세스에 대한 추상화
+- **ExecutionEngine**: 유효성 검사 작업을 실행하기위한 추상화
 
-실무 운영 가이드에서 Polars, SQL, Pandas, Spark을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 아키텍처는 검증기가 Polars, 팬더, SQL 데이터베이스 및 Spark에서 원활하게 작업할 수 있도록 합니다.
 
-> 실무 운영 가이드에서 API, Important, Python, Only을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-> 
-> 실무 운영 가이드에서 JSON, CLI, API, `truthound check`, `truthound scan`, DataSource, Python, CSV을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-> 
-> 실무 운영 가이드에서 SQL, API, `source=`, Spark, Cloud, Data, Warehouses, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **중요: Python API에만 해당**
+>
+> DataSource 통합은 **Python API를 통해서만**에서 사용할 수 있습니다. CLI (`truthound check`, `truthound scan` 등)는 파일 기반 입력 (CSV, JSON, Parquet, NDJSON, JSONL) 만 지원합니다.
+>
+> SQL 데이터베이스, Spark 또는 Cloud Data Warehouse의 경우 아래 그림과 같이 `source=` 매개 변수와 함께 Python API를 사용 해야 합니다.
 
-## 빠른 시작 with DataSource
+## DataSource으로 빠르게 시작
 
-실무 운영 가이드에서 API, `check`, `scan`, `mask`, `profile`, `source`, DataSource을(를) 다루는 항목입니다:
+모든 핵심 API 기능(`check`, `scan`, `mask`, `profile`)은 DataSource 통합을 위한 `source` 파라미터를 지원합니다.
 
 ```python
 import truthound as th
@@ -174,21 +174,21 @@ report = th.check(
 )
 ```
 
-## Supported Data Sources
+## 지원되는 데이터 소스
 
-실무 운영 가이드에서 Truthound을(를) 다루는 항목입니다:
+Truthound은 포괄적인 데이터 백엔드를 지원합니다.
 
-| 실무 운영 가이드에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Sources을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 원본 |
 |----------|---------|
-| 실무 운영 가이드에서 DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Polars, Pandas, PySpark을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 SQL, Core을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 PostgreSQL, SQLite, MySQL, SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Cloud을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Databricks, Snowflake, Redshift, BigQuery을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Enterprise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SQL, Oracle, Server을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 파일 | 실무 운영 가이드에서 JSON, CSV, Parquet, NDJSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| DataFrame | Polars, 팬더, PySpark |
+| 코어 SQL | SQLite, PostgreSQL, MySQL |
+| 클라우드 DW | BigQuery, Snowflake, 레드 쉬프트, 데이터 브릭 |
+| 엔터프라이즈 | 오라클, SQL 서버 |
+| 파일 | NDJSON, JSON, Parquet, NDJSON, JSONL, 그리고 다른 모든 것 |
 
-### Polars (Primary)
+### Polars (초등)
 
-실무 운영 가이드에서 Polars을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Polars은 가장 기본적인 기능 완전 백엔드입니다.
 
 ```python
 import polars as pl
@@ -210,9 +210,9 @@ engine = source.get_execution_engine()
 print(f"Row count: {engine.count_rows()}")
 ```
 
-### Pandas
+### 팬더
 
-실무 운영 가이드에서 Native, Pandas을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Native Panda는 필요할 때 자동 변환을 지원합니다.
 
 ```python
 import pandas as pd
@@ -228,9 +228,9 @@ engine = source.get_execution_engine()
 print(f"Null counts: {engine.count_nulls_all()}")
 ```
 
-### SQL Databases
+### SQL 데이터베이스
 
-실무 운영 가이드에서 SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+연결 풀링 및 쿼리 푸시다운 최적화가 포함된 SQL 소스.
 
 #### SQLite
 
@@ -284,9 +284,9 @@ source = MySQLDataSource(
 )
 ```
 
-### Cloud Data Warehouses
+### 클라우드 데이터 웨어하우스
 
-#### Google BigQuery
+#### 구글 BigQuery
 
 ```python
 from truthound.datasources.sql import BigQueryDataSource
@@ -356,7 +356,7 @@ source = SnowflakeDataSource.from_env(
 )
 ```
 
-#### Amazon Redshift
+#### 아마존 레드시프트
 
 ```python
 from truthound.datasources.sql import RedshiftDataSource
@@ -388,7 +388,7 @@ source = RedshiftDataSource.from_env(
 )
 ```
 
-#### Databricks SQL
+#### 데이터브릭스 SQL
 
 ```python
 from truthound.datasources.sql import DatabricksDataSource
@@ -421,9 +421,9 @@ source.optimize(zorder_by=["user_id"])
 old_data = source.time_travel_query(version=5)
 ```
 
-### Enterprise Databases
+### 엔터프라이즈 데이터베이스
 
-#### Oracle 데이터베이스
+#### 오라클 데이터베이스
 
 ```python
 from truthound.datasources.sql import OracleDataSource
@@ -464,7 +464,7 @@ source = OracleDataSource(
 )
 ```
 
-#### Microsoft SQL Server
+#### 마이크로소프트 SQL 서버
 
 ```python
 from truthound.datasources.sql import SQLServerDataSource
@@ -506,7 +506,7 @@ source = SQLServerDataSource.from_connection_string(
 
 ### Spark
 
-실무 운영 가이드에서 PySpark을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+PySpark 대용량 데이터 세트에 대한 자동 샘플링 지원.
 
 ```python
 from pyspark.sql import SparkSession
@@ -525,9 +525,9 @@ if source.needs_sampling():
 engine = source.get_execution_engine()
 ```
 
-### 파일-Based Sources
+### 파일 기반 소스
 
-실무 운영 가이드에서 JSON, Direct, CSV, Parquet, NDJSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+CSV, JSON, Parquet, NDJSON 및 JSONL 파일에서 직접 로드합니다.
 
 ```python
 from truthound.datasources import FileDataSource
@@ -548,11 +548,11 @@ source = FileDataSource("data.ndjson")
 source = FileDataSource("data.jsonl")
 ```
 
-## Factory Functions
+## 팩토리 함수
 
-### th.read() - Convenience Data Loading
+### th.read() - 편리한 데이터 로딩
 
-실무 운영 가이드에서 `th.read()`을(를) 다루는 항목입니다:
+`th.read()` 함수는 다양한 소스에서 데이터를 로드하는 간단한 방법을 제공합니다.
 
 ```python
 import truthound as th
@@ -576,9 +576,9 @@ df = th.read(existing_df)
 df = th.read(existing_lf)
 ```
 
-### Auto-Detection
+### 자동 감지
 
-실무 운영 가이드에서 `get_datasource()`을(를) 다루는 항목입니다:
+`get_datasource()` 함수는 입력 유형을 자동으로 감지합니다.
 
 ```python
 from truthound import get_datasource
@@ -596,7 +596,7 @@ source = get_datasource("data.csv")
 source = get_datasource({"a": [1, 2, 3], "b": ["x", "y", "z"]})
 ```
 
-### SQL Factory
+### SQL 팩토리
 
 ```python
 from truthound import get_sql_datasource
@@ -611,7 +611,7 @@ source = get_sql_datasource(
 )
 ```
 
-### Convenience Functions
+### 편의 함수
 
 ```python
 from truthound.datasources import from_polars, from_pandas, from_file, from_dict
@@ -622,13 +622,13 @@ source = from_file("data.csv")
 source = from_dict({"col1": [1, 2], "col2": ["a", "b"]})
 ```
 
-## Execution Engines
+## 실행 엔진
 
-실무 운영 가이드에서 Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+실행 엔진은 실제 검증 작업을 처리합니다.
 
 ### PolarsExecutionEngine
 
-실무 운영 가이드에서 Polars, Primary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Polars' lazy evaluation을 사용하는 기본 엔진.
 
 ```python
 from truthound.execution import PolarsExecutionEngine
@@ -659,7 +659,7 @@ SQL `aggregate`는 일반 SQL 구현이 없는 median·표준편차·분산·fir
 
 ### SQLExecutionEngine
 
-실무 운영 가이드에서 SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+SQL 엔진은 Query Pushdown을 지원합니다.
 
 ```python
 from truthound.execution import SQLExecutionEngine
@@ -674,7 +674,7 @@ engine.count_duplicates(["email"])
 
 ### PandasExecutionEngine
 
-실무 운영 가이드에서 Native, Pandas을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+호환성을 위한 네이티브 팬더 작업.
 
 ```python
 from truthound.execution import PandasExecutionEngine
@@ -683,7 +683,7 @@ engine = PandasExecutionEngine(pandas_df)
 engine.get_value_counts("category")
 ```
 
-## Size Limits and Sampling
+## 크기 제한 및 샘플링
 
 ### 설정
 
@@ -698,7 +698,7 @@ config = DataSourceConfig(
 )
 ```
 
-### Checking Limits
+### 제한 확인
 
 ```python
 source = PolarsDataSource(large_df)
@@ -712,9 +712,9 @@ if source.needs_sampling():
 safe_source = source.get_safe_sample()
 ```
 
-### Size Warnings
+### 크기 경고
 
-실무 운영 가이드에서 API, `check()`을(를) 다루는 항목입니다:
+`check()` API를 사용할 때, 대규모 데이터 세트에 대한 경고를 받게 됩니다.
 
 ```python
 from truthound import check
@@ -724,9 +724,9 @@ report = check(large_source, rules={...})
 # WARNING: Data source exceeds recommended size limits...
 ```
 
-## 컬럼 Types
+## 열 형식
 
-실무 운영 가이드에서 Unified을(를) 다루는 항목입니다:
+백엔드에 걸쳐 통합된 열 형식 표현:
 
 ```python
 from truthound.datasources import ColumnType
@@ -762,7 +762,7 @@ ColumnType.NULL
 ColumnType.UNKNOWN
 ```
 
-### Type Inspection
+### 유형 검사
 
 ```python
 source = PolarsDataSource(df)
@@ -780,9 +780,9 @@ datetime_cols = source.get_datetime_columns()
 col_type = source.get_column_type("my_column")
 ```
 
-## Connection Pooling (SQL)
+## 연결 풀링 (SQL)
 
-실무 운영 가이드에서 SQL을(를) 다루는 항목입니다:
+SQL 데이터 원본은 효율성을 위해 연결 풀링을 사용합니다.
 
 ```python
 from truthound.datasources.sql import SQLDataSourceConfig
@@ -801,9 +801,9 @@ source = PostgreSQLDataSource(
 )
 ```
 
-## Spark-Specific Features
+## Spark 특정 기능
 
-### Partitioning
+### 분할
 
 ```python
 source = SparkDataSource(spark_df)
@@ -815,7 +815,7 @@ source = source.repartition(num_partitions=10)
 source = source.coalesce(num_partitions=2)
 ```
 
-### Persistence
+### 지속성
 
 ```python
 # Persist in memory for repeated access
@@ -828,9 +828,9 @@ print(source.explain(extended=True))
 source = source.unpersist()
 ```
 
-### Safety Limits
+### 안전 한계
 
-실무 운영 가이드에서 Spark, OOM을(를) 다루는 항목입니다:
+Spark 소스는 드라이버 OOM을 방지하기 위해 보수적 인 제한이 있습니다 :
 
 ```python
 from truthound.datasources.spark_source import SparkDataSourceConfig
@@ -842,9 +842,9 @@ config = SparkDataSourceConfig(
 )
 ```
 
-## Using with 검증기
+## Validator와 함께 사용하기
 
-실무 운영 가이드에서 API, DataSources을(를) 다루는 항목입니다:
+DataSources은 검증 API와 원활하게 통합됩니다.
 
 ```python
 from truthound import check
@@ -870,14 +870,14 @@ report = check(
 )
 ```
 
-## 권장 방식
+## 권장 사항
 
-1. 실무 운영 가이드에서 Polars을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 Sample을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 SQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 Configure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 `needs_sampling()`, Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-6. 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **사용 Polars** 가능한 경우 - 가장 최적화된 백엔드입니다.
+2. **대규모 데이터 세트 샘플** 메모리 문제를 피하기 위해 유효성 검사 전
+3. **SQL 푸시다운 사용** 데이터베이스 소스 - 서버에서 실행중인 작업
+4. **연결 풀 설정** 당신의 작업 양에 적합하게
+5. **`needs_sampling()` 확인** 알 수없는 크기의 데이터를 처리하기 전에
+6. **팩토리 함수 사용** 편의 및 유형 자동 감지
 
 ## 아키텍처
 
@@ -908,7 +908,7 @@ report = check(
 
 ## 설치
 
-실무 운영 가이드에서 Different을(를) 다루는 항목입니다:
+다른 데이터 소스는 다른 종속성을 필요로 합니다:
 
 ```bash
 # Core (always available)
@@ -931,7 +931,7 @@ pip install truthound[spark]        # PySpark
 pip install truthound[enterprise]
 ```
 
-## Checking Available Sources
+## 사용 가능한 소스 확인
 
 ```python
 from truthound.datasources.sql import get_available_sources, check_source_available
@@ -948,11 +948,11 @@ if check_source_available("bigquery"):
     # Use BigQuery...
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## NoSQL Data Sources
+## NoSQL 데이터 소스
 
-실무 운영 가이드에서 Truthound, SQL, NoSQL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 문서 기반 및 검색 기반 데이터 유효성 검사를 위해 NoSQL 데이터베이스를 지원합니다.
 
 ### MongoDB
 
@@ -963,7 +963,7 @@ pip install truthound[mongodb]
 pip install motor
 ```
 
-실무 운영 가이드에서 Usage을(를) 다루는 항목입니다:
+**사용법**:
 ```python
 from truthound.datasources import from_mongodb
 
@@ -979,7 +979,7 @@ async with source:
     lf = await source.to_polars_lazyframe_async()
 ```
 
-실무 운영 가이드에서 MongoDB, Atlas을(를) 다루는 항목입니다:
+**MongoDB 아틀라스**:
 ```python
 import os
 from truthound.datasources import from_atlas
@@ -994,7 +994,7 @@ source = await from_atlas(
 )
 ```
 
-### Elasticsearch
+### Elasticsearch에서 검색
 
 **설치**:
 ```bash
@@ -1003,7 +1003,7 @@ pip install truthound[elasticsearch]
 pip install elasticsearch[async]
 ```
 
-실무 운영 가이드에서 Usage을(를) 다루는 항목입니다:
+**사용법**:
 ```python
 from truthound.datasources import from_elasticsearch
 
@@ -1017,13 +1017,13 @@ async with source:
     lf = await source.to_polars_lazyframe_async()
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Streaming Data Sources
+## 스트리밍 데이터 소스
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 실시간 데이터 검증을 위한 스트리밍 플랫폼을 지원합니다.
 
-### Apache Kafka
+### 아파치 카프카
 
 **설치**:
 ```bash
@@ -1032,7 +1032,7 @@ pip install truthound[kafka]
 pip install aiokafka
 ```
 
-실무 운영 가이드에서 Usage을(를) 다루는 항목입니다:
+**사용법**:
 ```python
 from truthound.datasources import from_kafka
 
@@ -1050,9 +1050,9 @@ async with source:
         report = th.check(batch, validators=["null", "format"])
 ```
 
-### Confluent Kafka
+### 카프카
 
-실무 운영 가이드에서 Usage을(를) 다루는 항목입니다:
+**사용법**:
 ```python
 from truthound.datasources import from_confluent
 
@@ -1064,13 +1064,13 @@ source = await from_confluent(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Async Data Sources
+## 비동기 데이터 소스
 
-실무 운영 가이드에서 Truthound, I/O-bound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+I/O 바인딩 워크로드의 경우 Truthound은 완전한 비동기/await 호환성을 통해 비동기 데이터 소스를 지원합니다.
 
-### Async Protocols
+### 비동기 프로토콜
 
 ```python
 from truthound.datasources import (
@@ -1081,7 +1081,7 @@ from truthound.datasources import (
 )
 ```
 
-### Async Factory Functions
+### 비동기 팩토리 기능
 
 ```python
 from truthound.datasources import (
@@ -1103,9 +1103,9 @@ source = await get_async_datasource(
 )
 ```
 
-### Sync-Async Adapters
+### 동기화-비동기 어댑터
 
-실무 운영 가이드에서 Convert을(를) 다루는 항목입니다:
+동기화 및 비동기 데이터 소스 간 변환:
 
 ```python
 from truthound.datasources import (
@@ -1126,7 +1126,7 @@ async_source = await from_mongodb(...)
 sync_source = adapt_to_sync(async_source)
 ```
 
-### Async Base Classes
+### 비동기 기본 클래스
 
 ```python
 from truthound.datasources import (
@@ -1143,11 +1143,11 @@ class MyAsyncDataSource(AsyncBaseDataSource):
         ...
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Optimized Pandas Conversion
+## 최적화된 팬더 변환
 
-실무 운영 가이드에서 Pandas, DataFrames을(를) 다루는 항목입니다:
+대형 팬더 DataFrames의 경우, 메모리 효율을 높이기 위해 최적화된 변환기를 사용하십시오.
 
 ```python
 from truthound.datasources import (
@@ -1175,18 +1175,18 @@ config = OptimizedPandasConfig(
 source = OptimizedPandasDataSource(pandas_df, config=config)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Further Reading
+## 더 읽기
 
-- 실무 운영 가이드에서 Data, Sources, Architecture, Design을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Architecture, Overview, Overall을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Docs, Overview, Main을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **[데이터 소스 아키텍처](../../concepts/datasources-architecture.md)** - 디자인 패턴, 확장성 가이드 및 품질 평가
+- **[아키텍처 개요](../../concepts/architecture.md)** - 전체 시스템 아키텍처
+- **[문서 개요](../../index.md)** - 주요 문서
 
 
 ## 실행 엔진 view 수명주기
 
-`SQLExecutionEngine.filter_by_condition(condition)`은 지연 SQL subquery 엔진을 반환합니다. 신뢰된 SQL 조건은 원래 provider에서 실행하며 중첩 필터·표본도 view를 보존하고 부모 연결을 빌립니다. 모든 view가 끝날 때까지 부모 datasource를 유지해야 합니다. 기본 엔진의 임시 필터 count와 안전 NumPy 표본은 오류 때도 파생 context를 종료하며 부모는 닫지 않습니다. opt-in [Core MCP 프로필](../mcp.md)은 운영자 조건·쿼리·표현식 별칭을 선택하고 실제 파생 엔진을 유지합니다.
+`SQLExecutionEngine.filter_by_condition(condition)`은 게으른 SQL 하위 쿼리 엔진을 반환합니다. 신뢰할 수 있는 SQL 술어는 원래 공급자에서 실행됩니다. 중첩된 필터링 및 샘플링은 뷰를 보존하고 부모 연결을 빌려줍니다. 모든 보기가 끝날 때까지 부모 데이터 소스를 유지합니다. 기본 엔진 임시 필터/카운트와 안전 NumPy 샘플은 부모를 닫지 않고 오류를 포함하여 자식 컨텍스트를 입력/종료합니다. 선택 [MCP 프로파일 코어](../mcp.md#native-execution-engines-and-general-stores)는 운영자 소유의 유지 술어/퀴/익스프레스 자식 별칭을 선택합니다.
 
 
 `execution-dask` extra는 네이티브 Dask 실행 runtime을 설치합니다. 분산 FIRST/LAST 집계는 개수로 대체하지 않고 backend 연산으로 값을 선택하며 null·빈 결과를 보존합니다. 순서 없는 분산 자료의 전역 순서를 보장하지 않으며 네이티브 backend 순서가 적용됩니다.

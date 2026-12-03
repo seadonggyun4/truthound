@@ -1,25 +1,25 @@
-# 파일-Based Data Sources
+# 파일 기반 데이터 소스
 
 > **AI 에이전트로 로컬 CSV·Parquet을 검사하려면** [데이터 검증 MCP 안내](../data-validation-mcp.md)에서 결측·중복 검사, 집계 프로파일링과 개인정보 표본 탐지에 맞는 Local 도구를 확인하세요. [실제 CSV·Parquet 실행 예제](../local-mcp-example.md)도 제공합니다. 이 페이지는 Python 파일 데이터 소스를 다룹니다.
 
-실무 운영 가이드에서 Truthound, JSON, CSV, Parquet, NDJSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서에서는 CSV, Parquet, JSON 및 NDJSON 형식을 포함하여 Truthound의 파일 기반 데이터 원본을 다룹니다.
 
 ## 개요
 
-실무 운영 가이드에서 Truthound, Polars, File-based, They을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+파일 기반 데이터 소스는 Truthound에 데이터를 로드하는 가장 간단한 방법입니다. 대용량 파일을 효율적으로 처리하기 위해 Polars' lazy 평가를 사용합니다.
 
-| 실무 운영 가이드에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Extension을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Scan, Function을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Eager, Loading을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 형식 | 확장 기능 | 스캔 기능 | Eager 적재 |
 |--------|-----------|---------------|---------------|
-| 실무 운영 가이드에서 CSV을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.csv`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pl.scan_csv()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Parquet을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.parquet`, `.pq`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pl.scan_parquet()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pl.read_json()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 JSON, NDJSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `.ndjson`, `.jsonl`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `pl.scan_ndjson()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| CSV | `.csv` | `pl.scan_csv()` | 아니요 |
+| Parquet | `.parquet`, `.pq` | `pl.scan_parquet()` | 아니요 |
+| JSON | `.json` | `pl.read_json()` | 예 |
+| NDJSON | `.ndjson`, `.jsonl` | `pl.scan_ndjson()` | 아니요 |
 
 ## FileDataSource
 
-실무 운영 가이드에서 `FileDataSource`, FileDataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`FileDataSource` 클래스는 모든 파일 기반 데이터 로드를 처리합니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.datasources import FileDataSource
@@ -38,7 +38,7 @@ source = FileDataSource("data.ndjson")
 source = FileDataSource("data.jsonl")
 ```
 
-### Properties
+### 속성
 
 ```python
 source = FileDataSource("users.csv")
@@ -65,7 +65,7 @@ print(source.columns)     # ['id', 'name', 'email', ...]
 
 ### 설정
 
-실무 운영 가이드에서 `FileDataSourceConfig`, FileDataSourceConfig을(를) 다루는 항목입니다:
+`FileDataSourceConfig`은 파일 구문 분석 옵션을 제공합니다.
 
 ```python
 from truthound.datasources import FileDataSource, FileDataSourceConfig
@@ -95,9 +95,9 @@ source = FileDataSource("large_data.csv", config=config)
 
 ## CSV 파일
 
-실무 운영 가이드에서 CSV을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+CSV는 구성 가능한 파싱 옵션을 가진 가장 일반적인 형식입니다.
 
-### Basic CSV Loading
+### 기본 CSV 로드
 
 ```python
 from truthound.datasources import FileDataSource
@@ -107,7 +107,7 @@ engine = source.get_execution_engine()
 print(f"Rows: {engine.count_rows()}")
 ```
 
-### Custom Delimiters
+### 사용자 지정 구분자
 
 ```python
 from truthound.datasources import FileDataSource, FileDataSourceConfig
@@ -125,7 +125,7 @@ config = FileDataSourceConfig(separator=";")
 source = FileDataSource("data.csv", config=config)
 ```
 
-### Encoding Options
+### 인코딩 설정
 
 ```python
 # UTF-8 (default)
@@ -140,7 +140,7 @@ config = FileDataSourceConfig(encoding="cp1252")
 source = FileDataSource("legacy_data.csv", config=config)
 ```
 
-### Handling Malformed Data
+### 잘못된 데이터 처리
 
 ```python
 # Skip malformed rows instead of failing
@@ -148,9 +148,9 @@ config = FileDataSourceConfig(ignore_errors=True)
 source = FileDataSource("messy_data.csv", config=config)
 ```
 
-### 스키마 Inference
+### 스키마 추론
 
-실무 운영 가이드에서 Polars을(를) 다루는 항목입니다:
+Polars은 초기 행을 스캔하여 스키마를 추론합니다.
 
 ```python
 # Scan more rows for complex schemas
@@ -163,9 +163,9 @@ print(source.schema)
 
 ## Parquet 파일
 
-실무 운영 가이드에서 Parquet을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Parquet은 분석 작업 부하에 최적화된 컬럼형입니다.
 
-### Basic Parquet Loading
+### 기본 Parquet 로딩
 
 ```python
 from truthound.datasources import FileDataSource
@@ -175,9 +175,9 @@ source = FileDataSource("data.parquet")
 source = FileDataSource("data.pq")
 ```
 
-### Parquet Features
+### Parquet의 특징
 
-실무 운영 가이드에서 Parquet을(를) 다루는 항목입니다:
+Parquet 파일은 효율적인 메타데이터 쿼리를 지원합니다.
 
 ```python
 source = FileDataSource("data.parquet")
@@ -193,9 +193,9 @@ from truthound.datasources import DataSourceCapability
 print(DataSourceCapability.ROW_COUNT in source.capabilities)  # True
 ```
 
-### Rechunking
+### 재헌신
 
-실무 운영 가이드에서 Parquet을(를) 다루는 항목입니다:
+Parquet 파일을 포함한 더 나은 메모리 레이아웃을 위해:
 
 ```python
 config = FileDataSourceConfig(rechunk=True)
@@ -204,9 +204,9 @@ source = FileDataSource("data.parquet", config=config)
 
 ## JSON 파일
 
-실무 운영 가이드에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+JSON 파일은 열심히 로드됩니다(전체 파일을 메모리에 로드).
 
-### Basic JSON Loading
+### 기본 JSON 로드
 
 ```python
 from truthound.datasources import FileDataSource
@@ -241,11 +241,11 @@ lazy scan을 유지하는 `.ndjson` 또는 `.jsonl`을 사용하세요. 여러 J
 `.json`에 연속해서 넣는 것은 허용하지 않으며 line-delimited 확장자를 사용해야
 합니다.
 
-## NDJSON / JSONL 파일
+## NDJSON / JSONL 파일입니다
 
-실무 운영 가이드에서 JSON, Newline-delimited, NDJSON/JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Newline-delimited JSON (NDJSON/JSONL)은 대규모 데이터 세트에 이상적입니다.
 
-### Basic NDJSON Loading
+### 기본 NDJSON 로딩
 
 ```python
 from truthound.datasources import FileDataSource
@@ -255,9 +255,9 @@ source = FileDataSource("data.ndjson")
 source = FileDataSource("data.jsonl")
 ```
 
-### NDJSON Structure
+### NDJSON 구조
 
-실무 운영 가이드에서 JSON을(를) 다루는 항목입니다:
+각 줄은 별도의 JSON 객체입니다.
 
 ```
 {"id": 1, "name": "Alice", "age": 30}
@@ -265,11 +265,11 @@ source = FileDataSource("data.jsonl")
 {"id": 3, "name": "Charlie", "age": 35}
 ```
 
-### NDJSON Advantages
+### NDJSON 장점
 
-- 실무 운영 가이드에서 `pl.scan_ndjson()`, Supports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Line-by-line을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Schema을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 게으른 로딩 지원 (`pl.scan_ndjson()`)
+- 대용량 파일의 라인별 처리
+- 샘플 행으로부터 스키마 추론
 
 ```python
 config = FileDataSourceConfig(
@@ -280,9 +280,9 @@ config = FileDataSourceConfig(
 source = FileDataSource("large_data.ndjson", config=config)
 ```
 
-## Working with LazyFrames
+## 함께 일하는 LazyFrames
 
-실무 운영 가이드에서 Polars, LazyFrame을(를) 다루는 항목입니다:
+모든 파일 소스는 Polars LazyFrame에 대한 액세스를 제공합니다.
 
 ```python
 source = FileDataSource("data.csv")
@@ -299,9 +299,9 @@ result = (
 )
 ```
 
-## Sampling
+## 샘플링
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+대용량 파일의 경우, 메모리 사용량을 줄이기 위해 샘플링을 사용하십시오:
 
 ```python
 source = FileDataSource("large_data.csv")
@@ -315,11 +315,11 @@ if source.needs_sampling():
 safe_source = source.get_safe_sample()
 ```
 
-> 실무 운영 가이드에서 Polars, `FileDataSource`, `PolarsDataSource`, Note, Sampling, FileDataSource, PolarsDataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고**: 샘플링된 데이터가 메모리에 로드되기 때문에 `FileDataSource`에서 샘플링하면 `PolarsDataSource`가 반환됩니다.
 
-## 검증 Example
+## 검증 예제
 
-실무 운영 가이드에서 API을(를) 다루는 항목입니다:
+validation API를 사용하여 파일 소스 사용하기:
 
 ```python
 import truthound as th
@@ -348,9 +348,9 @@ report = th.check(
 print(f"Found {len(report.issues)} issues")
 ```
 
-## Factory Functions
+## 팩토리 함수
 
-실무 운영 가이드에서 Convenience을(를) 다루는 항목입니다:
+파일 소스를 만들기위한 편의 기능 :
 
 ```python
 from truthound.datasources import from_file, get_datasource
@@ -364,7 +364,7 @@ source = get_datasource("data.csv")
 source = get_datasource("data.json")
 ```
 
-## Error Handling
+## 오류 처리
 
 ```python
 from truthound.datasources import FileDataSource
@@ -382,24 +382,24 @@ except DataSourceError as e:
     # "Unsupported file type: .xlsx. Supported: ['.csv', '.json', '.parquet', '.pq', '.ndjson', '.jsonl']"
 ```
 
-## Supported Extensions
+## 지원하는 확장 기능
 
-| 실무 운영 가이드에서 Extension을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Notes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 확장 기능 | 형식 | 참고 |
 |-----------|--------|-------|
-| 실무 운영 가이드에서 `.csv`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 CSV을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Comma-separated을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `.parquet`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Parquet을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Columnar을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `.pq`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Parquet을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Alternative을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `.json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Array을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `.ndjson`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON, NDJSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON, Newline-delimited을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `.jsonl`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON, JSONL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON, Lines, NDJSON을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `.csv` | CSV | 콤마로 구분된 값 |
+| `.parquet` | Parquet | 열 기반 바이너리 형식 |
+| `.pq` | Parquet | 대체 확장 기능 |
+| `.json` | JSON | 객체의 배열 |
+| `.ndjson` | NDJSON | JSON으로 구분된 줄 바꾸기 |
+| `.jsonl` | JSONL | JSON 라인 (NDJSON과 동일) |
 
-> 실무 운영 가이드에서 `.xlsx`, `.xls`, `PandasDataSource`, Note, Excel, Convert, CSV, Parquet을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고**: Excel 파일(`.xlsx`, `.xls`)은 직접 지원되지 않습니다. 먼저 CSV 또는 Parquet으로 변환하거나 Pandas를 사용하여 로드한 다음 `PandasDataSource`로 변환합니다.
 
-## 권장 방식
+## 권장 사항
 
-1. 실무 운영 가이드에서 Parquet, Better을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 JSON, NDJSON, Supports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 `infer_schema_length`, Adjust을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 `ignore_errors`, Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 `rechunk=True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-6. 실무 운영 가이드에서 Sample을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **Parquet을 대용량 데이터 세트에 사용** - 더 나은 압축 및 빠른 읽기
+2. **스트리밍을 위해 JSON을 통해 NDJSON 사용** - 게으른 로딩 지원
+3. 복잡한 스키마를 위한 **`infer_schema_length` 조정**
+4. 지저분한 실제 데이터에 대한 **`ignore_errors` 사용**
+5. **사용 `rechunk=True`** 여러 파일을 결합 할 때
+6. **검증 전 샘플** 대용량 파일에 대한 탐색 분석

@@ -1,23 +1,23 @@
-# Custom Actions
+# 사용자 지정 동작
 
-실무 운영 가이드에서 Actions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+사용자 정의 논리를 실행하기 위한 동작입니다.
 
 ## CustomAction
 
-실무 운영 가이드에서 Executes, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Python 콜백 함수 또는 쉘 명령을 실행합니다.
 
 ### 설정
 
-| 실무 운영 가이드에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 유형 | 기본값 | 설명 |
 |----------|------|---------|-------------|
-| 실무 운영 가이드에서 `callback`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Callable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `shell_command`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Shell을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `environment`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `dict[str, str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `{}`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pass_result_as_json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 JSON, Pass을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `working_directory`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Working을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `notify_on`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"always"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `callback` | `Callable \| None` | `None` | 파이썬 콜백 함수 |
+| `shell_command` | `str \| None` | `None` | 셸 명령 |
+| `environment` | `dict[str, str]` | `{}` | 환경 변수 |
+| `pass_result_as_json` | `bool` | `True` | JSON으로 결과 전달 (쉘 명령용) |
+| `working_directory` | `str \| None` | `None` | 작업 디렉토리 |
+| `notify_on` | `str` | `"always"` | 실행 조건 |
 
-### Using Python Callbacks
+### 파이썬 콜백 사용하기
 
 ```python
 from truthound.checkpoint.actions import CustomAction
@@ -50,7 +50,7 @@ action = CustomAction(
 )
 ```
 
-### Async Callbacks
+### 비동기 콜백
 
 ```python
 import asyncio
@@ -65,7 +65,7 @@ async def async_callback(checkpoint_result):
 action = CustomAction(callback=async_callback)
 ```
 
-### Using Shell Commands
+### 셸 명령 사용
 
 ```python
 # Simple shell command
@@ -86,9 +86,9 @@ action = CustomAction(
 )
 ```
 
-### Shell Script 예시
+### 셸 스크립트 예제
 
-실무 운영 가이드에서 `pass_result_as_json=True`, True을(를) 다루는 항목입니다:
+`pass_result_as_json=True`이 stdin으로 전달되면,
 
 ```bash
 #!/bin/bash
@@ -114,7 +114,7 @@ if [ "$status" = "failure" ]; then
 fi
 ```
 
-실무 운영 가이드에서 Python을(를) 다루는 항목입니다:
+파이썬 스크립트 예제:
 
 ```python
 #!/usr/bin/env python3
@@ -138,19 +138,18 @@ print(f"Pass rate: {pass_rate}")
 # Custom logic...
 ```
 
-실무 운영 가이드에서 Truthound, `pass_result_as_json=True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+`pass_result_as_json=True`, Truthound은 또한 셸 명령에 대한 편의 환경 변수를 내보냅니다.
 
-- 실무 운영 가이드에서 `TRUTHOUND_STATUS`, TRUTHOUND_STATUS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `TRUTHOUND_RUN_ID`, TRUTHOUND_RUN_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `TRUTHOUND_CHECKPOINT`, TRUTHOUND_CHECKPOINT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `TRUTHOUND_DATA_ASSET`, TRUTHOUND_DATA_ASSET을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `TRUTHOUND_TOTAL_ISSUES`, TRUTHOUND_TOTAL_ISSUES을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `TRUTHOUND_CRITICAL_ISSUES`, TRUTHOUND_CRITICAL_ISSUES을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `TRUTHOUND_HIGH_ISSUES`, TRUTHOUND_HIGH_ISSUES을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `TRUTHOUND_PASS_RATE`, TRUTHOUND_PASS_RATE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `TRUTHOUND_STATUS`
+- `TRUTHOUND_RUN_ID`
+- `TRUTHOUND_CHECKPOINT`
+- `TRUTHOUND_DATA_ASSET`
+- `TRUTHOUND_TOTAL_ISSUES`
+- `TRUTHOUND_CRITICAL_ISSUES`
+- `TRUTHOUND_HIGH_ISSUES`
+- `TRUTHOUND_PASS_RATE`
 
-### Conditional Execution
+### 조건부 실행
 
 ```python
 def conditional_callback(checkpoint_result):
@@ -172,9 +171,9 @@ action = CustomAction(
 )
 ```
 
-### Error Handling
+### 오류 처리
 
-실무 운영 가이드에서 ActionResult, ERROR을(를) 다루는 항목입니다:
+콜백에서 예외가 발생하면 ActionResult 상태가 ERROR가 됩니다.
 
 ```python
 def risky_callback(checkpoint_result):
@@ -197,7 +196,7 @@ def safe_callback(checkpoint_result):
         return {"success": False, "error": str(e)}
 ```
 
-### Combining with Other Actions
+### 다른 액션과의 결합
 
 ```python
 from truthound.checkpoint import Checkpoint
@@ -228,9 +227,9 @@ checkpoint = Checkpoint(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## YAML 설정 예시
+## YAML 설정 예제
 
 ```yaml
 actions:
@@ -250,4 +249,4 @@ actions:
     notify_on: always
 ```
 
-실무 운영 가이드에서 YAML, API, Note, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+참고: 파이썬 콜백은 YAML에서 직접 지정할 수 없습니다. 복잡한 논리에 Python API를 사용하십시오.

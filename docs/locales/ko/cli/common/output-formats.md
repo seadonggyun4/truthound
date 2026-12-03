@@ -1,4 +1,6 @@
-# Output Formats Redirect
+# 출력 형식 리디렉션
 
-- CLI 명령 실행에서 Reporter, SDK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [마이그레이션 to 2.0](../../guides/migration-2.0.md)
+검증 결과를 출력하는 형식은 리포터 SDK 문서를 참고하세요. 2.0에서 바뀐 결과 형식과 호환성은 마이그레이션 가이드에서 확인할 수 있습니다.
+
+- [리포터 SDK](../../guides/reporter-sdk.md)
+- [2.0 마이그레이션](../../guides/migration-2.0.md)

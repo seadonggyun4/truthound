@@ -1,6 +1,6 @@
-# Notification Deduplication
+# 알림 중복 제거
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+중복 알림을 방지하는 시스템입니다. 시간 창을 기반으로 동일한 알림의 반복된 전달을 억제합니다.
 
 ## 개요
 
@@ -22,11 +22,11 @@ Notification Request
 [Allow]   [Suppress]
 ```
 
-## Core Classes
+## 핵심 수업
 
 ### TimeWindow
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+중복 제거를 위한 시간 창입니다.
 
 ```python
 from truthound.checkpoint.deduplication import TimeWindow, WindowUnit
@@ -53,7 +53,7 @@ window = TimeWindow(hours=1, minutes=30)  # 90 minutes
 
 ### NotificationFingerprint
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+알림에 대한 고유 식별자입니다.
 
 ```python
 @dataclass
@@ -83,7 +83,7 @@ class NotificationFingerprint:
 
 ### DeduplicationPolicy
 
-실무 운영 가이드에서 Deduplication을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+중복 제거 정책.
 
 ```python
 from truthound.checkpoint.deduplication import DeduplicationPolicy
@@ -97,9 +97,9 @@ class DeduplicationPolicy(str, Enum):
     CUSTOM = "custom"       # User-defined function
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Basic Usage
+## 기본 사용법
 
 ```python
 from truthound.checkpoint.deduplication import (
@@ -138,13 +138,13 @@ if not deduplicator.is_duplicate(checkpoint_result, "slack", severity="high"):
     await action.execute(checkpoint_result)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Store Backends
+## 저장소 백엔드
 
 ### InMemoryDeduplicationStore
 
-실무 운영 가이드에서 In-memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+단일 프로세스 사용을 위한 인메모리 저장소.
 
 ```python
 from truthound.checkpoint.deduplication import InMemoryDeduplicationStore
@@ -159,7 +159,7 @@ deduplicator = NotificationDeduplicator(store=store)
 
 ### RedisStreamsDeduplicationStore
 
-실무 운영 가이드에서 Redis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+분산 환경을 위한 Redis 스토어.
 
 ```python
 from truthound.checkpoint.deduplication import RedisStreamsDeduplicationStore
@@ -173,13 +173,13 @@ store = RedisStreamsDeduplicationStore(
 deduplicator = NotificationDeduplicator(store=store)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Window Strategies (4 Types)
+## 창 전략 (4가지의 유형)
 
 ### SlidingWindowStrategy
 
-실무 운영 가이드에서 Suppresses을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+고정된 시간 창입니다. 창 안의 모든 알림을 억제합니다.
 
 ```python
 from truthound.checkpoint.deduplication import SlidingWindowStrategy, TimeWindow
@@ -196,7 +196,7 @@ strategy = SlidingWindowStrategy(
 
 ### TumblingWindowStrategy
 
-실무 운영 가이드에서 Non-overlapping을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+겹쳐지지 않는 고정 버킷.
 
 ```python
 from truthound.checkpoint.deduplication import TumblingWindowStrategy
@@ -212,7 +212,7 @@ strategy = TumblingWindowStrategy(
 
 ### SessionWindowStrategy
 
-실무 운영 가이드에서 Event-based, Session을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이벤트 기반 세션. 세션은 알림이 없는 기간 후에 종료됩니다.
 
 ```python
 from truthound.checkpoint.deduplication import SessionWindowStrategy
@@ -227,15 +227,15 @@ strategy = SessionWindowStrategy(
 # 10:20 - Notification → Gap exceeded 10 minutes, new session, allowed
 ```
 
-### AdaptiveWindowStrategy (Planned)
+### AdaptiveWindowStrategy (예정)
 
-실무 운영 가이드에서 Dynamically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+알림 빈도에 따라 창 크기를 동적으로 조정합니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Per-Action Window 설정
+## 동작별 창 설정
 
-실무 운영 가이드에서 Different을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+각 작업 유형에 대해 다른 창을 구성할 수 있습니다.
 
 ```python
 from truthound.checkpoint.deduplication import (
@@ -268,11 +268,11 @@ deduplicator = NotificationDeduplicator(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Middleware Usage
+## 미들웨어 사용
 
-실무 운영 가이드에서 Automatically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+중복 제거를 적용하기 위한 작업을 자동으로 래핑합니다.
 
 ```python
 from truthound.checkpoint.deduplication import (
@@ -296,9 +296,9 @@ async def send_notification(result):
     pass
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Statistics Retrieval
+## 통계 검색
 
 ```python
 # Deduplication statistics
@@ -310,9 +310,9 @@ print(f"Suppression ratio: {stats.suppression_ratio:.2%}")
 print(f"Active fingerprints: {stats.active_fingerprints}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Complete Example
+## 전체 예제
 
 ```python
 from truthound.checkpoint import Checkpoint
@@ -365,7 +365,7 @@ checkpoint = Checkpoint(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## YAML 설정
 

@@ -1,6 +1,6 @@
 # 로깅 설정
 
-실무 운영 가이드에서 Truthound, IDs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 상관 ID, 다중 출력 싱크 및 비동기 버퍼링 로깅을 갖춘 엔터프라이즈급 구조 로깅 시스템을 제공합니다.
 
 ## 아키텍처
 
@@ -50,17 +50,17 @@ with correlation_context(request_id="req-123", user_id="user-456"):
     logger.info("Processing request")  # Includes request_id and user_id
 ```
 
-## Log Levels
+## 로그 수준
 
-| 실무 운영 가이드에서 Level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Value을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 수준 | 값 | 설명 |
 |-------|-------|-------------|
-| 실무 운영 가이드에서 `TRACE`, TRACE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Detailed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `DEBUG`, DEBUG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Debug을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `INFO`, INFO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Informational을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `WARNING`, WARNING을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Warning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ERROR`, ERROR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CRITICAL`, CRITICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Critical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `AUDIT`, AUDIT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Special을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `TRACE` | 5 | 자세한 디버깅 정보 |
+| `DEBUG` | 10 | 디버그 정보 |
+| `INFO` | 20 | 정보 메시지 |
+| `WARNING` | 30 | 경고 메시지 |
+| `ERROR` | 40 | 오류 메시지 |
+| `CRITICAL` | 50 | 심각한 오류 |
+| `AUDIT` | 60 | 감사 이벤트를위한 특별 수준 |
 
 ```python
 from truthound.infrastructure.logging import LogLevel
@@ -73,7 +73,7 @@ level = LogLevel.from_string("fatal") # LogLevel.CRITICAL
 
 ## LogConfig
 
-설정 dataclass for logging.
+로깅을 위한 설정 데이터 클래스입니다.
 
 ```python
 from truthound.infrastructure.logging import LogConfig, LogLevel
@@ -92,7 +92,7 @@ config = LogConfig(
 )
 ```
 
-### Presets
+### 미리 설정
 
 ```python
 # Development preset
@@ -110,19 +110,19 @@ config = LogConfig.from_environment()
 
 ### 환경 변수
 
-| 실무 운영 가이드에서 Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 LogConfig, Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 변수 | LogConfig 필드 | 기본값 |
 |----------|-----------------|---------|
-| 실무 운영 가이드에서 `LOG_LEVEL`, LOG_LEVEL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `level`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `INFO`, INFO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `LOG_FORMAT`, LOG_FORMAT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `console`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SERVICE_NAME`, SERVICE_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `service`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `""`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ENVIRONMENT`, ENVIRONMENT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `environment`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `development`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `LOG_INCLUDE_CALLER`, LOG_INCLUDE_CALLER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `include_caller`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `false`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `LOG_LEVEL` | `level` | `INFO` |
+| `LOG_FORMAT` | `format` | `console` |
+| `SERVICE_NAME` | `service` | `""` |
+| `ENVIRONMENT` | `environment` | `development` |
+| `LOG_INCLUDE_CALLER` | `include_caller` | `false` |
 
-## Log Sinks
+## 로그 싱크
 
 ### ConsoleSink
 
-실무 운영 가이드에서 Outputs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+선택적인 착색을 가진 stdout/stderr에 산출 통나무.
 
 ```python
 from truthound.infrastructure.logging import ConsoleSink, LogLevel
@@ -137,7 +137,7 @@ sink = ConsoleSink(
 )
 ```
 
-설정 via dict:
+dict를 통한 설정:
 
 ```python
 sinks = [
@@ -151,7 +151,7 @@ sinks = [
 
 ### FileSink
 
-실무 운영 가이드에서 File을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+파일 출력을 지원하는 로테이션.
 
 ```python
 from truthound.infrastructure.logging import FileSink
@@ -165,7 +165,7 @@ sink = FileSink(
 )
 ```
 
-설정 via dict:
+dict를 통한 설정:
 
 ```python
 sinks = [
@@ -181,7 +181,7 @@ sinks = [
 
 ### JsonFileSink
 
-실무 운영 가이드에서 JSON, Convenience을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+JSON 파일 출력을 위한 편리한 래퍼.
 
 ```python
 from truthound.infrastructure.logging import JsonFileSink
@@ -193,7 +193,7 @@ sink = JsonFileSink(
 )
 ```
 
-설정 via dict:
+dict를 통한 설정:
 
 ```python
 sinks = [
@@ -206,7 +206,7 @@ sinks = [
 
 ### ElasticsearchSink
 
-실무 운영 가이드에서 Sends, Elasticsearch/OpenSearch을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+대량 인덱싱으로 Elasticsearch/OpenSearch에 로그를 보냅니다.
 
 ```python
 from truthound.infrastructure.logging import ElasticsearchSink
@@ -223,7 +223,7 @@ sink = ElasticsearchSink(
 )
 ```
 
-설정 via dict:
+dict를 통한 설정:
 
 ```python
 sinks = [
@@ -237,17 +237,17 @@ sinks = [
 ]
 ```
 
-실무 운영 가이드에서 Index을(를) 다루는 항목입니다:
+패턴에 따른 인덱스 이름:
 
-| 실무 운영 가이드에서 Pattern을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Index, Name, Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 패턴 | 인덱스 이름 예 |
 |---------|-------------------|
-| 실무 운영 가이드에서 `daily`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `truthound-logs-2024.01.15`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `weekly`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `truthound-logs-2024.03`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `monthly`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `truthound-logs-2024.01`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `daily` | `truthound-logs-2024.01.15` |
+| `weekly` | `truthound-logs-2024.03` |
+| `monthly` | `truthound-logs-2024.01` |
 
 ### LokiSink
 
-실무 운영 가이드에서 Sends, Grafana, Loki을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+레이블을 사용하여 Grafana Loki에 로그를 보냅니다.
 
 ```python
 from truthound.infrastructure.logging import LokiSink
@@ -263,7 +263,7 @@ sink = LokiSink(
 )
 ```
 
-설정 via dict:
+dict를 통한 설정:
 
 ```python
 sinks = [
@@ -277,7 +277,7 @@ sinks = [
 
 ### FluentdSink
 
-실무 운영 가이드에서 Sends, Fluentd, Forward을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Forward 프로토콜을 사용하여 Fluentd에 로그를 보냅니다.
 
 ```python
 from truthound.infrastructure.logging import FluentdSink
@@ -289,7 +289,7 @@ sink = FluentdSink(
 )
 ```
 
-설정 via dict:
+dict를 통한 설정:
 
 ```python
 sinks = [
@@ -302,11 +302,11 @@ sinks = [
 ]
 ```
 
-## Correlation Context
+## 상관 관계 컨텍스트
 
-실무 운영 가이드에서 Thread-local을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+분산 추적을 위한 스레드-로컬 컨텍스트.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.infrastructure.logging import (
@@ -334,7 +334,7 @@ set_correlation_id("custom-id-456")
 current_id = get_correlation_id()
 ```
 
-### HTTP Header Propagation
+### HTTP 헤더 전파
 
 ```python
 from truthound.infrastructure.logging import CorrelationContext
@@ -349,7 +349,7 @@ with correlation_context(**context):
     process_request()
 ```
 
-### Nested Contexts
+### 중첩된 컨텍스트
 
 ```python
 with correlation_context(request_id="req-123"):
@@ -363,9 +363,9 @@ with correlation_context(request_id="req-123"):
 
 ## EnterpriseLogger
 
-실무 운영 가이드에서 Full-featured을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+필드 바인딩 및 상관 관계가 지원되는 완전한 기능의 로거.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.infrastructure.logging import EnterpriseLogger, LogConfig
@@ -380,9 +380,9 @@ logger.warning("Rate limit approaching", current=95, limit=100)
 logger.error("Database connection failed", host="db.example.com")
 ```
 
-### Field Binding
+### 필드 바인딩
 
-실무 운영 가이드에서 Create을(를) 다루는 항목입니다:
+바인딩된 필드로 자식 로거 만들기:
 
 ```python
 # Create logger with bound fields
@@ -397,7 +397,7 @@ request_logger.info("Authentication successful")
 request_logger.info("Processing order", order_id="ord-789")
 ```
 
-### Exception 로깅
+### 예외 로깅
 
 ```python
 try:
@@ -407,34 +407,34 @@ except Exception as e:
     # Automatically includes exception type, message, and traceback
 ```
 
-### 로깅 Methods
+### 로깅 방법
 
-| 실무 운영 가이드에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 수준 | 설명 |
 |--------|-------|-------------|
-| 실무 운영 가이드에서 `trace(msg, **fields)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 TRACE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Detailed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `debug(msg, **fields)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 DEBUG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Debug을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `info(msg, **fields)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 INFO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Informational을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `warning(msg, **fields)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 WARNING을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Warning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `warn(msg, **fields)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 WARNING을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Alias을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `error(msg, **fields)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ERROR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `critical(msg, **fields)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 CRITICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Critical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `fatal(msg, **fields)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 CRITICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Alias을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `exception(msg, exc, **fields)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ERROR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Log을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `audit(msg, **fields)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 감사 | 감사 events |
+| `trace(msg, **fields)` | TRACE | 자세한 디버깅 |
+| `debug(msg, **fields)` | DEBUG | 디버그 정보 |
+| `info(msg, **fields)` | INFO | 정보 메시지 |
+| `warning(msg, **fields)` | WARNING | 경고 메시지 |
+| `warn(msg, **fields)` | WARNING | 경고에 대한 별명 |
+| `error(msg, **fields)` | ERROR | 오류 메시지 |
+| `critical(msg, **fields)` | CRITICAL | 심각한 오류 |
+| `fatal(msg, **fields)` | CRITICAL | Critical 에 대한 설명 |
+| `exception(msg, exc, **fields)` | ERROR | 예외로 기록 |
+| `audit(msg, **fields)` | AUDIT | 감사 이벤트 |
 
-## Output Formats
+## 출력 형식
 
-### Console Format
+### 콘솔 형식
 
-실무 운영 가이드에서 Human-readable을(를) 다루는 항목입니다:
+개발을 위한 사람이 읽을 수 있는 형식:
 
 ```
 2024-01-15 10:30:45 INFO     [abc12345] [my.module] Request received path=/api/users method=GET
 ```
 
-### JSON Format
+### JSON 형식
 
-실무 운영 가이드에서 Structured을(를) 다루는 항목입니다:
+로그 집계를 위한 구조화된 형식:
 
 ```json
 {
@@ -455,15 +455,15 @@ except Exception as e:
 }
 ```
 
-### Logfmt Format
+### Logfmt 형식
 
-실무 운영 가이드에서 Key-value을(를) 다루는 항목입니다:
+구조화된 로깅을 위한 키-값 형식:
 
 ```
 ts=2024-01-15T10:30:45.123456+00:00 level=info msg="Request received" logger=my.module correlation_id=abc12345 path=/api/users method=GET
 ```
 
-## Global 설정
+## 전역 설정
 
 ### configure_logging
 
@@ -505,7 +505,7 @@ from truthound.infrastructure.logging import reset_logging
 reset_logging()
 ```
 
-## Production Example
+## 운영 예
 
 ```python
 from truthound.infrastructure.logging import (

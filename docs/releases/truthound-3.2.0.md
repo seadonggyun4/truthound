@@ -33,7 +33,7 @@ disjoint contract, fault/e2e, integration, soak/stress and resource-checked scal
 lanes. Its final gate checks actual same-SHA execution manifests and JUnit, not
 just job exit codes. See [repository CI](../guides/ci-testing.md).
 The package README also carries the ownership marker for the version-matched
-[official Registry metadata](../guides/mcp.md#registry-metadata-and-installation).
+[official Registry metadata](../guides/mcp.md#registry-metadata).
 Valid metadata does not by itself establish a published Registry/marketplace listing.
 
 Release CI also checks actual imported test-source identity to prevent duplicate

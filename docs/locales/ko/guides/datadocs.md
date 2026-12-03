@@ -1,4 +1,6 @@
-# Data Docs Guide Redirect
+# Data Docs 가이드 리디렉션
 
-- 실무 운영 가이드에서 Data Docs, Data, Docs, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 프로파일을 보고서로 만드는 방법은 Data Docs 가이드에 있습니다. 정기 검증 작업에서 보고서를 생성하려면 체크포인트 문서를 참고하세요.
+
+- [Data Docs 안내](datadocs/index.md)
 - [체크포인트](checkpoints.md)

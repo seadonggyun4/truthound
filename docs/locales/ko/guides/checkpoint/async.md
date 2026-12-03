@@ -1,6 +1,6 @@
-# Async Execution
+# 비동기 실행
 
-실무 운영 가이드에서 Supports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+비동기 체크포인트 실행을 위한 시스템. 처리량이 많은 워크로드에 적합한 비차단 실행을 지원합니다.
 
 ## 개요
 
@@ -24,13 +24,13 @@
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Core Classes
+## 핵심 수업
 
 ### AsyncBaseAction
 
-실무 운영 가이드에서 Base을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+비동기 동작에 대한 기본 클래스입니다.
 
 ```python
 from truthound.checkpoint.async_base import AsyncBaseAction, ActionConfig
@@ -52,15 +52,15 @@ class MyAsyncAction(AsyncBaseAction[MyConfig]):
                 )
 ```
 
-실무 운영 가이드에서 Key을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `asyncio.wait_for`, Automatic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Exponential backoff 재시도
-- 실무 운영 가이드에서 `CancelledError`, Cancellation, CancelledError을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `notify_on`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**주요 특징:**
+- 자동 타임아웃(`asyncio.wait_for`)
+- 지수 백오프 재시도
+- 취소 지원 (`CancelledError`)
+- `notify_on` 상태 확인
 
 ### AsyncBaseTrigger
 
-실무 운영 가이드에서 Base을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+비동기 트리거용 기본 클래스입니다.
 
 ```python
 from truthound.checkpoint.async_base import AsyncBaseTrigger, TriggerConfig
@@ -78,9 +78,9 @@ class MyAsyncTrigger(AsyncBaseTrigger[MyTriggerConfig]):
         return TriggerResult(should_run=message is not None)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Protocols
+## 프로토콜
 
 ### AsyncExecutable
 
@@ -104,11 +104,11 @@ class SyncExecutable(Protocol):
         ...
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## SyncActionAdapter
 
-실무 운영 가이드에서 Executes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+비동기 컨텍스트에서 동기 동작을 실행합니다.
 
 ```python
 from truthound.checkpoint.async_base import SyncActionAdapter, adapt_to_async
@@ -125,7 +125,7 @@ async_action = adapt_to_async(sync_action)
 await async_action.execute_async(checkpoint_result)
 ```
 
-### adapt_to_async Function
+### adapt_to_async 기능
 
 ```python
 from concurrent.futures import ThreadPoolExecutor
@@ -135,13 +135,13 @@ executor = ThreadPoolExecutor(max_workers=8)
 async_action = adapt_to_async(sync_action, executor=executor)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Execution Strategies (3 Types)
+## 실행 전략 (3가지 유형)
 
 ### SequentialStrategy
 
-실무 운영 가이드에서 Executes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+연속적으로 행동을 취하십시오.
 
 ```python
 from truthound.checkpoint.async_base import (
@@ -159,14 +159,14 @@ results = await strategy.execute(
 )
 ```
 
-실무 운영 가이드에서 Characteristics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Order을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `cancel_on_first_error`, Can을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Suitable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**특성:**
+- 주문 보장
+- 오류시 중단 할 수 있습니다 (`cancel_on_first_error`)
+- 의존성을 가진 작업에 적합
 
 ### ConcurrentStrategy
 
-실무 운영 가이드에서 Executes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 행동을 경쟁적으로 수행하십시오.
 
 ```python
 from truthound.checkpoint.async_base import ConcurrentStrategy
@@ -179,14 +179,14 @@ results = await strategy.execute(
 )
 ```
 
-실무 운영 가이드에서 Characteristics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Parallel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `max_concurrency`, Concurrency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Suitable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**특성:**
+- 병렬 실행
+- 동시성 제한 설정 가능 (`max_concurrency`)
+- 독립적인 액션에 적합
 
 ### PipelineStrategy
 
-Executes actions in 파이프라인 stages.
+파이프라인 단계에서 작업을 실행합니다.
 
 ```python
 from truthound.checkpoint.async_base import PipelineStrategy
@@ -200,16 +200,16 @@ results = await strategy.execute(
 )
 ```
 
-실무 운영 가이드에서 Characteristics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Parallel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Sequential을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Suitable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**특성:**
+- 단계적 병렬 실행
+- 단계들 사이의 순차적 실행
+- 복잡한 종속성 그래프에 적합
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## AsyncExecutionContext
 
-실무 운영 가이드에서 Asynchronous을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+비동기 실행 컨텍스트.
 
 ```python
 from truthound.checkpoint.async_base import AsyncExecutionContext
@@ -225,11 +225,11 @@ async with context:
     results = await strategy.execute(actions, result, context)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Async체크포인트Runner
+## AsyncCheckpointRunner
 
-Asynchronous 체크포인트 runner.
+비동기 체크포인트 러너.
 
 ```python
 from truthound.checkpoint.async_runner import (
@@ -269,7 +269,7 @@ async for result in runner.iter_results_async():
 await runner.stop_async()
 ```
 
-### Single Execution
+### 단일 실행
 
 ```python
 # Execute by name
@@ -279,13 +279,13 @@ result = await runner.run_once_async("my_checkpoint")
 result = await runner.run_once_async(checkpoint, context={"key": "value"})
 ```
 
-### Execute All
+### 모두 실행
 
 ```python
 results = await runner.run_all_async(context={"shared": "data"})
 ```
 
-### Query Statistics
+### 쿼리 통계
 
 ```python
 stats = runner.get_stats()
@@ -295,13 +295,13 @@ print(f"Pending tasks: {stats['pending_tasks']}")
 print(f"Queued results: {stats['queued_results']}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Convenience Functions
+## 편의 함수
 
 ### run_checkpoint_async
 
-Executes a single 체크포인트 asynchronously.
+단일 체크포인트를 비동기적으로 실행합니다.
 
 ```python
 from truthound.checkpoint.async_runner import run_checkpoint_async
@@ -315,7 +315,7 @@ result = await run_checkpoint_async(checkpoint, context={"key": "value"})
 
 ### run_checkpoints_parallel
 
-Executes multiple 체크포인트 in parallel.
+여러 체크포인트를 병렬로 실행합니다.
 
 ```python
 from truthound.checkpoint.async_runner import run_checkpoints_parallel
@@ -328,11 +328,11 @@ results = await run_checkpoints_parallel(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 체크포인트Pool
+## CheckpointPool
 
-실무 운영 가이드에서 Worker을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+높은 처리량 시나리오를 위한 작업자 풀.
 
 ```python
 from truthound.checkpoint.async_runner import CheckpointPool
@@ -345,7 +345,7 @@ async with CheckpointPool(workers=10) as pool:
     results = await pool.submit_many([cp1, cp2, cp3])
 ```
 
-### Manual Management
+### 수동 관리
 
 ```python
 pool = CheckpointPool(
@@ -361,13 +361,13 @@ result = await pool.submit(checkpoint)
 await pool.stop()
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Decorators
+## 데코레이터
 
 ### @with_retry
 
-Adds 재시도 logic.
+논리를 다시 시도합니다.
 
 ```python
 from truthound.checkpoint.async_base import with_retry
@@ -381,7 +381,7 @@ async def fetch_data():
 
 ### @with_timeout
 
-실무 운영 가이드에서 Adds을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Timeout 을 추가한다.
 
 ```python
 from truthound.checkpoint.async_base import with_timeout
@@ -393,7 +393,7 @@ async def slow_operation():
 
 ### @with_semaphore
 
-실무 운영 가이드에서 Limits을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+동시성 제한.
 
 ```python
 from truthound.checkpoint.async_base import with_semaphore
@@ -406,9 +406,9 @@ async def limited_operation():
     await do_work()
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Complete Example
+## 전체 예제
 
 ```python
 import asyncio
@@ -499,11 +499,11 @@ async def main():
 asyncio.run(main())
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Mixed Sync/Async Usage
+## 혼합 동기화/비동기 사용
 
-실무 운영 가이드에서 Synchronous을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+동기식 및 비동기식 동작은 동일한 체크포인트에서 사용할 수 있습니다.
 
 ```python
 from truthound.checkpoint.async_base import adapt_to_async, ConcurrentStrategy
@@ -525,14 +525,14 @@ strategy = ConcurrentStrategy(max_concurrency=5)
 results = await strategy.execute(actions, checkpoint_result)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 성능 Considerations
+## 성능 고려 사항
 
-| 실무 운영 가이드에서 Scenario을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Recommended 설정 |
+| 시나리오 | 권장 설정 |
 |----------|--------------------------|
-| 실무 운영 가이드에서 I/O을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `ConcurrentStrategy`, `max_concurrency`, ConcurrentStrategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 CPU을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `SequentialStrategy`, `max_concurrency`, SequentialStrategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Has을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `PipelineStrategy`, `SequentialStrategy`, PipelineStrategy, SequentialStrategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CheckpointPool`, `workers=CPU_COUNT * 2`, CheckpointPool, CPU_COUNT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `result_queue_size`, Limit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| I/O 바인드 | `ConcurrentStrategy` + 높은 `max_concurrency` |
+| CPU 바인딩 | `SequentialStrategy` 또는 낮은 `max_concurrency` |
+| 의존성이 있음 | `PipelineStrategy` 또는 `SequentialStrategy` |
+| 높은 처리량 | `CheckpointPool` + `workers=CPU_COUNT * 2` |
+| 메모리 제한 | 한계 `result_queue_size` + 손잡이 배압 |

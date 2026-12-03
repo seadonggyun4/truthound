@@ -790,5 +790,5 @@ stats = lf.select(stats_exprs).collect()
 
 - [Architecture Overview](../../concepts/architecture.md) - System design
 - [Validators Guide](../validators.md) - Validator authoring and migration guidance
-- [Streaming Validation](../../concepts/advanced.md#streaming) - Streaming details
+- [Streaming Validation](../../concepts/advanced.md#streaming-sources) - Streaming details
 - [Data Sources](../datasources.md) - Data source optimization

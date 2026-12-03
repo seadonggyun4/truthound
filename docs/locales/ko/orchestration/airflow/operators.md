@@ -1,14 +1,14 @@
 ---
-title: Airflow Operators
+title: "Airflow 운영자"
 ---
 
-# Airflow Operators
+# Airflow 운영자
 
-오케스트레이션 실행에서 Truthound, Airflow, DAGs, They, IDs, XCom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Airflow 연산자는 DAG에서 Truthound의 주요 실행 경계입니다. Airflow 내에서 스케줄링, 재시도, 작업 ID 및 XCom 동작을 유지하면서 소스 정규화, 엔진 결정 및 결과 의미론을 공유 런타임에 위임합니다.
 
 ## DataQualityCheckOperator
 
-오케스트레이션 실행에서 `DataQualityCheckOperator`, DataQualityCheckOperator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+작업이 데이터 집합의 유효성을 검사하고 구성된 정책에 따라 계속, 경고 또는 실패해야 하는 경우 `DataQualityCheckOperator`을 사용합니다.
 
 ```python
 from truthound_airflow import DataQualityCheckOperator
@@ -24,16 +24,16 @@ check = DataQualityCheckOperator(
 )
 ```
 
-오케스트레이션 실행에서 Typical을(를) 다루는 항목입니다:
+일반적인 용도 :
 
-- gate downstream 태스크
-- publish structured 검증 결과 to XCom
-- 오케스트레이션 실행에서 Airflow을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- gate 다운스트림 태스크
+- 구조화된 검증 결과를 XCom에 게시
+- 연결 지원 소스를 일류 Airflow 작업으로 래핑
+- 빠른 연기 점검을 위해 Truthound 자동 스키마 유효성 검사를 실행하십시오.
 
 ## DataQualityProfileOperator
 
-오케스트레이션 실행에서 `DataQualityProfileOperator`, DataQualityProfileOperator, DAG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+엄격한 패스/실패 검증 대신 DAG에 설명이 필요한 경우 `DataQualityProfileOperator`을 사용합니다.
 
 ```python
 from truthound_airflow import DataQualityProfileOperator
@@ -46,7 +46,7 @@ profile = DataQualityProfileOperator(
 
 ## DataQualityLearnOperator
 
-오케스트레이션 실행에서 `DataQualityLearnOperator`, DataQualityLearnOperator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기준선 데이터에서 후보 규칙 세트를 추론해야 할 경우 `DataQualityLearnOperator`을 사용합니다.
 
 ```python
 from truthound_airflow import DataQualityLearnOperator
@@ -57,15 +57,15 @@ learn = DataQualityLearnOperator(
 )
 ```
 
-오케스트레이션 실행에서 Common을(를) 다루는 항목입니다:
+일반적인 패턴:
 
-- baseline learn 태스크
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `DataQualityCheckOperator`, DataQualityCheckOperator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- baseline 학습하기
+- 룰 세트 Rule Set
+- 검토된 규칙을 사용하여 나중에 `DataQualityCheckOperator`
 
 ## DataQualityStreamOperator
 
-오케스트레이션 실행에서 `DataQualityStreamOperator`, DataQualityStreamOperator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`DataQualityStreamOperator`은 소스가 크거나 증가하여 bounded-memory 실행이 중요한 경우 사용합니다.
 
 ```python
 from truthound_airflow import DataQualityStreamOperator
@@ -77,34 +77,34 @@ stream_check = DataQualityStreamOperator(
 )
 ```
 
-오케스트레이션 실행에서 Streaming을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+스트리밍 지원은 선택한 엔진 기능에 따라 다릅니다. 해당 경로를 명시적으로 검증해야 할 때 사전 점검을 사용하십시오.
 
-## Truthound-Specific Variants
+## Truthound 특정 변종
 
-오케스트레이션 실행에서 Truthound, `TruthoundCheckOperator`, `TruthoundProfileOperator`, `TruthoundLearnOperator`, TruthoundCheckOperator, TruthoundProfileOperator, TruthoundLearnOperator, Truthound-first을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`TruthoundCheckOperator`, `TruthoundProfileOperator` 및 `TruthoundLearnOperator`는 DAG 코드에서 Truthound 첫 번째 경로를 명시하려는 팀에 사용됩니다. 호스트 중립적 인 연산자 이름보다 선명도가 더 중요한 경우 사용하십시오.
 
-## XCom Contract
+## XCom 계약
 
-오케스트레이션 실행에서 Airflow, Operators, Downstream을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+운영자는 구조화된 결과를 게시하여 주변의 Airflow 메타데이터를 공유한 런타임 페이로드로 처리해야 합니다. 다운스트림 작업은 자체 파서 가정을 창안하는 대신 문서화된 결과 필드를 읽어야 합니다.
 
-## 설정 Guidance
+## 설정 안내
 
-오케스트레이션 실행에서 Make을(를) 다루는 항목입니다:
+다음 경우에 행동을 명시적으로 하기:
 
-- 오케스트레이션 실행에서 Airflow을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `warning_threshold`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- Airflow 연결 필요
+- `warning_threshold` 실패보다는 오히려
+- Truthound 실행 문제
+- 장기간 실행된 유효성 검사를 위해 시간 초과 동작을 조정해야 합니다.
 
-## Recommended Usage Pattern
+## 권장된 사용 패턴
 
-1. 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 오케스트레이션 실행에서 Move, DAG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 오케스트레이션 실행에서 Push, SLA을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. 온보딩할 때 로컬 경로를 먼저 사용합니다.
+2. DAG 경로가 입증되면 훅 또는 연결 지원 소스로 이동합니다.
+3. 운영자 내부를 손으로 분석하기보다는 콜백 또는 다운스트림 작업에 경고 및 SLA 로직을 푸시합니다.
 
-## Related Reading
+## 함께 읽을 문서
 
-- 오케스트레이션 실행에서 Hooks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Sensors, Triggers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 SLA, Callbacks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [레시피](recipes.md)
+- [훅](hooks.md)
+- [센서와 트리거](sensors.md)
+- [SLA와 콜백](sla.md)
+- [활용 예제](recipes.md)

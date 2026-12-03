@@ -1,57 +1,57 @@
 # truthound realtime validate
 
-CLI 명령 실행에서 Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+실시간 소스에서 스트리밍 데이터 검증
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound realtime validate <source> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `source`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Streaming을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `source` | 예 | 스트리밍 소스 (`mock`, `kafka:topic_name`, `kinesis:stream_name`) |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--validators`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-v`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기 to use (comma-separated) |
-| CLI 명령 실행에서 `--batch-size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-b`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `1000`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Batch을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--max-batches`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `10`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 파일 for 검증 결과 |
-| CLI 명령 실행에서 `--checkpoint-dir`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-c`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `./checkpoints`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Directory to save 체크포인트 |
-| CLI 명령 실행에서 `--checkpoint-interval`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Save을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--validators` | `-v` | None | 사용 검증기(comma-separated) |
+| `--batch-size` | `-b` | `1000` | 가공을 위한 배치 크기 |
+| `--max-batches` | | `10` | 프로세스에 대한 최대 일괄 처리 수 (0=unlimited) |
+| `--output` | `-o` | None | 유효성 검사 결과를 위한 출력 파일 |
+| `--checkpoint-dir` | `-c` | `./checkpoints` | 체크포인트을 저장할 디렉터리 |
+| `--checkpoint-interval` | | `0` | 배치 N개마다 체크포인트 저장(0이면 마지막에만 저장) |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `realtime validate`을(를) 다루는 항목입니다:
+`realtime validate` 명령은 스트리밍 데이터를 실시간으로 검증합니다.
 
-1. **Connects** to the streaming 소스
-2. CLI 명령 실행에서 Batches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. CLI 명령 실행에서 Validates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. **Saves** 체크포인트 for recovery
-5. **리포트** 검증 결과
+1. **연결** 스트리밍 소스
+2. **배치** 들어오는 기록
+3. 지정한 검증기로 각 배치를 **검사**합니다.
+4. **저장** 복구를위한 체크포인트
+5. **보고서** 확인 결과
 
-## Supported Sources
+## 지원되는 소스
 
-| 소스 | CLI 명령 실행에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Dependency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 소스 | 형식 | 설명 | 의존성 |
 |--------|--------|-------------|------------|
-| CLI 명령 실행에서 Mock을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `mock`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Test mock data 소스 | CLI 명령 실행에서 Built-in을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Kafka을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `kafka:topic_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Apache, Kafka을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `aiokafka`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Kinesis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `kinesis:stream_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 AWS, Kinesis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `aiobotocore`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 모의 | `mock` | 테스트용 모의 데이터 소스 | 내장 |
+| Kafka | `kafka:topic_name` | Apache Kafka | `aiokafka` |
+| Kinesis | `kinesis:stream_name` | AWS Kinesis 스트림 | `aiobotocore` |
 
-## 예시
+## 예제
 
-### Basic 검증 with Mock 소스
+### 모의 소스를 사용한 기본 검증
 
 ```bash
 truthound realtime validate mock
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Starting streaming validation...
   Source: mock
@@ -72,15 +72,15 @@ Pass rate: 99.58%
 ========================================
 ```
 
-### Specify 검증기
+### 검증기 지정
 
 ```bash
 truthound realtime validate mock --validators null,range
 ```
 
-CLI 명령 실행에서 `null`, `range`, Only을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+스트리밍 데이터에서 `null` 및 `range` 검증자만 실행합니다.
 
-### Custom Batch Size
+### 사용자 정의 일괄 크기
 
 ```bash
 # Smaller batches for lower latency
@@ -90,7 +90,7 @@ truthound realtime validate mock --batch-size 500
 truthound realtime validate mock --batch-size 2000
 ```
 
-### Limit Batch Count
+### 제한 배치 수
 
 ```bash
 # Process only 5 batches
@@ -100,7 +100,7 @@ truthound realtime validate mock --max-batches 5
 truthound realtime validate mock --max-batches 0
 ```
 
-### Kafka Topic 검증
+### Kafka 주제 검증
 
 ```bash
 # Basic Kafka validation
@@ -113,13 +113,13 @@ truthound realtime validate kafka:orders \
   --max-batches 100
 ```
 
-!!! note "참고"
-CLI 명령 실행에서 Kafka을(를) 다루는 항목입니다:
+!!! note "카프카 의존성"
+    Kafka 지원은 aiokafka가 필요합니다 :
     ```bash
     pip install truthound[kafka]
     ```
 
-### Kinesis Stream 검증
+### Kinesis 스트림 유효성 검사
 
 ```bash
 # Basic Kinesis validation
@@ -131,19 +131,19 @@ truthound realtime validate kinesis:events \
   --max-batches 50
 ```
 
-!!! note "참고"
-CLI 명령 실행에서 Kinesis을(를) 다루는 항목입니다:
+!!! note "Kinesis 의존성"
+    Kinesis를 사용하려면 aiobotocore를 설치합니다.
     ```bash
     pip install truthound[kinesis]
     ```
 
-### Save 결과 to 파일
+### 결과를 파일로 저장
 
 ```bash
 truthound realtime validate mock -o results.json
 ```
 
-Output 파일 (`results.json`):
+출력 파일(`results.json`):
 ```json
 {
   "batches": [
@@ -169,37 +169,37 @@ Output 파일 (`results.json`):
 
 ## 검증기
 
-CLI 명령 실행에서 Common을(를) 다루는 항목입니다:
+스트리밍 데이터의 일반적인 검증자:
 
-| 검증기 | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 검증기 | 설명 | 사용 사례 |
 |-----------|-------------|----------|
-| CLI 명령 실행에서 `null`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `range`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Value을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `unique`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Duplicate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `pattern`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Format 검증 |
-| CLI 명령 실행에서 `type`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 스키마 compliance |
+| `null` | null 값 확인 | 필수 필드 |
+| `range` | 숫자 범위 확인 | 값 범위 |
+| `unique` | 유일성 확인 | 중복 감지 |
+| `pattern` | 문자열 패턴 검사 | 형식 유효성 검사 |
+| `type` | 데이터 형식 확인 | Schema 준수 |
 
 ```bash
 # Multiple validators
 truthound realtime validate kafka:orders --validators null,range,unique,pattern
 ```
 
-## Batch Size Guidelines
+## 배치 크기 지침
 
-| CLI 명령 실행에서 Batch, Size을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Latency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Throughput을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 배치 크기 | 지연 시간 | 처리량 | 메모리 |
 |------------|---------|------------|--------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Low을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Lower을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Low을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Medium을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Higher을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Higher을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Higher을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 100-500 | 낮음 | 아래쪽 | 낮음 |
+| 500-1000 | 중간 | 중간 | 중간 |
+| 1000-5000 | 더 높은 | 더 높은 | 더 높은 |
 
-CLI 명령 실행에서 Recommendations을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Low을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 High을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**추천:**
+- **낮은 지연 시간**: 100-500 배치 크기 사용
+- **높은 처리량**: 1000-5000 배치 크기를 사용하십시오
+- **메모리 제한됨**: 작은 배치 사용
 
-## Use Cases
+## 사용 사례
 
-### 1. Development Testing
+### 1. 개발 테스트
 
 ```bash
 # Test validation logic with mock data
@@ -209,7 +209,7 @@ truthound realtime validate mock \
   --max-batches 5
 ```
 
-### 2. Production Kafka 파이프라인
+### 2. 운영 Kafka 파이프라인
 
 ```bash
 # Validate production Kafka messages
@@ -241,7 +241,7 @@ truthound realtime validate kafka:orders \
     "
 ```
 
-### 4. Kinesis Analytics
+### 4. Kinesis 분석 {#4}
 
 ```bash
 # Validate Kinesis stream before analytics
@@ -254,9 +254,9 @@ truthound realtime validate kinesis:clickstream \
 
 ## 체크포인트
 
-CLI 명령 실행에서 `./checkpoints`, Checkpoints을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+체크포인트는 자동으로 `./checkpoints` 디렉토리에 저장됩니다.
 
-### Save 체크포인트
+### 체크포인트 저장
 
 ```bash
 # Default: saves to ./checkpoints
@@ -269,7 +269,7 @@ truthound realtime validate mock -c ./my_checkpoints
 truthound realtime validate mock --checkpoint-interval 5
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Starting streaming validation...
   Source: mock
@@ -289,7 +289,7 @@ Batch 9c4d2e5a: 1000 records, 0 issues [OK]
 Final checkpoint saved: e5f6g7h8
 ```
 
-### Manage 체크포인트
+### 체크포인트 관리
 
 ```bash
 # List checkpoints (default: ./checkpoints)
@@ -305,7 +305,7 @@ truthound realtime checkpoint delete a1b2c3d4
 truthound realtime checkpoint list --dir ./my_checkpoints
 ```
 
-### 체크포인트 파일 Structure
+### 체크포인트 파일 구조
 
 ```
 ./checkpoints/
@@ -314,32 +314,32 @@ truthound realtime checkpoint list --dir ./my_checkpoints
 └── ...
 ```
 
-Each 체크포인트 contains:
+각 체크포인트는 다음을 포함합니다:
 
-- CLI 명령 실행에서 `checkpoint_id`, Unique을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `created_at`, Creation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `batch_count`, Number을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `total_records`, Total을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `total_issues`, Total을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- `state_snapshot`: 검증 state for recovery
+- `checkpoint_id`: 고유 식별자
+- `created_at`: 생성 타임스탬프
+- `batch_count`: 처리되는 배치의 수
+- `total_records`: 총 레코드 검증됨
+- `total_issues`: 총 발견 된 문제
+- `state_snapshot`: 복구에 대한 유효성 검사 상태
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 오류(잘못된 인수, 연결 오류 또는 기타 오류) |
 
-> CLI 명령 실행에서 JSON, `--output`, Note, Validation, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고**: 출력에서 유효성 검사 문제가 보고되지만 종료 코드에는 영향을 주지 않습니다. CI/CD 결정을 위해 `--output`을 사용하고 JSON 파일을 구문 분석하십시오.
 
-## Related Commands
+## 관련 명령
 
-- [`realtime monitor`](monitor.md) - Monitor 검증 metrics
-- [`realtime checkpoint`](checkpoint.md) - Manage 체크포인트
-- [`check`](../core/check.md) - Batch 검증
+- [`realtime monitor`](monitor.md) - 검증 메트릭 모니터링
+- [`realtime checkpoint`](checkpoint.md) - 체크포인트 관리
+- [`check`](../core/check.md) - 배치 검증
 
-## 함께 보기
+## 관련 문서
 
-- [Realtime 개요](index.md)
-- [CI/CD 통합](../../guides/ci-cd.md)
+- [실시간 개요](index.md)
+- [CI/CD 연동](../../guides/ci-cd.md)
 - [Kafka 통합](../../guides/datasources.md)

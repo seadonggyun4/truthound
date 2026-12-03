@@ -1,6 +1,6 @@
-# 개인정보 and Masking Redirect
+# 개인 정보 보호 및 마스크 리디렉션
 
-실무 운영 가이드에서 Privacy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+개인 정보 보호 및 마스킹 자료는 현재 마이그레이션 시대의 지침으로 유지 관리됩니다.
 
 - [아키텍처](../concepts/architecture.md)
-- [레거시 아카이브](../legacy/index.md)
+- [이전 버전 문서](../legacy/index.md)

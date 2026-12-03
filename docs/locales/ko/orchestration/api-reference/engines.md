@@ -1,12 +1,14 @@
 ---
-title: Engines API 레퍼런스
+title: 엔진 API 레퍼런스
 ---
 
-# Engines API 레퍼런스
+# 엔진 API 레퍼런스
+
+품질 엔진의 공통 프로토콜과 배치 실행, 대체 엔진 선택, 결과 집계에 사용하는 타입을 모듈별로 확인할 수 있습니다.
 
 ## engines/base.py
 
-### DataQualityEngine Protocol
+### DataQualityEngine 프로토콜 { #dataqualityengine-protocol }
 
 ```python
 @runtime_checkable
@@ -68,7 +70,7 @@ class EngineState(Enum):
     FAILED = "failed"
 ```
 
-### ManagedEngine Protocol
+### ManagedEngine 프로토콜 { #managedengine-protocol }
 
 ```python
 @runtime_checkable
@@ -286,5 +288,3 @@ class PluginState(Enum):
     LOADED = "loaded"
     FAILED = "failed"
 ```
-
-이 페이지는 짧은 연결 문서입니다. 관련 CLI와 가이드를 통해 데이터 품질 검증 워크플로우에서 필요한 실행 위치와 후속 문서를 빠르게 찾을 수 있습니다.

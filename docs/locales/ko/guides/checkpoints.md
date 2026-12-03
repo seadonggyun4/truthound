@@ -1,70 +1,70 @@
 # 체크포인트
 
-실무 운영 가이드에서 Truthound, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+체크포인트를 사용하면 로컬에서 하던 검사를 CI나 예약 작업에서도 같은 방식으로 실행할 수 있습니다. 검사 결과를 저장하거나 담당 팀에 보내고, 문제의 심각도에 따라 후속 조치를 지정할 수 있습니다.
 
-## Who This Guide Is For
+## 이 가이드를 읽을 때
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+다음 작업을 준비할 때 해당 절을 참고하세요.
 
-- run repeatable 검증 파이프라인 in CI or scheduled 작업
-- 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- CI 또는 예약 작업에서 같은 검증 파이프라인 반복 실행
+- 검증 결과에 따른 라우팅, 빈도 제한, 단계별 대응 및 알림
+- 체크포인트 실행 결과 저장 및 문서 게시
+- 체크포인트와 3.0 검증 커널 및 결과 모델의 관계 이해
 
-## The 체크포인트 Mental Model
+## 체크포인트의 역할
 
-실무 운영 가이드에서 Treat을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+체크포인트는 커널에 검증 실행을 맡기고 그 전후의 운영 절차를 관리합니다.
 
-- 실무 운영 가이드에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `validation_run`, `validation_view`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 검증 결과는 표준 자료형인 `ValidationRunResult`에 보관됩니다.
+- 체크포인트 메타데이터에는 실행 상태, 수행한 조치, 라우팅 상태가 추가됩니다.
+- 저장소, 알림, CI 요약, 문서 갱신에서는 `validation_run` 또는 `validation_view`를 사용합니다.
 
-## Start Here
+## 작업별 가이드
 
-| 태스크 | 실무 운영 가이드에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 작업 | 읽을 문서 |
 |------|-----------|
-| 실무 운영 가이드에서 Understand을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | [체크포인트 Family 개요](checkpoint/index.md) |
-| Build your first 체크포인트 | 실무 운영 가이드에서 Basics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Add을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Triggers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Route을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Routing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Control을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Throttling, Deduplication을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Add을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Escalation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Understand을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Async, Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Integrate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 CLI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 체크포인트가 어떻게 동작하는지 파악 | [체크포인트 개요](checkpoint/index.md) |
+| 첫 체크포인트 작성 | [기본 사용법](checkpoint/basics.md) |
+| 일정이나 이벤트에 따라 실행 | [트리거](checkpoint/triggers.md) |
+| 문제를 적절한 팀이나 워크플로우에 전달 | [라우팅](checkpoint/routing.md) |
+| 과도한 알림이나 중복 실행 방지 | [빈도 제한](checkpoint/throttling.md), [중복 제거](checkpoint/deduplication.md) |
+| 여러 단계로 대응 절차 구성 | [에스컬레이션](checkpoint/escalation.md) |
+| 비동기 처리와 처리량 개선 | [비동기 실행](checkpoint/async.md) |
+| CI 서비스에서 실행 | [CI 플랫폼](checkpoint/ci-platforms.md), [체크포인트 CLI 명령](../cli/checkpoint/index.md) |
 
-## Recommended Reading Path
+## 권장 순서
 
-1. [체크포인트 Family 개요](checkpoint/index.md)
-2. 실무 운영 가이드에서 Basics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 Triggers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. 실무 운영 가이드에서 Routing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 Escalation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. [체크포인트 개요](checkpoint/index.md)
+2. [기본 사용법](checkpoint/basics.md)
+3. [트리거](checkpoint/triggers.md)
+4. [라우팅](checkpoint/routing.md)
+5. [에스컬레이션](checkpoint/escalation.md)
 6. [CI 플랫폼](checkpoint/ci-platforms.md)
 
-## 런타임 Model
+## 실행 결과
 
-- 실무 운영 가이드에서 ValidationRunResult, `CheckpointResult.validation_run`, CheckpointResult.validation_run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `CheckpointResult.validation_view`, CheckpointResult.validation_view을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `CheckpointResult.validation_result`, CheckpointResult.validation_result을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `CheckpointResult.validation_run`에서 표준 `ValidationRunResult` 객체를 읽을 수 있습니다.
+- `CheckpointResult.validation_view`는 이전 출력 형식과의 호환을 위한 요약입니다.
+- `CheckpointResult.validation_result`는 3.0에서 제거되었습니다.
 
-## Operational Boundaries
+## 운영 코드에서 결과 사용하기
 
-### Persistence boundary
+### 저장
 
-실무 운영 가이드에서 Storage-facing, DTO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+체크포인트 내부에서는 표준 실행 결과를 유지합니다. 저장소가 별도 자료형을 요구하면 저장 직전에 변환하세요.
 
-### Reporting boundary
+### 보고서
 
-실무 운영 가이드에서 ValidationRunResult, Validation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+검증 문서와 리포터는 `ValidationRunResult`에서 직접 보고서를 만듭니다.
 
-### Automation boundary
+### 자동화
 
-실무 운영 가이드에서 `validation_run`, `validation_view`, Routing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+라우팅, 빈도 제한, 에스컬레이션과 알림은 체크포인트 메타데이터 및 `validation_run` 또는 `validation_view`를 사용합니다.
 
-## Related Reading
+## 관련 문서
 
-- [체크포인트 Family 개요](checkpoint/index.md)
-- [설정 Guide](configuration/index.md)
+- [체크포인트 개요](checkpoint/index.md)
+- [설정 가이드](configuration/index.md)
 - [아키텍처](../concepts/architecture.md)
-- 실무 운영 가이드에서 Zero-Config, Context을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [마이그레이션 to 3.0](migration-3.0.md)
+- [기본 설정과 컨텍스트](../concepts/zero-config.md)
+- [3.0으로 마이그레이션](migration-3.0.md)

@@ -1,13 +1,12 @@
 ---
-title: Mage Project Layout
+title: "Mage 프로젝트 레이아웃"
 ---
 
-# Mage Project Layout
+# Mage 프로젝트 레이아웃
 
-오케스트레이션 실행에서 Truthound, Mage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 품질 블록이 관련 없는 변환 내에 익명의 도우미 호출이 아닌 Mage 파이프라인의 일류 단계로 처리될 때 가장 잘 작동합니다.
 
-## Recommended Structure
+## 추천된 구조
 
 ```text
 my_mage_project/
@@ -23,47 +22,47 @@ my_mage_project/
     └── truthound_helpers.py
 ```
 
-## Suggested Responsibility Split
+## 책임 분담
 
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- Loader blocks: 데이터 세트를 가져오거나 읽기
+- 변환 블록: Truthound 검사, 프로필 또는 스키마 학습 실행
+- 센서/조건 블록: 다운스트림 작업이 계속되어야 하는지 결정
+- 사용자 지정 도우미: 공유 블록 구성 팩토리 및 서식 도우미
 
-## Why This Layout Helps
+## 이 레이아웃이 도움이 되는 이유
 
-- 오케스트레이션 실행에서 Mage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 SLA을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 품질 로직은 Mage의 실행 그래프에서 볼 수 있습니다.
+- 팀은 비즈니스 혁신과는 별도로 데이터 품질을 추론할 수 있습니다.
+- 블록 레벨 경고 및 SLA 동작을 표준화하기가 쉬워집니다.
 
-## Block Types To Use
+## 사용할 블록 유형
 
-### Transformer Blocks
+### 변환 블록
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+주요 작업에 사용할 수 있습니다 :
 
-- 오케스트레이션 실행에서 `CheckTransformer`, CheckTransformer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `ProfileTransformer`, ProfileTransformer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `LearnTransformer`, LearnTransformer을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `CheckTransformer`
+- `ProfileTransformer`
+- `LearnTransformer`
 
-### Gate Blocks
+### 문 구획
 
-오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+당신이 통제의 흐름을 필요로 할 때 이것을 사용하십시오 :
 
-- 오케스트레이션 실행에서 `DataQualitySensor`, DataQualitySensor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `QualityGateSensor`, QualityGateSensor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 `DataQualityCondition`, DataQualityCondition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `DataQualitySensor`
+- `QualityGateSensor`
+- `DataQualityCondition`
 
-## Production Pattern
+## 운영 환경 적용 방식
 
-오케스트레이션 실행에서 Mage을(를) 다루는 항목입니다:
+Mage 운영 프로젝트:
 
-- 오케스트레이션 실행에서 `CheckBlockConfig`, `SensorBlockConfig`, CheckBlockConfig, SensorBlockConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 하나의 공유 파일에 `CheckBlockConfig` 및 `SensorBlockConfig` 빌더를 재사용할 수 있도록 유지
+- 블록 코드에서 하드코딩 자격 증명 또는 연결 문자열 피하기
+- 블록 입력과 출력을 명시적으로 유지하므로 실행 이력을 쉽게 검사할 수 있습니다.
 
-## Related Pages
+## 관련 페이지
 
-- 오케스트레이션 실행에서 `io_config.yaml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [레시피](recipes.md)
+- [`io_config.yaml`](io-config.md)
+- [활용 예제](recipes.md)
 - [문제 해결](troubleshooting.md)

@@ -1,58 +1,58 @@
 # truthound new plugin
 
-CLI 명령 실행에서 Truthound, Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound 플러그인 패키지를 만들 boilerplate 코드입니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound new plugin <name> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Plugin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `name` | 예 | 플러그인 이름 (snake_case) |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `.`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--type`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-t`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `validator`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Plugin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--author`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-a`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Author을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--description`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-d`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Plugin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--tests/--no-tests`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `--tests`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--install/--no-install`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-i`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--no-install`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Auto-install을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--min-version`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `3.0.0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Truthound, Minimum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--python`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `3.11`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Minimum, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--output` | `-o` | `.` | 출력 디렉터리 |
+| `--type` | `-t` | `validator` | 플러그인 종류 |
+| `--author` | `-a` | None | 작성자 이름 |
+| `--description` | `-d` | None | 플러그인 설명 |
+| `--tests/--no-tests` | | `--tests` | 테스트 코드 생성 |
+| `--install/--no-install` | `-i` | `--no-install` | 생성 후 플러그인 자동 설치 |
+| `--min-version` | | `3.0.0` | 최소 Truthound 버전 (현재 Truthound 릴리스로 기본값) |
+| `--python` | | `3.11` | 최소 Python 버전 |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `new plugin`을(를) 다루는 항목입니다:
+`new plugin` 명령은 완전한 플러그인 패키지를 생성합니다.
 
-1. CLI 명령 실행에서 `pyproject.toml`, Creates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Generates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. CLI 명령 실행에서 Sets을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-4. CLI 명령 실행에서 Configures을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. CLI 명령 실행에서 `--install`, Installs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **생성** 패키지 구조, `pyproject.toml`
+2. 유형에 맞는 **생성** 구성요소 템플릿
+3. **설정** 시험 및 서류
+4. **설정** 자동 발견을위한 진입 점
+5. 편집 가능한 모드에서 **설치** 플러그인 (`--install` 플래그)
 
-## Plugin Types
+## 플러그인 종류
 
-| CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Components을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 유형 | 설명 | 구성 요소 |
 |------|-------------|------------|
-| CLI 명령 실행에서 `validator`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Custom 검증기 | 검증기 classes |
-| CLI 명령 실행에서 `reporter`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Reporter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `hook`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Event을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Hook을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `datasource`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Data 소스 connectors | CLI 명령 실행에서 DataSource을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `action`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트 actions | CLI 명령 실행에서 Action을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `full`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Everything을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `validator` | 사용자 정의 검증기 | 검증기 클래스 |
+| `reporter` | 사용자 정의 리포터 | 리포터 수업 |
+| `hook` | 이벤트 훅 | 훅 핸들러 |
+| `datasource` | 데이터 소스 커넥터 | DataSource 클래스 |
+| `action` | 체크포인트 동작 | 액션 클래스 |
+| `full` | 모든 구성 요소 | 모든 |
 
-## 예시
+## 예제
 
-### 빠른 시작 (Recommended)
+### 빠른 시작 (권장)
 
-CLI 명령 실행에서 Create을(를) 다루는 항목입니다:
+하나의 명령으로 플러그인을 만들고 설치합니다.
 
 ```bash
 # Create and immediately install
@@ -62,7 +62,7 @@ truthound new plugin my_validators --install
 truthound new plugin my_validators -i
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Creating plugin 'my_validators'...
 
@@ -82,13 +82,13 @@ Next steps:
   2. truthound plugins list
 ```
 
-### 검증기 Plugin
+### 검증기 플러그인
 
 ```bash
 truthound new plugin my_validators --type validator
 ```
 
-CLI 명령 실행에서 Generated을(를) 다루는 항목입니다:
+생성 된 구조:
 ```
 truthound-plugin-my_validators/
 ├── pyproject.toml
@@ -102,7 +102,7 @@ truthound-plugin-my_validators/
     └── test_plugin.py
 ```
 
-CLI 명령 실행에서 `pyproject.toml`, Generated을(를) 다루는 항목입니다:
+생성 된 `pyproject.toml`:
 ```toml
 [project]
 name = "truthound-my-validators"
@@ -124,13 +124,13 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 ```
 
-### Reporter Plugin
+### 리포터 플러그인
 
 ```bash
 truthound new plugin custom_reports --type reporter
 ```
 
-CLI 명령 실행에서 Generated을(를) 다루는 항목입니다:
+생성 된 구조:
 ```
 custom_reports/
 ├── pyproject.toml
@@ -145,13 +145,13 @@ custom_reports/
     └── test_reporters.py
 ```
 
-### Hook Plugin
+### 훅 플러그인
 
 ```bash
 truthound new plugin my_hooks --type hook
 ```
 
-CLI 명령 실행에서 Generated을(를) 다루는 항목입니다:
+생성 된 구조:
 ```
 my_hooks/
 ├── pyproject.toml
@@ -166,7 +166,7 @@ my_hooks/
     └── test_hooks.py
 ```
 
-CLI 명령 실행에서 Generated을(를) 다루는 항목입니다:
+생성 된 후크 코드 :
 ```python
 from truthound.plugins.hooks import HookRegistry, HookType
 
@@ -181,10 +181,10 @@ def post_validation_hook(context, report):
     print(f"Validation complete: {len(report.issues)} issues found")
 ```
 
-### DataSource Plugin
+### DataSource 플러그인
 
 ```bash
-truthound new plugin custom_db --type datasource
+truthound new plugin custom_db --type datasource --description "Custom database connector"
 ```
 
 생성된 데이터소스는 `BaseDataSource`를 확장하며 네이티브 `schema`,
@@ -192,7 +192,7 @@ truthound new plugin custom_db --type datasource
 포트를 제공합니다. 실제 공급자를 사용하기 전에 `schema`와 `read`를 구현해야
 합니다. 생성된 자리표시자는 `NotImplementedError`를 발생시킵니다.
 
-### Action Plugin
+### 동작 플러그인
 
 ```bash
 truthound new plugin my_actions --type action
@@ -204,7 +204,7 @@ truthound new plugin my_actions --type action
 기록됩니다. 플러그인은 관리자 capability 포트에 액션 클래스를 등록하며 setup
 자체는 외부 액션을 수행하지 않습니다.
 
-### Full Plugin
+### 전체 플러그인
 
 ```bash
 truthound new plugin enterprise \
@@ -227,13 +227,13 @@ enterprise/
     └── test_plugin.py
 ```
 
-### Version Requirements
+### 버전 요구 사항
 
 ```bash
 truthound new plugin my_plugin --min-version 1.0.0 --python 3.11
 ```
 
-CLI 명령 실행에서 `pyproject.toml`, Generated을(를) 다루는 항목입니다:
+생성 된 `pyproject.toml`:
 ```toml
 [project]
 requires-python = ">=3.11"
@@ -242,28 +242,28 @@ dependencies = [
 ]
 ```
 
-### Custom Output Directory
+### 사용자 정의 출력 디렉터리
 
 ```bash
 truthound new plugin my_plugin -o ./plugins/
 ```
 
-CLI 명령 실행에서 `./plugins/my_plugin/`, Creates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`./plugins/my_plugin/` 디렉토리에 플러그인을 만듭니다.
 
-## Plugin Type Comparison
+## 플러그인 유형 비교
 
-| CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기 | 리포터 | CLI 명령 실행에서 Hooks을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 DataSources을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Actions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 유형 | 검증기 | 리포터 | 훅 | DataSources | 동작 |
 |------|------------|-----------|-------|-------------|---------|
-| 검증기 | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 검증기 | 예 | - | - | - | - |
+| 리포터 | - | 예 | - | - | - |
+| hook | - | - | 예 | - | - |
+| datasource | - | - | - | 예 | - |
+| action | - | - | - | - | 예 |
+| full | 예 | 예 | 예 | 예 | 예 |
 
-## Entry Points
+## 엔트리 포인트
 
-CLI 명령 실행에서 Plugins을(를) 다루는 항목입니다:
+플러그인은 자동 검색을 위해 진입점을 사용합니다:
 
 ```toml
 # Validators
@@ -287,9 +287,9 @@ my_datasources = "my_plugin.datasources:register"
 my_actions = "my_plugin.actions:register"
 ```
 
-## Use Cases
+## 사용 사례
 
-### 1. Company-Specific 검증기
+### 1. 회사별 검증자
 
 ```bash
 truthound new plugin company_validators \
@@ -298,7 +298,7 @@ truthound new plugin company_validators \
   --min-version 1.0.0
 ```
 
-### 2. Custom Output Formats
+### 2. 사용자 지정 출력 형식
 
 ```bash
 truthound new plugin custom_formats \
@@ -306,7 +306,7 @@ truthound new plugin custom_formats \
   --description "Company-specific report formats"
 ```
 
-### 3. 통합 Hooks
+### 3. 통합 훅
 
 ```bash
 truthound new plugin ci_integration \
@@ -314,7 +314,7 @@ truthound new plugin ci_integration \
   --description "CI/CD pipeline integration hooks"
 ```
 
-### 4. Custom Data Sources
+### 4. 사용자 지정 데이터 소스
 
 ```bash
 truthound new plugin internal_db \
@@ -322,7 +322,7 @@ truthound new plugin internal_db \
   --description "Internal database connectors"
 ```
 
-### 5. Notification Actions
+### 5. 알림 동작
 
 ```bash
 truthound new plugin notifications \
@@ -330,34 +330,34 @@ truthound new plugin notifications \
   --description "Custom notification channels"
 ```
 
-## Installing the Plugin
+## 플러그인 설치
 
-### Option 1: Auto-install (Recommended)
+### 옵션 1 : 자동 설치 (권장)
 
-CLI 명령 실행에서 `--install`을(를) 다루는 항목입니다:
+`--install` 플래그를 사용하여 생성 후 자동으로 설치:
 
 ```bash
 truthound new plugin my_plugin --install
 ```
 
-CLI 명령 실행에서 `pip install -e .`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이것은 플러그인 파일을 만든 후에 자동으로 `pip install -e .`을 실행합니다.
 
-### Option 2: Manual Install
+### 선택권 2: 수동 설치
 
-CLI 명령 실행에서 `--install`을(를) 다루는 항목입니다:
+`--install`을 사용하지 않았다면, 수동으로 설치하세요:
 
 ```bash
 cd truthound-plugin-my_plugin
 pip install -e .
 ```
 
-### Verify 설치
+### 설치 확인
 
 ```bash
 truthound plugins list
 ```
 
-### Build and Publish
+### 빌드 및 게시
 
 ```bash
 cd truthound-plugin-my_plugin
@@ -370,21 +370,21 @@ pip install twine
 twine upload dist/*
 ```
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Generation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Invalid을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 생성 오류 |
+| 2 | 유효하지 않은 인자 |
 
-## Related Commands
+## 관련 명령
 
-- [`new validator`](new-validator.md) - Create single 검증기
-- CLI 명령 실행에서 `new reporter`, Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `new list`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`new validator`](new-validator.md) - 단일 검증자 만들기
+- [`new reporter`](new-reporter.md) - 단일 리포터 만들기
+- [`new list`](new-list.md) - 템플릿 유형 나열
 
-## 함께 보기
+## 관련 문서
 
-- [Scaffolding 개요](index.md)
-- CLI 명령 실행에서 Plugin, System을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [스캐폴딩 개요](index.md)
+- [플러그인 시스템](../../concepts/plugins.md)

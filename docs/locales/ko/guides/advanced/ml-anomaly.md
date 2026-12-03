@@ -1,30 +1,30 @@
-# ML 이상치 Detection
+# ML 이상 검출
 
-실무 운영 가이드에서 Truthound, ML-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound은 포괄적인 ML 기반 이상 감지, 드리프트 감지 및 모델 모니터링 기능을 제공합니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 테이블 of Contents
+## 목차
 
 1. [개요](#overview)
-2. [이상치 Detection](#anomaly-detection)
-3. [드리프트 Detection](#drift-detection)
-4. [Model 모니터링](#model-monitoring)
-5. 실무 운영 가이드에서 Rule, Learning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+2. [이상 탐지](#anomaly-detection)
+3. [드리프트 감지](#drift-detection)
+4. [모델 모니터링](#model-monitoring)
+5. [규칙 학습](#rule-learning)
 6. [설정 레퍼런스](#configuration-reference)
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 개요
+## 개요 <span id="overview"></span>
 
-실무 운영 가이드에서 `truthound.ml`을(를) 다루는 항목입니다:
+ML 모듈(`truthound.ml`)은 다음을 제공합니다.
 
-- 실무 운영 가이드에서 Anomaly, Detectors, Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Drift, Detectors, Distribution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Model, Monitoring, Performance을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Rule, Learning, Automatic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **6개의 이상 발견자**: 통계 및 트리 기반 알고리즘
+- **4개의 드리프트 발견자**: 분포, 특징, 개념 및 다변량 드리프트
+- **모델 모니터링**: 성능, 드리프트 및 품질 메트릭
+- **규칙 학습**: 데이터 프로파일로부터 자동 검증 규칙 생성
 
-실무 운영 가이드에서 `src/truthound/ml/`, Location을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**위치**: `src/truthound/ml/`
 
 ```
 ml/
@@ -36,21 +36,21 @@ ml/
 └── rule_learning/           # Automatic rule generation
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 이상치 Detection
+## 이상 탐지 <span id="anomaly-detection"></span>
 
-### Supported Algorithms
+### 지원하는 알고리즘
 
-| 실무 운영 가이드에서 Detector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Algorithm을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 감지기 | 분류 | 알고리즘 | 사용 사례 |
 |----------|----------|-----------|----------|
-| 실무 운영 가이드에서 `ZScoreAnomalyDetector`, ZScoreAnomalyDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Z-score을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Normally을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `IQRAnomalyDetector`, IQRAnomalyDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Interquartile을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Robust을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `MADAnomalyDetector`, MADAnomalyDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Median, Absolute, Deviation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Extremely을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `IsolationForestDetector`, IsolationForestDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Tree-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Isolation, Forest을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Non-linear을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `EnsembleAnomalyDetector`, EnsembleAnomalyDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Meta을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Multiple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Best을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `ZScoreAnomalyDetector` | 통계 | Z-score (평균에서 std 개발) | 정상적으로 분산된 데이터 |
+| `IQRAnomalyDetector` | 통계 | 교차하는 범위 | 가벼운 이상치에 견고함 |
+| `MADAnomalyDetector` | 통계 | 중앙값 절대 편차 | 외부값에 대한 매우 견고한 |
+| `IsolationForestDetector` | 트리 기반 | 고립 숲 | 비선형, 높은 치수 |
+| `EnsembleAnomalyDetector` | 메타 | 다양한 전략 투표 | 최고의 커버리지 |
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound import ml
@@ -68,9 +68,9 @@ result = detector.predict(test_data)
 print(f"Found {result.anomaly_count} anomalies ({result.anomaly_ratio:.1%})")
 ```
 
-### Statistical Detectors
+### 통계 감지기
 
-실무 운영 가이드에서 Z-Score, Detector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**Z-점수 검출기**
 
 ```python
 from truthound.ml.anomaly_models.statistical import (
@@ -97,28 +97,28 @@ stats = detector.get_statistics()
 scores = detector.score(test_data)
 ```
 
-실무 운영 가이드에서 Z-Score, Computation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**Z 점수 계산:**
 ```
 z_score = |value - mean| / std
 normalized_score = min(1.0, z_score / threshold)
 ```
 
-실무 운영 가이드에서 IQR, Computation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**IQR 계산:**
 ```
 bounds = [Q1 - k*IQR, Q3 + k*IQR]  where k=1.5 (default)
 normalized_score = min(1.0, distance_from_bounds / IQR)
 ```
 
-실무 운영 가이드에서 MAD, Computation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**MAD 계산:**
 ```
 MAD = median(|Xi - median(X)|)
 modified_z = 0.6745 * |value - median| / MAD
 normalized_score = min(1.0, modified_z / threshold)
 ```
 
-### Isolation Forest Detector
+### Isolation Forest 탐지기
 
-실무 운영 가이드에서 Pure, Python, Isolation, Forest을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Isolation Forest 알고리즘의 순수한 Python 구현.
 
 ```python
 from truthound.ml.anomaly_models.isolation_forest import (
@@ -145,7 +145,7 @@ importance = detector.get_feature_importance()
 # {'column1': 0.25, 'column2': 0.35, ...}
 ```
 
-실무 운영 가이드에서 Score, Computation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**점수 계산:**
 ```
 score = 2^(-E(h(x)) / c(n))
 
@@ -155,9 +155,9 @@ Where:
 - c(n) = 2 * (ln(n-1) + 0.5772) - (2 * (n-1) / n)
 ```
 
-### Ensemble Detector
+### 앙상블 디텍터
 
-실무 운영 가이드에서 Combine을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+여러 가지 전략을 가진 여러 탐지기를 결합하십시오.
 
 ```python
 from truthound.ml.anomaly_models.ensemble import (
@@ -183,18 +183,18 @@ ensemble.fit(train_data)
 result = ensemble.predict(test_data)
 ```
 
-실무 운영 가이드에서 Ensemble, Strategies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**앙상블 전략:**
 
-| 실무 운영 가이드에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 전략 | 설명 |
 |----------|-------------|
-| 실무 운영 가이드에서 `AVERAGE`, AVERAGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Simple을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `WEIGHTED_AVERAGE`, WEIGHTED_AVERAGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Weighted을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `MAX`, MAX을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Conservative을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `MIN`, MIN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Very을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `VOTE`, VOTE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Majority을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `UNANIMOUS`, UNANIMOUS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `AVERAGE` | 점수의 간단한 산술 평균 |
+| `WEIGHTED_AVERAGE` | 검출기 신뢰성에 의해 가중 |
+| `MAX` | 보수적 - 검출기에서 최대 점수 |
+| `MIN` | 매우 보수적 - 최소 점수 |
+| `VOTE` | 임계값이 있는 다수결 |
+| `UNANIMOUS` | 모든 탐정이 동의해야 합니다. |
 
-### 결과 Types
+### 결과 유형
 
 ```python
 from truthound.ml.base import AnomalyResult, AnomalyScore, AnomalyType
@@ -218,25 +218,24 @@ for score in result:
         print(f"  Contributing features: {score.contributing_features}")
 ```
 
-**이상치 Types:**
+**이상 유형:**
 
-| 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 유형 | 설명 |
 |------|-------------|
-| 실무 운영 가이드에서 `POINT`, POINT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Single point 이상치 |
-| 실무 운영 가이드에서 `CONTEXTUAL`, CONTEXTUAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Anomaly을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `COLLECTIVE`, COLLECTIVE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Group을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `PATTERN`, PATTERN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Pattern을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TREND`, TREND을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Trend을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `SEASONAL`, SEASONAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Seasonal을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `POINT` | 단일 지점 이상 |
+| `CONTEXTUAL` | 문맥에서의 이상(정상값, 잘못된 시간) |
+| `COLLECTIVE` | 관련된 변칙의 그룹 |
+| `PATTERN` | 패턴 위반 |
+| `TREND` | 트렌드 편차 |
+| `SEASONAL` | 시즌 위반 |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 드리프트 Detection
+## 드리프트 감지 <span id="drift-detection"></span>
 
-### Quick 드리프트 Detection with `truthound.drift.compare()`
+### `truthound.drift.compare()`을 통한 빠른 드리프트 감지
 
-실무 운영 가이드에서 `compare()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-실무 운영 가이드에서 `truthound.drift`을(를) 다루는 항목입니다:
+두 데이터 세트 사이의 간단한 드리프트 감지를 위해 `truthound.drift`에서 `compare()`을 사용하여 14 가지 방법을 사용할 수 있습니다.
 
 ```python
 from truthound.drift import compare
@@ -274,22 +273,22 @@ if drift.has_drift:
             print(f"{col.column}: {col.result.method} = {col.result.statistic:.4f}")
 ```
 
-실무 운영 가이드에서 API, `compare()`, `truthound.drift`, See, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+[파이썬 API: `compare()`에서 `truthound.drift`](../../python-api/core-functions.md#compare-in-truthounddrift) 전체 문서
 
-### ML-Based 드리프트 Detection
+### ML 기반 드리프트 감지
 
-실무 운영 가이드에서 ML-based을(를) 다루는 항목입니다:
+모델 모니터링 기능을 갖춘 고급 ML 기반 드리프트 감지용:
 
-| 실무 운영 가이드에서 Detector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Methods을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 감지기 | 유형 | 메서드 | 사용 사례 |
 |----------|------|---------|----------|
-| 실무 운영 가이드에서 `DistributionDriftDetector`, DistributionDriftDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Univariate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 PSI, Jensen-Shannon, Wasserstein을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Input을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `FeatureDriftDetector`, FeatureDriftDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Feature-level을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Per-feature을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Individual feature 모니터링 |
-| 실무 운영 가이드에서 `ConceptDriftDetector`, ConceptDriftDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Concept을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 DDM, ADWIN, Page-Hinkley을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Model을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `MultivariateDriftDetector`, MultivariateDriftDetector을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Multivariate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 PCA, Correlation, Mahalanobis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Joint을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `DistributionDriftDetector` | 대학 | PSI, KS, 젠슨 - 샤논, Wasserstein | 입력 분포 변경 |
+| `FeatureDriftDetector` | 기능 수준 | 기능별 통계 | 개별 기능 모니터링 |
+| `ConceptDriftDetector` | 개념 | DDM, ADWIN, Page-Hinkley | 모델 결정 경계 이동 |
+| `MultivariateDriftDetector` | 다변량 | PCA, 상관 관계, 마할라노비스 | 공동 배포 변경 |
 
-### Distribution 드리프트 Detection
+### 분포 표류 감지
 
-실무 운영 가이드에서 Detects을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+univariate distributions의 변화를 감지합니다.
 
 ```python
 from truthound.ml.drift_detection.distribution import (
@@ -321,30 +320,30 @@ for col, score in result.column_scores:
 drifted = result.get_drifted_columns(threshold=0.1)
 ```
 
-실무 운영 가이드에서 Distribution, Methods을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**배급 방법:**
 
-| 실무 운영 가이드에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Interpretation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 설명 | 통역 |
 |--------|-------------|----------------|
-| 실무 운영 가이드에서 `psi`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Population, Stability, Index을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | <0.1 stable, 0.1-0.25 small 드리프트, >0.25 significant |
-| 실무 운영 가이드에서 `ks`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Kolmogorov-Smirnov을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `jensen_shannon`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Symmetric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `wasserstein`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Earth-Mover을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Minimum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `kl`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Kullback-Leibler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Information을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `cvm`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Mises을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 More을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `anderson`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Anderson-Darling을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Most을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `hellinger`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Hellinger을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Bounded을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `bhattacharyya`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Bhattacharyya을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Classification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `tv`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Total, Variation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Max을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `energy`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Energy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Location/scale을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `mmd`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Maximum, Mean, Discrepancy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 High-dimensional을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `psi` | 모집단 안정성 지수 | 0.1 미만은 안정, 0.1~0.25는 작은 드리프트, 0.25 초과는 큰 변화 |
+| `ks` | Kolmogorov-Smirnov 테스트 결과 | p-value 의 의미 |
+| `jensen_shannon` | 대칭 KL 발산 | 범위는 0-1이며 0이면 두 값이 같습니다 |
+| `wasserstein` | 지구-이동 거리 | 최소 운송 비용 |
+| `kl` | 쿨백-리블리어의 분산 | 정보 손실 측정 |
+| `cvm` | 크레이머 본 미제스 테스트 | KS보다 꼬리에 더 민감함 |
+| `anderson` | 앤더슨-달링 테스트 | 꼬리 차이에 가장 민감함 |
+| `hellinger` | 헬린저 거리 | 경계 [0,1]의 진실한 미터 |
+| `bhattacharyya` | Bhattacharyya에서 가까운 거리에 | 분류 오류 범위 |
+| `tv` | 총 변이 거리 | 최대 확률 차이 |
+| `energy` | 에너지 거리 | 위치/규모 감도 |
+| `mmd` | 최대 평균 차이 | 고차원 커널 기반 |
 
-> 실무 운영 가이드에서 `compare()`, `truthound.drift`, Note을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-> 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-> 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고 :** 빠른 드리프트 검사의 경우 `truthound.drift`에서 `compare()`을 사용하십시오.
+> 대신. ML 모듈은 지속적인 모니터링 및 모델에 더 적합합니다.
+> 훈련 워크플로우
 
-### Feature 드리프트 Detection
+### 기능 드리프트 감지
 
-실무 운영 가이드에서 Monitors을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+표류에 대한 기능별 통계를 모니터링합니다.
 
 ```python
 from truthound.ml.drift_detection.feature import (
@@ -371,14 +370,14 @@ for score in result.feature_scores:
     print(f"  Current: {score.current_stats}")
 ```
 
-실무 운영 가이드에서 Tracked, Statistics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**추적 통계:**
 
-- 실무 운영 가이드에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Categorical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **숫자**: 평균, std, 분, 최대, Q1, Q2, Q3, null_ratio의 꼬임, kurtosis
+- **범주형**: 값 분포, 새로운 고유 값, 카테고리 이동
 
-### Concept 드리프트 Detection
+### 컨셉 드리프트 감지
 
-실무 운영 가이드에서 Detects을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+특징-표적 관계의 변화를 감지한다.
 
 ```python
 from truthound.ml.drift_detection.concept import (
@@ -401,17 +400,17 @@ detector.fit(reference_data)
 result = detector.detect(reference_data, current_data)
 ```
 
-**Concept 드리프트 Methods:**
+**개념 드리프트 방법:**
 
-| 실무 운영 가이드에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 설명 |
 |--------|-------------|
-| 실무 운영 가이드에서 `ddm`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Drift, Detection, Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `adwin`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Adaptive, Windowing을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `page_hinkley`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Cumulative을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `ddm` | Drift Detection Method - 모니터 오류율 |
+| `adwin` | 적응형 윈도우 - 창 크기를 자동 조정합니다. |
+| `page_hinkley` | 누적 합계 - 작은 점진적 변화를 감지합니다. |
 
-### Multivariate 드리프트 Detection
+### 다변량 드리프트 감지
 
-실무 운영 가이드에서 Detects을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+joint distribution 변경을 감지합니다.
 
 ```python
 from truthound.ml.drift_detection.multivariate import (
@@ -432,21 +431,21 @@ detector.fit(reference_data)
 result = detector.detect(reference_data, current_data)
 ```
 
-실무 운영 가이드에서 Multivariate, Methods을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**다변량 방법:**
 
-| 실무 운영 가이드에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 설명 |
 |--------|-------------|
-| 실무 운영 가이드에서 `correlation`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Frobenius을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pca`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Changes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `mahalanobis`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Covariance-aware을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `correlation` | Frobenius 상관 행렬 차이의 규범 |
+| `pca` | 설명 된 분산 비율의 변화 |
+| `mahalanobis` | 공분산 인식 거리 측정법 |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Model 모니터링
+## 모델 모니터링 <span id="model-monitoring"></span>
 
 ### ModelMonitor
 
-실무 운영 가이드에서 Unified을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+운영에서 ML 모델에 대한 통합 모니터링 인터페이스.
 
 ```python
 from truthound.ml.monitoring import (
@@ -492,7 +491,7 @@ health_score = dashboard.health_score
 await monitor.stop()
 ```
 
-### Metric Collectors
+### 지표 수집기
 
 ```python
 from truthound.ml.monitoring.collectors import (
@@ -519,7 +518,7 @@ quality = QualityCollector()
 composite = CompositeCollector([perf, drift, quality])
 ```
 
-### 알림 Rules
+### 경고 규칙
 
 ```python
 from truthound.ml.monitoring.alerting import (
@@ -564,7 +563,7 @@ monitor.add_rule(anomaly_rule)
 monitor.add_rule(trend_rule)
 ```
 
-### 알림 Handlers
+### 알림 처리기
 
 ```python
 from truthound.ml.monitoring.alerting import (
@@ -593,13 +592,13 @@ pagerduty = PagerDutyAlertHandler(
 webhook = WebhookAlertHandler(url="https://my-service/alerts")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Rule Learning
+## 규칙 학습 <span id="rule-learning"></span>
 
 ### DataProfileRuleLearner
 
-실무 운영 가이드에서 Automatically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 프로필에서 자동으로 유효성 검사 규칙을 생성합니다.
 
 ```python
 from truthound.ml.rule_learning import (
@@ -632,19 +631,19 @@ for rule in result.rules:
 suite_config = result.to_validation_suite()
 ```
 
-실무 운영 가이드에서 Generated, Rule, Types을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**생성 된 규칙 유형 :**
 
-| 실무 운영 가이드에서 Rule, Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 규칙 유형 | 설명 |
 |-----------|-------------|
-| 실무 운영 가이드에서 Range을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Min/max을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Null을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Completeness을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Uniqueness을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Primary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Data type 검증 |
-| 실무 운영 가이드에서 Format을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Regex을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 범위 | 숫자 열의 최소/최대 경계 |
+| 결측값 | 완전 요구 사항 |
+| 고유성 | 키 감지 |
+| 유형 | 데이터 형식 유효성 검사 |
+| 형식 | 정규식 패턴, 길이 제약 |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 설정 레퍼런스
+## 설정 레퍼런스 <span id="configuration-reference"></span>
 
 ### AnomalyConfig
 
@@ -699,9 +698,9 @@ config = RuleLearningConfig(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Model Registry
+## 모델 레지스트리
 
 ```python
 from truthound.ml.base import model_registry, register_model
@@ -718,15 +717,15 @@ class MyDetector(AnomalyDetector):
     ...
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Model Persistence
+## 모델 지속성
 
 ```python
 # Save trained model
 detector.save("my_detector.json")
 
-# 같은 알고리즘의 새 인스턴스에 복원합니다. load의 반환값은 None입니다.
+# Load into a new instance of the same algorithm (load returns None)
 loaded = IsolationForestDetector()
 loaded.load("my_detector.json")
 
@@ -745,31 +744,31 @@ Isolation Forest 트리, 앙상블 하위 모델·가중치, 드리프트 기준
 파일에는 기준 데이터가 포함되므로 민감 데이터로 보호해야 합니다. 이 저장·복원
 수정은 이미 게시된 3.2.0에는 포함되지 않습니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 성능 Characteristics
+## 성능 특성
 
-| 실무 운영 가이드에서 Operation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Complexity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Notes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 작동 | 복잡성 | 참고 |
 |-----------|------------|-------|
-| 실무 운영 가이드에서 Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Single을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Statistical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Isolation, Forest을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Isolation, Forest을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Distribution 드리프트 | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Both을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Feature 드리프트 | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Per-컬럼 |
+| 통계적 적합성 | O(n) | 단일 패스 |
+| 통계 점수 | O(m) | m = 테스트 행 |
+| 격리 숲 적합 | O (n 로그 n * k) | k = n_estimators |
+| 고립 숲 점수 | O(m * k * d) | d = 나무 깊이 |
+| 분포 드리프트 | O(n + m) | 두 데이터 세트 |
+| 특성 드리프트 | O (n + m) *의 콜 | 열당 |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Thread Safety
+## 스레드 안전
 
-- 실무 운영 가이드에서 `threading.RLock()`, RLock을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `UNTRAINED → TRAINING → TRAINED → READY`, Model, UNTRAINED, TRAINING, TRAINED, READY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Global을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 모든 모델은 동시 액세스를 위해 `threading.RLock()`을 사용합니다.
+- 모델의 상태 머신은 다음 순서로 수명주기를 추적합니다: `UNTRAINED → TRAINING → TRAINED → READY`
+- 글로벌 추적기는 스레드 안전 잠금 장치로 설정 / 검색 할 수 있습니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 Drift, Detection, Validator-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [Model 모니터링](../ci-cd/index.md) - CI/CD 통합
-- 실무 운영 가이드에서 Performance, Tuning, Optimization을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [드리프트 감지](../validators/index.md) - 검증자 기반 드리프트 감지
+- [모델 모니터링](../ci-cd/index.md) - CI/CD 통합
+- [성능 튜닝](performance.md) - 최적화 전략

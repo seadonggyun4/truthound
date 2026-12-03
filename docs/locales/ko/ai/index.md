@@ -1,42 +1,25 @@
 # Truthound AI
 
-AI 제안, 분석, 승인 흐름에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 ValidationRunResult, `th.check()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 Instead을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound AI는 자연어 요청과 검증 실행 결과를 사람이 검토할 수 있는 제안·분석 파일로 만듭니다. 검증은 기존의 `th.check()`, `ValidationRunResult`, 검사 모음과 실행 엔진을 그대로 사용합니다. 검토자는 제안을 읽고 승인·거절하고, 승인한 규칙을 적용할 수 있습니다.
 
-## Design Intent
+## 주요 기능
 
-AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+- **제안 컴파일**. 프롬프트를 검사 모음 제안으로 변환해 저장합니다.
+- **실행 분석**. 검증 실행에서 얻은 근거를 모아 운영 분석 결과를 저장합니다.
+- **승인 및 적용**. 검토자가 상태를 전환해야 실제 검사 설정이 바뀝니다.
+- **공급자와 개인정보 보호**. 공급자에게 전달할 수 있는 요약 항목을 제한하고 검사합니다.
 
-- AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+3.1.3은 한국어, 영어, 두 언어가 섞인 요청을 공통된 검증 의도 후보로 정규화합니다. 공급자 응답의 구조를 검사하고, 지원하지 않거나 모호한 요청은 거절 이유와 함께 검토할 수 있도록 보관합니다.
 
-AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+## 설치와 공개 API
 
-AI 제안, 분석, 승인 흐름에서 Truthound, Korean, English을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 Natural-language을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-route 실패.
-
-## Public Entry Points
-
-AI 제안, 분석, 승인 흐름에서 Install을(를) 다루는 항목입니다:
-
-Truthound 3.3.0의 `ai` extra는 `mcp`·`all`과 동일하게 Pydantic 2.11 이상,
-3.0 미만을 요구합니다. 이전 Pydantic 2.x 환경에서는 해당 extra 설치 시
-Pydantic 업그레이드가 필요합니다.
+3.3.0부터 `ai` 선택 패키지에는 Pydantic 2.11 이상 3.0 미만이 필요합니다. `mcp`·`all`도 같은 범위를 사용합니다. 2.11 미만의 Pydantic 2.x를 사용 중이면 먼저 업그레이드하세요.
 
 ```bash
 pip install truthound[ai]
 ```
 
-AI 제안, 분석, 승인 흐름에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+루트 패키지에서 지원 상태를 확인한 뒤 제안을 생성할 수 있습니다.
 
 ```python
 import truthound as th
@@ -47,30 +30,28 @@ if status.ready:
     proposal = thai.suggest_suite(prompt="Require customer_id to be unique")
 ```
 
-AI 제안, 분석, 승인 흐름에서 Key을(를) 다루는 항목입니다:
+- `truthound.has_ai_support()`
+- `truthound.get_ai_support_status()`
+- `truthound.ai.suggest_suite(...)`
+- `truthound.ai.explain_run(...)`
+- `truthound.ai.approve_proposal(...)`
+- `truthound.ai.reject_proposal(...)`
+- `truthound.ai.apply_proposal(...)`
 
-- AI 제안, 분석, 승인 흐름에서 `truthound.has_ai_support()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `truthound.get_ai_support_status()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `truthound.ai.suggest_suite(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `truthound.ai.explain_run(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `truthound.ai.approve_proposal(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `truthound.ai.reject_proposal(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 `truthound.ai.apply_proposal(...)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+## 기능별 문서
 
-## Documentation Map
+- [AI와 검증 커널의 경계](system-boundary.md)
+- [제안 컴파일러](proposal-compiler.md)
+- [실행 분석 근거](run-analysis-evidence.md)
+- [저장되는 JSON 형식](artifact-schema.md)
+- [제안 승인과 적용](approval-apply.md)
+- [개인정보 보호와 데이터 제외 규칙](privacy-redaction.md)
+- [공급자 인터페이스](provider-contract.md)
+- [프롬프트 처리와 검증](prompt-hardening.md)
+- [동작 점검과 릴리스 기준](release-gate.md)
 
-- AI 제안, 분석, 승인 흐름에서 System, Boundary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 Proposal, Compiler을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 Run, Analysis, Evidence, Model을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [아티팩트 스키마](artifact-schema.md)
-- AI 제안, 분석, 승인 흐름에서 Approval, Apply, Semantics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [개인정보 and Redaction](privacy-redaction.md)
-- AI 제안, 분석, 승인 흐름에서 Provider, Contract을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 Prompt, Hardening을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- AI 제안, 분석, 승인 흐름에서 Smoke, Release, Gates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+## 관련 문서
 
-## Related Reading
-
-- AI 제안, 분석, 승인 흐름에서 API, Python, Reference을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Truthound 워크플로우 documentation
+- [Python API 레퍼런스](../python-api/index.md)
+- Truthound 워크플로우 문서
 - [Truthound 3.1.3 릴리스 노트](../releases/truthound-3.1.3.md)

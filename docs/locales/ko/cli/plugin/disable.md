@@ -1,47 +1,47 @@
 # truthound plugins disable
 
-CLI 명령 실행에서 Disable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+활성 플러그인을 비활성화(비활성화)합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound plugins disable <NAME>
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `NAME`, NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Plugin을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `NAME` | 예 | 비활성화할 플러그인 이름 |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `plugins disable`을(를) 다루는 항목입니다:
+`plugins disable` 명령은 활성 플러그인을 비활성화합니다.
 
-1. CLI 명령 실행에서 Deactivates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. CLI 명령 실행에서 Keeps을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. **Preserves** 설정 for re-enabling
+1. **비활성화** 플러그인
+2. **유지** 로드되었지만 비활성
+3. **보존** 다시 활성화 구성
 
-## State Transitions
+## 상태 전환
 
 ```
 active → inactive
 ```
 
-## 예시
+## 예제
 
-### Disable Plugin
+### 플러그인 비활성화
 
 ```bash
 truthound plugins disable my-validator
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Disabled plugin: my-validator
 ```
 
-### Verify After Disable
+### 사용 안 함 후 확인
 
 ```bash
 # Disable the plugin
@@ -51,7 +51,7 @@ truthound plugins disable my-validator
 truthound plugins list
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 ┏━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
 ┃ Name            ┃ Version ┃ Type      ┃ State    ┃
@@ -60,7 +60,7 @@ CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
 └─────────────────┴─────────┴───────────┴──────────┘
 ```
 
-### Disable and Re-enable
+### 비활성화 및 다시 활성화
 
 ```bash
 # Disable temporarily
@@ -70,9 +70,9 @@ truthound plugins disable my-validator
 truthound plugins enable my-validator
 ```
 
-## Use Cases
+## 사용 사례
 
-### 1. Temporary Deactivation
+### 1. 임시 비활성화
 
 ```bash
 # Disable for testing without the plugin
@@ -97,7 +97,7 @@ truthound check data.csv
 # If issue resolved, plugin was the cause
 ```
 
-### 3. Selective 검증
+### 3. 선택적 검증
 
 ```bash
 # Disable plugins not needed for this run
@@ -110,7 +110,7 @@ truthound check data.csv
 truthound plugins enable extra-validator
 ```
 
-### 4. A/B Testing
+### 4. A/B 테스트
 
 ```bash
 # Test with plugin
@@ -125,42 +125,42 @@ truthound check data.csv --output without-plugin.json
 # Compare results
 ```
 
-## Error Handling
+## 오류 처리
 
-### Plugin Not Found or Error
+### 플러그인을 찾을 수 없거나 오류
 
 ```bash
 truthound plugins disable unknown-plugin
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Error disabling plugin: Plugin 'unknown-plugin' not found.
 ```
 
-## Difference from Unload
+## Unload와의 차이점
 
-| CLI 명령 실행에서 Action을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 작업 | disable | unload |
 |--------|---------|--------|
-| CLI 명령 실행에서 State을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Loaded을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Quick을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Temporary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Cleanup을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 상태 이후 | inactive | discovered |
+| 메모리에 로드됨 | 예 | 아니요 |
+| 빠른 재 활성화 | 예 | 아니다 (짐을 요구합니다) |
+| 사용 사례 | 임시 | 청소 |
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 |
+| 1 | 오류 (플러그인을 찾을 수 없습니다, 비활성화 실패) |
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `plugins enable`, Enable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `plugins unload`, Unload을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- CLI 명령 실행에서 `plugins list`, List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [`plugins enable`](enable.md) - 플러그인 활성화
+- [`plugins unload`](unload.md) - 플러그인 언로드
+- [`plugins list`](list.md) - 모든 플러그인 목록
 
-## 함께 보기
+## 관련 문서
 
 - [플러그인 명령 개요](index.md)
-- CLI 명령 실행에서 Plugin, System을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [플러그인 시스템](../../concepts/plugins.md)

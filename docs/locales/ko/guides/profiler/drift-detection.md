@@ -1,10 +1,10 @@
-# 드리프트 Detection
+# 드리프트 감지
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서에서는 스키마 변경 및 데이터 드리프트 감지 시스템에 대해 설명합니다.
 
 ## 개요
 
-실무 운영 가이드에서 `src/truthound/profiler/evolution/detector.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`src/truthound/profiler/evolution/detector.py`에서 구현 된 드리프트 감지 시스템은 스키마 및 시간이 지남에 따라 데이터 변경을 추적합니다.
 
 ## SchemaChangeType
 
@@ -33,7 +33,7 @@ class SchemaChange:
     description: str = ""
 ```
 
-## SchemaChangeDetector Protocol
+## SchemaChangeDetector 프로토콜
 
 ```python
 from typing import Protocol
@@ -50,9 +50,9 @@ class SchemaChangeDetector(Protocol):
         ...
 ```
 
-## Type 호환성 Mapping
+## 유형 호환성 매핑
 
-실무 운영 가이드에서 Defines을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+안전한 타입의 업그레이드를 정의합니다.
 
 ```python
 # Compatible type conversions (safe upgrade)
@@ -70,7 +70,7 @@ def is_compatible_change(old_type: str, new_type: str) -> bool:
     return new_type in TYPE_COMPATIBILITY.get(old_type, [])
 ```
 
-## Basic Usage
+## 기본 사용법
 
 ```python
 from truthound.profiler.evolution import SchemaEvolutionDetector
@@ -88,9 +88,9 @@ for change in changes:
         print(f"  {change.old_value} -> {change.new_value}")
 ```
 
-## 컬럼 Rename Detection
+## 열 이름 바꾸기 감지
 
-실무 운영 가이드에서 Infers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+유사한 통계를 가진 열을 분석하여 이름을 변경합니다.
 
 ```python
 from truthound.profiler.evolution import ColumnRenameDetector
@@ -106,7 +106,7 @@ for rename in renames:
     print(f"Confidence: {rename.confidence:.2%}")
 ```
 
-## 호환성 Analysis
+## 호환성 분석
 
 ```python
 import polars as pl
@@ -119,17 +119,17 @@ for issue in report.issues:
     print(issue.breaking, issue.description)
 ```
 
-## 드리프트 Severity Levels
+## 드리프트 심각도 수준
 
-| 실무 운영 가이드에서 Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 심각도 | 설명 | 예제 |
 |----------|-------------|---------|
-| 실무 운영 가이드에서 `info`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Informational을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | New 컬럼 added |
-| 실무 운영 가이드에서 `low`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Minor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Compatible을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `medium`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Attention을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 renamed |
-| 실무 운영 가이드에서 `high`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Investigation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Incompatible을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `critical`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Immediate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Required 컬럼 removed |
+| `info` | 정보 변경 | 새 열 추가 |
+| `low` | 작은 변화 | 호환 가능한 타입 확장 |
+| `medium` | 주의 필요 | 열 이름 변경 |
+| `high` | 조사가 필요함 | 호환되지 않는 형식 변경 |
+| `critical` | 즉각적인 조치가 필요한 | 필요한 열 삭제됨 |
 
-## Breaking Change 알림
+## 변경 알림
 
 ```python
 from truthound.profiler.evolution import BreakingChangeAlert
@@ -142,7 +142,7 @@ for alert in alerts:
     print(f"Recommendation: {alert.recommendation}")
 ```
 
-## History Tracking
+## 기록 추적
 
 ```python
 from truthound.profiler.evolution import SchemaHistory
@@ -163,7 +163,7 @@ changes = history.compare("v1.0", "v1.1")
 old_profile = history.load("v1.0")
 ```
 
-## Automatic Alerting
+## 자동 경고
 
 ```python
 from truthound.profiler.evolution import SchemaWatcher
@@ -179,7 +179,7 @@ watcher.watch("data.csv", baseline_profile)
 # Automatic alert sent when changes are detected
 ```
 
-## CLI Usage
+## CLI 사용법
 
 ```bash
 # Compare two profiles
@@ -191,7 +191,7 @@ truthound schema-diff 1.0.0 2.0.0 --format json
 # Compatibility analysis uses SchemaCompatibilityAnalyzer in the Python example above.
 ```
 
-## 통합 Example
+## 통합 예제
 
 ```python
 from truthound.profiler import TableProfiler
@@ -229,5 +229,5 @@ if changes:
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 Quality, Scoring, Impact을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [Visualization](visualization.md) - Generate 드리프트 리포트
+- [품질 점수](quality-scoring.md) - 품질에 대한 드리프트의 영향
+- [시각화](visualization.md) - 드리프트 보고서 생성

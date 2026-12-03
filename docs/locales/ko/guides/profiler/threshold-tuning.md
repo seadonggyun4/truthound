@@ -1,10 +1,10 @@
-# Automatic Threshold Tuning
+# 자동 임계값 조정
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서에서는 데이터 특성을 기반으로 자동 임계값 조정 시스템에 대해 설명합니다.
 
 ## 개요
 
-실무 운영 가이드에서 `src/truthound/profiler/auto_threshold.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`src/truthound/profiler/auto_threshold.py`에서 구현된 임계값 튜닝 시스템은 데이터 분포를 분석하여 최적의 검증 임계값을 자동으로 결정합니다.
 
 ## TuningStrategy
 
@@ -22,7 +22,7 @@ class TuningStrategy(str, Enum):
 
 ## ColumnThresholds
 
-Per-컬럼 threshold 설정.
+열당 임계값 구성.
 
 ```python
 @dataclass
@@ -45,7 +45,7 @@ class ColumnThresholds:
 
 ## TableThresholds
 
-테이블-level threshold collection.
+테이블 레벨 임계값 컬렉션입니다.
 
 ```python
 @dataclass
@@ -69,7 +69,7 @@ class TableThresholds:
 
 ## ThresholdTuner
 
-실무 운영 가이드에서 Automatic, Strategy, TuningStrategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+자동 임계값 튜닝 클래스. 전략은 문자열 또는 TuningStrategy 열거형으로 지정할 수 있습니다.
 
 ```python
 from truthound.profiler.auto_threshold import ThresholdTuner, TuningStrategy
@@ -92,9 +92,9 @@ for col_name, col_thresholds in thresholds.columns.items():
     print(f"  confidence: {col_thresholds.confidence:.2%}")
 ```
 
-## Strategy-Specific Behavior
+## 전략-특정 행동
 
-### CONSERVATIVE - Conservative
+### 보수당 -
 
 ```python
 tuner = ThresholdTuner(strategy=TuningStrategy.CONSERVATIVE)
@@ -106,7 +106,7 @@ thresholds = tuner.tune(profile)
 # - High pattern matching requirements
 ```
 
-### BALANCED - Balanced
+### 균형 - 균형
 
 ```python
 tuner = ThresholdTuner(strategy=TuningStrategy.BALANCED)
@@ -118,7 +118,7 @@ thresholds = tuner.tune(profile)
 # - Moderate pattern matching requirements
 ```
 
-### PERMISSIVE - Permissive
+### Permissive - 허용
 
 ```python
 tuner = ThresholdTuner(strategy=TuningStrategy.PERMISSIVE)
@@ -130,9 +130,9 @@ thresholds = tuner.tune(profile)
 # - Low pattern matching requirements
 ```
 
-### ADAPTIVE - Adaptive
+### ADAPTIVE - 적응 형
 
-실무 운영 가이드에서 Automatically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 분포를 분석해 전략을 자동으로 선택합니다.
 
 ```python
 tuner = ThresholdTuner(strategy=TuningStrategy.ADAPTIVE)
@@ -145,9 +145,9 @@ thresholds = tuner.tune(profile)
 # → Automatic optimal strategy selection
 ```
 
-### STATISTICAL - Statistical
+### 통계 - 통계
 
-실무 운영 가이드에서 Threshold, IQR, Wilson을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+IQR, 백분위수 및 윌슨 신뢰 구간을 기반으로 하는 임계값 설정.
 
 ```python
 # StatisticalStrategy sets parameters in constructor
@@ -166,9 +166,9 @@ thresholds = tuner.tune(profile)
 # Sets range/null thresholds based on IQR and Wilson CI
 ```
 
-### DOMAIN_AWARE - Domain-Aware
+### DOMAIN_AWARE - 도메인 인식
 
-실무 운영 가이드에서 Automatically, DataType, DOMAIN_DEFAULTS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+DataType 당 자동으로 도메인 지식을 적용합니다. 내장 된 DOMAIN_DEFAULTS을 사용합니다.
 
 ```python
 from truthound.profiler.auto_threshold import ThresholdTuner
@@ -184,9 +184,9 @@ tuner = ThresholdTuner(strategy="domain_aware")
 thresholds = tuner.tune(profile)
 ```
 
-## IQR-Based Analysis
+## IQR 기반 분석
 
-실무 운영 가이드에서 Outlier, Interquartile, Range, IQR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Interquartile Range (IQR)를 이용한 이상치 검출
 
 ```python
 def _compute_iqr_bounds(self, profile: ColumnProfile) -> tuple[float, float]:
@@ -201,7 +201,7 @@ def _compute_iqr_bounds(self, profile: ColumnProfile) -> tuple[float, float]:
     return lower, upper
 ```
 
-## Percentile-Based Analysis
+## 백분위 기반 분석
 
 ```python
 def _compute_percentile_bounds(
@@ -216,7 +216,7 @@ def _compute_percentile_bounds(
     return lower, upper
 ```
 
-## Quick Tuning
+## 빠른 조정
 
 ```python
 from truthound.profiler.auto_threshold import tune_thresholds
@@ -238,7 +238,7 @@ for col_name, col_thresh in thresholds.columns.items():
     print(f"{col_name}: null <= {col_thresh.null_threshold:.1%}")
 ```
 
-## A/B Testing
+## A/B 테스트
 
 ```python
 from truthound.profiler.auto_threshold import ThresholdTester, ThresholdTuner
@@ -266,7 +266,7 @@ print(f"Violations A: {result.violations_a}")
 print(f"Violations B: {result.violations_b}")
 ```
 
-## Threshold Export
+## 임계값 내보내기
 
 ```python
 import json
@@ -281,7 +281,7 @@ with open("thresholds.yaml", "w") as f:
     yaml.dump(thresholds.to_dict(), f)
 ```
 
-## CLI Usage
+## CLI 사용법
 
 ```bash
 # Automatic threshold tuning
@@ -297,7 +297,7 @@ th tune-thresholds profile.json -o thresholds.yaml --strategy statistical --conf
 th generate-suite profile.json -o rules.yaml --thresholds thresholds.yaml
 ```
 
-## 통합 Example
+## 통합 예제
 
 ```python
 from truthound.profiler import TableProfiler, generate_suite
@@ -323,5 +323,5 @@ save_suite(suite, "rules.yaml", format="yaml")
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 Quality, Scoring, Evaluate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Rule, Generation, Threshold-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [품질 점수](quality-scoring.md) - 조정된 임계값 품질 평가
+- [규칙 생성](rule-generation.md) - 임계값 기반 규칙 생성

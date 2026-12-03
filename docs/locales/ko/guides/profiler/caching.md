@@ -1,12 +1,12 @@
-# 캐싱 & Incremental 프로파일링
+# 캐싱 & 증분 프로파일링
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서에서는 프로파일 결과 캐싱 및 증분 프로파일링 시스템에 대해 설명합니다.
 
 ## 개요
 
-실무 운영 가이드에서 `src/truthound/profiler/caching.py`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`src/truthound/profiler/caching.py`에서 구현된 캐싱 시스템은 파일 지문에 기초하여 프로파일 결과를 캐시하여 재프로파일 시간을 절약한다.
 
-## CacheKey Protocol
+## CacheKey 프로토콜
 
 ```python
 from typing import Protocol
@@ -27,7 +27,7 @@ class CacheKey(Protocol):
 
 ## FileHashCacheKey
 
-실무 운영 가이드에서 SHA-256을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+SHA-256 기반 파일 해시 캐시 키.
 
 ```python
 from truthound.profiler.caching import FileHashCacheKey
@@ -42,7 +42,7 @@ print(cache_key.modified_time)  # Modification time
 print(cache_key.to_string())    # Cache key string
 ```
 
-### Hash Computation
+### 해시 계산
 
 ```python
 # Internal implementation - using SHA-256
@@ -54,11 +54,11 @@ def _compute_hash(self, path: Path) -> str:
     return hasher.hexdigest()
 ```
 
-## 캐시 Backends
+## 캐시 백엔드
 
 ### MemoryCacheBackend
 
-Memory-based LRU 캐시.
+메모리 기반 LRU 캐시
 
 ```python
 from truthound.profiler.caching import MemoryCacheBackend
@@ -84,7 +84,7 @@ cache.clear()
 
 ### FileCacheBackend
 
-Disk-based JSON 캐시.
+디스크 기반 JSON 캐시
 
 ```python
 from truthound.profiler.caching import FileCacheBackend
@@ -103,7 +103,7 @@ profile = cache.get(cache_key)
 
 ### RedisCacheBackend
 
-Redis-based distributed 캐시.
+Redis 기반 분산 캐시.
 
 ```python
 from truthound.profiler.caching import RedisCacheBackend
@@ -122,7 +122,7 @@ profile = cache.get(cache_key)
 
 ## ProfileCache
 
-Unified 캐시 interface.
+통합 캐시 인터페이스.
 
 ```python
 from truthound.profiler.caching import ProfileCache
@@ -143,7 +143,7 @@ else:
     print("Cache miss, computed and cached")
 ```
 
-### get_or_compute Pattern
+### get_or_compute 본
 
 ```python
 from truthound.profiler.caching import ProfileCache
@@ -157,7 +157,7 @@ profile = cache.get_or_compute(
 )
 ```
 
-## TTL (Time-To-Live)
+## TTL (라이브 시간)
 
 ```python
 from truthound.profiler.caching import FileCacheBackend
@@ -175,9 +175,9 @@ cache.set(cache_key, profile, ttl=timedelta(hours=1))
 cache.cleanup_expired()
 ```
 
-## Incremental 프로파일링
+## 증가 프로파일링
 
-실무 운영 가이드에서 Re-profiles을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이전 프로필과 비교하여 변경된 부분만 다시 프로파일링합니다.
 
 ```python
 from truthound.profiler import IncrementalProfiler
@@ -198,7 +198,7 @@ print(f"Columns reused: {profile_v2.columns_cached}")
 print(f"Time saved: {profile_v2.time_saved_ms}ms")
 ```
 
-## 캐시 Statistics
+## 캐시 통계
 
 ```python
 from truthound.profiler.caching import CacheStatistics
@@ -213,7 +213,7 @@ print(f"Hit ratio: {stats.hit_ratio:.2%}")
 print(f"Total size: {stats.total_size_bytes / 1024 / 1024:.2f} MB")
 ```
 
-## 캐시 Invalidation
+## 캐시 무효화
 
 ```python
 # Invalidate specific key
@@ -229,9 +229,9 @@ cache.clear()
 cache.cleanup_expired()
 ```
 
-## 캐시 Chaining
+## 캐시 체인
 
-실무 운영 가이드에서 Chain을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+여러 캐시 백엔드를 함께 체인합니다.
 
 ```python
 from truthound.profiler.caching import CacheChain, MemoryCacheBackend, FileCacheBackend
@@ -246,7 +246,7 @@ cache = CacheChain([
 profile = cache.get(cache_key)
 ```
 
-## CLI Usage
+## CLI 사용법
 
 ```bash
 # Profile with caching
@@ -270,14 +270,14 @@ th cache cleanup
 
 ## 환경 변수
 
-| 실무 운영 가이드에서 Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 변수 | 설명 | 기본값 |
 |----------|-------------|---------|
-| 실무 운영 가이드에서 `TRUTHOUND_CACHE_DIR`, TRUTHOUND_CACHE_DIR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 캐시 directory | 실무 운영 가이드에서 `.truthound/cache`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TRUTHOUND_CACHE_TTL_DAYS`, TRUTHOUND_CACHE_TTL_DAYS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 캐시 TTL (days) | 실무 운영 가이드에서 `30`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TRUTHOUND_CACHE_MAX_SIZE_MB`, TRUTHOUND_CACHE_MAX_SIZE_MB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Maximum 캐시 size | 실무 운영 가이드에서 `1000`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `TRUTHOUND_REDIS_URL`, TRUTHOUND_REDIS_URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Redis, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `TRUTHOUND_CACHE_DIR` | 캐시 디렉터리 | `.truthound/cache` |
+| `TRUTHOUND_CACHE_TTL_DAYS` | 캐시 TTL (일) | `30` |
+| `TRUTHOUND_CACHE_MAX_SIZE_MB` | 최대 캐시 크기 | `1000` |
+| `TRUTHOUND_REDIS_URL` | Redis URL을 사용하여 | `None` |
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 Drift, Detection, Compare을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Distributed, Processing, Share을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [드리프트 감지](drift-detection.md) - 캐시된 프로필 비교
+- [분산 처리](distributed.md) - 분산 환경에서 캐시 공유

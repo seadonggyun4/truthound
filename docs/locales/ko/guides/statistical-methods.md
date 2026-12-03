@@ -1,4 +1,6 @@
-# Statistical Methods Redirect
+# 통계 방법 리디렉션
 
-- 실무 운영 가이드에서 Statistical, Methods을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [프로파일러 Guide Redirect](profiler.md)
+검증에 사용하는 통계 기법과 적용 조건은 개념 문서를 참고하세요. 데이터를 프로파일링하는 방법은 프로파일러 가이드에서 확인할 수 있습니다.
+
+- [통계 기법](../concepts/statistical-methods.md)
+- [프로파일러 가이드 리디렉션](profiler.md)

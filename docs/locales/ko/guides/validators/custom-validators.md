@@ -1,22 +1,22 @@
-# 사용자 정의 검증기 Development Guide
+# 사용자 지정 검증자 개발 가이드
 
-실무 운영 가이드에서 Truthound, SDK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 문서에서는 Truthound SDK를 사용하여 사용자 지정 검증기를 개발하는 방법을 설명합니다.
 
 ## 개요
 
-실무 운영 가이드에서 Truthound, SDK을(를) 다루는 항목입니다:
+Truthound SDK는 사용자 정의 검증자를 만드는 세 가지 방법을 제공합니다.
 
-1. 실무 운영 가이드에서 Decorator, Approach, Add을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 API, Builder, Pattern, Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. 실무 운영 가이드에서 Template, Inheritance, Extend을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **데코레이터 접근** - 클래스에 메타데이터를 추가하고 레지스트리에 등록
+2. **빌더 패턴** - 서브클래스 없이 유창한 API를 사용하여 검증자를 만듭니다.
+3. **템플릿 상속** - 미리 정의된 템플릿 클래스 확장
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 1. Decorator Approach
+## 1. 데코레이터 접근
 
 ### @custom_validator
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+사용자 지정 검증기를 만드는 가장 일반적인 방법입니다.
 
 ```python
 from truthound.validators.sdk import custom_validator
@@ -68,23 +68,23 @@ class PercentageValidator(Validator, NumericValidatorMixin):
         return issues
 ```
 
-#### Parameters
+#### 매개변수
 
-| 실무 운영 가이드에서 Parameter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 매개변수 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Unique 검증기 name |
-| 실무 운영 가이드에서 `category`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"custom"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기 category |
-| 실무 운영 가이드에서 `description`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `""`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Human-readable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `version`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"1.0.0"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Semantic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `author`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `""`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Author을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `tags`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `list[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Tags을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `examples`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `list[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Usage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `config_schema`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `dict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 설정 JSON 스키마 |
-| 실무 운영 가이드에서 `auto_register`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Whether을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `name` | `str` | (필수) | 고유 검증기 이름 |
+| `category` | `str` | `"custom"` | 검증기 카테고리 |
+| `description` | `str` | `""` | 사람이 읽을 수 있는 설명 |
+| `version` | `str` | `"1.0.0"` | 시맨틱 버전 |
+| `author` | `str` | `""` | 작성자 이름/이메일 |
+| `tags` | `list[str]` | `None` | 필터링/검색용 태그 |
+| `examples` | `list[str]` | `None` | 문서화를 위한 사용 예제 |
+| `config_schema` | `dict` | `None` | 설정 JSON 스키마 |
+| `auto_register` | `bool` | `True` | 레지스트리에 자동으로 등록할지 여부 |
 
 ### @register_validator
 
-실무 운영 가이드에서 Registers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+레지스트리에 기존 검증기 클래스를 등록합니다.
 
 ```python
 from truthound.validators.sdk import register_validator
@@ -100,7 +100,7 @@ class MyValidator(Validator):
 
 ### @validator_metadata
 
-실무 운영 가이드에서 Adds을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기존 검증기에 자세한 메타데이터를 추가합니다.
 
 ```python
 from truthound.validators.sdk import validator_metadata, register_validator
@@ -124,7 +124,7 @@ class PhoneValidator(Validator):
 
 ### @deprecated_validator
 
-Marks a 검증기 as deprecated.
+더 이상 사용되지 않는 검증기를 표시합니다.
 
 ```python
 from truthound.validators.sdk import deprecated_validator
@@ -139,16 +139,16 @@ class OldEmailValidator(Validator):
     ...
 ```
 
-실무 운영 가이드에서 `DeprecationWarning`, DeprecationWarning을(를) 다루는 항목입니다:
+`DeprecationWarning`은 인스턴스화시 발생합니다.
 ```
 DeprecationWarning: Validator 'email_v1' is deprecated. Use 'email_v2' for RFC 5322 compliance. Use 'email_v2' instead. Will be removed in version 2.0.0.
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 2. Registry API
+## 2. 레지스트리 API
 
-실무 운영 가이드에서 Functions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+등록된 검증자를 조회하고 관리하는 함수.
 
 ```python
 from truthound.validators.sdk import (
@@ -164,26 +164,26 @@ from truthound.validators.sdk import (
 )
 ```
 
-### Query Functions
+### 쿼리 함수
 
-| 실무 운영 가이드에서 Function을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Return, Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 함수 | 반환 형식 | 설명 |
 |----------|-------------|-------------|
-| 실무 운영 가이드에서 `get_registered_validators()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `dict[str, type]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | All registered 검증기 |
-| 실무 운영 가이드에서 `get_validator_by_name(name)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Retrieve 검증기 class by name |
-| 실무 운영 가이드에서 `get_validator_metadata(name)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ValidatorMeta을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Retrieve 검증기 metadata |
-| 실무 운영 가이드에서 `get_validators_by_category(category)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `list[type]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | List of 검증기 by category |
-| 실무 운영 가이드에서 `get_validators_by_tag(tag)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `list[type]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | List of 검증기 by tag |
-| 실무 운영 가이드에서 `list_validator_categories()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `list[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `list_validator_tags()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `list[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 List을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `get_registered_validators()` | `dict[str, type]` | 모든 등록된 검증기 |
+| `get_validator_by_name(name)` | `type \| None` | 이름으로 검증기 클래스 검색 |
+| `get_validator_metadata(name)` | `ValidatorMeta \| None` | 검증기 메타데이터 검색 |
+| `get_validators_by_category(category)` | `list[type]` | 카테고리별 검증기 목록 |
+| `get_validators_by_tag(tag)` | `list[type]` | 태그별 검증기 목록 |
+| `list_validator_categories()` | `list[str]` | 모든 카테고리 목록 |
+| `list_validator_tags()` | `list[str]` | 모든 태그 목록 |
 
-### Management Functions
+### 관리 기능
 
-| 실무 운영 가이드에서 Function을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Return, Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 함수 | 반환 형식 | 설명 |
 |----------|-------------|-------------|
-| 실무 운영 가이드에서 `unregister_validator(name)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Unregister a 검증기 |
-| 실무 운영 가이드에서 `clear_registry()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Unregister을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `unregister_validator(name)` | `bool` | 검증기 등록 취소 |
+| `clear_registry()` | `None` | 모든 검증기 등록 취소(테스트용) |
 
-### ValidatorMeta Dataclass
+### ValidatorMeta 데이터 클래스
 
 ```python
 @dataclass(frozen=True)
@@ -203,11 +203,11 @@ class ValidatorMeta:
     def to_dict(self) -> dict[str, Any]: ...
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 3. Builder Pattern
+## 3. 빌더 패턴
 
-실무 운영 가이드에서 API, Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+서브클래스 작성 없이 메서드 체이닝 API로 검증기를 생성합니다.
 
 ### ValidatorBuilder
 
@@ -242,28 +242,28 @@ validator = (
 issues = validator.validate(lf)
 ```
 
-#### Method Chain
+#### 방법 체인
 
-| 실무 운영 가이드에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 설명 |
 |--------|-------------|
-| 실무 운영 가이드에서 `category(name)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `description(text)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `for_columns(dtype_filter)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `for_numeric_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Target only numeric 컬럼 |
-| 실무 운영 가이드에서 `for_string_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Target only string 컬럼 |
-| 실무 운영 가이드에서 `for_datetime_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Target only datetime 컬럼 |
-| 실무 운영 가이드에서 `for_float_columns()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Target only float 컬럼 |
-| 실무 운영 가이드에서 `check_column(fn)`, `check(fn)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Add을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `with_issue_type(type)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `with_severity(severity)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `with_message(template)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `with_samples(fn)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Set을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `with_config(config)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Set, ValidatorConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `build()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Create 검증기 instance |
+| `category(name)` | 카테고리 설정 |
+| `description(text)` | 설명 설정 |
+| `for_columns(dtype_filter)` | 데이터 형식 필터 설정 |
+| `for_numeric_columns()` | 수치형 열만 선택 |
+| `for_string_columns()` | 문자열 열만 선택 |
+| `for_datetime_columns()` | 날짜·시간 열만 선택 |
+| `for_float_columns()` | 부동소수점 열만 선택 |
+| `check_column(fn)` / `check(fn)` | 체크 함수 추가 (col, lf) -> 카운트 |
+| `with_issue_type(type)` | 문제 형식 설정 |
+| `with_severity(severity)` | 심각도 설정 |
+| `with_message(template)` | 메시지 템플릿 설정 ({column}, {count}) |
+| `with_samples(fn)` | 샘플 수집 기능 설정 |
+| `with_config(config)` | 세트 ValidatorConfig |
+| `build()` | Validator 인스턴스 생성 |
 
 ### ColumnCheckBuilder
 
-Defines individual 컬럼 checks.
+개별 열 검사를 정의합니다.
 
 ```python
 from truthound.validators.sdk import ColumnCheckBuilder
@@ -282,7 +282,7 @@ check = (
 
 ### AggregateCheckBuilder
 
-실무 운영 가이드에서 Defines을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+총계 수준 검사를 정의합니다.
 
 ```python
 from truthound.validators.sdk import AggregateCheckBuilder
@@ -298,11 +298,11 @@ check = (
 )
 ```
 
-### Convenience Functions
+### 편의 함수
 
 #### simple_column_validator
 
-실무 운영 가이드에서 Create을(를) 다루는 항목입니다:
+한 줄에 간단한 열 검증기를 만듭니다.
 
 ```python
 from truthound.validators.sdk import simple_column_validator
@@ -323,7 +323,7 @@ validator = simple_column_validator(
 
 #### simple_expression_validator
 
-실무 운영 가이드에서 Polars, Create을(를) 다루는 항목입니다:
+Polars 표현식에서 검증기를 만듭니다.
 
 ```python
 from truthound.validators.sdk import simple_expression_validator
@@ -340,15 +340,15 @@ validator = simple_expression_validator(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 4. Template Classes
+## 4. 템플릿 클래스
 
-실무 운영 가이드에서 Abstract을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+추상 템플릿 클래스는 일반적인 패턴에 대해 제공됩니다.
 
 ### SimpleColumnValidator
 
-실무 운영 가이드에서 Base을(를) 다루는 항목입니다:
+열당 유효성 검사를 위한 기본 템플릿:
 
 ```python
 from truthound.validators.sdk import SimpleColumnValidator
@@ -384,19 +384,19 @@ class PositiveValidator(SimpleColumnValidator):
         return f"Found {count} non-positive values ({pct:.1f}%)"
 ```
 
-#### Class Attributes
+#### 클래스 속성
 
-| 실무 운영 가이드에서 Attribute을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"simple_column"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기 name |
-| 실무 운영 가이드에서 `category`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"custom"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `issue_type`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"validation_failed"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Issue을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `default_severity`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `Severity`, Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `MEDIUM`, MEDIUM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `dtype_filter`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Data을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `name` | `str` | `"simple_column"` | 검증기 이름 |
+| `category` | `str` | `"custom"` | 분류 |
+| `issue_type` | `str` | `"validation_failed"` | 문제 유형 |
+| `default_severity` | `Severity` | `MEDIUM` | 기본 심각도 |
+| `dtype_filter` | `set[type] \| None` | `None` | 데이터 형식 필터 |
 
 ### SimplePatternValidator
 
-Regex-based string 검증:
+Regex 기반 문자열 유효성 검사:
 
 ```python
 from truthound.validators.sdk import SimplePatternValidator
@@ -418,18 +418,18 @@ class NoSSNValidator(SimplePatternValidator):
     issue_type = "contains_ssn"
 ```
 
-#### Class Attributes
+#### 클래스 속성
 
-| 실무 운영 가이드에서 Attribute을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `pattern`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `""`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Regex을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `match_full`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Whether을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `invert_match`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `case_sensitive`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `pattern` | `str` | `""` (필수) | Regex 패턴 |
+| `match_full` | `bool` | `True` | 문자열을 완전히 일치시킬 지 여부입니다. |
+| `invert_match` | `bool` | `False` | True이면 일치하는 값은 위반입니다. |
+| `case_sensitive` | `bool` | `True` | 대소문자 구분 |
 
 ### SimpleRangeValidator
 
-Numeric range 검증:
+숫자 범위 유효성 검사:
 
 ```python
 from truthound.validators.sdk import SimpleRangeValidator
@@ -454,18 +454,18 @@ class AgeValidator(SimpleRangeValidator):
     issue_type = "invalid_age"
 ```
 
-#### Class Attributes
+#### 클래스 속성
 
-| 실무 운영 가이드에서 Attribute을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 유형 | 기본값 | 설명 |
 |-----------|------|---------|-------------|
-| 실무 운영 가이드에서 `min_value`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Minimum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `max_value`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Maximum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `inclusive_min`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Whether을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `inclusive_max`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Whether을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `min_value` | `float \| int \| None` | `None` | 최소값 |
+| `max_value` | `float \| int \| None` | `None` | 최대값 |
+| `inclusive_min` | `bool` | `True` | 최소 값을 포함할 지 여부입니다. |
+| `inclusive_max` | `bool` | `True` | 최대 값을 포함할 지 여부입니다. |
 
 ### SimpleComparisonValidator
 
-Cross-컬럼 comparison 검증:
+교차 열 비교 검증:
 
 ```python
 from truthound.validators.sdk import SimpleComparisonValidator
@@ -486,20 +486,20 @@ class AmountMatchesValidator(SimpleComparisonValidator):
     issue_type = "amount_mismatch"
 ```
 
-#### Supported Operators
+#### 지원되는 연산자
 
-| 오퍼레이터 | 실무 운영 가이드에서 Symbol을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Meaning을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 운영자 | 상징 | 의미 |
 |----------|--------|---------|
-| 실무 운영 가이드에서 `"eq"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `==`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Equal을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `"ne"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `!=`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Not을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `"lt"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `<`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Less을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `"le"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `<=`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Less을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `"gt"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `>`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Greater을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `"ge"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `>=`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Greater을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `"eq"` | `==` | 동일 |
+| `"ne"` | `!=` | 동일하지 않음 |
+| `"lt"` | `<` | 이하 |
+| `"le"` | `<=` | 보다 작거나 같음 |
+| `"gt"` | `>` | 보다 큰 |
+| `"ge"` | `>=` | 보다 크거나 같음 |
 
 ### CompositeValidator
 
-Combine multiple 검증기:
+여러 검증자를 결합:
 
 ```python
 from truthound.validators.sdk import CompositeValidator
@@ -532,11 +532,11 @@ composite.add_validator(NullValidator())
 composite.add_validator(UniqueValidator(columns=("id",)))
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 5. Factory Functions
+## 5. 팩토리 함수
 
-실무 운영 가이드에서 Factory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+동적 클래스 생성을위한 팩토리 기능.
 
 ### create_pattern_validator
 
@@ -576,13 +576,13 @@ validator = PercentageValidator()
 issues = validator.validate(lf)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 6. Testing Framework
+## 6. 시험 기구
 
 ### ValidatorTestCase
 
-실무 운영 가이드에서 Base을(를) 다루는 항목입니다:
+단위 테스트 기반 테스트를 위한 기본 클래스:
 
 ```python
 from truthound.validators.sdk import ValidatorTestCase
@@ -619,29 +619,29 @@ class TestPositiveValidator(ValidatorTestCase):
         self.assert_performance(max_ms=1000, rows=1_000_000)
 ```
 
-#### Test Methods
+#### 시험 방법
 
-| 실무 운영 가이드에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 설명 |
 |--------|-------------|
-| 실무 운영 가이드에서 `create_validator(**kwargs)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Create 검증기 instance |
-| 실무 운영 가이드에서 `create_df(data)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Create, LazyFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `create_large_df(rows, schema, seed)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Create을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `validate(lf, validator)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Execute 검증 |
-| 실무 운영 가이드에서 `validate_safe(lf, validator)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증 with error handling |
+| `create_validator(**kwargs)` | validator 인스턴스 생성 |
+| `create_df(data)` | 테스트 만들기 LazyFrame |
+| `create_large_df(rows, schema, seed)` | 대규모 테스트 데이터 생성 |
+| `validate(lf, validator)` | 검사 실행 |
+| `validate_safe(lf, validator)` | 오류 처리 확인 |
 
-#### Assertion Methods
+#### 어설션 방법
 
-| 실무 운영 가이드에서 Method을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 방법 | 설명 |
 |--------|-------------|
-| 실무 운영 가이드에서 `assert_no_issues()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Verify을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `assert_has_issue(column, issue_type, min_count, exact_count, severity)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Verify을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `assert_issue_count(expected)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Verify을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `assert_total_violations(expected)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Verify을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `assert_no_error()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Verify을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `assert_error(error_type)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Verify을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `assert_performance(max_ms, rows)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Verify 성능 criteria met |
+| `assert_no_issues()` | 문제 없음 확인 |
+| `assert_has_issue(column, issue_type, min_count, exact_count, severity)` | 특정 문제가 존재하는지 확인 |
+| `assert_issue_count(expected)` | 문제 확인 |
+| `assert_total_violations(expected)` | 전체 위반 사항 확인 |
+| `assert_no_error()` | 오류 확인 |
+| `assert_error(error_type)` | 특정 오류 확인 |
+| `assert_performance(max_ms, rows)` | 충족된 성능 기준 확인 |
 
-### Test Data Generation
+### 테스트 데이터 생성
 
 ```python
 from truthound.validators.sdk import create_test_dataframe, create_edge_case_data
@@ -668,7 +668,7 @@ edge_cases = create_edge_case_data()
 # }
 ```
 
-### Standalone Assertion Functions
+### 독립 Assertion 기능
 
 ```python
 from truthound.validators.sdk import (
@@ -684,7 +684,7 @@ assert_has_issue(issues, column="col1", issue_type="null_value", min_count=5)
 assert_issue_count(issues, expected=3)
 ```
 
-### 성능 벤치마크ing
+### 성능 벤치마킹
 
 ```python
 from truthound.validators.sdk import benchmark_validator, ValidatorBenchmark
@@ -712,7 +712,7 @@ results = benchmark.run(
 benchmark.print_report()
 ```
 
-#### 벤치마크Result
+#### BenchmarkResult
 
 ```python
 @dataclass
@@ -729,11 +729,11 @@ class BenchmarkResult:
     def to_dict(self) -> dict[str, Any]: ...
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 7. CLI Scaffolding
+## 7. CLI로 기본 파일 생성
 
-실무 운영 가이드에서 `th new validator`, Generate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`th new validator` 명령을 사용하여 검증기 템플릿을 생성합니다.
 
 ```bash
 # Basic template (7 types available)
@@ -746,19 +746,19 @@ th new validator email_format --template pattern
 th new validator my_validator --install
 ```
 
-### Available Templates
+### 사용 가능한 템플릿
 
-| 실무 운영 가이드에서 Template을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 템플릿 | 설명 |
 |----------|-------------|
-| 실무 운영 가이드에서 `basic`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Basic 검증기 subclass |
-| 실무 운영 가이드에서 `column`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SimpleColumnValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pattern`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SimplePatternValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `range`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SimpleRangeValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `comparison`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 SimpleComparisonValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `composite`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 CompositeValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `ml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | ML-based 검증기 (이상치 detection) |
+| `basic` | 기본 검증기 서브 클래스 |
+| `column` | SimpleColumnValidator 상속 |
+| `pattern` | SimplePatternValidator 상속 |
+| `range` | SimpleRangeValidator 상속 |
+| `comparison` | SimpleComparisonValidator 상속 |
+| `composite` | CompositeValidator 상속 |
+| `ml` | ML 기반 검증기(변칙적 검출) |
 
-Generated 파일 structure:
+생성된 파일 구조:
 
 ```
 my_validator/
@@ -772,10 +772,10 @@ my_validator/
     └── test_validator.py  # Test code
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 Enterprise, SDK, Sandbox을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 SQL, Security, Guide, ReDoS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Built-in, Validators을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [엔터프라이즈 SDK](enterprise-sdk.md) - 샌드박스, 코드 서명, 라이선스 관리
+- [보안 가이드](security.md) - ReDoS 보호, SQL 주입 예방
+- [내장 검증기](built-in.md) - 289 내장 검증기 참조

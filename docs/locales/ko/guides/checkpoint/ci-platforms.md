@@ -1,29 +1,29 @@
 # CI 플랫폼 통합
 
-실무 운영 가이드에서 Auto-detects, CI/CD을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+12개의 CI/CD 플랫폼을 자동 감지하고 환경 정보를 추출합니다.
 
-## Supported 플랫폼
+## 지원되는 플랫폼
 
-| 플랫폼 | 실무 운영 가이드에서 Detection, Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CI플랫폼 Value |
+| 플랫폼 | 검출 변수 | CIPlatform 값입니다. |
 |----------|-------------------|------------------|
-| 실무 운영 가이드에서 GitHub, Actions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_ACTIONS=true`, GITHUB_ACTIONS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `github_actions`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 GitLab을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITLAB_CI=true`, GITLAB_CI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `gitlab_ci`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Jenkins을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `JENKINS_URL`, `BUILD_ID`, JENKINS_URL, BUILD_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `jenkins`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 CircleCI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CIRCLECI=true`, CIRCLECI을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `circleci`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Travis을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRAVIS=true`, TRAVIS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `travis_ci`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Azure, DevOps을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TF_BUILD=True`, TF_BUILD, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `azure_devops`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Bitbucket 파이프라인 | 실무 운영 가이드에서 `BITBUCKET_BUILD_NUMBER`, BITBUCKET_BUILD_NUMBER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bitbucket_pipelines`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 TeamCity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TEAMCITY_VERSION`, TEAMCITY_VERSION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `teamcity`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Buildkite을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE=true`, BUILDKITE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `buildkite`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Drone을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `DRONE=true`, DRONE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `drone`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 AWS, CodeBuild을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CODEBUILD_BUILD_ID`, CODEBUILD_BUILD_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `aws_codebuild`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Google, Cloud, Build을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDER_OUTPUT`, BUILDER_OUTPUT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `google_cloud_build`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| GitHub 액션 | `GITHUB_ACTIONS=true` | `github_actions` |
+| GitLab CI는이 | `GITLAB_CI=true` | `gitlab_ci` |
+| 젠킨스 | `JENKINS_URL` 또는 `BUILD_ID` | `jenkins` |
+| CircleCI | `CIRCLECI=true` | `circleci` |
+| 트래비스 CI | `TRAVIS=true` | `travis_ci` |
+| Azure DevOps은 다음을 | `TF_BUILD=True` | `azure_devops` |
+| Bitbucket 파이프라인 | `BITBUCKET_BUILD_NUMBER` | `bitbucket_pipelines` |
+| TeamCity | `TEAMCITY_VERSION` | `teamcity` |
+| Buildkite에서이 | `BUILDKITE=true` | `buildkite` |
+| 드론 | `DRONE=true` | `drone` |
+| AWS CodeBuild에는 | `CODEBUILD_BUILD_ID` | `aws_codebuild` |
+| 구글 클라우드 빌드 | `BUILDER_OUTPUT` | `google_cloud_build` |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Basic Usage
+## 기본 사용법
 
-### 플랫폼 Detection
+### 플랫폼 감지
 
 ```python
 from truthound.checkpoint.ci import (
@@ -46,7 +46,7 @@ if platform == CIPlatform.LOCAL:
     print("Running locally")
 ```
 
-### Getting Environment Information
+### 환경 정보 얻기
 
 ```python
 env = get_ci_environment()
@@ -65,9 +65,9 @@ print(f"Job Name: {env.job_name}")
 print(f"Workflow: {env.workflow_name}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## CI플랫폼 Enum
+## CIPlatform 에눔은
 
 ```python
 from truthound.checkpoint.ci import CIPlatform
@@ -89,11 +89,11 @@ class CIPlatform(str, Enum):
     UNKNOWN = "unknown"  # CI but unsupported platform
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## CIEnvironment
 
-실무 운영 가이드에서 Dataclass을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터 클래스에는 CI 환경 정보가 포함됩니다.
 
 ```python
 @dataclass
@@ -119,128 +119,128 @@ class CIEnvironment:
         ...
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 플랫폼-Specific 환경 변수
+## 플랫폼별 환경 변수
 
-### GitHub Actions
+### GitHub 액션
 
-| 실무 운영 가이드에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment, Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 환경 변수 |
 |----------|---------------------|
-| 실무 운영 가이드에서 `branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_HEAD_REF`, `GITHUB_REF_NAME`, GITHUB_HEAD_REF, GITHUB_REF_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_sha`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_SHA`, GITHUB_SHA을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_number`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_REF`, Parsed, GITHUB_REF을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_target_branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_BASE_REF`, GITHUB_BASE_REF을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `repository`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_REPOSITORY`, GITHUB_REPOSITORY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_RUN_ID`, GITHUB_RUN_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `{GITHUB_SERVER_URL}/{GITHUB_REPOSITORY}/actions/runs/{GITHUB_RUN_ID}`, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `actor`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_ACTOR`, GITHUB_ACTOR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `job_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_JOB`, GITHUB_JOB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `workflow_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITHUB_WORKFLOW`, GITHUB_WORKFLOW을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `branch` | `GITHUB_HEAD_REF` 또는 `GITHUB_REF_NAME` |
+| `commit_sha` | `GITHUB_SHA` |
+| `pr_number` | `GITHUB_REF`에서 파싱 |
+| `pr_target_branch` | `GITHUB_BASE_REF` |
+| `repository` | `GITHUB_REPOSITORY` |
+| `run_id` | `GITHUB_RUN_ID` |
+| `run_url` | `{GITHUB_SERVER_URL}/{GITHUB_REPOSITORY}/actions/runs/{GITHUB_RUN_ID}` |
+| `actor` | `GITHUB_ACTOR` |
+| `job_name` | `GITHUB_JOB` |
+| `workflow_name` | `GITHUB_WORKFLOW` |
 
-### GitLab CI
+### GitLab CI는이
 
-| 실무 운영 가이드에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment, Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 환경 변수 |
 |----------|---------------------|
-| 실무 운영 가이드에서 `branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CI_COMMIT_REF_NAME`, CI_COMMIT_REF_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_sha`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CI_COMMIT_SHA`, CI_COMMIT_SHA을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_message`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CI_COMMIT_MESSAGE`, CI_COMMIT_MESSAGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_number`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CI_MERGE_REQUEST_IID`, CI_MERGE_REQUEST_IID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_target_branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`, CI_MERGE_REQUEST_TARGET_BRANCH_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `repository`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CI_PROJECT_PATH`, CI_PROJECT_PATH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CI_PIPELINE_ID`, CI_PIPELINE_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CI_PIPELINE_URL`, CI_PIPELINE_URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `actor`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GITLAB_USER_LOGIN`, GITLAB_USER_LOGIN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `job_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CI_JOB_NAME`, CI_JOB_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `workflow_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CI_PIPELINE_NAME`, CI_PIPELINE_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `branch` | `CI_COMMIT_REF_NAME` |
+| `commit_sha` | `CI_COMMIT_SHA` |
+| `commit_message` | `CI_COMMIT_MESSAGE` |
+| `pr_number` | `CI_MERGE_REQUEST_IID` |
+| `pr_target_branch` | `CI_MERGE_REQUEST_TARGET_BRANCH_NAME` |
+| `repository` | `CI_PROJECT_PATH` |
+| `run_id` | `CI_PIPELINE_ID` |
+| `run_url` | `CI_PIPELINE_URL` |
+| `actor` | `GITLAB_USER_LOGIN` |
+| `job_name` | `CI_JOB_NAME` |
+| `workflow_name` | `CI_PIPELINE_NAME` |
 
-### Jenkins
+### 젠킨스
 
-| 실무 운영 가이드에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment, Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 환경 변수 |
 |----------|---------------------|
-| 실무 운영 가이드에서 `branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BRANCH_NAME`, `GIT_BRANCH`, BRANCH_NAME, GIT_BRANCH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_sha`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `GIT_COMMIT`, GIT_COMMIT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_number`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CHANGE_ID`, CHANGE_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_target_branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CHANGE_TARGET`, CHANGE_TARGET을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILD_ID`, BUILD_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILD_URL`, BUILD_URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `actor`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILD_USER`, BUILD_USER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `job_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `JOB_NAME`, JOB_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `branch` | `BRANCH_NAME` 또는 `GIT_BRANCH` |
+| `commit_sha` | `GIT_COMMIT` |
+| `pr_number` | `CHANGE_ID` |
+| `pr_target_branch` | `CHANGE_TARGET` |
+| `run_id` | `BUILD_ID` |
+| `run_url` | `BUILD_URL` |
+| `actor` | `BUILD_USER` |
+| `job_name` | `JOB_NAME` |
 
 ### CircleCI
 
-| 실무 운영 가이드에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment, Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 환경 변수 |
 |----------|---------------------|
-| 실무 운영 가이드에서 `branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CIRCLE_BRANCH`, CIRCLE_BRANCH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_sha`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CIRCLE_SHA1`, CIRCLE_SHA1을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_number`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CIRCLE_PR_NUMBER`, CIRCLE_PR_NUMBER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `repository`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `{CIRCLE_PROJECT_USERNAME}/{CIRCLE_PROJECT_REPONAME}`, CIRCLE_PROJECT_USERNAME, CIRCLE_PROJECT_REPONAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CIRCLE_BUILD_NUM`, CIRCLE_BUILD_NUM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CIRCLE_BUILD_URL`, CIRCLE_BUILD_URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `actor`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CIRCLE_USERNAME`, CIRCLE_USERNAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `job_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CIRCLE_JOB`, CIRCLE_JOB을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `workflow_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CIRCLE_WORKFLOW_ID`, CIRCLE_WORKFLOW_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `branch` | `CIRCLE_BRANCH` |
+| `commit_sha` | `CIRCLE_SHA1` |
+| `pr_number` | `CIRCLE_PR_NUMBER` |
+| `repository` | `{CIRCLE_PROJECT_USERNAME}/{CIRCLE_PROJECT_REPONAME}` |
+| `run_id` | `CIRCLE_BUILD_NUM` |
+| `run_url` | `CIRCLE_BUILD_URL` |
+| `actor` | `CIRCLE_USERNAME` |
+| `job_name` | `CIRCLE_JOB` |
+| `workflow_name` | `CIRCLE_WORKFLOW_ID` |
 
-### Travis CI
+### 트래비스 CI
 
-| 실무 운영 가이드에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment, Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 환경 변수 |
 |----------|---------------------|
-| 실무 운영 가이드에서 `branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRAVIS_BRANCH`, TRAVIS_BRANCH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_sha`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRAVIS_COMMIT`, TRAVIS_COMMIT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_message`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRAVIS_COMMIT_MESSAGE`, TRAVIS_COMMIT_MESSAGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_number`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRAVIS_PULL_REQUEST`, TRAVIS_PULL_REQUEST을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `repository`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRAVIS_REPO_SLUG`, TRAVIS_REPO_SLUG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRAVIS_BUILD_ID`, TRAVIS_BUILD_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `TRAVIS_BUILD_WEB_URL`, TRAVIS_BUILD_WEB_URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `branch` | `TRAVIS_BRANCH` |
+| `commit_sha` | `TRAVIS_COMMIT` |
+| `commit_message` | `TRAVIS_COMMIT_MESSAGE` |
+| `pr_number` | `TRAVIS_PULL_REQUEST` |
+| `repository` | `TRAVIS_REPO_SLUG` |
+| `run_id` | `TRAVIS_BUILD_ID` |
+| `run_url` | `TRAVIS_BUILD_WEB_URL` |
 
-### Azure DevOps
+### Azure DevOps은 다음을
 
-| 실무 운영 가이드에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment, Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 환경 변수 |
 |----------|---------------------|
-| 실무 운영 가이드에서 `branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILD_SOURCEBRANCHNAME`, BUILD_SOURCEBRANCHNAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_sha`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILD_SOURCEVERSION`, BUILD_SOURCEVERSION을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_message`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILD_SOURCEVERSIONMESSAGE`, BUILD_SOURCEVERSIONMESSAGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_number`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `SYSTEM_PULLREQUEST_PULLREQUESTNUMBER`, SYSTEM_PULLREQUEST_PULLREQUESTNUMBER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_target_branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `SYSTEM_PULLREQUEST_TARGETBRANCH`, SYSTEM_PULLREQUEST_TARGETBRANCH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `repository`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILD_REPOSITORY_NAME`, BUILD_REPOSITORY_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILD_BUILDID`, BUILD_BUILDID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `{SYSTEM_TEAMFOUNDATIONSERVERURI}/{SYSTEM_TEAMPROJECT}/_build/results?buildId={BUILD_BUILDID}`, SYSTEM_TEAMFOUNDATIONSERVERURI, SYSTEM_TEAMPROJECT, BUILD_BUILDID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `actor`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILD_REQUESTEDFOR`, BUILD_REQUESTEDFOR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `job_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `AGENT_JOBNAME`, AGENT_JOBNAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `workflow_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILD_DEFINITIONNAME`, BUILD_DEFINITIONNAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `branch` | `BUILD_SOURCEBRANCHNAME` |
+| `commit_sha` | `BUILD_SOURCEVERSION` |
+| `commit_message` | `BUILD_SOURCEVERSIONMESSAGE` |
+| `pr_number` | `SYSTEM_PULLREQUEST_PULLREQUESTNUMBER` |
+| `pr_target_branch` | `SYSTEM_PULLREQUEST_TARGETBRANCH` |
+| `repository` | `BUILD_REPOSITORY_NAME` |
+| `run_id` | `BUILD_BUILDID` |
+| `run_url` | `{SYSTEM_TEAMFOUNDATIONSERVERURI}/{SYSTEM_TEAMPROJECT}/_build/results?buildId={BUILD_BUILDID}` |
+| `actor` | `BUILD_REQUESTEDFOR` |
+| `job_name` | `AGENT_JOBNAME` |
+| `workflow_name` | `BUILD_DEFINITIONNAME` |
 
 ### Bitbucket 파이프라인
 
-| 실무 운영 가이드에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment, Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 환경 변수 |
 |----------|---------------------|
-| 실무 운영 가이드에서 `branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BITBUCKET_BRANCH`, BITBUCKET_BRANCH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_sha`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BITBUCKET_COMMIT`, BITBUCKET_COMMIT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_number`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BITBUCKET_PR_ID`, BITBUCKET_PR_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_target_branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BITBUCKET_PR_DESTINATION_BRANCH`, BITBUCKET_PR_DESTINATION_BRANCH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `repository`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BITBUCKET_REPO_FULL_NAME`, BITBUCKET_REPO_FULL_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BITBUCKET_BUILD_NUMBER`, BITBUCKET_BUILD_NUMBER을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `branch` | `BITBUCKET_BRANCH` |
+| `commit_sha` | `BITBUCKET_COMMIT` |
+| `pr_number` | `BITBUCKET_PR_ID` |
+| `pr_target_branch` | `BITBUCKET_PR_DESTINATION_BRANCH` |
+| `repository` | `BITBUCKET_REPO_FULL_NAME` |
+| `run_id` | `BITBUCKET_BUILD_NUMBER` |
 
-### Buildkite
+### Buildkite에서이
 
-| 실무 운영 가이드에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Environment, Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 환경 변수 |
 |----------|---------------------|
-| 실무 운영 가이드에서 `branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_BRANCH`, BUILDKITE_BRANCH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_sha`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_COMMIT`, BUILDKITE_COMMIT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `commit_message`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_MESSAGE`, BUILDKITE_MESSAGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_number`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_PULL_REQUEST`, BUILDKITE_PULL_REQUEST을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `pr_target_branch`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_PULL_REQUEST_BASE_BRANCH`, BUILDKITE_PULL_REQUEST_BASE_BRANCH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `repository`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_REPO`, BUILDKITE_REPO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_id`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_BUILD_ID`, BUILDKITE_BUILD_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `run_url`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_BUILD_URL`, BUILDKITE_BUILD_URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `actor`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_BUILD_CREATOR`, BUILDKITE_BUILD_CREATOR을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `job_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_LABEL`, BUILDKITE_LABEL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `workflow_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `BUILDKITE_PIPELINE_NAME`, BUILDKITE_PIPELINE_NAME을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `branch` | `BUILDKITE_BRANCH` |
+| `commit_sha` | `BUILDKITE_COMMIT` |
+| `commit_message` | `BUILDKITE_MESSAGE` |
+| `pr_number` | `BUILDKITE_PULL_REQUEST` |
+| `pr_target_branch` | `BUILDKITE_PULL_REQUEST_BASE_BRANCH` |
+| `repository` | `BUILDKITE_REPO` |
+| `run_id` | `BUILDKITE_BUILD_ID` |
+| `run_url` | `BUILDKITE_BUILD_URL` |
+| `actor` | `BUILDKITE_BUILD_CREATOR` |
+| `job_name` | `BUILDKITE_LABEL` |
+| `workflow_name` | `BUILDKITE_PIPELINE_NAME` |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 체크포인트 통합
 
-### Adding CI Information to Metadata
+### 메타데이터에 CI 정보 추가
 
 ```python
 from truthound.checkpoint import Checkpoint
@@ -261,7 +261,7 @@ checkpoint = Checkpoint(
 )
 ```
 
-### Run Only on PR Builds
+### PR 빌드에서만 실행
 
 ```python
 from truthound.checkpoint.ci import get_ci_environment
@@ -280,7 +280,7 @@ if env.is_pr:
         )
 ```
 
-### Branch-Specific Notification Conditions
+### 분기별 알림 조건
 
 ```python
 from truthound.checkpoint.routing import ActionRouter, Route, TagRule
@@ -305,9 +305,9 @@ else:
     ))
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## GitHub Actions Example
+## GitHub 동작 예제
 
 ```yaml
 # .github/workflows/data-quality.yml
@@ -352,17 +352,17 @@ jobs:
           path: truthound_results/
 ```
 
-### GitHub Summary Output
+### GitHub 요약 출력
 
-실무 운영 가이드에서 `--github-summary`, GitHub, Actions, Job, Summary을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`--github-summary` 플래그를 사용하면 GitHub 작업 작업 요약에 결과가 표시됩니다.
 
 ```bash
 truthound checkpoint run my_check --github-summary
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## GitLab CI Example
+## GitLab CI 예시
 
 ```yaml
 # .gitlab-ci.yml
@@ -386,9 +386,9 @@ data-quality:
     - merge_requests
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Jenkins Example
+## 젠킨스 예제
 
 ```groovy
 // Jenkinsfile
@@ -417,9 +417,9 @@ pipeline {
 }
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## CLI Options
+## CLI 옵션
 
 ```bash
 # Strict mode (exit code 1 when issues found)
@@ -435,9 +435,9 @@ truthound checkpoint run my_check --format junit --output junit.xml
 truthound checkpoint run my_check --format json --output result.json
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Programmatic Exit Code Handling
+## 프로그래밍 방식 종료 코드 처리
 
 ```python
 import sys
@@ -459,26 +459,26 @@ if is_ci_environment():
         sys.exit(1)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 플랫폼-Specific Features
+## 플랫폼별 특징
 
-### GitHub Actions
+### GitHub 액션
 
-- `--github-summary`: Outputs markdown 결과 to 작업 Summary
-- 실무 운영 가이드에서 `GITHUB_OUTPUT`, Can, GITHUB_OUTPUT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `--github-summary`: 작업 요약에 마크다운 결과 출력
+- 출력 변수를 `GITHUB_OUTPUT`으로 설정할 수 있습니다.
 
-### GitLab CI
+### GitLab CI는이
 
-- 실무 운영 가이드에서 Display, Merge, Request, JUnit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Store 결과 as 아티팩트
+- JUnit 보고서를 통해 Merge Request에 테스트 결과 표시
+- 결과를 아티팩트로 저장
 
-### Jenkins
+### 젠킨스
 
-- 실무 운영 가이드에서 Visualize, JUnit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Display을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- JUnit 플러그인으로 테스트 결과 시각화
+- 파이프라인 단계별 상태 표시
 
-### Azure DevOps
+### Azure DevOps은 다음을
 
-- 실무 운영 가이드에서 Display, JUnit, Test, Results을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Show status in 파이프라인 summary
+- 테스트 결과 탭에 JUnit 결과 표시
+- 파이프라인 요약에 상태 보이기

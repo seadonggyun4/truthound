@@ -1,12 +1,12 @@
 ---
-title: 캐싱
+title: "캐싱"
 ---
 
 # 캐싱
 
-오케스트레이션 실행에서 Provides을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+중복 계산을 줄이고 성능을 향상시키기 위해 다양한 캐시 백엔드를 제공합니다.
 
-## Basic Usage
+## 기본 사용법
 
 ```python
 from common.cache import cached, CacheConfig, EvictionPolicy
@@ -28,7 +28,7 @@ async def async_fetch(user_id: str) -> dict:
     return await db.async_query(user_id)
 ```
 
-## Preset 설정s
+## 프리셋 설정
 
 ```python
 from common.cache import (
@@ -45,26 +45,26 @@ def frequently_accessed_data():
     return compute()
 ```
 
-## 캐시 Backends
+## 캐시 백엔드
 
-| 오케스트레이션 실행에서 Backend을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 백엔드 | 설명 | 사용 사례 |
 |---------|-------------|----------|
-| 오케스트레이션 실행에서 `LRUCache`, LRUCache을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Least, Recently, Used을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 General을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `LFUCache`, LFUCache을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Least, Frequently, Used을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Prioritize을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `TTLCache`, TTLCache을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Time, Live을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Time-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `InMemoryCache`, InMemoryCache을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Simple memory 캐시 | 오케스트레이션 실행에서 Unlimited을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `LRUCache` | 가장 오래 사용되지 않은 항목 우선 | 일반 캐싱 |
+| `LFUCache` | 사용 빈도가 가장 낮은 항목 우선 | 자주 액세스하는 데이터의 우선순위 지정 |
+| `TTLCache` | 살 시간 기반 | 시간 기반 만료 |
+| `InMemoryCache` | 간단한 메모리 캐시 | 무제한 캐싱 |
 
-## Eviction Policies
+## 퇴거 정책
 
-| 오케스트레이션 실행에서 Policy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 정책 | 설명 |
 |--------|-------------|
-| 오케스트레이션 실행에서 `LRU`, LRU을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Remove을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `LFU`, LFU을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Remove을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `TTL`, TTL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Remove을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `FIFO`, FIFO을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 Remove을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 오케스트레이션 실행에서 `NONE`, NONE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 오케스트레이션 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `LRU` | 최근에 사용한 항목 삭제 |
+| `LFU` | 가장 자주 접근하는 항목 삭제 |
+| `TTL` | 만료 시간 기준으로 삭제 |
+| `FIFO` | 첫 번째 항목 먼저 제거 |
+| `NONE` | 퇴거 없음 (무제한) |
 
-## Builder Pattern
+## 빌더 패턴
 
 ```python
 from common.cache import CacheConfig, EvictionPolicy
@@ -77,7 +77,7 @@ config = config.with_namespace("users")
 config = config.with_name("user_cache")
 ```
 
-## Key Generators
+## 키 생성기
 
 ```python
 from common.cache import (
@@ -105,7 +105,7 @@ def get_user_data(user_id: str):
     return db.query(user_id)
 ```
 
-## Hooks
+## 훅
 
 ```python
 from common.cache import cached, LoggingCacheHook, MetricsCacheHook
@@ -127,7 +127,7 @@ print(metrics_hook.hit_rate)   # Hit rate (0.0 ~ 1.0)
 print(metrics_hook.evictions)  # Evicted item count
 ```
 
-## Registry Usage
+## 레지스트리 사용
 
 ```python
 from common.cache import get_cache, CacheRegistry
@@ -143,7 +143,7 @@ registry.clear_all()
 stats = registry.get_all_stats()
 ```
 
-## Utility Functions
+## 유틸리티 기능
 
 ```python
 from common.cache import cache_get, cache_set, cache_delete, cache_clear, cache_stats
@@ -160,7 +160,7 @@ print(f"Hit rate: {stats.hit_rate:.2%}")
 print(f"Size: {stats.size}/{stats.max_size}")
 ```
 
-## Exception Handling
+## 예외 처리
 
 ```python
 from common.cache import cached, CacheKeyError, CacheAction

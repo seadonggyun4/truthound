@@ -1,12 +1,14 @@
 ---
-title: Common API 레퍼런스
+title: 공통 API 레퍼런스
 ---
 
-# Common Module API 레퍼런스
+# 공통 모듈 API 레퍼런스
+
+오케스트레이션 어댑터가 공유하는 설정 및 결과 타입을 모듈별로 정리했습니다. 로깅, 재시도, 상태 점검, 메트릭과 캐시에서 사용하는 클래스와 필드를 확인할 수 있습니다.
 
 ## base.py
 
-### Enums
+### 열거형
 
 ```python
 class CheckStatus(Enum):
@@ -106,7 +108,7 @@ class LogContext:
     def __exit__(self, *args): ...
 ```
 
-### 성능Logger
+### PerformanceLogger
 
 ```python
 class PerformanceLogger:
@@ -114,7 +116,7 @@ class PerformanceLogger:
     def timed_decorator(self): ...
 ```
 
-## 재시도.py
+## retry.py
 
 ### RetryConfig
 
@@ -255,7 +257,7 @@ class RateLimitAlgorithm(Enum):
     LEAKY_BUCKET = "leaky_bucket"
 ```
 
-## 캐시.py
+## cache.py
 
 ### CacheConfig
 
@@ -278,5 +280,3 @@ class EvictionPolicy(Enum):
     FIFO = "fifo"
     NONE = "none"
 ```
-
-이 페이지는 짧은 연결 문서입니다. 관련 CLI와 가이드를 통해 데이터 품질 검증 워크플로우에서 필요한 실행 위치와 후속 문서를 빠르게 찾을 수 있습니다.

@@ -1,8 +1,8 @@
-# Data Docs Guide
+# Data Docs 안내
 
-실무 운영 가이드에서 Truthound, HTML, PDF, API, Python을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 가이드는 Truthound의 Python API로 HTML 보고서 생성을 다룹니다. 사용자 정의 된 보고서를 만들고, 테마를 적용하고, PDF로 내보내기위한 실용적인 워크 플로우가 포함됩니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 빠른 시작
 
@@ -21,11 +21,11 @@ with open("report.html", "w") as f:
     f.write(html)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Common 워크플로우s
+## 주요 워크플로우
 
-### 워크플로우 1: 검증 Run + 프로파일 Docs
+### 워크 플로우 1 : 유효성 검사 실행 + 프로파일 문서
 
 ```python
 import truthound as th
@@ -62,7 +62,7 @@ Path("validation-report.html").write_text(validation_html)
 canonical 품질 수치·상태 코드·사용자 데이터는 바꾸지 않습니다. 미지원 locale은
 `ValueError`입니다. locale 옵션은 3.1.13부터 제공되며 이전 버전에는 없습니다.
 
-### 워크플로우 2: Custom Themed 리포트
+### 워크플로우 2: 맞춤형 테마 보고서
 
 ```python
 from truthound.datadocs import generate_html_report
@@ -93,7 +93,7 @@ html = generate_html_report(
 )
 ```
 
-### 워크플로우 3: PDF Export for Distribution
+### 워크 플로우 3 : PDF 내보내기
 
 ```python
 from truthound.datadocs import generate_html_report
@@ -111,7 +111,7 @@ exporter = PDFExporter()
 exporter.export(html, output_path="report.pdf")
 ```
 
-### 워크플로우 4: Multilingual 리포트
+### 워크플로 4: 다국어 보고서
 
 ```python
 from truthound.datadocs import generate_html_report, HTMLReportBuilder, ReportConfig
@@ -129,49 +129,49 @@ html = builder.build(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Full Documentation
+## 전체 문서
 
-실무 운영 가이드에서 Data Docs, Truthound, HTML, Data, Docs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Truthound Data Docs 모듈은 데이터 프로파일 결과를 시각적으로 매력적이고 상호 작용하는 HTML 보고서로 변환합니다.
 
-## Sub-documents
+## 하위 문서
 
-| 실무 운영 가이드에서 Document을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 문서 | 설명 |
 |----------|-------------|
-| [HTML 리포트](html-reports.md) | Static HTML 리포트 generation |
-| 실무 운영 가이드에서 Themes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Charts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ApexCharts, SVG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 Sections을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 9 section type 설정 |
-| [버전 관리](versioning.md) | 리포트 version management (4 strategies) |
-| 실무 운영 가이드에서 Custom, Renderers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 PDF, Export을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 PDF, WeasyPrint을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| [HTML 리포트](html-reports.md) | 정적 HTML 보고서 생성 |
+| [테마](themes.md) | 6 내장 테마 + 사용자 정의 |
+| [차트](charts.md) | ApexCharts 및 SVG 차트 렌더링 |
+| [섹션](sections.md) | 9가지 섹션 유형의 설정 |
+| [버전 관리](versioning.md) | 버전 관리 보고(4가지 전략) |
+| [사용자 정의 렌더러](custom-renderers.md) | 사용자 정의 렌더러 개발 |
+| [PDF 내보내기](pdf-export.md) | PDF 내보내기 (WeasyPrint) |
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 개요
 
-실무 운영 가이드에서 Data Docs, Data, Docs을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+Data Docs은 CI 작업에 첨부하거나, 검토자와 공유하거나, 파이프라인 출력으로 보관할 수 있는 정적 데이터 품질 보고서 아티팩트에 중점을 둡니다.
 
-| 실무 운영 가이드에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Functionality을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Dependencies을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 출력 | 기능 | 의존성 |
 |--------|---------------|--------------|
-| **HTML 리포트** | Self-contained HTML 리포트 generation | 실무 운영 가이드에서 None, CDN-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **PDF 리포트** | Printable distribution 아티팩트 | 실무 운영 가이드에서 `truthound[pdf]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| **Markdown 리포트** | Review-friendly text 아티팩트 | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| **HTML 보고서** | 독립된 HTML 보고서 생성 | 없음 (CDN 기반) |
+| **PDF 보고서** | 인쇄 가능한 배포 아티팩트 | `truthound[pdf]` |
+| **마크다운 보고서** | 리뷰 친화적 텍스트 아티팩트 | None |
 
-### 주요 기능
+### 주요 특징
 
-- 실무 운영 가이드에서 Zero, Dependencies, CDN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 HTML, Self-Contained, Single을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Built-in, Themes, Default, Light, Dark, Professional, Minimal, Modern을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 HTML, PDF, Automatic, Chart, Rendering, ApexCharts, SVG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Responsive, Design, Mobile/tablet/desktop을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Print, Optimization, Print-friendly, CSS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 PDF, Export을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Multilingual, Support을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Report, Versioning, Incremental, Semantic, Timestamp, GitLike을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **제로 의존성**: npm/node 빌드가 필요 없음, CDN에서 JS 로드됨
+- **자가**: 단일 HTML 파일이 오프라인에서 작동
+- **6 내장 테마**: 기본값, 라이트, 다크, 프로페셔널, 미니멀, 모던 + 엔터프라이즈 사용자 지정
+- **자동 차트 렌더링**: HTML의 경우 ApexCharts, PDF의 경우 SVG (자동 선택)
+- **반응형 디자인**: 모바일/태블릿/데스크톱 지원
+- **인쇄 최적화**: 인쇄하기 쉬운 CSS 포함
+- **PDF 내보내기**: 족제비 인쇄 (선택 사항)
+- **다국어 지원**: 15개 언어(en, ko, ja, zh, de, fr, es, pt, it, ru, ar, th, vi, id, tr) 지원
+- **버전 보고**: 4가지 전략 (증가, 시맨틱, 타임스탬프, GitLike)
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 설치
 
@@ -186,21 +186,21 @@ pip install truthound[pdf]
 pip install truthound[all]
 ```
 
-> 실무 운영 가이드에서 HTML, `truthound[reports]`, `truthound[all]`, Note, Jinja2, Install을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+> **참고**: HTML 보고서 생성에는 Jinja2가 필요합니다. `truthound[reports]` 또는 `truthound[all]`를 설치하십시오.
 
-실무 운영 가이드에서 PDF, Export을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+PDF 내보내기 시스템 종속성은 [PDF 내보내기](pdf-export.md) 문서를 참조하십시오.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 빠른 시작
 
-### 1. Generate 프로파일
+### 1. 프로필 생성
 
 ```bash
 truthound auto-profile data.csv -o profile.json
 ```
 
-### 2. Generate HTML 리포트
+### 2. HTML 보고서 생성
 
 ```bash
 truthound docs generate profile.json -o report.html
@@ -219,11 +219,11 @@ html = generate_html_report(
 )
 ```
 
-실무 운영 가이드에서 HTML, Reports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+자세한 내용은 [HTML 리포트](html-reports.md) 문서를 참조하십시오.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## CLI Commands
+## CLI 명령
 
 ### `truthound docs generate`
 
@@ -244,7 +244,7 @@ truthound docs generate <profile_file> [OPTIONS]
 truthound docs themes  # List available themes
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 아키텍처
 
@@ -290,7 +290,7 @@ src/truthound/datadocs/
 │   └── formatting.py    # Number/date formatting
 ```
 
-### Class Hierarchy
+### 계급 계층
 
 ```
 BaseChartRenderer (ABC)
@@ -309,11 +309,11 @@ BaseSectionRenderer (ABC)
 └── CustomSection
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## CI/CD 통합
+## CI/CD 연동
 
-### GitHub Actions
+### GitHub 액션
 
 ```yaml
 name: Data Quality Report
@@ -339,7 +339,7 @@ jobs:
           path: report.html
 ```
 
-### GitLab CI
+### GitLab CI는이
 
 ```yaml
 data-quality-report:
@@ -354,25 +354,25 @@ data-quality-report:
       - report.html
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 문제 해결
 
-### Charts not rendering
+### 차트가 렌더링되지 않음
 
-실무 운영 가이드에서 PDF, JavaScript, CDN을(를) 다루는 항목입니다:
+JavaScript을 CDN에서 로드할 수 없는 환경에서는 PDF 형식을 사용하십시오.
 
 ```bash
 truthound docs generate profile.json -o report.pdf --format pdf
 ```
 
-### PDF export fails
+### PDF 내보내기 실패
 
-실무 운영 가이드에서 PDF, System, Refer, Export을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+시스템 라이브러리가 필요합니다. [PDF 내보내기](pdf-export.md) 문서를 참조하십시오.
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 HTML, Reports, Static을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Themes, Theme을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Charts, Chart을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 PDF, Export을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [HTML 리포트](html-reports.md) - 정적 HTML 보고서 생성
+- [테마](themes.md) - 테마 사용자 정의
+- [차트](charts.md) - 차트 렌더링
+- [PDF 내보내기](pdf-export.md) - PDF 내보내기

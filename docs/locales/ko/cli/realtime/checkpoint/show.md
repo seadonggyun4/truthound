@@ -1,32 +1,32 @@
-# realtime 체크포인트 show
+# 실시간 체크포인트 쇼
 
-Show details of a specific 체크포인트.
+특정 체크포인트의 세부 정보를 표시합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound realtime checkpoint show <CHECKPOINT_ID> [OPTIONS]
 ```
 
-## Description
+## 설명
 
-CLI 명령 실행에서 Displays을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+스트림 위치 및 상태 스냅샷을 포함한 특정 스트리밍 유효성 체크포인트에 대한 자세한 정보를 표시합니다.
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 유형 | 필수 | 설명 |
 |----------|------|----------|-------------|
-| CLI 명령 실행에서 `CHECKPOINT_ID`, CHECKPOINT_ID을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 TEXT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트 ID to show |
+| `CHECKPOINT_ID` | TEXT | 예 | 표시할 체크포인트 ID |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| CLI 명령 실행에서 `--dir`, `-d`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 PATH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `./checkpoints`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트 directory |
+| `--dir`, `-d` | PATH | `./checkpoints` | 체크포인트 디렉터리 |
 
-## 예시
+## 예제
 
-### Show 체크포인트 details
+### 체크포인트 상세 정보 표시
 
 ```bash
 $ truthound realtime checkpoint show abc12345
@@ -46,34 +46,34 @@ Stream Position:
 State snapshot keys: ['validator_state', 'metrics', 'last_batch_id']
 ```
 
-### Show 체크포인트 in custom directory
+### 사용자 정의 디렉토리에 체크포인트 보이기
 
 ```bash
 truthound realtime checkpoint show abc12345 --dir ./my_checkpoints
 ```
 
-## Output Fields
+## 출력 필드
 
-| CLI 명령 실행에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 설명 |
 |-------|-------------|
-| 체크포인트 | Unique 체크포인트 identifier |
-| CLI 명령 실행에서 Created을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Timestamp을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Batches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Number을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Total을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Total을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Total을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Total을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 Stream, Position을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Current을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 State을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Keys을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 체크포인트 | 고유 체크포인트 식별자 |
+| 생성일 | 체크포인트을 만들 때 타임스탬프 |
+| 가공되는 배치 | 검증 된 일괄 처리 수 |
+| 총 레코드 수 | 전체 레코드 수 확인됨 |
+| 총 문제 | 총 유효성 검사 문제 수 검색됨 |
+| 스트림 위치 | 스트림의 현재 위치(오프셋, 파티션, 주제) |
+| 스냅샷 키 상태 | 체크포인트 상태에 저장된 키 |
 
-## Error Handling
+## 오류 처리
 
-If the 체크포인트 is not found:
+체크포인트가 발견되지 않는 경우:
 
 ```bash
 $ truthound realtime checkpoint show nonexistent
 Error: Checkpoint 'nonexistent' not found
 ```
 
-## Related Commands
+## 관련 명령
 
-- [`realtime checkpoint list`](list.md) - List all 체크포인트
-- [`realtime checkpoint delete`](delete.md) - Delete a 체크포인트
+- [`realtime checkpoint list`](list.md) - 모든 체크포인트 목록
+- [`realtime checkpoint delete`](delete.md) - 체크포인트 삭제

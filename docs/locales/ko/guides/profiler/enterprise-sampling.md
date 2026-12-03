@@ -1,20 +1,20 @@
-# Enterprise Sampling Guide
+# 엔터프라이즈 샘플링 가이드
 
-실무 운영 가이드에서 Truthound을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 가이드는 1억~수십억 행의 데이터셋을 다루는 Truthound의 대규모 표본 추출 기능을 설명합니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 개요
 
-실무 운영 가이드에서 Truthound을(를) 다루는 항목입니다:
+Truthound은 엔터프라이즈급 데이터 처리를 위해 설계된 특수 샘플링 전략을 제공합니다.
 
-- 실무 운영 가이드에서 Memory, Footprint, Process을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Parallel, Processing, Multi-threaded을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Probabilistic, Data, Structures, HyperLogLog, Count-Min, Sketch, Bloom, Filter을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Statistical, Guarantees, Configurable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Time/Memory, Budget, Awareness, Automatic을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **O(1) 메모리 풋프린트**: 상수 메모리로 모든 데이터 세트 크기 처리
+- **병렬 처리**: 작업 훔치기로 멀티 스레드 블록 처리
+- **확률적 데이터 구조**: HyperLogLog의 조사 분 밑그림, 꽃 여과기
+- **통계적 보증**: 신뢰 수준과 오차 범위를 설정할 수 있음
+- **시간/기억 예산 인식**: 리소스 제약 조건에 대한 자동 적응
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 빠른 시작
 
@@ -40,17 +40,17 @@ sampler = EnterpriseScaleSampler(config)
 result = sampler.sample(lf)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Scale Categories
+## 크기 분류
 
-| 실무 운영 가이드에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Row, Count을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default, Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Typical, Case을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 행 수 | 기본 전략 | 일반적인 사용 사례 |
 |----------|-----------|------------------|------------------|
-| 실무 운영 가이드에서 SMALL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Quick을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 MEDIUM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼-aware | Daily 리포트 |
-| 실무 운영 가이드에서 LARGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Block을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Data 웨어하우스 |
-| 실무 운영 가이드에서 XLARGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Multi-stage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Enterprise을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 XXLARGE을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Sketches, Multi-stage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Big을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| SMALL | < 1M | 샘플링 없음 | 빠른 분석 |
+| MEDIUM | 1M - 10M | 열 인식 | 일일 보고서 |
+| LARGE | 10M - 100M | 블록 샘플링 | 데이터 웨어하우스 |
+| XLARGE | 100M - 1B | 다단계 | 엔터프라이즈 분석 |
+| XXLARGE | > 1B | 스케치 + 다단계 | 빅 데이터 플랫폼 |
 
 ```python
 from truthound.profiler.enterprise_sampling import classify_dataset_scale
@@ -58,13 +58,13 @@ from truthound.profiler.enterprise_sampling import classify_dataset_scale
 scale = classify_dataset_scale(500_000_000)  # Returns ScaleCategory.XLARGE
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Sampling Strategies
+## 샘플링 전략
 
-### 1. Block Sampling
+### 1. 블록 샘플링
 
-실무 운영 가이드에서 Divides, Ensures을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+데이터를 각 블록의 고정 크기 블록과 샘플로 비례하여 분할합니다. 데이터 세트 전체에서 커버리지를 보장합니다.
 
 ```python
 from truthound.profiler.enterprise_sampling import BlockSamplingStrategy
@@ -81,11 +81,11 @@ print(f"Blocks processed: {result.metrics.blocks_processed}")
 print(f"Time per block: {result.metrics.time_per_block_ms:.1f}ms")
 ```
 
-실무 운영 가이드에서 Best, Datasets을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**권장 용도**: 자료의 맞은편에 적용이 중요할 때, Datasets 10M-100M 줄
 
-### 2. Multi-Stage Sampling
+### 2. 다 단계 표본 추출
 
-실무 운영 가이드에서 Hierarchical, Ideal을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+여러 단계에서 데이터를 점진적으로 줄이는 계층적 샘플링. 수십억 행 데이터 세트에 이상적입니다.
 
 ```python
 from truthound.profiler.enterprise_sampling import MultiStageSamplingStrategy
@@ -98,17 +98,17 @@ result = strategy.sample(lf, base_config)
 print(f"Strategy: {result.metrics.strategy_used}")  # "multi_stage(3)"
 ```
 
-실무 운영 가이드에서 `(total_rows / target)^(1/stages)`, Reduction을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**감소 공식**: 각 단계가 `(total_rows / target)^(1/stages)`만큼 감소
 
-실무 운영 가이드에서 Best, Datasets을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**권장 용도**: 빠른 견적이 수락가능한 경우, 데이터 세트 > 100M 줄
 
-### 3. 컬럼-Aware Sampling
+### 3. 컬럼 인식 샘플링
 
-실무 운영 가이드에서 Analyzes을(를) 다루는 항목입니다:
-- 실무 운영 가이드에서 Strings을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Categoricals을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Complex, List/Struct을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Numeric을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+열 유형을 분석하고 복잡성에 따라 샘플 크기를 조정합니다.
+- 문자열: 2.0x 샘플 승수 (높은 카디널리티)
+- 카테고리: 0.5배 승수 (낮은 카디널리티)
+- 복잡한 유형(목록/구조): 3.0x multiplier
+- 숫자: 1.0x 기준선
 
 ```python
 from truthound.profiler.enterprise_sampling import ColumnAwareSamplingStrategy
@@ -117,11 +117,11 @@ strategy = ColumnAwareSamplingStrategy(config)
 result = strategy.sample(lf, base_config)
 ```
 
-실무 운영 가이드에서 Best, Datasets을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**권장 용도**: 정확도가 열에 따라 다를 때 혼합 열 유형이 있는 데이터 세트
 
-### 4. Progressive Sampling
+### 4. 진보적인 표본 추출
 
-실무 운영 가이드에서 Iteratively, Supports을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+수렴할 때까지 반복적으로 샘플 크기를 늘립니다.
 
 ```python
 from truthound.profiler.enterprise_sampling import ProgressiveSamplingStrategy
@@ -134,13 +134,13 @@ strategy = ProgressiveSamplingStrategy(
 result = strategy.sample(lf, base_config)
 ```
 
-실무 운영 가이드에서 Best, Exploratory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**권장 용도**: 빠른 추정이 필요한 탐색적 분석
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Parallel Block Processing
+## 병렬 블록 처리
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+최대 처리량을 위해 구성 가능한 동시성으로 병렬 블록 샘플러를 사용하십시오.
 
 ```python
 from truthound.profiler.parallel_sampling import (
@@ -169,9 +169,9 @@ print(f"Parallel speedup: {result.metrics.parallel_speedup:.2f}x")
 print(f"Worker utilization: {result.metrics.worker_utilization:.1%}")
 ```
 
-### Work Stealing
+### 일 을 훔치는 일
 
-실무 운영 가이드에서 Enable을(를) 다루는 항목입니다:
+블록 처리 시간이 다를 때 더 나은 부하 분산을 위해 작업 훔칠 수 있습니다.
 
 ```python
 config = ParallelSamplingConfig(
@@ -182,9 +182,9 @@ config = ParallelSamplingConfig(
 )
 ```
 
-### Memory-Aware Scheduling
+### 메모리 인식 스케줄링
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+병렬 샘플러는 메모리를 자동으로 모니터링하고 백프레셔를 적용합니다.
 
 ```python
 config = ParallelSamplingConfig(
@@ -198,15 +198,15 @@ config = ParallelSamplingConfig(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Probabilistic Data Structures
+## 확률적 데이터 구조
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+10B+ 행 데이터 집합의 경우 O(1) 메모리 집계에 확률적 스케치를 사용합니다.
 
-### HyperLogLog (Cardinality Estimation)
+### HyperLogLog (카드네임 추정)
 
-실무 운영 가이드에서 Estimates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+정밀도를 지정해 고유값 개수를 추정합니다.
 
 ```python
 from truthound.profiler.sketches import HyperLogLog, HyperLogLogConfig
@@ -231,19 +231,19 @@ error = hll.standard_error()
 print(f"Distinct users: ~{distinct_count:,} (±{error:.2%})")
 ```
 
-실무 운영 가이드에서 Precision, Memory, Error을(를) 다루는 항목입니다:
+**정밀 대 메모리 대 오류**:
 
-| 실무 운영 가이드에서 Precision을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Memory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 정밀 | 메모리 | 오류 |
 |-----------|--------|-------|
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 10 | ~1KB입니다 | ±1.04% |
+| 12 | ~4KB까지 | ±0.65% |
+| 14 | ~16KB의 | ±0.41% |
+| 16 | ~64KB의 용량 | ±0.26% |
+| 18 | ~256KB의 | ±0.16% |
 
-### Count-Min Sketch (Frequency Estimation)
+### Count-Min Sketch (주파수 추정)
 
-실무 운영 가이드에서 Estimates을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+원소의 주파수를 추정하고 무거운 타자를 찾습니다.
 
 ```python
 from truthound.profiler.sketches import CountMinSketch, CountMinSketchConfig
@@ -272,9 +272,9 @@ for item, count in heavy_hitters:
     print(f"  {item}: ~{count:,}")
 ```
 
-### Bloom Filter (Membership Testing)
+### 블룸 필터(집합 원소 포함 여부 검사)
 
-실무 운영 가이드에서 Space-efficient을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+공간을 절약하면서 미탐 없이 집합에 속하는지 확인합니다.
 
 ```python
 from truthound.profiler.sketches import BloomFilter, BloomFilterConfig
@@ -299,9 +299,9 @@ else:
 print(f"FP rate: {bf.false_positive_rate():.2%}")
 ```
 
-### Distributed Processing with Sketches
+### 스케치를 통한 분산 처리
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+모든 스케치는 분산 처리에 대한 병합을 지원합니다.
 
 ```python
 # Process partitions in parallel
@@ -321,7 +321,7 @@ for hll in partition_hlls[1:]:
 print(f"Total distinct: ~{merged_hll.estimate():,}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## 설정 레퍼런스
 
@@ -355,7 +355,7 @@ class EnterpriseScaleConfig:
     enable_progressive: bool = True
 ```
 
-### Quality Presets
+### 품질 사전 설정
 
 ```python
 from truthound.profiler.enterprise_sampling import SamplingQuality
@@ -371,7 +371,7 @@ EXACT    # Full scan, 100% accuracy
 config = EnterpriseScaleConfig.for_quality("high")
 ```
 
-### Memory Budget 설정
+### 메모리 예산 설정
 
 ```python
 from truthound.profiler.enterprise_sampling import MemoryBudgetConfig
@@ -394,11 +394,11 @@ config = MemoryBudgetConfig(
 )
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 검증기 with Enterprise Sampling
+## Enterprise 샘플링을 사용한 검증자
 
-Use `EnterpriseScaleSamplingMixin` in custom 검증기:
+사용자 정의 검증기에서 `EnterpriseScaleSamplingMixin` 사용:
 
 ```python
 from truthound.validators.base import Validator, EnterpriseScaleSamplingMixin
@@ -424,44 +424,44 @@ class MyLargeDataValidator(Validator, EnterpriseScaleSamplingMixin):
         return issues
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 성능 Guidelines
+## 성과 지침
 
-### Choosing the Right Strategy
+### 올바른 전략을 선택
 
-| 실무 운영 가이드에서 Dataset, Size을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Strategy을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Workers을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Expected, Throughput을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 데이터 세트 크기 | 전략 | 작업자 | 예상된 처리량 |
 |--------------|----------|---------|---------------------|
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼-aware | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼-aware | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Block을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Multi-stage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Sketches을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| < 1M | 열 인식 | 1 | 초당 1,000만 행 이상 |
+| 1M - 10M | 열 인식 | 2-4 | 초당 500만 행 이상 |
+| 10M - 100M | 차단 | 4-8 | 초당 200만 행 이상 |
+| 100M - 1B | 다단계 | 4-8 | 초당 100만 행 이상 |
+| > 1B | 스케치 | 8+ | 초당 50만 행 이상 |
 
-### Memory Optimization
+### 메모리 최적화
 
-1. 실무 운영 가이드에서 Set을(를) 다루는 항목입니다:
+1. **적절한 메모리 예산 설정**:
    ```python
    config = EnterpriseScaleConfig(
        memory_budget=MemoryBudgetConfig(max_memory_mb=2048),
    )
    ```
 
-2. 실무 운영 가이드에서 Enable을(를) 다루는 항목입니다:
+2. **역압 사용**:
    ```python
    config = ParallelSamplingConfig(
        backpressure_threshold=0.7,  # GC at 70% memory
    )
    ```
 
-3. 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+3. **스케치에 스트리밍 사용**:
    ```python
    hll = HyperLogLog()
    for chunk in lf.iter_slices(100_000):
        hll.add_batch(chunk["user_id"].to_list())
    ```
 
-### Time Budget Management
+### 시간 예산 관리
 
 ```python
 config = EnterpriseScaleConfig(
@@ -475,20 +475,20 @@ if result.metrics.sampling_time_ms > 25_000:
     print("Warning: Approaching time budget")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 권장 방식
+## 권장 사항
 
-### 1. Start with Auto-Selection
+### 1. 자동 선택으로 시작
 
-실무 운영 가이드에서 Let을(를) 다루는 항목입니다:
+샘플러가 최고의 전략을 선택하게하십시오.
 
 ```python
 sampler = EnterpriseScaleSampler(config)
 result = sampler.sample(lf)  # Auto-selects based on data size
 ```
 
-### 실무 운영 가이드 개요
+### 2. 운영을 위해 재현 가능한 씨앗을 사용하십시오.
 
 ```python
 config = EnterpriseScaleConfig(
@@ -496,7 +496,7 @@ config = EnterpriseScaleConfig(
 )
 ```
 
-### 3. Monitor Memory in Parallel Processing
+### 3. 병렬 처리에서 메모리 모니터링
 
 ```python
 result = sampler.sample(lf)
@@ -504,7 +504,7 @@ if result.metrics.backpressure_events > 0:
     print(f"Memory pressure detected: {result.metrics.backpressure_events} events")
 ```
 
-### 4. Validate Sample Representativeness
+### 4. 표본 Representativeness를 유효하게 하십시오
 
 ```python
 # Compare sample statistics with known population
@@ -513,7 +513,7 @@ if abs(sample_df["amount"].mean() - known_mean) > margin:
     print("Warning: Sample may not be representative")
 ```
 
-### 실무 운영 가이드 개요
+### 5. 정확한 집계를 위해 스케치 사용
 
 ```python
 # For exact distinct count on 10B rows:
@@ -524,38 +524,38 @@ for chunk in data_source.iter_chunks(1_000_000):
 print(f"Distinct users: ~{hll.estimate():,}")
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## API 레퍼런스
 
-### Core Classes
+### 핵심 수업
 
-- 실무 운영 가이드에서 `EnterpriseScaleSampler`, EnterpriseScaleSampler, Main을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `BlockSamplingStrategy`, BlockSamplingStrategy, Block-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `MultiStageSamplingStrategy`, MultiStageSamplingStrategy, Hierarchical을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `ColumnAwareSamplingStrategy`, ColumnAwareSamplingStrategy, Type-aware을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `ProgressiveSamplingStrategy`, ProgressiveSamplingStrategy, Iterative을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `ParallelBlockSampler`, ParallelBlockSampler, Multi-threaded을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `EnterpriseScaleSampler`: 자동 전략 선택 기능이 있는 주 샘플링 인터페이스
+- `BlockSamplingStrategy`: 블록 기반 병렬 샘플링
+- `MultiStageSamplingStrategy`: 수십억 행 데이터 집합에 대한 계층적 샘플링
+- `ColumnAwareSamplingStrategy`: 타입 인식 적응 샘플링
+- `ProgressiveSamplingStrategy`: 조기 정지를 통한 반복 샘플링
+- `ParallelBlockSampler`: 멀티 스레드 병렬 처리
 
-### Probabilistic Structures
+### 확률적 구조
 
-- 실무 운영 가이드에서 `HyperLogLog`, HyperLogLog, Cardinality을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `CountMinSketch`, CountMinSketch, Frequency을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `BloomFilter`, BloomFilter, Membership을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `SketchFactory`, SketchFactory, Factory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `HyperLogLog`: 카디널리티 추정
+- `CountMinSketch`: 주파수 추정
+- `BloomFilter`: 회원 테스트
+- `SketchFactory`: 스케치 생성 팩토리
 
-### Convenience Functions
+### 편의 함수
 
-- 실무 운영 가이드에서 `sample_large_dataset()`, Quick을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `sample_parallel()`, Parallel을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `estimate_optimal_sample_size()`, Calculate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `classify_dataset_scale()`, Classify을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `create_sketch()`, Factory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `sample_large_dataset()`: 품질 사전 설정이 포함된 빠른 샘플링
+- `sample_parallel()`: 구성 가능한 작업자와의 병렬 샘플링
+- `estimate_optimal_sample_size()`: 통계적으로 최적의 샘플 크기 계산
+- `classify_dataset_scale()`: 스케일 범주별 데이터 집합 분류
+- `create_sketch()`: 스케치를 만들기 위한 팩토리 기능
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 함께 보기
+## 관련 문서
 
-- 실무 운영 가이드에서 Data, Profiling, Guide, Core을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Distributed, Processing, Multi-node을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Statistical, Methods, Sampling을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [데이터 프로파일링 가이드](index.md) - 코어 프로파일링 문서
+- [분산 처리](distributed.md) - 멀티 노드 처리
+- [통계 기법](../statistical-methods.md) - 샘플링 이론 배경

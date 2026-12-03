@@ -141,7 +141,7 @@ store.save(ExpectationSuite.create("customer_suite", "customers"))
 assert store.get("customer_suite").data_asset == "customers"
 ```
 
-## 메모리 저장소
+## 메모리 저장소 <span id="memory-store"></span>
 
 ### 기본 사용법
 

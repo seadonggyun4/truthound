@@ -1,37 +1,22 @@
 # 검증기
 
-`ValidatorDAG()`를 직접 사용하면 같은 검증기 이름을 다시 추가할 때 기존 노드를
-교체하는 동작을 유지합니다. `ValidatorDAG(preserve_instances=True)`는 각 인스턴스를
-서로 다른 노드로 보존합니다. 검증 커널은 이 모드를 사용하므로 같은 알고리즘이나
-표시 이름을 쓰는 검사도 계획된 검사별 결과를 따로 유지합니다.
+Validator 인터페이스 및 등록 시스템.
 
-SDK의 프로세스 내 메모리·CPU·복합 자원 제한 문맥은 호스트 hard limit를 보존하고,
-기존 제한보다 느슨하지 않은 soft limit를 적용한 뒤 예외를 포함한 종료 경로에서
-이전 제한을 복원합니다. 이는 프로세스 전체 제한이지 동시 작업별 격리가 아닙니다.
-해당 OS 기능이 없으면 모니터링을 사용하며, 별도 subprocess sandbox의 hard limit는
-변경하지 않습니다.
+직접 `ValidatorDAG()` 호출자는 이름 기반 대체를 유지합니다. 동일한 검증기 이름을 다시 추가하면 이전 노드를 대체합니다. `ValidatorDAG(preserve_instances=True)`은 각 인스턴스를 별개의 노드 ID로 유지합니다. 유효성 검사 커널은 이 모드를 사용하므로 별도로 계획된 검사는 동일한 알고리즘이나 표시 이름을 사용하는 경우에도 자체 결과를 유지합니다.
 
-표현식 기반 검증의 summary/complete 실패 빈도는 건수 내림차순이며,
-동률이면 원본에서 처음 나타난 순서를 유지합니다. 부분 빈도 제한 경계에서도
-구조화된 빈도와 상세 설명은 같은 순서이며 표본 행 순서나 전체 위반 건수는 바꾸지 않습니다.
+SDK 인-프로세스 메모리, CPU 및 결합된 리소스-한계 컨텍스트는 호스트 하드 제한을 보존하고, 기존 한계보다 더 느슨한 소프트 제한을 적용하지 않으며, 예외를 포함하여 종료에 대한 이전 제한을 복원합니다. 이러한 제한은 프로세스 전체이며 동시 작업 격리가 아닙니다. 관련 OS 시설 사용 모니터링이 없는 플랫폼; 별도의 하위 프로세스 샌드박스 하드 제한은 변경되지 않습니다.
 
-`ValidationDetail.from_dict()`는 `to_dict()`의 값 표현을 복원하며 실패 행 레코드는
-DataFrame으로 돌려줍니다. 행 레코드는 원래 물리적 dtype 스키마를 포함하지 않습니다.
-`ValidationRunResult.from_dict()`는 검사별·실행 전체 문제의 상세와 `ExceptionInfo`의
-분류·추적·재시도 필드를 보존하며 빈 표본 목록을 임의로 null로 바꾸지 않습니다.
+표현식 기반 요약/완전 실패 주파수는 내림차순으로 정렬됩니다. 동일한 빈도는 부분 횟수 제한을 포함하여 첫 번째 발생 순서를 유지합니다. 구조화된 카운트와 사람이 읽을 수 있는 상위 실패 세부 정보는 해당 순서를 공유합니다. 샘플 행 순서 및 총 위반 횟수는 변경되지 않습니다.
 
-`referential_integrity`와 `streaming_referential_integrity`는 원본 열의 null을
-제외한 값이 참조 열에 존재하는지 검사합니다. 고아 값이 없으면 anti-join 결과가
-비어 있어도 문제 목록은 비어 있습니다. 위반 건수는 중복 고아 키를 포함한 **행 수**이며,
-반환 표본은 `sample_size`로 별도 제한되므로 위반 건수와 혼동하면 안 됩니다.
+`ValidationDetail.from_dict()`은 실패한 행 레코드를 포함하여 `to_dict()`에서 생성한 값 표현을 DataFrame로 복원합니다. 행 레코드는 원래 물리적 Dtype 스키마를 인코딩하지 않습니다. `ValidationRunResult.from_dict()`은 검사 및 실행 수준 문제에 대해 구조화된 세부 사항과 `ExceptionInfo` 분류/추적/재시도 필드를 유지합니다. 빈 샘플 목록은 비어 있습니다.
 
-Python API 사용에서 Validator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`referential_integrity` 및 `streaming_referential_integrity`은 null 소스 값을 무시하고 참조 열에 대해 나머지 값을 검증합니다. 고아 값이 없는 데이터 세트는 안티 조인이 비어 있는 경우를 포함하여 아무런 문제가 발생하지 않습니다. 위반은 반복된 고아 키를 포함하여 고아 **rows**를 계산합니다. 반환된 샘플은 독립적으로 `sample_size`으로 제한되며 위반 카운트가 아닙니다.
 
-## 검증기 Base Class
+## 검증기 기본 클래스
 
-Python API 사용에서 `Validator`, Validator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+모든 검증기는 `Validator` 기본 클래스를 상속합니다.
 
-### Definition
+### 정의
 
 ```python
 from truthound.validators.base import Validator
@@ -72,21 +57,21 @@ class Validator(ABC):
         """Declare fine-grained skip conditions."""
 ```
 
-### Class Attributes
+### 클래스 속성
 
-| Python API 사용에서 Attribute을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 유형 | 설명 |
 |-----------|------|-------------|
-| Python API 사용에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Unique 검증기 identifier |
-| Python API 사용에서 `category`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `dependencies`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `set[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Validators을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `provides`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `set[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Capabilities this 검증기 provides |
-| Python API 사용에서 `priority`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `name` | `str` | 고유한 검증자 식별자 |
+| `category` | `str` | 카테고리 (완전성, 유일성 등) |
+| `dependencies` | `set[str]` | 이 전에 실행해야 하는 검증기 |
+| `provides` | `set[str]` | 이 검증기가 제공하는 기능 |
+| `priority` | `int` | 실행 우선 순위 (낮음 = 이전) |
 
-### Methods
+### 메서드
 
 #### `validate()`
 
-Execute 검증 on a LazyFrame.
+LazyFrame에 대한 유효성 검사를 실행합니다.
 
 ```python
 @abstractmethod
@@ -104,7 +89,7 @@ def validate(self, lf: pl.LazyFrame) -> list[ValidationIssue]:
 
 #### `validate_safe()`
 
-Python API 사용에서 Execute을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+오류 처리로 유효성 검사를 실행합니다.
 
 ```python
 def validate_safe(self, lf: pl.LazyFrame) -> ValidatorExecutionResult:
@@ -113,16 +98,16 @@ def validate_safe(self, lf: pl.LazyFrame) -> ValidatorExecutionResult:
 
 #### `validate_with_timeout()`
 
-Python API 사용에서 Execute을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+시간 초과 보호로 유효성 검사를 실행합니다.
 
 ```python
 def validate_with_timeout(self, lf: pl.LazyFrame) -> list[ValidationIssue]:
     """Run validation with timeout protection."""
 ```
 
-#### `get_required_metrics()` (VE-3)
+#### `get_required_metrics()` (VE-3)의 명세
 
-Python API 사용에서 Declare을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+검증자 간에 중복 제거를 위한 공유 메트릭 종속성을 선언합니다.
 
 ```python
 def get_required_metrics(self, columns: list[str]) -> list[MetricKey]:
@@ -138,11 +123,11 @@ def get_required_metrics(self, columns: list[str]) -> list[MetricKey]:
     return []  # Override in subclasses
 ```
 
-Python API 사용에서 `NullValidator`, `NotNullValidator`, `CompletenessRatioValidator`, `UniqueValidator`, `UniqueRatioValidator`, `DistinctCountValidator`, `BetweenValidator`, Validators을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+내장 된 미터법 선언이있는 검증기 : `NullValidator`, `NotNullValidator`, `CompletenessRatioValidator`, `UniqueValidator`, `UniqueRatioValidator`, `DistinctCountValidator`, `BetweenValidator`.
 
-#### `validate_with_metrics()` (VE-3)
+#### `validate_with_metrics()` (VE-3)의 명세
 
-Python API 사용에서 `SharedMetricStore`, Execute, SharedMetricStore을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`SharedMetricStore`의 사전 계산된 메트릭을 사용하여 유효성 검사를 실행합니다.
 
 ```python
 def validate_with_metrics(
@@ -157,9 +142,9 @@ def validate_with_metrics(
     return self.validate(lf)
 ```
 
-#### `should_skip()` (VE-4)
+#### `should_skip()` (VE-4)에 대하여
 
-Python API 사용에서 Decide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이전 결과를 기준으로 이 검증기를 건너뛸지 결정합니다.
 
 ```python
 def should_skip(
@@ -172,13 +157,13 @@ def should_skip(
     """
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
-1. Python API 사용에서 `dependencies`, Whether, FAILED/TIMEOUT/SKIPPED을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. Python API 사용에서 `get_skip_conditions()`, Whether, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 방법은 두 가지 조건을 검사합니다:
+1. `dependencies`이 실패/타임아웃/스킵 상태로 끝났는지 여부.
+2. `get_skip_conditions()`이 이전 결과에 대해 True로 평가되는지 여부.
 
-#### `get_skip_conditions()` (VE-4)
+#### `get_skip_conditions()` (VE-4)에 대하여
 
-Python API 사용에서 Declare을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기본 의존성 실패를 넘어 세분화된 건너뛰기 조건을 선언합니다.
 
 ```python
 def get_skip_conditions(self) -> list[SkipCondition]:
@@ -195,13 +180,13 @@ def get_skip_conditions(self) -> list[SkipCondition]:
     return []
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 검증Issue
+## ValidationIssue
 
-Represents a single 검증 issue.
+단일 유효성 검사 문제를 나타냅니다.
 
-### Definition
+### 정의
 
 ```python
 from truthound.validators.base import ValidationIssue
@@ -231,24 +216,24 @@ class ValidationIssue:
     exception_info: ExceptionInfo | None = None
 ```
 
-### Fields
+### 필드
 
-| Python API 사용에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 유형 | 설명 |
 |-------|------|-------------|
-| Python API 사용에서 `column`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 name (or "*" for 테이블-level) |
-| Python API 사용에서 `issue_type`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `count`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Number을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `severity`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Severity`, Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Issue을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `details`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Human-readable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `expected`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Expected을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `actual`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Actual을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `sample_values`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Sample을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `result`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | `검증Detail \ | Python API 사용에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Structured 결과 detail (VE-2) |
-| Python API 사용에서 `validator_name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Name을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `success`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Whether the 검증 passed |
-| Python API 사용에서 `exception_info`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 ExceptionInfo을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Exception, VE-5을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `column` | `str` | 열 이름 (또는 테이블 레벨의 경우 "*") |
+| `issue_type` | `str` | 문제 유형(e.g., "null_values", "out_of_range") |
+| `count` | `int` | 영향받는 행 수 |
+| `severity` | `Severity` | 심각도 문제 |
+| `details` | `str \| None` | 사람이 읽을 수 있는 설명 |
+| `expected` | `Any \| None` | 예상된 값 또는 제약 조건 |
+| `actual` | `Any \| None` | 실제 값을 찾았습니다 |
+| `sample_values` | `list[Any] \| None` | 문제적 값의 샘플 |
+| `result` | `ValidationDetail \| None` | 구조화된 결과 세부 정보 (VE-2) |
+| `validator_name` | `str \| None` | 이 문제를 만든 검증기의 이름 |
+| `success` | `bool` | 유효성 검사 통과 여부 |
+| `exception_info` | `ExceptionInfo \| None` | 검증 실패 시 예외 컨텍스트(VE-5) |
 
-### Convenience Properties (VE-2)
+### 편의 시설(VE-2)
 
 ```python
 @property
@@ -264,7 +249,7 @@ def debug_query(self) -> str | None:
     """Delegates to result.debug_query."""
 ```
 
-### Methods
+### 메서드
 
 ```python
 def to_dict(self) -> dict:
@@ -272,14 +257,13 @@ def to_dict(self) -> dict:
     Includes result and exception_info when present."""
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 검증RunResult 통합
+## ValidationRunResult 연동
 
-Python API 사용에서 ValidationRunResult, Validators을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-런타임 output returned by `th.check()`.
+검증기는 `ValidationRunResult`으로 문제를 공급하며, 이는 `th.check()`에 의해 반환되는 표준 런타임 출력입니다.
 
-### Definition
+### 정의
 
 ```python
 from truthound.core.results import CheckResult, ValidationRunResult
@@ -296,16 +280,16 @@ class ValidationRunResult:
     metadata: dict[str, Any]
 ```
 
-### What 검증기 Contribute
+### Validator가 기여하는 것
 
-| Python API 사용에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 설명 |
 |-------|-------------|
-| Python API 사용에서 `checks`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Per-check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `issues`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Flattened issues emitted by 검증기 |
-| Python API 사용에서 `execution_issues`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `catch_exceptions=True`, Exceptions, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `metadata`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Planner을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `checks` | 검증기/검사 이름으로 그룹화된 검사 실행 결과 |
+| `issues` | 검증기가 내보낸 문제 플랫 |
+| `execution_issues` | `catch_exceptions=True`에서의 예외 |
+| `metadata` | 실행을 위한 플래너, 컨텍스트 및 아티팩트 정보 |
 
-### Usage
+### 사용법
 
 ```python
 import truthound as th
@@ -337,16 +321,16 @@ class CheckResult:
     metadata: dict[str, Any] = field(default_factory=dict)
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+이 두 가지 질문에 대답하는 안정적인 방법을 제공합니다.
 
-- Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- "검증자/검사에서 무엇을 생산했습니까?"
+- "모든 과정에서 어떤 문제가 발생 했습니까?"
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Severity Enum
+## 심각성 열거
 
-Python API 사용에서 Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+심각도 수준은 검증 문제의 중요성을 나타냅니다.
 
 ```python
 from truthound.types import Severity
@@ -358,19 +342,19 @@ class Severity(str, Enum):
     CRITICAL = "critical"
 ```
 
-### Severity Guidelines
+### 심각도 지침
 
-| Python API 사용에서 Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Default, Threshold을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 심각도 | 용도 | 기본 임계값 |
 |----------|---------|-------------------|
-| Python API 사용에서 `LOW`, LOW을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Minor을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `MEDIUM`, MEDIUM을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Issues을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `HIGH`, HIGH을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Significant issues affecting 데이터 품질 | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `CRITICAL`, CRITICAL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Blocking을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `LOW` | 사소한 문제, 정보 | 영향받는 행 < 5% |
+| `MEDIUM` | 해결해야 할 문제 | 영향받는 행 5~20% |
+| `HIGH` | 데이터 품질에 영향을 미치는 중요한 문제 | 영향받는 행 20~50% |
+| `CRITICAL` | 문제 차단, 데이터 사용 불가능 | 영향받는 행 > 50% |
 
-!!! info "참고"
-Python API 사용에서 Truthound, `INFO`, `LOW`, INFO, LOW을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+!!! info "정보 심각도 수준 없음"
+    Truthound은 `INFO` 심각도 수준이 없습니다. 가장 낮은 수준은 `LOW`입니다.
 
-### Comparison Support
+### 비교 지원
 
 ```python
 # Severity supports comparison operators (custom __ge__, __gt__, __le__, __lt__)
@@ -380,13 +364,13 @@ Severity.CRITICAL > Severity.HIGH # True
 Severity.LOW < Severity.MEDIUM    # True
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
 ## ValidatorConfig
 
-Immutable 설정 for 검증기.
+검증자를 위한 불변의 구성.
 
-### Definition
+### 정의
 
 ```python
 from truthound.validators.base import ValidatorConfig
@@ -413,28 +397,28 @@ class ValidatorConfig:
     partial_failure_mode: str = "collect"   # "collect" | "skip" | "raise"
 ```
 
-### Fields
+### 필드
 
-| Python API 사용에서 Field을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 필드 | 유형 | 기본값 | 설명 |
 |-------|------|---------|-------------|
-| Python API 사용에서 `columns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `tuple[str, ...]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 to validate |
-| Python API 사용에서 `exclude_columns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `tuple[str, ...]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 to exclude |
-| Python API 사용에서 `severity_override`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `Severity`, Severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Override을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `sample_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `5`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Number을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `mostly`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Pass을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `timeout_seconds`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `float`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `300.0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Timeout for 검증 |
-| Python API 사용에서 `graceful_degradation`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Skip을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `log_errors`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Log을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `result_format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 ResultFormat을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 ResultFormatConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `SUMMARY`, SUMMARY을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Detail, VE-1을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `catch_exceptions`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Isolate, VE-5을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `max_retries`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `0`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Retry, VE-5을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `partial_failure_mode`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `"collect"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `"collect"`, `"skip"`, `"raise"`, VE-5을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `columns` | `tuple[str, ...]` | `None` | 검사할 열 |
+| `exclude_columns` | `tuple[str, ...]` | `None` | 제외할 열 |
+| `severity_override` | `Severity` | `None` | 계산된 심각도 재정의 |
+| `sample_size` | `int` | `5` | 수집할 표본 값 수 |
+| `mostly` | `float` | `None` | 통과한 행의 비율이 지정한 기준(0.0~1.0)을 충족하면 검사를 통과합니다. |
+| `timeout_seconds` | `float` | `300.0` | 유효성 검사 시간 초과 |
+| `graceful_degradation` | `bool` | `True` | 실패로 처리하는 대신 오류가 난 항목을 건너뛰기 |
+| `log_errors` | `bool` | `True` | 오류가 발생할 때 로그 |
+| `result_format` | `ResultFormat \| ResultFormatConfig` | `SUMMARY` | 결과 세부 수준 (VE-1) |
+| `catch_exceptions` | `bool` | `True` | (VE-5) 중단 대신 예외 분리 |
+| `max_retries` | `int` | `0` | 일시적인 오류에 대한 재시도 횟수 (VE-5) |
+| `partial_failure_mode` | `str` | `"collect"` | 부분 실패 처리 방법 : `"collect"` (부분 결과 수집), `"skip"` (디카드 제거), `"raise"` (재 인상) (VE-5) |
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Creating 사용자 정의 검증기s
+## 사용자 정의 검증기 만들기
 
-### Simple Example
+### 간단한 예 <span id="simple-example"></span>
 
 ```python
 from truthound.validators.base import Validator, ValidationIssue, ValidatorConfig
@@ -474,7 +458,7 @@ class PositiveValidator(Validator):
         return issues
 ```
 
-### Using with th.check()
+### th.check() 사용
 
 ```python
 import truthound as th
@@ -491,11 +475,9 @@ BUILTIN_VALIDATORS["positive"] = PositiveValidator
 report = th.check("data.csv", validators=["positive"])
 ```
 
-### Using the @검증기 Decorator
+### @validator 데코레이터 사용하기
 
-Python API 사용에서 `@validator`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 `True`, `False`, True, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`@validator` 데코레이터는 값 수준 유효성 검사 함수에서 사용자 지정 유효성 검사를 만드는 간단한 방법을 제공합니다. 이 함수는 단일 값을 가져와서 유효한 경우 `True`을 반환해야 하며 유효하지 않은 경우 `False`를 반환합니다.
 
 ```python
 import truthound as th
@@ -514,71 +496,70 @@ def is_valid_email_domain(value: str) -> bool:
 report = th.check("data.csv", validators=[is_positive, is_valid_email_domain])
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+데코레이터:
 
-- Python API 사용에서 `CustomValidator`, Wraps, CustomValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 Automatically을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 Calculates, HIGH, MEDIUM, LOW을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `CustomValidator` 클래스에서 함수를 래핑합니다.
+- 모든 적용 가능한 열에 자동으로 유효성 검사 적용
+- 실패율에 근거를 둔 엄격을 산출합니다 (>30% = 높은, >10% = 중간, 그렇지 않으면 낮은)
+- 함수 이름을 검증기 이름으로 사용합니다
 
-Python API 사용에서 DataFrame을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-Python API 사용에서 `Validator`, LazyFrame, Validator, Simple, Example을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+DataFrame 또는 LazyFrame 전체에 액세스해야 하는 더 복잡한 유효성 검사 로직의 경우 대신 `Validator` 서브클래스(위의 [간단한 예](#simple-example) 참조)를 직접 사용해야 합니다.
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Built-in 검증기
+## 내장 검증기
 
-### Completeness
+### 완전성
 
-| 검증기 | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 검증기 | 설명 |
 |-----------|-------------|
-| Python API 사용에서 `NullValidator`, NullValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `NotNullValidator`, NotNullValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Ensure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `CompletenessRatioValidator`, CompletenessRatioValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `NullValidator` | null 값 확인 |
+| `NotNullValidator` | null이 없는지 확인 |
+| `CompletenessRatioValidator` | 완료율 확인 |
 
-### Uniqueness
+### 고유성
 
-| 검증기 | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 검증기 | 설명 |
 |-----------|-------------|
-| Python API 사용에서 `DuplicateValidator`, DuplicateValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `UniqueValidator`, UniqueValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Ensure 컬럼 uniqueness |
-| Python API 사용에서 `PrimaryKeyValidator`, PrimaryKeyValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `DuplicateValidator` | 중복된 행 확인 |
+| `UniqueValidator` | 열 고유성 보장 |
+| `PrimaryKeyValidator` | 기본 키 제약 조건 검증 |
 
-### Range
+### 범위
 
-| 검증기 | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 검증기 | 설명 |
 |-----------|-------------|
-| Python API 사용에서 `RangeValidator`, RangeValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `BetweenValidator`, BetweenValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Check을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `PositiveValidator`, PositiveValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Ensure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `NonNegativeValidator`, NonNegativeValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Ensure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `RangeValidator` | 숫자 범위 확인 |
+| `BetweenValidator` | 값 범위 확인 |
+| `PositiveValidator` | 값이 양수인지 확인 |
+| `NonNegativeValidator` | 음수가 아닌 값 보장 |
 
-### Format
+### 형식
 
-| 검증기 | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 검증기 | 설명 |
 |-----------|-------------|
-| Python API 사용에서 `EmailValidator`, EmailValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `PhoneValidator`, PhoneValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `URLValidator`, URLValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Validate, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `RegexValidator`, RegexValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Custom을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `EmailValidator` | 이메일 형식 검증 |
+| `PhoneValidator` | 전화 형식 검사 |
+| `URLValidator` | URL 형식 검사 |
+| `RegexValidator` | 사용자 정의 정규식 패턴 |
 
 ### 스키마
 
-| 검증기 | Python API 사용에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 검증기 | 설명 |
 |-----------|-------------|
-| Python API 사용에서 `TypeValidator`, TypeValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `ColumnExistsValidator`, ColumnExistsValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Check 컬럼 presence |
-| Python API 사용에서 `SchemaValidator`, SchemaValidator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Full 스키마 검증 |
+| `TypeValidator` | 데이터 형식 검증 |
+| `ColumnExistsValidator` | 열 존재 확인 |
+| `SchemaValidator` | 전체 스키마 유효성 검사 |
 
-Python API 사용에서 Validators, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+전체 검증자 문서(289개의 검증자)는 [검증기 가이드](../guides/validators.md)을 참조하십시오.
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Error Handling
+## 오류 처리
 
-### 검증TimeoutError
+### ValidationTimeoutError
 
-Python API 사용에서 Raised을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+유효성 검사가 설정된 시간 초과를 초과할 때 발생합니다.
 
 ```python
 from truthound.validators.base import ValidationTimeoutError
@@ -591,7 +572,7 @@ except ValidationTimeoutError as e:
 
 ### ColumnNotFoundError
 
-Python API 사용에서 Raised을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+필요한 열을 찾을 수 없을 때 발생합니다.
 
 ```python
 from truthound.validators.base import ColumnNotFoundError
@@ -605,7 +586,7 @@ except ColumnNotFoundError as e:
 
 ### ValidatorExecutionResult
 
-결과 of 검증 with error handling.
+오류 처리와 함께 유효성 검사 결과.
 
 ```python
 from truthound.validators.base import ValidatorExecutionResult, ValidationResult
@@ -629,11 +610,11 @@ if result.partial_issues:
     print(f"Partial results collected: {len(result.partial_issues)}")
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## SkipCondition (VE-4)
+## SkipCondition (VE-4)에 대하여
 
-Python API 사용에서 Declares, Validator을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이전 결과를 기반으로 검증기를 건너뛸 때를 선언합니다.
 
 ```python
 from truthound.validators.base import SkipCondition
@@ -645,15 +626,15 @@ class SkipCondition:
     reason_template: str = "Skipped due to {depends_on} {skip_when}"
 ```
 
-Python API 사용에서 Modes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**skip_when의 형태:**
 
-| Python API 사용에서 Mode을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Skip을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 모드 | 건너뛰기 |
 |------|-----------|
-| Python API 사용에서 `"failed"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Upstream, FAILED, TIMEOUT을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `"critical"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Upstream, CRITICAL-severity을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `"any_issue"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Upstream을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `"failed"` | 업스트림이 실패 또는 TIMEOUT 종료됨 |
+| `"critical"` | CRITICAL-Severity 이슈를 발생시킨 업스트림 |
+| `"any_issue"` | 업스트림은 모든 문제를 생성 |
 
-Python API 사용에서 Usage을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**사용법:**
 
 ```python
 class RangeValidator(Validator):
@@ -664,11 +645,11 @@ class RangeValidator(Validator):
         ]
 ```
 
-Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## ExceptionInfo (VE-5)
+## ExceptionInfo (VE-5)에 대하여
 
-Python API 사용에서 Detailed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+자동 분류와 자세한 예외 정보.
 
 ```python
 from truthound.validators.base import ExceptionInfo
@@ -688,16 +669,16 @@ class ExceptionInfo:
     failure_category: str = "unknown"
 ```
 
-Python API 사용에서 Exception, Classification을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**예외 분류:**
 
-| Python API 사용에서 Category을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Exception, Types을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 분류 | 예외 유형 |
 |----------|----------------|
-| Python API 사용에서 `transient`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `TimeoutError`, `ConnectionError`, `OSError`, `ValidationTimeoutError`, TimeoutError, ConnectionError, OSError, ValidationTimeoutError을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `configuration`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 `ValueError`, `TypeError`, `KeyError`, `ColumnNotFoundError`, ValueError, TypeError, KeyError, ColumnNotFoundError을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `data`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 Polars, `ComputeError`, `SchemaError`, ComputeError, SchemaError을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| Python API 사용에서 `permanent`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `transient` | `TimeoutError`, `ConnectionError`, `OSError`, `ValidationTimeoutError` |
+| `configuration` | `ValueError`, `TypeError`, `KeyError`, `ColumnNotFoundError` |
+| `data` | Polars `ComputeError`, `SchemaError` |
+| `permanent` | 다른 모든 예외 |
 
-Python API 사용에서 Factory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+**팩토리:**
 
 ```python
 info = ExceptionInfo.from_exception(
@@ -709,8 +690,8 @@ print(info.failure_category)  # e.g., "transient"
 print(info.is_retryable)      # True for transient errors
 ```
 
-## 함께 보기
+## 관련 문서
 
-- Python API 사용에서 Validators, Guide을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 Custom, Validator, Tutorial, Step-by-step을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- Python API 사용에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [검증기 가이드](../guides/validators.md) - 모든 289 검증기
+- [사용자 정의 검증기 튜토리얼](../tutorials/custom-validator.md) - 단계별 가이드
+- [th.check()](core-functions.md#thcheck) - 검증기 사용

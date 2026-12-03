@@ -1,24 +1,24 @@
-# Realtime 체크포인트 Commands
+# 실시간 체크포인트 명령
 
-Manage streaming 검증 체크포인트.
+스트리밍 유효성 체크포인트을 관리합니다.
 
 ## 개요
 
-CLI 명령 실행에서 Checkpoints을(를) 다루는 항목입니다:
+체크포인트를 사용하면 스트리밍 유효성 검사 파이프라인의 상태를 저장하고 복원할 수 있습니다. 다음 용도로 유용합니다.
 
-- Resuming 검증 after a 실패
-- 감사ing 검증 history
-- Debugging streaming 파이프라인
+- 실패 후 유효성 검사 다시 시작
+- 검사 기록 감사
+- 스트리밍 파이프라인 디버깅
 
-## Commands
+## 명령
 
-| CLI 명령 실행에서 Command을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 명령 | 설명 |
 |---------|-------------|
-| CLI 명령 실행에서 `list`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | List available streaming 검증 체크포인트 |
-| CLI 명령 실행에서 `show`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Show details of a specific 체크포인트 |
-| CLI 명령 실행에서 `delete`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Delete a 체크포인트 |
+| [`list`](list.md) | 사용 가능한 스트리밍 체크포인트 목록 |
+| [`show`](show.md) | 특정 체크포인트의 상세 정보 보기 |
+| [`delete`](delete.md) | 체크포인트 삭제 |
 
-## Quick 레퍼런스
+## 빠른 참조
 
 ```bash
 # List all checkpoints
@@ -37,11 +37,11 @@ truthound realtime checkpoint delete abc12345
 truthound realtime checkpoint delete abc12345 --force
 ```
 
-## 체크포인트 Storage
+## 체크포인트 저장소
 
-CLI 명령 실행에서 JSON, `./checkpoints/`, `checkpoint_{id}.json`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+기본적으로 체크포인트는 `./checkpoints/` 디렉토리에 저장됩니다. 각 체크포인트는 명명 규칙 `checkpoint_{id}.json`이있는 JSON 파일로 저장됩니다.
 
-## Related Commands
+## 관련 명령
 
-- CLI 명령 실행에서 `realtime validate`, Validate을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [`realtime monitor`](../monitor.md) - Monitor streaming 파이프라인
+- [`realtime validate`](../validate.md) - 스트리밍 데이터 검증
+- [`realtime monitor`](../monitor.md) - 스트리밍 파이프라인 모니터링

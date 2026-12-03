@@ -1,38 +1,38 @@
-# 마이그레이션 to Truthound 3.0
+# Truthound 3.0으로 마이그레이션
 
-## Summary
+## 요약
 
-실무 운영 가이드에서 Truthound을(를) 다루는 항목입니다:
+Truthound 3.0에서는 검증 실행 경로에서 2.x 호환 계층을 제거했습니다. 업그레이드할 때 다음 변경 사항을 확인하세요.
 
-- 실무 운영 가이드에서 ValidationRunResult, `th.check()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 TruthoundContext, Truthound, `.truthound/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `compare`, `truthound.drift.compare`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `CheckpointResult.validation_result`, CheckpointResult.validation_result을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `th.check()`는 `ValidationRunResult`를 반환합니다.
+- 기본 실행 환경은 `TruthoundContext`이며 작업 파일은 `.truthound/`에 저장됩니다.
+- `compare`를 가져오는 경로가 `truthound.drift.compare`로 바뀌었습니다.
+- `CheckpointResult.validation_result` 삭제
+- 사용자 정의 검증기는 하위 클래스 대신 선언형 팩토리로 등록합니다.
 
-## Fast Diagnostic
+## 빠른 진단
 
-실무 운영 가이드에서 Run을(를) 다루는 항목입니다:
+먼저 마이그레이션 진단 명령을 실행하세요.
 
 ```bash
 truthound doctor . --migrate-2to3
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이 명령은 프로젝트에서 2.x 방식으로 작성된 코드를 찾아 대체 방법을 출력합니다.
 
-## API Mapping
+## API 매핑
 
-| 실무 운영 가이드에서 Pattern을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Replacement을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 2.x 패턴 | 3.0 교체 |
 | --- | --- |
-| 실무 운영 가이드에서 `report = th.check(data)`, `report`, `Report`, Report을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ValidationRunResult, `run = th.check(data)`, `run`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `report.validation_run`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 ValidationRunResult, `th.check()`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `from truthound import compare`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `from truthound.drift import compare`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `CheckpointResult.validation_result`, CheckpointResult.validation_result을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `CheckpointResult.validation_run`, `CheckpointResult.validation_view`, CheckpointResult.validation_run, CheckpointResult.validation_view을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 검증기 subclass authoring | 실무 운영 가이드에서 `CheckSpecFactory`, CheckSpecFactory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `report`이 `Report`인 `report = th.check(data)` | `run`이 `ValidationRunResult`인 `run = th.check(data)` |
+| `report.validation_run` | `th.check()`이 직접 반환한 `ValidationRunResult` 사용 |
+| `from truthound import compare` | `from truthound.drift import compare` |
+| `CheckpointResult.validation_result` | `CheckpointResult.validation_run` 또는 `CheckpointResult.validation_view` |
+| 검증기 하위 클래스 작성 | 선언형 `CheckSpecFactory` 등록 |
 
-## Before and After
+## 변경 전후 예제
 
-### 검증
+### 검사
 
 ```python
 # 2.x
@@ -73,56 +73,56 @@ view = checkpoint_result.validation_view
 print(view.statistics.total_issues)
 ```
 
-## Zero-설정 Changes
+## 제로 설정 변경
 
-실무 운영 가이드에서 Truthound, `.truthound/`을(를) 다루는 항목입니다:
+Truthound 3.0은 `.truthound/`를 자동으로 만듭니다. 기존에 직접 관리하던 기준 데이터와 실행 산출물은 이 디렉터리 아래의 다음 위치에서 확인할 수 있습니다.
 
-- 실무 운영 가이드에서 `.truthound/config.yaml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `.truthound/catalog/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `.truthound/baselines/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `.truthound/runs/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `.truthound/docs/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `.truthound/plugins/`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `.truthound/config.yaml`
+- `.truthound/catalog/`
+- `.truthound/baselines/`
+- `.truthound/runs/`
+- `.truthound/docs/`
+- `.truthound/plugins/`
 
-실무 운영 가이드에서 `truthound.yaml`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`truthound.yaml`로 기본 설정을 재정의할 수 있습니다. 이 파일 없이도 실행을 시작할 수 있습니다.
 
-## Reporter and Docs 마이그레이션
+## 리포터 및 문서 마이그레이션
 
-실무 운영 가이드에서 Reporter을(를) 다루는 항목입니다:
+리포터 플러그인과 직접 렌더링 코드는 다음과 같이 사용해야 합니다.
 
-- 실무 운영 가이드에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `render(run_result, *, context)`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `RunPresentation`, RunPresentation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `execution_mode`, `planned_execution_mode`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- 표준 입력: `ValidationRunResult`
+- 렌더링 메서드: `render(run_result, *, context)`
+- 공통 표시 모델: `RunPresentation`
+- 실제 런타임 동작에 대한 `execution_mode` 및 플래너 의도에 대한 `planned_execution_mode`
 
-실무 운영 가이드에서 `Report`, `truthound.stores.results.ValidationResult`, Report, ValidationResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+`Report` 또는 `truthound.stores.results.ValidationResult`을 표준 런타임 입력으로 사용하지 마십시오.
 
-## Extension 마이그레이션
+## 확장 기능 마이그레이션
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 다루는 항목입니다:
+상속으로 작성한 사용자 정의 검증기는 선언형 팩토리를 사용하도록 수정하세요.
 
-- 실무 운영 가이드에서 `CheckSpecFactory`, CheckSpecFactory을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `CheckSpec`, CheckSpec을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- `CheckSpecFactory`를 등록합니다.
+- 팩토리에서 `CheckSpec`을 반환합니다.
+- 실행 계획과 결과 집계는 플래너와 런타임에 맡깁니다.
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이것은 3.0에서 장기적인 호환성을 위해 지원되는 경로입니다.
 
-## Acceptance Checklist
+## 업그레이드 후 확인할 항목
 
-- [ ] `truthound doctor . --migrate-2to3` 리포트 no blocking patterns
-- 실무 운영 가이드에서 `Report`, Report을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `compare`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [ ] 체크포인트 integrations use `validation_run` or `validation_view`
-- 실무 운영 가이드에서 ValidationRunResult을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 `report.validation_run`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [ ] `truthound doctor . --migrate-2to3` 실행 결과에 마이그레이션을 막는 항목이 없다.
+- [ ] 반환값이 `Report`라고 가정하는 코드가 없다.
+- [ ] 최상위 패키지에서 `compare`를 가져오던 코드를 새 경로로 변경했다.
+- [ ] 체크포인트 연동 코드에서 `validation_run` 또는 `validation_view`를 사용한다.
+- [ ] 사용자 정의 리포터가 `ValidationRunResult`를 입력으로 받는다.
+- [ ] 문서와 예제에서 `report.validation_run` 참조를 교체했다.
 
-## Related Reading
+## 함께 읽을 문서
 
 - [아키텍처](../concepts/architecture.md)
-- 실무 운영 가이드에서 Zero-Config, Context을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- [릴리스 노트: Truthound 3.0](../releases/truthound-3.0.md)
+- [제로 설정 컨텍스트](../concepts/zero-config.md)
+- [출시 정보: Truthound 3.0](../releases/truthound-3.0.md)
 
-## Result persistence contracts
+## 결과 저장 계약
 
 새 저장소 DTO는 내장 `_validation_run_contract` 버전 2를 사용합니다.
 표시 이름으로 근거를 재배정하지 않고, 결과 형식에서 선택한 상세를 포함해

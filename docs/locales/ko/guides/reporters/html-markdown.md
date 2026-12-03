@@ -1,6 +1,6 @@
-# HTML & Markdown 리포터
+# HTML 및 마크다운 리포터
 
-실무 운영 가이드에서 HTML, Reporters, Markdown을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+HTML 및 Markdown 형식으로 유효성 검사 보고서를 생성하는 리포터.
 
 Profile과 Validation은 전달된 Core 결과에 별도 공개 통계 필터를 적용하지 않습니다.
 호스팅 애플리케이션은 renderer 외부에서 접근 권한을 제어하며 공개 여부에 따라
@@ -31,9 +31,9 @@ PDF의 긴 섹션과 표는 다음 페이지로 이어질 수 있습니다. 장�
 측정값 0으로 대체하지 않습니다. 유한한 왜도·첨도, 다른 통계와 원본 값은
 그대로 유지합니다. 모든 비유한 값을 정제하는 기능은 아닙니다.
 
-## HTML Reporter
+## HTML 리포터
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters import get_reporter
@@ -42,23 +42,23 @@ reporter = get_reporter("html")
 html_output = reporter.render(run_result)
 ```
 
-### 설정 Options
+### 설정 옵션
 
-실무 운영 가이드에서 HTML, `HTMLReporterConfig`, HTMLReporterConfig을(를) 다루는 항목입니다:
+`HTMLReporterConfig`은 다음 옵션을 제공합니다.
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `template`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Custom, Jinja2을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `template_path`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Template 파일 path |
-| 실무 운영 가이드에서 `inline_css`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 HTML, Inline, CSS을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `include_js`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Include, JavaScript을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `theme`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"light"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Theme을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `include_charts`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Include을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `responsive`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Responsive을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `template` | `str \| None` | `None` | 사용자 정의 Jinja2 템플릿 |
+| `template_path` | `str \| None` | `None` | 템플릿 파일 경로 |
+| `inline_css` | `bool` | `True` | HTML 인라인 CSS |
+| `include_js` | `bool` | `True` | 포함하십시오 JavaScript |
+| `theme` | `str` | `"light"` | 테마 ("빛", "어두운") |
+| `include_charts` | `bool` | `True` | 차트 포함 |
+| `responsive` | `bool` | `True` | 반응형 디자인 |
 
 ### 사용 예시
 
-#### Basic HTML 리포트
+#### 기본 HTML 보고서
 
 ```python
 from truthound.reporters import get_reporter
@@ -70,14 +70,14 @@ html_output = reporter.render(result)
 reporter.write(result, "validation_report.html")
 ```
 
-#### Dark Theme
+#### 어두운 테마
 
 ```python
 reporter = get_reporter("html", theme="dark")
 html_output = reporter.render(result)
 ```
 
-#### Custom Template
+#### 사용자 정의 템플릿
 
 ```python
 custom_template = """
@@ -100,48 +100,48 @@ reporter = get_reporter("html", template=custom_template)
 html_output = reporter.render(result)
 ```
 
-#### Using Template 파일
+#### 템플릿 파일 사용
 
 ```python
 reporter = get_reporter("html", template_path="templates/my_report.html")
 html_output = reporter.render(result)
 ```
 
-### Default Template Features
+### 기본 템플릿 기능
 
-실무 운영 가이드에서 HTML을(를) 다루는 항목입니다:
+기본 HTML 템플릿은 다음과 같습니다.
 
-1. 실무 운영 가이드에서 Summary, Section, Overall을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-2. 실무 운영 가이드에서 Severity, Analysis, Donut, ApexCharts을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-3. **Issues 테이블**: Sortable/filterable 테이블
-4. 실무 운영 가이드에서 Detail, Information, Detailed을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. 실무 운영 가이드에서 Responsive, Design, Mobile을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+1. **요약 섹션**: 전체 통계 및 상태
+2. **심각도 분석**: 도넛 차트 (ApexCharts)
+3. **문제 표**: 정렬/필터 가능 테이블
+4. **상세 정보**: 각 검증자 결과에 대한 자세한 정보
+5. **반응형 디자인**: 모바일 최적화
 
-### Template Context Variables
+### 템플릿 컨텍스트 변수
 
-실무 운영 가이드에서 Variables을(를) 다루는 항목입니다:
+사용자 정의 템플릿에서 사용할 수 있는 변수:
 
-| 실무 운영 가이드에서 Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 변수 | 유형 | 설명 |
 |----------|------|-------------|
-| 실무 운영 가이드에서 `result`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `RunPresentation`, RunPresentation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Shared을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `title`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 리포트 title |
-| 실무 운영 가이드에서 `timestamp`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Generation을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 HTML, `HTMLReporterConfig`, HTMLReporterConfig을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Reporter 설정 |
-| 실무 운영 가이드에서 `statistics`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `dict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Statistics을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `result` | `RunPresentation` | 공유된 리포터 발표 모델 |
+| `title` | `str` | 제목 보고 |
+| `timestamp` | `str` | 세대 시간 |
+| `config` | `HTMLReporterConfig` | 리포터 설정 |
+| `statistics` | `dict` | 통계 정보 |
 
-### Dependencies
+### 의존성
 
-실무 운영 가이드에서 HTML, Reporter, Jinja2을(를) 다루는 항목입니다:
+HTML Reporter는 Jinja2 템플릿 엔진을 사용합니다.
 
 ```bash
 pip install jinja2
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## Markdown Reporter
+## 마크다운 리포터
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters import get_reporter
@@ -150,22 +150,22 @@ reporter = get_reporter("markdown")
 md_output = reporter.render(run_result)
 ```
 
-### 설정 Options
+### 설정 옵션
 
-실무 운영 가이드에서 `MarkdownReporterConfig`, MarkdownReporterConfig을(를) 다루는 항목입니다:
+`MarkdownReporterConfig`은 다음 옵션을 제공합니다.
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `include_toc`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Include 테이블 of contents |
-| 실무 운영 가이드에서 `heading_level`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `1`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Starting을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `include_badges`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Include을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `table_style`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"github"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 테이블 style |
-| 실무 운영 가이드에서 `include_details`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Include을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `include_statistics`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Include을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `include_toc` | `bool` | `True` | 목차 포함 |
+| `heading_level` | `int` | `1` | 제목 레벨 시작 (1-6) |
+| `include_badges` | `bool` | `True` | shields.io 배지 포함 |
+| `table_style` | `str` | `"github"` | 표 스타일 |
+| `include_details` | `bool` | `True` | 상세 정보 섹션 포함 |
+| `include_statistics` | `bool` | `True` | 통계 섹션 포함 |
 
 ### 사용 예시
 
-#### Basic Markdown
+#### 기본 마크다운
 
 ```python
 from truthound.reporters import get_reporter
@@ -174,7 +174,7 @@ reporter = get_reporter("markdown")
 md_output = reporter.render(result)
 ```
 
-실무 운영 가이드에서 Output을(를) 다루는 항목입니다:
+출력 예:
 ```markdown
 # Validation Report
 
@@ -217,34 +217,34 @@ md_output = reporter.render(result)
 - **Message**: 3 values out of range
 ```
 
-#### Disable Badges
+#### 배지 비활성화
 
 ```python
 reporter = get_reporter("markdown", include_badges=False)
 ```
 
-#### Disable 테이블 of Contents
+#### 목차 비활성화
 
 ```python
 reporter = get_reporter("markdown", include_toc=False)
 ```
 
-#### Adjust Heading Level
+#### 제목 단계 조정
 
-실무 운영 가이드에서 Heading을(를) 다루는 항목입니다:
+문서에 삽입할 때 제목 수준을 조정할 수 있습니다.
 
 ```python
 # Start from h2
 reporter = get_reporter("markdown", heading_level=2)
 ```
 
-### shields.io Badges
+### shields.io 배지
 
-실무 운영 가이드에서 `include_badges=True`, True을(를) 다루는 항목입니다:
+`include_badges=True`이 되면 다음 배지가 생성됩니다.
 
-- 실무 운영 가이드에서 Status, Badge, Pass, Fail을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Pass, Rate, Badge, Color을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Issues, Badge, Shows을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- **상태 배지**: 패스 (녹색) / 실패 (빨간색)
+- **패스 레이트 배지**: 색상은 비율에 따라
+- **문제 배지**: 문제 수 표시
 
 ```markdown
 ![Status](https://img.shields.io/badge/Status-PASSED-green)
@@ -252,13 +252,13 @@ reporter = get_reporter("markdown", heading_level=2)
 ![Issues](https://img.shields.io/badge/Issues-0-brightgreen)
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 테이블 Reporter (SDK)
+## 표 리포터 (SDK)
 
-실무 운영 가이드에서 ASCII/Unicode, SDK을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+SDK에서 제공하는 ASCII/Unicode 테이블 리포터입니다.
 
-### Basic Usage
+### 기본 사용법
 
 ```python
 from truthound.reporters.sdk import TableReporter
@@ -267,22 +267,22 @@ reporter = TableReporter()
 table_output = reporter.render(run_result)
 ```
 
-### 설정 Options
+### 설정 옵션
 
-실무 운영 가이드에서 `TableReporterConfig`, TableReporterConfig을(를) 다루는 항목입니다:
+`TableReporterConfig`은 다음 옵션을 제공합니다.
 
-| 실무 운영 가이드에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 유형 | 기본값 | 설명 |
 |--------|------|---------|-------------|
-| 실무 운영 가이드에서 `style`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"ascii"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 테이블 style |
-| 실무 운영 가이드에서 `include_passed`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Include passed 검증기 |
-| 실무 운영 가이드에서 `max_column_width`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `50`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Maximum 컬럼 width |
-| 실무 운영 가이드에서 `columns`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `list[str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `["validator", "column", "severity", "message"]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 컬럼 to display |
-| 실무 운영 가이드에서 `sort_by`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"severity"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Sort을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `sort_ascending`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Ascending을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `style` | `str` | `"ascii"` | 표 스타일 |
+| `include_passed` | `bool` | `False` | 전달된 검증기 포함 |
+| `max_column_width` | `int` | `50` | 최대 열 너비 |
+| `columns` | `list[str]` | `["validator", "column", "severity", "message"]` | 표시할 열 |
+| `sort_by` | `str \| None` | `"severity"` | 정렬 기준 |
+| `sort_ascending` | `bool` | `False` | 정렬 |
 
-### 테이블 Styles
+### 표 스타일
 
-#### ASCII (Default)
+#### ASCII (기본값)
 ```
 +------------+--------+----------+---------------------------+
 | validator  | column | severity | message                   |
@@ -300,7 +300,7 @@ table_output = reporter.render(run_result)
 | RangeValidator | age | high     | 3 values out of range  |
 ```
 
-#### Grid (Unicode)
+#### 그리드 (유니코드)
 ```
 ╔════════════╤════════╤══════════╤═══════════════════════════╗
 ║ validator  │ column │ severity │ message                   ║
@@ -310,7 +310,7 @@ table_output = reporter.render(run_result)
 ╚════════════╧════════╧══════════╧═══════════════════════════╝
 ```
 
-#### Simple
+#### 간단한
 ```
 validator       column   severity   message
 -----------     ------   --------   ---------------------------
@@ -318,9 +318,9 @@ NullValidator   email    critical   Found 5 null values
 RangeValidator  age      high       3 values out of range
 ```
 
-실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+---
 
-## 파일 Output
+## 파일 출력
 
 ```python
 # Save HTML file

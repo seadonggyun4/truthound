@@ -1,53 +1,53 @@
-# truthound 체크포인트 run
+# truthound checkpoint run
 
-CLI 명령 실행에서 Run을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+유효성 체크포인트 실행. 이 명령은 구성 파일에서 명명된 체크포인트을 실행합니다.
 
-## Synopsis
+## 명령 구문
 
 ```bash
 truthound checkpoint run <name> [OPTIONS]
 ```
 
-## Arguments
+## 인수
 
-| CLI 명령 실행에서 Argument을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Required을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 인수 | 필수 | 설명 |
 |----------|----------|-------------|
-| CLI 명령 실행에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Yes을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Name of the 체크포인트 to run |
+| `name` | 예 | 실행할 체크포인트 이름 |
 
-## Options
+## 옵션
 
-| CLI 명령 실행에서 Option을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Short을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 옵션 | 짧은 옵션 | 기본값 | 설명 |
 |--------|-------|---------|-------------|
-| CLI 명령 실행에서 `--config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-c`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 체크포인트 설정 파일 (YAML/JSON) |
-| CLI 명령 실행에서 `--data`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-d`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Override data 소스 path |
-| CLI 명령 실행에서 `--validators`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-v`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Override 검증기 (comma-separated) |
-| CLI 명령 실행에서 `--output`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-o`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Output 파일 path (JSON) |
-| CLI 명령 실행에서 `--format`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `-f`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `console`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Output을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--strict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `false`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Exit을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--store`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 결과 storage directory |
-| CLI 명령 실행에서 `--slack`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Slack, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--webhook`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Generic, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `--github-summary`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | | CLI 명령 실행에서 `false`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Write, GitHub, Actions을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `--config` | `-c` | None | 체크포인트 설정 파일 (YAML/JSON) |
+| `--data` | `-d` | None | 데이터 원본 경로 재정의 |
+| `--validators` | `-v` | None | 검증기 재정의 (comma-separated) |
+| `--output` | `-o` | None | 출력 파일 경로 (JSON) |
+| `--format` | `-f` | `console` | 출력 형식(console, json) |
+| `--strict` | | `false` | 문제가 발견되면 코드 1로 종료 |
+| `--store` | | None | 결과 저장소 디렉터리 |
+| `--slack` | | None | 슬랙 웹훅 URL |
+| `--webhook` | | None | 일반 웹훅 URL |
+| `--github-summary` | | `false` | GitHub 작업 작업 요약 작성 |
 
-## Description
+## 설명
 
-CLI 명령 실행에서 `checkpoint run`을(를) 다루는 항목입니다:
+`checkpoint run` 명령은 지정된 체크포인트를 실행합니다:
 
-1. **Loads** the 체크포인트 설정
-2. **Validates** the data 자산
-3. **Runs** all configured 검증기
-4. CLI 명령 실행에서 Sends을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-5. **스토어** 결과 (if configured)
+1. **로드** 체크포인트 구성
+2. **검사** 데이터 자산
+3. **실행** 구성된 모든 검증기
+4. **보내기** 알림 (구성된 경우)
+5. **저장소** 결과 (구성된 경우)
 
-## 예시
+## 예제
 
-### Basic Execution
+### 기본 실행
 
 ```bash
 truthound checkpoint run daily_data_validation --config truthound.yaml
 ```
 
-CLI 명령 실행에서 Output을(를) 다루는 항목입니다:
+출력:
 ```
 Checkpoint: daily_data_validation
 =================================
@@ -66,37 +66,37 @@ Summary:
   Status: FAILED
 ```
 
-### Strict Mode (CI/CD)
+### 엄격한 모드 (CI/CD)
 
-CLI 명령 실행에서 Exit을(를) 다루는 항목입니다:
+문제가 발견되면 코드 1을 종료하십시오.
 
 ```bash
 truthound checkpoint run daily_data_validation -c truthound.yaml --strict
 ```
 
-### Override Data 소스
+### 데이터 원본 재정의
 
-CLI 명령 실행에서 Run을(를) 다루는 항목입니다:
+다른 데이터로 체크포인트 실행:
 
 ```bash
 truthound checkpoint run daily_data_validation -c truthound.yaml --data /path/to/new/data.csv
 ```
 
-### Override 검증기
+### 검증기 재정의
 
-Run only specific 검증기:
+특정 검증기만 실행:
 
 ```bash
 truthound checkpoint run daily_data_validation -c truthound.yaml --validators null,duplicate,range
 ```
 
-### JSON Output
+### JSON 출력
 
 ```bash
 truthound checkpoint run daily_data_validation -c truthound.yaml --format json -o results.json
 ```
 
-Output 파일 (`results.json`):
+출력 파일(`results.json`):
 ```json
 {
   "checkpoint": "daily_data_validation",
@@ -136,15 +136,15 @@ Output 파일 (`results.json`):
 }
 ```
 
-### Store 결과
+### 결과 저장
 
-Save 결과 to a directory:
+결과를 디렉토리에 저장:
 
 ```bash
 truthound checkpoint run daily_data_validation -c truthound.yaml --store .truthound/results
 ```
 
-결과 are stored as:
+결과는 다음과 같이 저장됩니다:
 ```
 .truthound/results/
 └── daily_data_validation/
@@ -153,15 +153,15 @@ truthound checkpoint run daily_data_validation -c truthound.yaml --store .trutho
         └── summary.txt
 ```
 
-### Slack Notification
+### 슬랙 알림
 
-Send 결과 to Slack:
+Slack 으로 결과 보내기:
 
 ```bash
 truthound checkpoint run daily_data_validation -c truthound.yaml --slack $SLACK_WEBHOOK_URL
 ```
 
-CLI 명령 실행에서 YAML을(를) 다루는 항목입니다:
+또는 YAML에서 구성:
 ```yaml
 checkpoints:
 - name: daily_data_validation
@@ -176,23 +176,23 @@ checkpoints:
     channel: '#data-quality'
 ```
 
-### Webhook Notification
+### 웹훅 알림
 
-Send 결과 to a webhook:
+웹훅으로 결과 보내기:
 
 ```bash
 truthound checkpoint run daily_data_validation -c truthound.yaml --webhook https://api.example.com/webhook
 ```
 
-### GitHub Actions Summary
+### GitHub 작업 요약
 
-CLI 명령 실행에서 Write, GitHub, Actions을(를) 다루는 항목입니다:
+GitHub 액션에 요약 쓰기 :
 
 ```bash
 truthound checkpoint run daily_data_validation -c truthound.yaml --github-summary
 ```
 
-CLI 명령 실행에서 GitHub, Actions을(를) 다루는 항목입니다:
+이것은 GitHub 작업 작업에서 볼 수 있는 요약을 만듭니다:
 
 ```markdown
 ## Data Quality Report: daily_data_validation
@@ -211,7 +211,7 @@ CLI 명령 실행에서 GitHub, Actions을(를) 다루는 항목입니다:
 
 ## 설정 파일
 
-### Minimal 설정
+### 최소 설정
 
 ```yaml
 checkpoints:
@@ -221,7 +221,7 @@ checkpoints:
   - 'null'
 ```
 
-### Full 설정
+### 전체 설정
 
 ```yaml
 checkpoints:
@@ -286,23 +286,23 @@ checkpoints:
     expression: 0 * * * *
 ```
 
-## Exit Codes
+## 종료 코드
 
-| CLI 명령 실행에서 Code을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Condition을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 코드 | 조건 |
 |------|-----------|
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--strict`, Success을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 `--strict`, Error을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 0 | 성공 (`--strict`없이 발견 된 문제 또는 문제 없음) |
+| 1 | 오류(`--strict` 플래그, 구성 오류 또는 기타 오류가 있는 문제) |
 
 ## 환경 변수
 
-| CLI 명령 실행에서 Variable을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 변수 | 설명 |
 |----------|-------------|
-| CLI 명령 실행에서 `TRUTHOUND_CONFIG`, TRUTHOUND_CONFIG을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Default 설정 파일 path |
-| CLI 명령 실행에서 `SLACK_WEBHOOK_URL`, SLACK_WEBHOOK_URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Slack, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 `WEBHOOK_URL`, WEBHOOK_URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 Generic, URL을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| CLI 명령 실행에서 API, `API_TOKEN`, API_TOKEN을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | CLI 명령 실행에서 API을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `TRUTHOUND_CONFIG` | 기본 설정 파일 경로 |
+| `SLACK_WEBHOOK_URL` | 슬랙 웹훅 URL |
+| `WEBHOOK_URL` | 일반 웹훅 URL |
+| `API_TOKEN` | API 인증 토큰 |
 
-## Use Cases
+## 사용 사례
 
 ### 1. CI/CD 파이프라인
 
@@ -318,21 +318,21 @@ checkpoints:
     SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 ```
 
-### 2. Scheduled 검증
+### 2. 예약된 검증
 
 ```bash
 # Cron job
 0 6 * * * truthound checkpoint run daily_data_validation -c /app/truthound.yaml --store /var/log/truthound
 ```
 
-### 3. Pre-Deployment Check
+### 3. 사전 배포 확인
 
 ```bash
 # Before deployment
 truthound checkpoint run daily_data_validation -c truthound.yaml --strict || exit 1
 ```
 
-### 4. Multiple 체크포인트
+### 4. 여러 체크포인트
 
 ```bash
 # Run multiple checkpoints
@@ -341,15 +341,15 @@ for checkpoint in daily_data_validation hourly_metrics_check; do
 done
 ```
 
-## Related Commands
+## 관련 명령
 
-- [`checkpoint list`](list.md) - List available 체크포인트
-- [`checkpoint validate`](validate.md) - Validate 설정
-- [`checkpoint init`](init.md) - Initialize 설정
-- [`check`](../core/check.md) - Single 파일 검증
+- [`checkpoint list`](list.md) - 사용 가능한 체크포인트 목록
+- [`checkpoint validate`](validate.md) - 구성 확인
+- [`checkpoint init`](init.md) - 구성 초기화
+- [`check`](../core/check.md) - 단일 파일 유효성 검사
 
-## 함께 보기
+## 관련 문서
 
-- [CI/CD 통합 Guide](../../guides/ci-cd.md)
-- [Notification 설정](../../guides/notifications.md)
-- CLI 명령 실행에서 Storage, Backends을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [CI/CD 통합 가이드](../../guides/ci-cd.md)
+- [알림 설정](../../guides/notifications.md)
+- [저장소 백엔드](../../guides/stores.md)

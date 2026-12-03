@@ -1,8 +1,8 @@
-# 체크포인트 Basics
+# 체크포인트 기본
 
-실무 운영 가이드에서 Checkpoint을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+체크포인트는 데이터 소스, 검증자 및 작업을 단일 실행 단위로 번들링하여 자동화된 데이터 품질 검증 파이프라인을 구성합니다.
 
-## Creating a 체크포인트
+## 체크포인트 만들기
 
 ### Python API
 
@@ -70,28 +70,28 @@ checkpoints:
         notify_on: failure
 ```
 
-## 체크포인트Config Properties
+## CheckpointConfig 속성
 
-| 실무 운영 가이드에서 Property을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Type을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Default을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Description을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| 속성 | 유형 | 기본값 | 설명 |
 |----------|------|---------|-------------|
-| 실무 운영 가이드에서 `name`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"default_checkpoint"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Unique 체크포인트 name |
-| 실무 운영 가이드에서 `data_source`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `""`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Data 소스 path or object |
-| 실무 운영 가이드에서 `validators`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 검증기]` | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | List of 검증기 to execute |
-| 실무 운영 가이드에서 `validator_config`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `dict`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `{}`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Per-검증기 설정 |
-| 실무 운영 가이드에서 `min_severity`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `critical`, `high`, `medium`, `low`, Minimum을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `schema`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 스키마 파일 path |
-| 실무 운영 가이드에서 `auto_schema`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Enable automatic 스키마 inference |
-| 실무 운영 가이드에서 `run_name_template`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `str`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `"%Y%m%d_%H%M%S"`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 관련 설정과 실행 흐름을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `fail_on_critical`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `True`, True을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Treat as 실패 on critical issues |
-| 실무 운영 가이드에서 `fail_on_high`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `bool`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `False`, False을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | Treat as 실패 on high issues |
-| 실무 운영 가이드에서 `timeout_seconds`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `3600`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Execution을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `sample_size`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `int`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `None`, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Sampling, None을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `tags`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `dict[str, str]`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `{}`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Tags을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
-| 실무 운영 가이드에서 `metadata`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `dict[str, Any]`, Any을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 `{}`을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. | 실무 운영 가이드에서 Metadata을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다. |
+| `name` | `str` | `"default_checkpoint"` | 고유한 체크포인트 이름 |
+| `data_source` | `str \| Any` | `""` | 데이터 원본 경로 또는 개체 |
+| `validators` | `list[str \| Validator]` | `None` | 실행할 검증기 목록 |
+| `validator_config` | `dict` | `{}` | 검증자별 설정 |
+| `min_severity` | `str` | `None` | 최소 심각도 필터(`critical`, `high`, `medium`, `low`) |
+| `schema` | `str` | `None` | 스키마 파일 경로 |
+| `auto_schema` | `bool` | `False` | 자동 스키마 추론 사용 |
+| `run_name_template` | `str` | `"%Y%m%d_%H%M%S"` | run_id 세대 템플릿 |
+| `fail_on_critical` | `bool` | `True` | 중대한 문제에 대한 실패로 취급 |
+| `fail_on_high` | `bool` | `False` | 높은 문제에 실패로 취급 |
+| `timeout_seconds` | `int` | `3600` | 실행 시간 초과(초) |
+| `sample_size` | `int` | `None` | 샘플링 크기 (없음 = 모든 행) |
+| `tags` | `dict[str, str]` | `{}` | 태그 (루팅, 필터링) |
+| `metadata` | `dict[str, Any]` | `{}` | 메타데이터 |
 
-## 체크포인트 Execution
+## 체크포인트 실행
 
-### Synchronous Execution
+### 동시 실행
 
 ```python
 # Single execution
@@ -119,7 +119,7 @@ for action_result in result.action_results:
     print(f"{action_result.action_name}: {action_result.status}")
 ```
 
-### CLI Execution
+### CLI 실행
 
 ```bash
 # Execute checkpoint from YAML configuration file
@@ -140,9 +140,9 @@ truthound checkpoint run my_check --format json --output result.json
 truthound checkpoint run my_check --github-summary
 ```
 
-## 체크포인트Status
+## CheckpointStatus
 
-The status of an execution 결과.
+실행 결과의 상태입니다.
 
 ```python
 from truthound.checkpoint import CheckpointStatus
@@ -156,7 +156,7 @@ class CheckpointStatus(str, Enum):
     PENDING = "pending"    # Waiting to execute
 ```
 
-### Status Determination Logic
+### 상태 결정 논리
 
 ```python
 # CheckpointResult status is determined by the following logic
@@ -185,9 +185,9 @@ def determine_status(result, config):
     return CheckpointStatus.SUCCESS
 ```
 
-## 체크포인트Result
+## CheckpointResult
 
-A dataclass containing execution 결과.
+실행 결과를 포함하는 데이터 클래스입니다.
 
 ```python
 @dataclass
@@ -208,7 +208,7 @@ class CheckpointResult:
         """Compatibility view derived from validation_run."""
 ```
 
-### 결과 Serialization
+### 결과 직렬화
 
 ```python
 # Convert to dictionary
@@ -223,7 +223,7 @@ with open("result.json", "w") as f:
 restored = CheckpointResult.from_dict(data)
 ```
 
-## Adding Actions
+## 동작 추가
 
 ```python
 from truthound.checkpoint.actions import (
@@ -259,9 +259,9 @@ checkpoint = Checkpoint(
 )
 ```
 
-## Adding Triggers
+## 트리거 추가
 
-실무 운영 가이드에서 Configure을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+자동 실행을 위한 트리거를 설정합니다.
 
 ```python
 from truthound.checkpoint.triggers import ScheduleTrigger, CronTrigger
@@ -278,9 +278,9 @@ checkpoint.add_trigger(ScheduleTrigger(interval_hours=1))
 checkpoint.add_trigger(CronTrigger(expression="0 9 * * 1"))  # Every Monday at 9 AM
 ```
 
-## 체크포인트Runner
+## CheckpointRunner
 
-Automatically executes multiple 체크포인트.
+여러 체크포인트를 자동으로 실행합니다.
 
 ```python
 from truthound.checkpoint import CheckpointRunner
@@ -312,9 +312,9 @@ for result in runner.iter_results(timeout=1.0):
 runner.stop()
 ```
 
-## Registry
+## 레지스트리
 
-실무 운영 가이드에서 Register을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+이름으로 액세스하려면 글로벌 레지스트리에 체크포인트를 등록하십시오.
 
 ```python
 from truthound.checkpoint import (
@@ -350,7 +350,7 @@ if "my_check" in registry:
 
 ## 다음 단계
 
-- 실무 운영 가이드에서 Actions, Detail을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Triggers, Detail을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Routing, Rule-based을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
-- 실무 운영 가이드에서 Async, Execution, Asynchronous을(를) 기준으로 데이터 품질 검증, 워크플로우 자동화, 결과 해석 방법을 설명합니다.
+- [동작 상세 정보](./actions/index.md) - 14개의 액션 타입 설명
+- [트리거 세부 정보](./triggers.md) - 4개의 방아쇠 유형
+- [라우팅](./routing.md) - 규칙 기반 작업 라우팅
+- [비동기 실행](./async.md) - 비동기 실행
